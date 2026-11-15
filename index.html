@@ -170,6 +170,28 @@ header,.jump,.rptbar,#fab,nav,#tt{display:none!important}
 :root[data-theme=dark] .hero .hrow span{background:rgba(11,26,29,.14);border-color:rgba(11,26,29,.12)}
 .hero .hrow i{font-size:12px;opacity:.95}
 .hero .hrow b{font-size:16px;overflow-wrap:anywhere}
+/* App lock */
+#lk{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#1D5C63,#0E3D43);color:#fff;overflow:auto}
+body.lk #lk{display:flex}
+body.lk .w,body.lk #fab,body.lk #st,body.lk #sh{display:none!important}
+body.cv .w,body.cv #fab,body.cv #st,body.cv #sh{visibility:hidden}
+.lkb{width:100%;max-width:340px;text-align:center;display:grid;gap:12px}
+.lkb h2{margin:0;font-size:26px;color:#fff;text-align:center;border:0;padding:0;display:block}.lkb h2::before,.lkb h2::after{display:none!important;content:none!important}
+.lkb .brandmark{margin:0 auto;width:64px;height:64px;font-size:28px}
+#lkp{text-align:center;font-size:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:12px;padding:12px;letter-spacing:.12em}
+#lkp::placeholder{color:rgba(255,255,255,.7);letter-spacing:0}
+#lk button{border-radius:12px;padding:12px;font-size:16px}
+#lkgo{background:#fff;color:#1D5C63;border-color:#fff;font-weight:700}
+#lkgo:disabled,#lkp:disabled{opacity:.55;cursor:not-allowed}
+#lkbio{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+#lkfg{background:none;border:0;color:rgba(255,255,255,.85);text-decoration:underline;font-size:14px;padding:6px}
+#lkm{min-height:1.6em;margin:0;font-size:14px;color:rgba(255,255,255,.92)}
+#lkm.err{color:#FFD5CC;font-weight:600}
+#lkSec summary{cursor:pointer;margin:10px 0;color:var(--mu)}
+#fab{transition:transform .25s,opacity .25s}
+#fab.fh{transform:translateY(120px);opacity:0;pointer-events:none}
+@media print{#lk{display:none!important}}
+
 /* Status toast: full text on phones (was clipped to 120px, hiding error messages) */
 #st{position:fixed;inset-inline:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:6;max-width:520px;margin-inline:auto;overflow:visible;white-space:normal;text-overflow:clip;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px;border-radius:14px;background:var(--sf);color:var(--ink);border:1px solid var(--ln);box-shadow:var(--shadow);cursor:pointer}
 #st:empty{display:none}
@@ -184,9 +206,11 @@ body.pv .rpt-h p{filter:blur(8px);user-select:none}
 
 </head>
 <body>
+<script>try{if(localStorage.getItem("wlt1_lock"))document.body.classList.add("lk")}catch(e){}</script>
 <div class="w"><header><div class="brand"><div class="brandmark">◆</div><div><h1>محفظتي <span>احترافي</span></h1><small>لوحة تحكم مالية شخصية</small></div></div>
-<button id="tbtn" class="ib" title="تبديل الوضع" aria-label="تبديل الوضع">☾</button><button id="pbtn" class="ib" aria-pressed="false" aria-label="إخفاء الأرقام" title="إخفاء الأرقام">👁</button><button id="ibtn" class="ib" hidden aria-label="تثبيت التطبيق" title="تثبيت التطبيق">⤓</button><button id="ubtn" class="ib" data-a="ub" hidden aria-label="تراجع" title="تراجع عن آخر تعديل أو حذف">↶</button>
+<button id="tbtn" class="ib" title="تبديل الوضع" aria-label="تبديل الوضع">☾</button><button id="pbtn" class="ib" aria-pressed="false" aria-label="إخفاء الأرقام" title="إخفاء الأرقام">👁</button><button id="ibtn" class="ib" hidden aria-label="تثبيت التطبيق" title="تثبيت التطبيق">⤓</button><button id="lbtn" class="ib" hidden aria-label="قفل التطبيق الآن" title="قفل التطبيق الآن">🔒</button><button id="ubtn" class="ib" data-a="ub" hidden aria-label="تراجع" title="تراجع عن آخر تعديل أو حذف">↶</button>
 </header><div id="app"></div></div>
+<div id="lk" role="dialog" aria-modal="true" aria-label="قفل التطبيق"><div class="lkb"><div class="brandmark">◆</div><h2>محفظتي</h2><p id="lkm" role="status">أدخل كلمة السر لفتح التطبيق</p><input id="lkp" type="password" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر"><button id="lkgo" class="p">فتح</button><button id="lkbio" hidden>👆 فتح بالبصمة</button><button id="lkfg">نسيت كلمة السر؟</button></div></div>
 <div id="st" role="status" aria-live="polite" title="اضغط للإخفاء"></div>
 <div id="sh"></div><button id="fab" data-a="qo" aria-label="تسجيل سريع">+</button>
 <script>
@@ -670,6 +694,165 @@ addEventListener('appinstalled',()=>{dp=null;if(ib)ib.hidden=true;st('تم تث�
 if(ib)ib.onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;ib.hidden=true};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(r=>{r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)st('يتوفر إصدار جديد — أعد فتح التطبيق لتفعيله',1)})})}).catch(()=>{}))})();
 
+
+/* ===== قفل التطبيق: كلمة سر (PBKDF2) + بصمة الهاتف (WebAuthn) + قفل تلقائي ===== */
+(function(){
+'use strict';
+const LK='wlt1_lock',enc=new TextEncoder(),q=s=>document.querySelector(s);
+const secure=!!(window.isSecureContext&&window.crypto&&crypto.subtle);
+let L=null,locked=false,busy=false,hiddenAt=0,bioTried=false,tmr=null;
+const b64=u=>{let s='';new Uint8Array(u).forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const norm=s=>String(s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x0660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x06F0);
+const eq=(a,b)=>{if(a.length!==b.length)return false;let r=0;for(let i=0;i<a.length;i++)r|=a.charCodeAt(i)^b.charCodeAt(i);return r===0};
+const load=()=>{try{const j=JSON.parse(localStorage.getItem(LK));L=j&&typeof j.h==='string'&&typeof j.s==='string'&&j.it>0?j:null}catch(e){L=null}};
+const put=()=>{try{if(L)localStorage.setItem(LK,JSON.stringify(L));else localStorage.removeItem(LK);return true}catch(e){return false}};
+const hash=async(pw,salt,it)=>{const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,256))};
+const waitLeft=()=>L?Math.max(0,Math.ceil((L.until-Date.now())/1000)):0;
+const fmt=s=>s>=60?Math.ceil(s/60)+' دقيقة':s+' ثانية';
+const T=()=>L&&Number.isFinite(L.t)?L.t:60;
+async function verify(pw){
+  if(!L||!secure)return 'bad';
+  if(waitLeft()>0)return 'wait';
+  let ok=false;try{ok=eq(await hash(norm(pw),unb64(L.s),L.it),L.h)}catch(e){ok=false}
+  if(ok){L.f=0;L.until=0;put();return 'ok'}
+  L.f=(L.f||0)+1;if(L.f>=5)L.until=Date.now()+Math.min(900,30*Math.pow(2,L.f-5))*1000;put();return 'bad';
+}
+/* ---- شاشة القفل ---- */
+function lmsg(t,err){const m=q('#lkm');if(!m)return;m.textContent=t;m.classList.toggle('err',!!err)}
+function paint(){
+  const w=waitLeft(),go=q('#lkgo'),p=q('#lkp'),bio=q('#lkbio');
+  if(bio)bio.hidden=!(L&&L.bio&&window.PublicKeyCredential);
+  if(!secure){lmsg('⚠ يتطلب القفل فتح التطبيق عبر اتصال آمن (https).',true);if(go)go.disabled=true;if(p)p.disabled=true;return}
+  if(w>0){lmsg('⚠ محاولات كثيرة خاطئة — أعد المحاولة بعد '+fmt(w),true);if(go)go.disabled=true;if(p)p.disabled=true}
+  else{if(go)go.disabled=false;if(p)p.disabled=false;const m=q('#lkm');if(m&&m.classList.contains('err')&&/محاولات كثيرة/.test(m.textContent))lmsg('أدخل كلمة السر لفتح التطبيق')}
+}
+function showLock(){
+  if(!L)return;locked=true;bioTried=false;
+  document.body.classList.add('lk');document.body.classList.remove('cv');
+  const p=q('#lkp');if(p)p.value='';
+  lmsg('أدخل كلمة السر لفتح التطبيق');paint();
+  clearInterval(tmr);tmr=setInterval(()=>{if(!locked){clearInterval(tmr);return}paint()},1000);
+  if(L.bio&&secure&&!waitLeft()){bioTried=true;setTimeout(()=>{if(locked)bioUnlock(true)},300)}
+  else if(p&&!waitLeft())try{p.focus()}catch(e){}
+}
+function unlock(){
+  locked=false;clearInterval(tmr);
+  document.body.classList.remove('lk','cv');
+  const p=q('#lkp');if(p)p.value='';
+  try{render()}catch(e){}
+}
+async function tryPw(){
+  const p=q('#lkp');if(!p||!p.value)return lmsg('⚠ أدخل كلمة السر',true);
+  const r=await verify(p.value);
+  if(r==='ok')return unlock();
+  p.value='';
+  if(r==='wait'||waitLeft()>0)return paint();
+  lmsg('⚠ كلمة السر غير صحيحة'+(L&&L.f<5?' (متبقٍ '+(5-L.f)+' محاولات قبل الإيقاف المؤقت)':''),true);
+}
+/* ---- البصمة ---- */
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function bioEnroll(){
+  const cred=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'محفظتي'},user:{id:rnd(16),name:'wallet-owner',displayName:'محفظتي'},
+    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+    authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});
+  if(!cred)throw Error('none');L.bio=b64(cred.rawId);if(!put())throw Error('save');
+}
+async function bioAuth(){
+  const ch=rnd(32);
+  const a=await navigator.credentials.get({publicKey:{challenge:ch,allowCredentials:[{type:'public-key',id:unb64(L.bio),transports:['internal']}],userVerification:'required',timeout:60000}});
+  if(!a)return false;
+  const cd=JSON.parse(new TextDecoder().decode(a.response.clientDataJSON));
+  const flags=new Uint8Array(a.response.authenticatorData)[32];
+  return cd.type==='webauthn.get'&&cd.challenge===b64(ch)&&cd.origin===location.origin&&((flags&4)===4);
+}
+async function bioUnlock(auto){
+  if(!L||!L.bio||busy)return;busy=true;let ok=false;
+  try{ok=await bioAuth()}catch(e){ok=false}
+  busy=false;
+  if(ok&&locked)return unlock();
+  if(locked){lmsg(auto?'أدخل كلمة السر، أو اضغط «فتح بالبصمة»':'⚠ تعذّر التحقق بالبصمة — استخدم كلمة السر',!auto);const p=q('#lkp');if(p&&!waitLeft())try{p.focus()}catch(e){}}
+}
+/* ---- نسيت كلمة السر: مسح بيانات هذا الجهاز ثم الاستعادة من نسخة احتياطية ---- */
+let fgT=0;
+function forgot(b){
+  if(!b.dataset.s){b.dataset.s='1';b.textContent='اضغط مرة أخرى: سيُمسح كل ما على هذا الجهاز';clearTimeout(fgT);fgT=setTimeout(()=>{b.dataset.s='';b.textContent='نسيت كلمة السر؟'},7000);return}
+  try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.indexOf('wlt1')===0||k==='lastBackup'))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(e){}
+  location.reload();
+}
+/* ---- إعدادات القفل داخل تبويب الصحة والنسخ ---- */
+function sec(){
+  const bioSup=!!window.PublicKeyCredential;
+  if(!secure)return '<section class="c" id="lkSec"><h2>🔒 قفل التطبيق</h2><p class="mu">يتطلب القفل فتح التطبيق عبر اتصال آمن (https) — غير متاح في هذه الجلسة.</p></section>';
+  if(!L)return '<section class="c" id="lkSec"><h2>🔒 قفل التطبيق</h2>'
+   +'<p class="mu">اضبط كلمة سر لفتح التطبيق. <b>نزّل نسخة احتياطية أولًا</b>: لا يمكن استرجاع كلمة السر إن نسيتها، والحل الوحيد وقتها مسح بيانات هذا الجهاز ثم الاستعادة من النسخة.</p>'
+   +'<div class="g"><label>كلمة السر (٤ أحرف فأكثر)<input id="lkn1" type="password" autocomplete="new-password"></label><label>تأكيد كلمة السر<input id="lkn2" type="password" autocomplete="new-password"></label></div>'
+   +'<div class="chips"><button class="p" data-lk="enable">تفعيل القفل</button></div></section>';
+  const t=T();
+  return '<section class="c" id="lkSec"><h2>🔒 قفل التطبيق <span class="up">● مفعّل</span></h2>'
+   +'<div class="chips"><button data-lk="now">🔒 اقفل الآن</button>'
+   +(bioSup?(L.bio?'<button data-lk="bio-off">إيقاف البصمة</button>':'<button data-lk="bio-on">👆 تفعيل البصمة</button>'):'')+'</div>'
+   +'<p class="mu">'+(bioSup?(L.bio?'فتح التطبيق بالبصمة مفعّل، وتبقى كلمة السر بديلًا دائمًا.':'البصمة تستخدم بصمة/قفل الهاتف نفسه، ويجب أن تكون مضبوطة في إعدادات الهاتف.'):'هذا المتصفح لا يدعم البصمة.')+'</p>'
+   +'<label>القفل التلقائي عند مغادرة التطبيق<select id="lkt">'+[[0,'فورًا'],[60,'بعد دقيقة'],[300,'بعد ٥ دقائق'],[900,'بعد ١٥ دقيقة']].map(o=>'<option value="'+o[0]+'"'+(o[0]===t?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'
+   +'<details><summary>تغيير كلمة السر</summary><div class="g"><label>الحالية<input id="lkc1" type="password" autocomplete="current-password"></label><label>الجديدة<input id="lkn1" type="password" autocomplete="new-password"></label><label>تأكيد الجديدة<input id="lkn2" type="password" autocomplete="new-password"></label></div><div class="chips"><button data-lk="chg">حفظ كلمة السر الجديدة</button></div></details>'
+   +'<details><summary>إيقاف القفل</summary><label>كلمة السر الحالية<input id="lkc0" type="password" autocomplete="current-password"></label><div class="chips"><button data-lk="off">إيقاف القفل</button></div></details></section>';
+}
+function hdr(){const b=q('#lbtn');if(b)b.hidden=!L}
+const _render=render;
+render=function(){const r=_render.apply(this,arguments);try{if(tab==='hl'&&!q('#lkSec')){const a=q('#app');if(a){const n=a.querySelector('nav');if(n)n.insertAdjacentHTML('afterend',sec());else a.insertAdjacentHTML('afterbegin',sec())}}}catch(e){}return r};
+const val=id=>{const e=q(id);return e?e.value:''};
+async function act(a){
+  if(busy)return;busy=true;
+  try{
+    if(a==='enable'){
+      const p1=val('#lkn1'),p2=val('#lkn2');
+      if(p1.length<4)return st('⚠ كلمة السر ٤ أحرف على الأقل');
+      if(norm(p1)!==norm(p2))return st('⚠ كلمتا السر غير متطابقتين');
+      const salt=rnd(16),it=210000;
+      L={s:b64(salt),it,h:await hash(norm(p1),salt,it),t:60,f:0,until:0};
+      if(!put()){L=null;return st('⚠ تعذّر حفظ القفل على الجهاز')}
+      hdr();render();st('✓ تم تفعيل القفل — سيُطلب عند فتح التطبيق، ويمكنك الآن تفعيل البصمة');
+    }else if(a==='now'){busy=false;showLock()}
+    else if(a==='bio-on'){
+      try{if(!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()))return st('⚠ لم يتم العثور على بصمة مضبوطة على هذا الهاتف — اضبطها من إعدادات الهاتف أولًا')}catch(e){}
+      try{await bioEnroll();render();st('✓ تم تفعيل فتح التطبيق بالبصمة')}catch(e){delete L.bio;put();render();st('⚠ لم تكتمل إضافة البصمة')}
+    }else if(a==='bio-off'){delete L.bio;put();render();st('تم إيقاف البصمة — تبقى كلمة السر')}
+    else if(a==='chg'){
+      const n1=val('#lkn1'),n2=val('#lkn2');
+      if(n1.length<4)return st('⚠ كلمة السر الجديدة ٤ أحرف على الأقل');
+      if(norm(n1)!==norm(n2))return st('⚠ كلمتا السر الجديدتان غير متطابقتين');
+      const r=await verify(val('#lkc1'));
+      if(r==='wait')return st('⚠ محاولات كثيرة — أعد المحاولة بعد '+fmt(waitLeft()));
+      if(r!=='ok')return st('⚠ كلمة السر الحالية غير صحيحة');
+      const salt=rnd(16);L.s=b64(salt);L.h=await hash(norm(n1),salt,L.it);L.f=0;L.until=0;put();render();st('✓ تم تغيير كلمة السر');
+    }else if(a==='off'){
+      const r=await verify(val('#lkc0'));
+      if(r==='wait')return st('⚠ محاولات كثيرة — أعد المحاولة بعد '+fmt(waitLeft()));
+      if(r!=='ok')return st('⚠ كلمة السر غير صحيحة');
+      L=null;put();hdr();render();st('تم إيقاف القفل');
+    }
+  }finally{busy=false}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('#lkgo,#lkbio,#lkfg,#lbtn,[data-lk]');if(!t)return;
+  if(t.id==='lkgo')tryPw();else if(t.id==='lkbio')bioUnlock(false);else if(t.id==='lkfg')forgot(t);else if(t.id==='lbtn')showLock();
+  else act(t.dataset.lk);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='lkp'){e.preventDefault();tryPw()}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='lkt'&&L){L.t=+e.target.value;put();st('✓ تم حفظ مدة القفل التلقائي')}});
+document.addEventListener('visibilitychange',()=>{
+  if(!L)return;
+  if(document.hidden){hiddenAt=Date.now();if(!locked&&!busy){document.body.classList.add('cv');if(T()===0)showLock()}}
+  else{document.body.classList.remove('cv');if(!locked&&!busy&&hiddenAt&&Date.now()-hiddenAt>=T()*1000)showLock();hiddenAt=0}
+});
+addEventListener('storage',e=>{if(e.key===LK){load();hdr();if(!L&&locked){locked=false;document.body.classList.remove('lk','cv')}}});
+/* ---- زر ＋ يختفي عند التمرير للأسفل ---- */
+{let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,f=document.getElementById('fab');if(!f)return;
+  if(y>ly+6&&y>120)f.classList.add('fh');else if(y<ly-6||y<=120||innerHeight+y>=document.documentElement.scrollHeight-80)f.classList.remove('fh');ly=y},{passive:true})}
+load();hdr();
+if(L)showLock();
+try{render()}catch(e){}
+})();
 </script>
 </body>
 </html>
