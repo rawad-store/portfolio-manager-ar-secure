@@ -270,6 +270,40 @@ html{scroll-behavior:smooth}
 .ins li{padding:9px 12px;border-inline-start:4px solid var(--ln);border-radius:8px;background:color-mix(in srgb,var(--ln) 28%,transparent);line-height:1.7}
 .ins li.dn{border-color:var(--dn)}.ins li.au{border-color:var(--au)}.ins li.up{border-color:var(--up)}
 body.pv .ins li b{filter:blur(7px);user-select:none}
+
+/* ===== صقل نهائي v3 ===== */
+header{justify-content:flex-start;gap:8px;align-items:center}
+header .brand{margin-inline-end:auto}
+header .ib{margin-inline-start:0}
+.ib{width:44px;height:44px;transition:background .15s,transform .15s}
+.ib:active,button:active{transform:scale(.96)}
+nav{scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
+nav button{scroll-snap-align:center;min-height:44px}
+nav button.on{box-shadow:0 4px 12px var(--glow)}
+button,input,select,textarea,summary{touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.hero b{letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.18)}
+.c{transition:box-shadow .2s}.c:hover{transform:none}
+.k b,.hero b,.br>b{font-feature-settings:"tnum" 1,"lnum" 1}
+.sh{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sh:before{content:"";display:block;width:42px;height:4px;border-radius:4px;background:var(--ln);margin:-6px auto 12px}
+.tb{-webkit-overflow-scrolling:touch}
+th{position:sticky;top:0;background:var(--sf)}
+.empty{border:1px dashed var(--ln);border-radius:14px;background:color-mix(in srgb,var(--bg) 60%,var(--sf))}
+@media(max-width:600px){button,.chips button{min-height:40px}.ks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.ks{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+@media(forced-colors:active){.hero,.k,.c{border:1px solid CanvasText}}
+
+/* ===== v4: هيرو جديد ===== */
+.hero{padding:26px 26px 22px;border-radius:22px;background:radial-gradient(120% 140% at 100% 0,color-mix(in srgb,var(--ac2) 85%,#fff 15%),transparent 55%),linear-gradient(160deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#000 30%));isolation:isolate}
+.hero:after{display:none}
+.hero .spark{position:absolute;inset:auto 0 0 0;width:100%;height:55%;z-index:-1;opacity:.28;pointer-events:none}
+.hero .spark polygon{fill:currentColor;opacity:.35}.hero .spark polyline{stroke:currentColor;stroke-width:1.6;fill:none;vector-effect:non-scaling-stroke}
+.hero>b{font-size:clamp(40px,11vw,72px);font-weight:700;margin:2px 0 6px}
+.hero .hrow{margin-top:18px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);gap:0}
+.hero .hrow>span{background:none!important;border:0!important;border-radius:0;padding:0 14px;border-inline-start:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.hero .hrow>span:first-child{border-inline-start:0;padding-inline-start:0}
+@media(max-width:600px){.hero .hrow{display:grid;grid-template-columns:1fr 1fr}.hero .hrow>span:last-child{grid-column:1/-1;border-inline-start:0;padding:10px 0 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);margin-top:10px}.hero .hrow>span:nth-child(2){padding-inline-start:14px}}
 </style>
 
 
@@ -1026,6 +1060,19 @@ if(p3.length&&b>0){const d=(a(l3,m=>num(m.te))-b)/b;if(Math.abs(d)>.1)it.push([d
 if(!it.length)return h;it.sort((x,z)=>x[0]-z[0]);
 const card='<section class="c"><h2>🧠 الملخص التنفيذي</h2><ul class="ins">'+it.slice(0,6).map(x=>'<li class="'+x[1]+'">'+x[2]+' '+x[3]+'</li>').join('')+'</ul><p class="mu">يُولَّد تلقائيًا من بياناتك الحالية ويُرتَّب بالأولوية. حساب وليس توصية استثمارية.</p></section>',
 k='<section class="c"><h2>خريطة الثروة</h2>';return h.indexOf(k)>=0?h.replace(k,card+k):h+card}catch(e){console.error(e);return h}}})();
+</script>
+<script>
+(function(){const o1=vOv,o2=vZk;
+function perf(c){const qs=[...S.q.map(x=>[String(x[0]),num(x[1])]),['الآن',c.total]].filter(x=>x[1]>0);if(qs.length<3)return'';
+const ch=qs.slice(1).map((x,i)=>({l:x[0],v:x[1]/qs[i][1]-1})),mx=Math.max(...ch.map(x=>Math.abs(x.v)),.01),F=flowList('0000-00-00','9999-12-31'),put=F.reduce((a,x)=>a+x[1],0),gain=c.total-put,
+fl=F.map(x=>[x[0],-x[1]]);fl.push([td(),c.total]);const xr=xirr(fl),best=ch.reduce((a,b)=>b.v>a.v?b:a),worst=ch.reduce((a,b)=>b.v<a.v?b:a);
+return`<section class="c"><h2>📈 الأداء عبر الزمن</h2>${lineChart(qs,{label:'إجمالي الثروة'})}<div class="ks">${kp('العائد السنوي المرجّح (XIRR)',P(xr,'—'),'يراعي توقيت كل إيداع',cl(xr))}${kp('إجمالي ما ضخّيته',N(put),'منذ أول عملية')}${kp('الربح التقديري',sg(gain),'الثروة − ما ضخّيته',cl(gain))}${kp('أفضل ربع',P(best.v),E(best.l),'up')}${kp('أضعف ربع',P(worst.v),E(worst.l),cl(worst.v))}</div><h2 style="margin-top:14px">التغير من ربع لآخر</h2>${ch.map(x=>`<div class="cr"><span>${E(x.l)}</span><div><i style="width:${Math.max(3,Math.abs(x.v)/mx*100)}%;background:var(--${x.v>=0?'up':'dn'})"></i></div><b class="${cl(x.v)}">${LT((x.v>0?'+':'')+(x.v*100).toFixed(1)+'%')}</b></div>`).join('')}<p class="mu" style="font-size:12px">التغير الربعي يشمل الإيداعات الجديدة؛ العائد المرجّح والربح التقديري يفصلان أثرها.</p></section>`}
+vOv=function(c){const h=o1(c),k='<div class="ks">',i=h.indexOf(k);return i<0?h:h.slice(0,i)+perf(c)+h.slice(i)};
+vZk=function(c){const h=o2(c),t=c.total;if(!(t>0))return h;const b=num(S.zk.base)||t,r=b/t*.025,ex=c.rows.filter(x=>x[0]==='عقار'||x[0]==='مكتبة').reduce((a,x)=>a+x[1],0)*r;
+const card=`<section class="c"><h2>مكوّنات وعاء الزكاة</h2>${c.rows.filter(x=>x[1]>0).map(x=>`<div class="cr"><span>${E(x[0])}</span><div><i style="width:${x[1]/t*100}%;background:${x[3]}"></i></div><b>${N(x[1]*r)}</b></div>`).join('')}<div class="notice"><b>للمراجعة الشرعية:</b> الأساس يحسب كل أصولك ومنها العقار والمكتبة (${N(ex/r)} ج.م). إن كان العقار سكنًا والمكتبة للاستخدام الشخصي فهما غير زكويين عادةً، وتصبح الزكاة نحو <b>${N(r*t-ex)}</b> بدل ${N(r*t)} (فرق ${N(ex)}). والأصل في العقار المعدّ للتجارة والبيع أنه زكوي. التطبيق لا يغيّر أساسك — القرار لك ولمفتٍ موثوق.</div></section>`;
+const j=h.indexOf('<section class="c"><h2>سجل جميع');return j<0?h+card:h.slice(0,j)+card+h.slice(j)};
+try{render()}catch(e){}
+})();
 </script>
 </body>
 </html>
