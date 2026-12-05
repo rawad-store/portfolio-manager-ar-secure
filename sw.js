@@ -29,10 +29,10 @@ self.addEventListener('fetch',e=>{
     return}
   // الملفات المحلية فقط (لا خطوط خارجية): من الذاكرة فورًا مع تحديثها بالخلفية.
   // نخزّن الردود الناجحة (ok) من نفس الأصل فقط — الردود المعتمة (opaque) ليست ok فلا تُخزَّن، وهي تُحسب كحصة تخزين كبيرة.
-  if(url.origin===location.origin){
+  if(url.origin===location.origin&&!req.headers.has('range')){
     e.respondWith((async()=>{
       const c=await caches.open(CACHE),hit=await c.match(req);
-      const net=fetch(req).then(r=>{if(r&&r.ok)c.put(req,r.clone());return r}).catch(()=>null);
+      const net=fetch(req).then(r=>{if(r&&r.status===200&&r.type==='basic')c.put(req,r.clone()).catch(()=>{});return r}).catch(()=>null);
       if(hit){e.waitUntil(net);return hit}
       return (await net)||Response.error();
     })())}
