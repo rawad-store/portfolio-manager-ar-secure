@@ -253,6 +253,18 @@ button:active{transform:scale(.97)}
 .cashl input{background:var(--glow);font-weight:700}.cashl input:focus-visible{outline:0}
 .qx{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--ink)}.qx:empty{display:none}
 @media(min-width:700px){.hero .hrow{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .hrow span:nth-child(3){grid-column:auto}.dv{justify-content:center}}
+
+/* ===== تحسينات الواجهة (v2) ===== */
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+nav{position:sticky;top:0;z-index:6;background:var(--bg);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+.tb{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tb th{position:sticky;top:0;background:var(--sf)}
+html{scroll-behavior:smooth}
+@media(max-width:480px){.dv{justify-content:center}.dv svg{width:132px;height:132px}.ks{gap:10px}}
+@media(pointer:coarse){.ib{width:44px;height:44px}nav button{min-height:44px}button,select{min-height:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media print{nav,#fab,#st,#sh,header .ib{display:none!important}main{padding-bottom:0}}
 </style>
 
 
@@ -967,6 +979,9 @@ function lvx(f){const el=$('#lv');if(!el||!f||f.id!=='inf'||!f.Cash||!f.Cash.rea
 function qtHint(f){const el=$('#qx');if(!el||!f||f.id!=='inf')return;const q=pq(f.q.value)||0,tq=pq(f.tq.value)||0,te=pq(f.te.value)||0,d=q-tq,r=tq>0&&te>0?te/tq:(num(S.usd)>0?num(S.usd)/3.64:0);el.textContent=(q>0||tq>0)?(d<0?'🌴 تحويل من دخل سابق: '+N(-d,2)+' ريال':'🇶🇦 صرفت في قطر '+N(d,2)+' ريال'+(q>0?' ('+P(d/q)+' من الدخل)':'')+(r>0?' ≈ '+N(d*r)+' ج.م':'')):''}
 document.addEventListener('input',e=>{const f=e.target.form;if(f&&f.id==='inf'&&e.target.name!=='Cash'){syncCash(f);lv();qtHint(f)}},true);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#inf [data-a="auto"]'))setTimeout(()=>{const f=$('#inf');syncCash(f);lv()},0)},true);
+
+/* تمرير التبويب النشط إلى الوسط عند كل عرض */
+(function(){const r=window.render;if(typeof r!=='function')return;window.render=function(){const y=window.scrollY,o=r.apply(this,arguments);const b=document.querySelector('nav button.on');if(b&&b.parentElement&&b.parentElement.scrollWidth>b.parentElement.clientWidth){const n=b.parentElement;n.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-(n.getBoundingClientRect().left+n.clientWidth/2)}return o}})();
 </script>
 </body>
 </html>
