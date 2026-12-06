@@ -1,6 +1,6 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v35';
+const VERSION='v37';
 const CACHE='mahfazati-'+VERSION;
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 // cache:'reload' يتجاوز ذاكرة HTTP فلا يُخزَّن إصدار قديم من الصفحة عند التثبيت.
@@ -11,7 +11,10 @@ const offline=()=>new Response('<!doctype html><meta charset="utf-8"><meta name=
 const cachedPage=async()=>(await caches.match('./index.html',{ignoreSearch:true}))||(await caches.match('./'));
 self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
+  // خلل معروف في أدوات المطور: only-if-cached يتطلب same-origin وإلا يفشل الطلب.
+  if(req.cache==='only-if-cached'&&req.mode!=='same-origin')return;
   const url=new URL(req.url);
+  if(url.protocol!=='http:'&&url.protocol!=='https:')return;
   if(req.mode==='navigate'){
     // الصفحة: الأحدث من الشبكة إن ردّت خلال 3 ثوانٍ وإلا النسخة المخزنة (تتجاهل ?a= و ?t=).
     // no-cache: يتحقق من الخادم (304 رخيص) بدل الاكتفاء بنسخة ذاكرة HTTP التي قد تبقى 10 دقائق.
