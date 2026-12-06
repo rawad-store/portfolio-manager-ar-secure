@@ -344,12 +344,10 @@ svg text.gt,svg text.lb,svg .gt,svg .lb{font-size:11.5px!important}
 body.pv [data-f=txMin],body.pv [data-f=txMax],body.pv .chips.act button[data-k=min],body.pv .chips.act button[data-k=max]{filter:blur(8px);user-select:none}body.pv [data-f=txMin]:focus,body.pv [data-f=txMax]:focus{filter:none}.chips.fw{position:static;flex-wrap:wrap;overflow:visible;padding:4px 0;margin:6px 0}.chips.fw button{min-height:34px;padding:5px 12px}.chips.act button{border-style:dashed}.chips.act button.p{border-style:solid}td button.on{font-weight:700;border-color:var(--ac)}
 
 /* ===== لمسات بصرية v2 ===== */
-@keyframes sheen{0%{transform:translateX(-120%)}60%,100%{transform:translateX(120%)}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes pop{from{opacity:0;transform:scale(.86) rotate(-12deg)}to{opacity:1;transform:none}}
 @keyframes drawin{from{opacity:0}to{opacity:1}}
 .hero{position:relative;overflow:hidden;box-shadow:0 18px 40px -16px rgba(20,60,66,.55),inset 0 1px 0 rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.14)}
-.hero:before{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);transform:translateX(-120%);animation:sheen 6s ease-in-out 1s infinite;pointer-events:none}
 .hero:after{content:"";position:absolute;inset-inline:22px;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gd2),transparent);opacity:.8}
 .hero>b{font-variant-numeric:tabular-nums;letter-spacing:-.5px;text-shadow:0 2px 18px rgba(0,0,0,.18)}
 .hero .hrow span{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);transition:transform .2s,background .2s}
@@ -370,7 +368,7 @@ body.pv [data-f=txMin],body.pv [data-f=txMax],body.pv .chips.act button[data-k=m
 .ic svg{animation:drawin .9s ease both}.ic .ln{stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
 .cr>div{overflow:hidden}.cr i{box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
 #app>.c:nth-child(n+3){animation-delay:.04s}#app>.c:nth-child(n+5){animation-delay:.08s}#app>.c:nth-child(n+7){animation-delay:.12s}
-@media(prefers-reduced-motion:reduce){.hero:before,.bar>i,.dv svg,.ic svg{animation:none!important}.ks .k:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.bar>i,.dv svg,.ic svg{animation:none!important}.ks .k:hover{transform:none}}
 </style>
 
 
@@ -1171,6 +1169,26 @@ const y=window.scrollY;render();window.scrollTo(0,y)},true);
 <script>
 /* عدّاد إجمالي الثروة عند فتح «نظرة عامة» */
 (function(){let last=null;const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='ov'&&last!=='ov'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const b=document.querySelector('.hero>b');if(b){const raw=b.textContent,v=+raw.replace(/[^\d.]/g,'');if(v>0){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);if(!b.isConnected)return;b.textContent=k<1?'\u2066'+Math.round(v*e).toLocaleString('en-US')+'\u2069':raw;if(k<1)requestAnimationFrame(f)})(t0)}}}last=tab}catch(e){}return r};try{render()}catch(e){}})();
+</script>
+<script>
+/* دروس إدارة الثروة: التركّز العقاري، التحوّط بالعملة، الدخل الثابت، واختبار القرار العقاري قبل الشراء */
+(function(){
+const SC=c=>(c.rows.find(r=>r[0]==='الذهب'),c);
+function vRisk(c){const T=c.total;if(!(T>0))return'';
+const sh=v=>T>0?v/T:0,rs=c.rows.slice().sort((a,b)=>b[1]-a[1]),top=rs[0],ts=sh(top[1]),
+reS=sh(c.re),reC=(c.re+c.liab)/(T+c.liab),fx=FX(c.u),nonE=S.cash.filter(x=>x[1]!=='EGP').reduce((a,x)=>a+num(x[2])*(fx[x[1]]||0),0),hard=c.goldV+c.crV+nonE,hs=sh(hard),
+rt=S.cert.rates.slice().sort((a,b)=>a[0]<b[0]?-1:1).pop(),mi=rt&&c.cv>0?c.cv*num(rt[1])/3:0,hm=hmAvg(),
+lvl=(v,a,b)=>v>b?'dn':v>a?'au':'up',bar=(p,col)=>`<div class="bar" style="height:10px;margin:6px 0"><i style="width:${Math.min(100,p*100).toFixed(1)}%;background:${col}"></i></div>`;
+return`<section class="c"><h2>🛡️ حدود التركّز والتحوّط</h2><div class="ks">${kp('العقار من الثروة',P(reS),'مع الأقساط المتبقية '+P(reC)+' · المفضّل حتى 17% والسقف 30%',lvl(Math.max(reS,reC),.17,.30))}${kp('أكبر أصل',P(ts),E(top[0])+' · تنبيه فوق 30% وخطر فوق 40%',lvl(ts,.30,.40))}${kp('ذهب وعملات أجنبية',P(hs),'والباقي '+P(1-hs)+' مرتبط بالجنيه (بورصة، شهادة، عقار، مكتبة)','')}${mi>0?kp('دخل الشهادة الشهري',N(mi),hm>0?'يغطي '+P(mi/hm)+' من مصاريف البيت':'بافتراض ثبات آخر معدل ربعي',hm>0?lvl(1-mi/hm,.5,.8):''):''}</div>${bar(hs,'#C99A2E')}<p class="mu" style="font-size:12px">الحدود مستمدة من ممارسة توزيع الأصول (العقار السكني لا يتجاوز ~30% ويُفضَّل نحو 17%)، وهي إرشاد لا قاعدة ثابتة. تقدير دخل الشهادة يفترض بقاء آخر معدل، وليس ضمانًا.</p></section>`}
+function vDec(c){return`<section class="c" id="dcCard"><h2>🏠 اختبر قرارًا عقاريًا قبل الشراء</h2><div class="g"><label>المبلغ الذي ستدفعه (ج.م)<input id="dcP" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></label><label>سعر وحدة بديلة في المنطقة نفسها (ج.م)<input id="dcA" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></label></div><div id="dcO"><p class="mu">أدخل المبلغ لترى أثره على تركّز الثروة والسيولة.</p></div></section>`}
+function dcRender(){const o=document.getElementById('dcO');if(!o)return;const c=C(),P0=Math.max(0,pq(document.getElementById('dcP').value)||0),A=Math.max(0,pq(document.getElementById('dcA').value)||0);if(!(P0>0)){o.innerHTML='<p class="mu">أدخل المبلغ لترى أثره على تركّز الثروة والسيولة.</p>';return}
+const T=c.total,s1=(c.re+P0)/T,s2=(c.re+c.liab+P0)/(T+c.liab),zk=Math.max(0,num(S.zk.base||T)*.025-num(S.zk.paid)),need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3,cashAfter=c.cash-P0,k=Math.max(s1,s2),v=k>.30?['dn','⚠ يتجاوز سقف 30% — الأفضل تقسيم الشراء أو تقليل المبلغ.']:k>.17?['au','ضمن السقف لكنه فوق النسبة المفضّلة (17%).']:['up','✓ ضمن النسبة المفضّلة.'];
+const ks=[kp('العقار بعد الشراء',P(s1),'مع الأقساط المتبقية '+P(s2),k>.30?'dn':k>.17?'au':'up'),kp('النقدية بعد الدفع منها',sg(cashAfter),cashAfter<0?'يلزم بيع أصول بـ '+N(-cashAfter):(cashAfter<need?'أقل من التزامات قريبة '+N(need):'تغطي التزامات قريبة '+N(need)),cashAfter<0||cashAfter<need?'dn':'up')];
+if(A>0){const m=P0/A;ks.push(kp('مقارنة بالبديل',LT(N(m,1)+' وحدة'),m>=1.5?'بنفس المبلغ تشتري ≈ '+N(m,1)+' وحدة بديلة — راجع هل تدفع مقابل السور/الاسم؟':'قريب من سعر وحدة بديلة',m>=1.5?'au':''))}
+o.innerHTML=`<div class="ks">${ks.join('')}</div><p class="${v[0]}" style="margin:8px 0 0"><b>${v[1]}</b></p><p class="mu" style="font-size:12px">يفترض أن الدفع من أصول موجودة (الثروة الإجمالية لا تتغير). أمثلة السعر للمقارنة من إعلانات حقيقية تتحقق منها أنت، والمحاكاة ليست توصية استثمارية.</p>`}
+document.addEventListener('input',e=>{if(e.target.id==='dcP'||e.target.id==='dcA')dcRender()});
+const _v=vOv;vOv=function(c){const h=_v(c),k='<section class="c"><h2>مؤشر صحة المحفظة',i=h.indexOf(k);let x='';try{x=vRisk(c)+vDec(c)}catch(e){console.error(e)}return i<0?h+x:h.slice(0,i)+x+h.slice(i)};
+try{render()}catch(e){}})();
 </script>
 </body>
 </html>
