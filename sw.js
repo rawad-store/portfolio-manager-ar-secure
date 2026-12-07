@@ -1,10 +1,12 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v49';
+const VERSION='v50';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
-const trim=async c=>{try{const ks=await c.keys();for(let i=0;i<ks.length-MAX_ENTRIES;i++)await c.delete(ks[i])}catch(_){}};
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+// ملفات القشرة الأساسية لا تُحذف أبدًا عند التقليم: المفاتيح مرتبة بترتيب الإضافة فكانت أقدمها (وهي ملفات CORE) أول ما يُحذف.
+const CORE_PATHS=new Set(CORE.map(u=>new URL(u,self.location).pathname));
+const trim=async c=>{try{const ks=await c.keys(),ex=ks.filter(k=>{const u=new URL(k.url);return u.search||!CORE_PATHS.has(u.pathname)});for(let i=0;i<ex.length-MAX_ENTRIES;i++)await c.delete(ex[i])}catch(_){}};
 // cache:'reload' يتجاوز ذاكرة HTTP فلا يُخزَّن إصدار قديم من الصفحة عند التثبيت.
 // allSettled: غياب ملف واحد (مثل أيقونة) لا يُفشل التثبيت كله.
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()))});
