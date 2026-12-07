@@ -48,7 +48,8 @@
       "icons": [
         {
           "src": "icon-192.png",
-          "sizes": "192x192"
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -60,7 +61,8 @@
       "icons": [
         {
           "src": "icon-192.png",
-          "sizes": "192x192"
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -71,9 +73,11 @@
       "icons": [
         {
           "src": "icon-192.png",
-          "sizes": "192x192"
+          "sizes": "192x192",
+          "type": "image/png"
         }
-      ]
+      ],
+      "description": "الأساس والمتبقي وموعد الاستحقاق"
     },
     {
       "name": "الصحة والنسخ الاحتياطي",
@@ -82,9 +86,11 @@
       "icons": [
         {
           "src": "icon-192.png",
-          "sizes": "192x192"
+          "sizes": "192x192",
+          "type": "image/png"
         }
-      ]
+      ],
+      "description": "نسخة احتياطية وفحص سلامة البيانات"
     }
   ],
   "launch_handler": {

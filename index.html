@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="محفظتي"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="لوحة تحكم مالية شخصية: الثروة والاستثمارات والدخل والزكاة"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>محفظتي الاحترافية</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{--bg:#EDF0F1;--sf:#fff;--ink:#13212A;--mu:#5B6B75;--ln:#D3DADF;--au:#8A5F00;--up:#176652;--dn:#AE3526;--ac:#F5F0E6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E1517;--sf:#162023;--ink:#E7EEEC;--mu:#8FA2A8;--ln:#27373C;--au:#E0B84F;--up:#52C4A7;--dn:#EA8573;--ac:#6FC3CB;color-scheme:dark}}
@@ -432,6 +433,10 @@ body.pv .bleg b{filter:blur(8px);user-select:none}
 @media print{.jump,.bleg{display:none}}
 .sr{display:inline-block;width:1px;height:1px;overflow:hidden;opacity:0;vertical-align:top;white-space:nowrap}
 .tb[tabindex="0"]:focus-visible{outline:2px solid var(--ac2);outline-offset:2px;border-radius:8px}
+
+/* v51: إخفاء الأرقام الشامل + مساحة سفلية للزر العائم + أهداف لمس مريحة */
+body.pv .pvn{filter:blur(8px);user-select:none}
+@media(pointer:coarse){button,select,.bi,.chips button,button.ghost,button.p{min-height:44px}.ib{width:44px;height:44px}nav button{min-height:44px}.chips.fw button,.gapc button,.fh .ghost,.chip{min-height:44px}}
 </style>
 
 
@@ -1564,6 +1569,47 @@ if(items.length<3)return;var d=document.createElement('div');d.className='jump';
 items.forEach(function(x){var a=document.createElement('a');a.href='#'+x[0];a.textContent=x[1];a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(x[0]);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});d.appendChild(a)});
 lg.insertAdjacentElement('afterend',d)}
 try{new MutationObserver(function(){requestAnimationFrame(add)}).observe(app,{childList:true})}catch(e){}requestAnimationFrame(add)})();
+</script>
+<script>
+/* v51: (1) تغطية كل الأرقام المالية في وضع إخفاء الأرقام  (2) إشعار عند وصول إصدار جديد */
+(function(){
+  var SKIP=/^(SCRIPT|STYLE|TEXTAREA|OPTION|SVG|TITLE)$/,DONE='.pvn',COVERED='.hero>b,.k b,td,.ir b,.ch em';
+  function money(s){var i=s.replace(/[\u2066\u2069]/g,'');return /\d/.test(i)&&(/[,.%]/.test(i)||/\d{4,}/.test(i))}
+  function mask(root){
+    if(!document.body.classList.contains('pv')||!root)return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
+    while((n=w.nextNode())){if(n.nodeValue.indexOf('\u2066')>-1)list.push(n)}
+    list.forEach(function(t){
+      var p=t.parentElement;if(!p||p.closest(DONE)||p.closest(COVERED)||p.closest('svg'))return;
+      var tag=p.tagName;if(SKIP.test(tag))return;
+      var parts=t.nodeValue.split(/(\u2066[^\u2066\u2069]*\u2069)/);if(parts.length<2)return;
+      var f=document.createDocumentFragment(),hit=false;
+      parts.forEach(function(s){
+        if(!s)return;
+        if(s.charAt(0)==='\u2066'&&money(s)){var e=document.createElement('span');e.className='pvn';e.textContent=s;f.appendChild(e);hit=true}
+        else f.appendChild(document.createTextNode(s))
+      });
+      if(hit)t.parentNode.replaceChild(f,t)
+    })
+  }
+  var raf=0;function later(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;mask(document.getElementById('app'))})}
+  function boot(){
+    var app=document.getElementById('app');if(!app||!window.MutationObserver)return;
+    new MutationObserver(later).observe(app,{childList:true,subtree:true,characterData:true});
+    new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['class']});
+    later()
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  /* إشعار التحديث: يظهر فقط حين يتولى عامل خدمة جديد صفحة كان يديرها عامل قديم */
+  if('serviceWorker' in navigator){
+    var had=!!navigator.serviceWorker.controller,shown=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(!had){had=true;return}
+      if(shown)return;shown=true;
+      var s=document.getElementById('st');if(s){s.textContent='✓ تم تحديث التطبيق — أعد فتحه لتفعيل الإصدار الجديد';s.classList.remove('wn')}
+    })
+  }
+})();
 </script>
 </body>
 </html>
