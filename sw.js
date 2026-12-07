@@ -1,6 +1,6 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v39';
+const VERSION='v46';
 const CACHE='mahfazati-'+VERSION;
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 // cache:'reload' يتجاوز ذاكرة HTTP فلا يُخزَّن إصدار قديم من الصفحة عند التثبيت.
@@ -24,7 +24,8 @@ self.addEventListener('fetch',e=>{
     e.waitUntil(net.catch(()=>{}));
     e.respondWith((async()=>{
       try{
-        const r=await Promise.race([net,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),3000))]);
+        let tm;
+        const r=await Promise.race([net,new Promise((_,no)=>{tm=setTimeout(()=>no(new Error('timeout')),3000)})]).finally(()=>clearTimeout(tm));
         if(r.ok)return r;
         return (await cachedPage())||r;
       }catch(_){return (await cachedPage())||offline()}
