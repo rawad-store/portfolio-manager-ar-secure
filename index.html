@@ -156,7 +156,7 @@ body.pv .hrow b{filter:blur(8px);user-select:none}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:#fff!important;color:#111!important}
 header,.jump,.rptbar,#fab,nav,#tt{display:none!important}
-.rpt-h{display:block!important;border-bottom:2px solid #F5F0E6;margin-bottom:10px;padding-bottom:6px}.rpt-h h1{font-size:20px;margin:0}.rpt-h p{margin:4px 0 0;color:#555;font-size:12px}
+.rpt-h{display:block!important;border-bottom:2px solid #F5F0E6;margin-bottom:10px;padding-bottom:6px}.rpt-h h1,.rpt-h h2{font-size:20px;margin:0}.rpt-h p{margin:4px 0 0;color:#555;font-size:12px}
 .w{max-width:none!important;padding:0!important}body{font-size:12px}
 .c,.hero,.bx{box-shadow:none!important;transform:none!important;animation:none!important;border:1px solid #ccc;padding:10px!important;margin:8px 0!important;break-inside:avoid}
 .tb,.sc{overflow:visible!important;max-height:none!important}
@@ -333,7 +333,7 @@ small.mu,.mu small,.mu.gr,.tagA{font-size:12px}
  input:not([type=checkbox]):not([type=radio]){min-height:44px}
  td button,th button,.ir button{min-width:42px;padding-inline:12px}
  nav button{min-height:46px;padding-inline:14px}
- button.ghost,.chip{min-height:40px}summary{min-height:42px;display:flex;align-items:center}
+ button.ghost,.chip,.fh .ghost{min-height:40px}summary{min-height:42px;display:flex;align-items:center}
  label{padding-block:2px}
  input[type=checkbox],input[type=radio]{width:22px;height:22px}
  tr td{padding-block:11px}
@@ -370,6 +370,66 @@ body.pv [data-f=txMin],body.pv [data-f=txMax],body.pv .chips.act button[data-k=m
 #app>.c:nth-child(n+3){animation-delay:.04s}#app>.c:nth-child(n+5){animation-delay:.08s}#app>.c:nth-child(n+7){animation-delay:.12s}
 @media(prefers-reduced-motion:reduce){.bar>i,.dv svg,.ic svg{animation:none!important}.ks .k:hover{transform:none}}
 #ist .tb{overflow-x:auto}#ist table{width:100%;font-size:12.5px}#ist td,#ist th{padding:7px 3px;white-space:nowrap}#ist td:first-child{white-space:normal}
+
+/* ===== Design polish v2 (طبقة تحسين بصري إضافية) ===== */
+:root:root{--r-lg:18px;--r-md:12px;--ring:0 0 0 3px color-mix(in srgb,var(--ac2) 28%,transparent)}
+html{-webkit-text-size-adjust:100%}
+body{line-height:1.7;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h2{text-wrap:balance}p{text-wrap:pretty}
+::selection{background:color-mix(in srgb,var(--ac2) 30%,transparent)}
+/* تنقّل: تلاشي حواف يوحي بإمكانية التمرير + تحديد أوضح للتبويب النشط */
+nav{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);scroll-snap-type:x proximity}
+nav button{scroll-snap-align:center;transition:background .18s,color .18s}
+nav button.on{background:color-mix(in srgb,var(--ac2) 13%,transparent);box-shadow:inset 0 -3px 0 var(--ac2)}
+@media(min-width:900px){nav{-webkit-mask-image:none;mask-image:none}}
+/* هيرو: المنحنى خلفية هادئة أسفل البطاقة بدل أن يتقاطع مع الرقم */
+.hero .spark{inset-inline:0;top:auto;bottom:0;width:100%;height:46%;opacity:.16}
+.hero .spark polyline{stroke-width:1.4}
+.hero b{margin-block:2px 4px}
+@media(min-width:760px){.hero .hrow{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .hrow span:nth-child(3){grid-column:auto}.hero{padding:28px 30px 24px}}
+/* إشعار النسخة الاحتياطية: نص + زر في صف واحد */
+.notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;line-height:1.7}
+.notice button{flex:none;margin-inline-start:auto}
+/* حقول الإدخال: تباين أوضح وحلقة تركيز */
+input,select,textarea{background:var(--sf);border-color:color-mix(in srgb,var(--mu) 38%,var(--ln))}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--ac2);box-shadow:var(--ring)}
+label{font-weight:500}
+button:focus-visible,nav button:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+button{transition:background .15s,border-color .15s,transform .1s,filter .15s}button:active{transform:scale(.98)}
+button.p{font-weight:600;box-shadow:0 2px 8px var(--glow)}
+/* التحويم والرفع للأجهزة التي تدعمه فقط (يمنع «التصاق» التحويم على اللمس) */
+@media(hover:none){.c:hover{transform:none;box-shadow:var(--shadow)}tbody tr:hover,table tr:hover{background:none}#fab:hover{transform:none}}
+/* بطاقات المؤشرات: هرمية أوضح للرقم */
+.k b{font-size:clamp(18px,4.6vw,22px);letter-spacing:-.2px;line-height:1.35}
+.k span{font-weight:500}
+.k i{line-height:1.5}
+/* الجداول: ترويسة لاصقة داخل القوائم الطويلة + تظليل صفوف متبادل خفيف */
+.sc th{position:sticky;top:0;background:var(--sf);z-index:1;box-shadow:0 1px 0 var(--ln)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 35%,transparent)}
+td:first-child,th:first-child{padding-inline-start:10px}
+/* زر الإضافة العائم: لا يحجب آخر محتوى */
+.w{padding-bottom:128px}
+#fab{inset-inline-start:max(18px,env(safe-area-inset-left,0px))}
+/* شاشات واسعة: توزيع أريح وبطاقات أكبر */
+@media(min-width:1100px){.w{max-width:1120px}.ks{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.c{padding:22px}}
+/* حركة أقل عند تفضيل المستخدم */
+@media(prefers-reduced-motion:reduce){nav,html{scroll-behavior:auto}button:active{transform:none}}
+/* طباعة: إزالة المؤثرات */
+@media print{nav{-webkit-mask-image:none;mask-image:none}.hero .spark{display:none}tbody tr:nth-child(even) td{background:none}}
+
+/* ===== نظرة عامة: وضوح وعرض ===== */
+.hero .hnote{display:block;font-size:12px;margin-top:10px;opacity:.82;line-height:1.6}
+.bleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:-2px 2px 12px;font-size:12.5px;color:var(--mu)}
+.bleg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.bleg s{margin:0;width:9px;height:9px;border-radius:50%}
+.bleg b{color:var(--ink);font-weight:600}
+body.pv .bleg b{filter:blur(8px);user-select:none}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 4px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;text-decoration:none;color:var(--ink);font-size:13px;padding:6px 12px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);transition:background .15s,border-color .15s}
+.jump a:hover,.jump a:focus-visible{border-color:var(--ac2);background:color-mix(in srgb,var(--ac2) 10%,var(--sf))}
+#app section[id]{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
+@media print{.jump,.bleg{display:none}}
 </style>
 
 
@@ -465,14 +525,15 @@ function bkNotice(){let t=null;try{t=+localStorage.getItem('lastBackup')||null}c
 function spark(qs){const v=qs.map(x=>num(x[1])).filter(x=>x>0);if(v.length<2)return'';const mx=Math.max(...v),mn=Math.min(...v),pt=v.map((y,i)=>(i/(v.length-1)*120).toFixed(1)+','+(32-(y-mn)/(mx-mn||1)*28).toFixed(1));return`<svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,36 ${pt.join(' ')} 120,36"/><polyline points="${pt.join(' ')}"/></svg>`}
 function vOv(c){const Y0=+td().slice(0,4)-1,base=num((S.q.find(x=>x[0]==Y0+'-Q4')||['',0])[1]),net=c.total-base-c.i26,qs=[...S.q,['الآن',c.total]],mx=Math.max(0,...qs.map(x=>num(x[1])));
 const zk=Math.max(0,num(S.zk.base||c.total)*.025-num(S.zk.paid)),zc=c.days===null?'mu':c.days<=30?'dn':c.days<=60?'au':'up',gg=c.goldV-c.goldC,sg2=c.app-c.inv,need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3;
-return`${bkNotice()}<div class="hero"><small>إجمالي الثروة (ج.م)</small><b>${N(c.total)}</b><small>≈ ${LT('$'+N(c.total/c.u))}</small><small style="display:block;margin-top:2px">بعد الزكاة والتزام العقار ≈ ${N(c.total-zk-c.liab)} ج.م</small>${base>0?`<div class="hrow"><span><i>منذ نهاية ${Y0}</i><b class="${cl(c.total-base)}">${sg(c.total-base)} · ${P((c.total-base)/base)}</b></span><span><i>ضخّ جديد</i><b>${N(c.i26)} · ${P(c.i26/base)}</b></span><span><i>الأداء الفعلي</i><b class="${cl(net)}">${sg(net)} · ${P(net/base)}</b></span></div>`:'<small style="display:block;margin-top:6px">ثبّت رصيد الربع الرابع للسنة الماضية من «الصحة» لتظهر مقارنة السنة</small>'}${spark(qs)}</div>
+return`${bkNotice()}<div class="hero"><small>إجمالي الثروة (ج.م)</small><b>${N(c.total)}</b><small>≈ ${LT('$'+N(c.total/c.u))}</small><small style="display:block;margin-top:2px">بعد الزكاة وأقساط العقار المتبقية ≈ ${N(c.total-zk-c.liab)} ج.م</small>${base>0?`<div class="hrow"><span title="إجمالي التغيّر في الثروة منذ رصيد نهاية ${Y0}"><i>التغيّر منذ نهاية ${Y0}</i><b class="${cl(c.total-base)}">${sg(c.total-base)} · ${P((c.total-base)/base)}</b></span><span title="ما أضفتَه من مال جديد (عمليات + دخل موزَّع) منذ نهاية ${Y0}"><i>ضخّ هذه السنة</i><b>${N(c.i26)} · ${P(c.i26/base)}</b></span><span title="التغيّر في الثروة بعد خصم المال الجديد الذي ضخَخته"><i>نمو الأصول (بلا الضخّ)</i><b class="${cl(net)}">${sg(net)} · ${P(net/base)}</b></span><small class="hnote">النسب من رصيد نهاية ${Y0} · نمو الأصول = التغيّر − الضخّ · العقار محسوب بالمدفوع فقط</small></div>`:'<small style="display:block;margin-top:6px">ثبّت رصيد الربع الرابع للسنة الماضية من «الصحة» لتظهر مقارنة السنة</small>'}${spark(qs)}</div>
 <div class="bar">${c.rows.map(r=>`<i data-tip="${E(r[0])}
 ${N(r[1])} ج.م · ${P(c.total?r[1]/c.total:0)}" style="width:${c.total>0?Math.max(0,r[1]/c.total*100):0}%;background:${r[3]}"></i>`).join('')}</div>
-${reviewCard(c)}<div class="ks">${kp('ربح الذهب غير المحقق',sg(gg),P(c.goldC?gg/c.goldC:0)+' على التكلفة',cl(gg))}${kp('ربح البورصة (كلي)',sg(sg2),P(c.inv?sg2/c.inv:0)+' من رأس المال · منه غير محقق '+sg(S.man.sm-S.man.cb)+' (السوق − التكلفة) والباقي ربح محقَّق بقي في الحساب',cl(sg2))}${kp('أرباح محققة صافية',N(c.prof),P(c.inv?c.prof/c.inv:0)+' من رأس المال · بعد التطهير والرسوم · مشمولة في ربح البورصة',cl(c.prof))}${kp('كريبتو',P(c.cap?S.man.cr/c.cap-1:0),N(S.man.cr)+' من '+N(c.cap)+' USDT',cl(S.man.cr-c.cap))}${kp('الزكاة المتبقية',N(zk),(S.zk.base>0?P(zk/(S.zk.base*.025))+' من المستحقة · ':'')+(c.days===null?'موعد غير محدد':'باقٍ '+c.days+' يوم')+(zkArr().length?' · ⚠ متأخرات '+N(zkArr().reduce((a,x)=>a+x[1],0)):''),zkArr().length?'dn':zc)}${kp('التزام العقار',N(c.liab),(S.re.n>0?P((S.re.n-c.rn)/S.re.n)+' مسدَّد · ':'')+c.rn+' قسط متبقٍ','au')}</div>
+<div class="bleg" aria-hidden="true">${c.rows.filter(r=>r[1]>0&&c.total>0).map(r=>`<span><s style="background:${r[3]}"></s>${E(r[0])} <b>${P(r[1]/c.total)}</b></span>`).join('')}</div>
+${reviewCard(c)}<div class="ks">${kp('ربح الذهب غير المحقق',sg(gg),P(c.goldC?gg/c.goldC:0)+' على التكلفة',cl(gg))}${kp('ربح البورصة (كلي)',sg(sg2),P(c.inv?sg2/c.inv:0)+' من المستثمر · غير محقق '+sg(S.man.sm-S.man.cb)+' والباقي محقَّق',cl(sg2))}${kp('أرباح محققة صافية',N(c.prof),P(c.inv?c.prof/c.inv:0)+' من المستثمر · بعد التطهير والرسوم · ضمن ربح البورصة',cl(c.prof))}${kp('كريبتو',P(c.cap?S.man.cr/c.cap-1:0),N(S.man.cr)+' من '+N(c.cap)+' USDT'+(ageOf(S.man.cd)!==null?' · '+(ageOf(S.man.cd)>30?'⚠ ':'')+'محدَّث منذ '+N(ageOf(S.man.cd))+' يوم':''),cl(S.man.cr-c.cap))}${kp('الزكاة المتبقية',N(zk),(S.zk.base>0?P(zk/(S.zk.base*.025))+' من المستحقة · ':'')+(c.days===null?'موعد غير محدد':'باقٍ '+c.days+' يوم')+(zkArr().length?' · ⚠ متأخرات '+N(zkArr().reduce((a,x)=>a+x[1],0)):''),zkArr().length?'dn':zc)}${kp('التزام العقار',N(c.liab),(S.re.n>0?P((S.re.n-c.rn)/S.re.n)+' مسدَّد · ':'')+c.rn+' قسط متبقٍ','au')}</div>
 ${flowCard()}<section class="c"><h2>خريطة الثروة</h2>${donut(c)}</section>
 <section class="c"><h2>السيولة مقابل الالتزامات القريبة</h2><div class="ks">${kp('النقدية',N(c.cash),P(c.total?c.cash/c.total:0)+' من الثروة')}${kp('زكاة + 3 أقساط',N(need),c.days===null?'':(c.days<=90?'الزكاة بعد '+c.days+' يوم':'الزكاة خارج 90 يومًا'))}${kp('التغطية',need?P(c.cash/need):'—',c.cash>=need?'السيولة كافية':'عجز '+N(need-c.cash),c.cash>=need?'up':'dn')}${hmAvg()>0?kp('تغطية مصاريف البيت',N(c.cash/hmAvg(),1)+' شهر','متوسط آخر 6 أشهر مسجَّلة: '+N(hmAvg())+' ج.م / شهر',c.cash/hmAvg()>=6?'up':'dn'):''}</div></section>
 ${vScore(c)}${vContrib(c)}
-<section class="c"><h2>التوزيع مقابل الهدف</h2>${cmpBars(c)}<p class="mu gr">الخط الأسود = الهدف · المس أي صف للتفاصيل · في العمود الأخير: الموجب = تحتاج إضافة للوصول للهدف، والسالب = زيادة عن الهدف</p><div class="tb"><table><tr><th scope="col">الأصل</th><th scope="col">القيمة</th><th scope="col">الحالي</th><th scope="col">الهدف</th><th scope="col">الفرق (نقطة)</th><th scope="col">لإعادة التوازن (ج.م)</th></tr>${c.rows.map(r=>{const p=r[1]/c.total,d=p-r[2];return`<tr data-st="${KS[c.rows.indexOf(r)]}" tabindex="0" role="button" style="cursor:pointer"><td><s aria-hidden="true" style="background:${r[3]}"></s>${E(r[0])} ›</td><td>${N(r[1])}</td><td>${P(p)}</td><td>${r[2]?P(r[2]):'—'}</td><td class="${Math.abs(d)>.02?'au':'mu'}">${sg(d*100)}</td><td class="mu">${r[2]?sg(-d*c.total):'—'}</td></tr>`}).join('')}</table></div></section>
+<section class="c"><h2>التوزيع مقابل الهدف</h2>${cmpBars(c)}<p class="mu gr">الخط الأسود = الهدف · المس أي صف للتفاصيل · في العمود الأخير: الموجب = تحتاج إضافة للوصول للهدف، والسالب = زيادة عن الهدف</p><div class="tb"><table><tr><th scope="col">الأصل</th><th scope="col">القيمة</th><th scope="col">الحالي</th><th scope="col">الهدف</th><th scope="col">الفرق (نقطة)</th><th scope="col">لإعادة التوازن (ج.م)</th></tr>${c.rows.map(r=>{const p=r[1]/c.total,d=p-r[2];return`<tr data-st="${KS[c.rows.indexOf(r)]}" tabindex="0" role="button" style="cursor:pointer"><td><s aria-hidden="true" style="background:${r[3]}"></s>${E(r[0])} ›</td><td>${N(r[1])}</td><td>${P(p)}</td><td>${r[2]?P(r[2]):'—'}</td><td class="${Math.abs(d)>.02?'au':'mu'}">${LT((d>0?'+':'')+N(d*100,1))}</td><td class="mu">${r[2]?sg(-d*c.total):'—'}</td></tr>`}).join('')}</table></div></section>
 <section class="c"${S.q.filter(x=>num(x[1])>0).length>=2?' style="display:none"':''}><h2>تطور الثروة (الأرصدة الربعية)</h2>${lineChart(qs.map(x=>[x[0],num(x[1]),qx(x[0])]),{label:"تطور الثروة",f:v=>N(v)+" ج.م"})}<p class="mu gr">مرّر المؤشر أو المس نقطة لعرض الرصيد ونسبة التغيّر عن الفترة السابقة.</p></section>`}
 const ageOf=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')?Math.round((Date.parse(td())-Date.parse(d))/864e5):null,ageTx=(d,lim)=>{const a=ageOf(d);return a===null?'غير مسجَّل':E(d)+' ('+(a<=0?'اليوم':'منذ '+N(a)+' يوم')+')'+(a>lim?' ⚠ قديم':'')};
 function vPf(c){const m=S.man,gg=c.goldV-c.goldC;return`<section class="c"><h2>الأسعار</h2><div class="g">${fl('دولار / جنيه','usd',S.usd)}${fl('أونصة الذهب ($)','oz',S.oz)}</div><span class="${(ageOf(S.pd)??99)>7?'dn':'mu'}">سعر جرام 24: ${N(c.gp)} ج.م · آخر تحديث للأسعار: ${ageTx(S.pd,7)}</span><p class="mu" style="font-size:12px;margin:6px 0 0">قيمة الذهب تقديرية = الأونصة العالمية ÷ 31.1035 × سعر الدولار (عيار 24)، دون مصنعية أو فرق بيع وشراء، فقد تختلف عن سعر السوق المحلي عند البيع.</p></section>
@@ -813,7 +874,7 @@ function vAn(c){const cv=x=>Number.isFinite(x)?(x>=2?LT(N(x,1)+'×'):P(x)):'—'
  const fmtX=(x,from,note)=>`<tr><td>${note[0]}<small class="mu" style="display:block;white-space:normal;min-width:140px;max-width:185px;font-size:11px;line-height:1.5">${note[1]}</small></td><td class="${cl(x)}"><b>${Number.isFinite(x)?PR(x):'—'}</b></td><td>${from?E(from):'—'}</td></tr>`;
  const presets=[['الذهب −15%',{g:-15,s:0,c:0,u:0}],['الأسهم −20%',{g:0,s:-20,c:0,u:0}],['الكريبتو −50%',{g:0,s:0,c:-50,u:0}],['الدولار +10% (تراجع الجنيه)',{g:0,s:0,c:0,u:10}],['الدولار −10% (تحسّن الجنيه)',{g:0,s:0,c:0,u:-10}],['مركّب سلبي: ذهب −15% · أسهم −25% · كريبتو −60% · دولار −10%',{g:-15,s:-25,c:-60,u:-10}]];
  const pmx=Math.max(1e-9,...A.P.filter(p=>Number.isFinite(p.R)).map(p=>Math.abs(p.R)));
- return`<div class="rpt-h"><h1>تقرير المحفظة المالي</h1><p class="pvb">التاريخ ${LT(t)} · صافي الثروة ${N(c.total)} ج.م (≈ ${LT('$'+N(c.total/c.u))}) · سعر الدولار ${N(c.u,2)} · الأونصة $${N(S.oz)}</p></div><div class="rptbar"><button class="p" data-print="1">🖨 طباعة / حفظ PDF</button> <button data-ics="1">🗓 تذكيرات (ICS)</button></div><div class="jump" role="navigation" aria-label="أقسام التحليل"><button data-go="an-sum">ملخص</button><button data-go="an-bs">المركز</button><button data-go="an-perf">الأداء</button><button data-go="an-irr">العائد</button><button data-go="an-risk">المخاطر</button><button data-go="an-stress">الضغط</button><button data-go="an-liq">السيولة</button><button data-go="an-cf">الجدول</button><button data-go="an-bro">البورصة</button><button data-go="an-zk">الزكاة</button><button data-go="an-pj">الإسقاط</button><button data-go="an-goal">الأهداف</button></div><section class="c" id="an-sum"><h2>الخلاصة التنفيذية</h2>${ins.length?ins.map(i=>`<p class="pvb" style="margin:6px 0"><b class="${i[0]}">●</b> ${i[1]}</p>`).join(''):'<p class="mu">لا توجد ملاحظات حرجة.</p>'}<p class="mu gr">ملاحظات وصفية من أرقامك وليست توصية استثمارية. التعريفات في آخر الصفحة.</p></section>
+ return`<div class="rpt-h"><h2>تقرير المحفظة المالي</h2><p class="pvb">التاريخ ${LT(t)} · صافي الثروة ${N(c.total)} ج.م (≈ ${LT('$'+N(c.total/c.u))}) · سعر الدولار ${N(c.u,2)} · الأونصة $${N(S.oz)}</p></div><div class="rptbar"><button class="p" data-print="1">🖨 طباعة / حفظ PDF</button> <button data-ics="1">🗓 تذكيرات (ICS)</button></div><div class="jump" role="navigation" aria-label="أقسام التحليل"><button data-go="an-sum">ملخص</button><button data-go="an-bs">المركز</button><button data-go="an-perf">الأداء</button><button data-go="an-irr">العائد</button><button data-go="an-risk">المخاطر</button><button data-go="an-stress">الضغط</button><button data-go="an-liq">السيولة</button><button data-go="an-cf">الجدول</button><button data-go="an-bro">البورصة</button><button data-go="an-zk">الزكاة</button><button data-go="an-pj">الإسقاط</button><button data-go="an-goal">الأهداف</button></div><section class="c" id="an-sum"><h2>الخلاصة التنفيذية</h2>${ins.length?ins.map(i=>`<p class="pvb" style="margin:6px 0"><b class="${i[0]}">●</b> ${i[1]}</p>`).join(''):'<p class="mu">لا توجد ملاحظات حرجة.</p>'}<p class="mu gr">ملاحظات وصفية من أرقامك وليست توصية استثمارية. التعريفات في آخر الصفحة.</p></section>
 <section class="c" id="an-bs"><h2>قائمة المركز المالي</h2><div class="ks">${kp('صافي الثروة',N(c.total),'≈ '+LT('$'+N(c.total/c.u)))}${kp('التزامات تعاقدية متبقية',N(c.liab),c.rn+' قسط + دفعات إضافية','au')}${kp('الأصول بقيمة العقد',N(A.gross),'الثروة + الالتزامات')}${kp('نسبة الالتزام للأصول',P(A.lev),'على قيمة العقد',A.lev>.2?'au':'mu')}</div>
 <div class="tb"><table><tr><th scope="col">الأصل</th><th scope="col">القيمة</th><th scope="col">الوزن</th><th scope="col">التكلفة</th><th scope="col">الربح / الخسارة</th><th scope="col">السيولة</th></tr>${KS.map((k,i)=>{const r=rows[i],cs=costs[i],pl=cs===null?null:r[1]-cs;return`<tr><td><s aria-hidden="true" style="background:${r[3]}"></s>${KN[k]}</td><td>${N(r[1])}</td><td>${P(A.w[i])}</td><td>${cs===null?'—':N(cs)}</td><td class="${pl===null?'mu':cl(pl)}">${pl===null?'—':sg(pl)+' · '+P(cs?pl/cs:NaN)}</td><td class="mu">${tier[i]}</td></tr>`}).join('')}<tr><td><b>الإجمالي</b></td><td><b>${N(c.total)}</b></td><td><b>100%</b></td><td></td><td></td><td></td></tr></table></div><p class="mu gr">العقار يُسجَّل بما دُفع فعلًا؛ الأقساط المستقبلية التزام تعاقدي لا يُخصم من الثروة مرة ثانية.</p></section>
 <section class="c" id="an-perf"><h2>الأداء المرجّح زمنيًا (منذ بداية ${t.slice(0,4)})</h2><div class="ks">${kp('العائد المرجّح زمنيًا',Number.isFinite(A.twrYtd)?PR(A.twrYtd):'—',A.ytdDays?N(A.ytdDays)+' يومًا':'لا توجد لقطة بداية السنة',cl(A.twrYtd))}${kp('مُسنَّد سنويًا',Number.isFinite(A.twrYtdAnn)?PR(A.twrYtdAnn):'—',A.ytdDays&&A.ytdDays<180?'المدة أقل من 180 يومًا':'مقارنة بالشهادة '+certAnnTxt,cl(A.twrYtdAnn))}${kp('أقصى تراجع',Number.isFinite(A.mdd)?PR(A.mdd):'—','على نهايات الفترات','dn')}${kp('أفضل / أسوأ فترة',Number.isFinite(A.best)?PR(A.best)+' / '+PR(A.worst):'—','')}</div>
@@ -1287,6 +1348,176 @@ const _v=vAn;vAn=function(c){let h=_v(c);try{h+=why(c)}catch(e){console.error(e)
 })();
 </script>
 <script>
+/* حصيلة الأرقام والتحليل التوضيحي لبقية التبويبات: نظرة عامة · التحليل المالي · الأرصدة والأسعار · الزكاة · الصحة والنسخ */
+(function(){
+const dl=(id,t,d)=>`<section class="c" id="${id}"><details><summary><b>📖 ${t}</b></summary><dl style="margin:10px 0 0">${d.map(x=>`<dt style="font-weight:700;margin-top:8px">${x[0]}</dt><dd style="margin:2px 0 0" class="mu">${x[1]}</dd>`).join('')}</dl></details></section>`,
+tb=(h,r)=>`<div class="tb"><table><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`,
+nt=t=>`<p class="mu" style="font-size:12px;margin:8px 0 0">${t}</p>`,
+rd=a=>a.length?`<ul style="margin:10px 0 0;padding-inline-start:20px;line-height:1.9">${a.map(x=>`<li${x[0]?` class="${x[0]}"`:''}>${x[1]}</li>`).join('')}</ul>`:'',
+inj=(h,mark,add)=>{const i=h.indexOf(mark);return i<0?h+add:h.slice(0,i)+add+h.slice(i)},
+dot=c=>`<s aria-hidden="true" style="background:${c}"></s>`,
+sp=x=>LT((x>0?'+':'')+(x*100).toFixed(1)+'%'),
+ago=d=>{const a=ageD(d);return a===null?'غير مسجَّل':a<=0?'اليوم':'منذ '+N(a)+' يوم'};
+
+/* ───────── نظرة عامة: حصيلة الثروة ───────── */
+function ovSum(c){const T=c.total;if(!(T>0))return'';
+ const cp=certCalc().principal,cost=[c.goldC,c.inv,cp,c.cap*c.u,0,0,c.libC],
+ R=c.rows.map((r,i)=>({n:r[0],v:r[1],b:cost[i],g:cost[i]>0?r[1]-cost[i]:null,col:r[3]})),
+ W=R.filter(x=>x.b>0),V=W.reduce((a,x)=>a+x.v,0),B=W.reduce((a,x)=>a+x.b,0),G=V-B,
+ top=R.slice().sort((a,b)=>b.v-a.v)[0],
+ bs=W.length?W.reduce((a,x)=>x.g>a.g?x:a):null,ng=W.filter(x=>x.g<0),
+ zk=Math.max(0,num(S.zk.base||T)*.025-num(S.zk.paid)),net=T-zk-c.liab,sh=Math.abs(G)>1;
+ const rows=R.map(x=>[dot(x.col)+E(x.n),N(x.v),P(x.v/T),x.b>0?N(x.b):(x.n==='عقار'?'المدفوع':'—'),x.g===null?'—':`<span class="${cl(x.g)}">${sg(x.g)}</span>`,x.b>0?P(x.g/x.b):'—',x.g!==null&&sh?P(x.g/G):'—']);
+ if(W.length)rows.push([`<b>الأصول ذات التكلفة</b>`,`<b>${N(V)}</b>`,P(V/T),`<b>${N(B)}</b>`,`<b class="${cl(G)}">${sg(G)}</b>`,P(G/B),sh?'100.0%':'—']);
+ const out=[['',`أكبر مكوّن في ثروتك <b>${E(top.n)}</b> بنسبة ${P(top.v/T)} (${N(top.v)} ج.م).`]];
+ if(W.length)out.push([cl(G),`الأصول ذات التكلفة قيمتها ${N(V)} مقابل تكلفة ${N(B)}، فالصافي ${G>=0?'ربح':'خسارة'} <b>${N(Math.abs(G))}</b> ج.م (${P(G/B)} على التكلفة).`]);
+ if(bs&&bs.g>0&&sh&&G>0)out.push(['up',`أكبر مساهم في الربح <b>${E(bs.n)}</b> (${sg(bs.g)} ج.م = ${P(bs.g/G)} من الصافي).`]);
+ if(ng.length)out.push(['dn',`تخفض الصافي: ${ng.map(x=>E(x.n)+' '+sg(x.g)).join('، ')} ج.م.`]);
+ out.push(['',`بعد خصم الزكاة المتبقية (${N(zk)}) وأقساط العقار المتبقية (${N(c.liab)}) يبقى <b>${N(net)}</b> ج.م، أي ${P(net/T)} من الثروة.`]);
+ return`<section class="c" id="ovs"><h2>🧮 حصيلة الثروة: من أين تتكوّن وماذا حققت؟</h2><div class="ks">${kp('إجمالي الثروة',N(T),'مجموع '+N(R.filter(x=>x.v>0).length)+' مكوّنات')}${W.length?kp('ربح / خسارة الأصول ذات التكلفة',sg(G),P(G/B)+' على تكلفة '+N(B),cl(G)):''}${kp('بعد الزكاة والالتزامات',N(net),P(net/T)+' من الثروة')}${kp('أكبر مكوّن',E(top.n),P(top.v/T)+' من الثروة')}</div>${tb(['الأصل','القيمة','% من الثروة','التكلفة','الربح / الخسارة','% على التكلفة','% من صافي الربح'],rows)}${rd(out)}${nt('النقدية بلا تكلفة سوقية قابلة للمقارنة، والعقار يدخل بالمدفوع فقط، فلا يُحسب لهما ربح. ربح البورصة هنا كلي (محقق وغير محقق). «% من صافي الربح» يجمع 100% ويظهر سالبًا للأصل الخاسر.')}</section>`}
+const _ov=vOv;vOv=function(c){let h=_ov(c);try{h=inj(h,'<section class="c" id="odf">',ovSum(c))}catch(e){console.error(e)}return h};
+
+/* ───────── التحليل المالي: جدول المؤشرات + دليل ───────── */
+function anSum(c){const A=ALAST;if(!A||!(c.total>0))return'';
+ const f=x=>Number.isFinite(x)?PR(x):'—',cv=x=>Number.isFinite(x)?(x>=2?LT(N(x,1)+'×'):P(x)):'—',T=c.total,
+ rows=[],r=(a,b,m,w,k)=>rows.push([a,`<b${k?` class="${k}"`:''}>${b}</b>`,m,w]);
+ if(Number.isFinite(A.twrYtd))r('العائد المرجّح زمنيًا منذ بداية السنة',f(A.twrYtd),'أداء الأصول نفسها بعد استبعاد أثر الإيداعات','الأداء المرجّح زمنيًا',cl(A.twrYtd));
+ if(Number.isFinite(A.mdd))r('أقصى هبوط (لقطات ربعية)',f(A.mdd),'أكبر تراجع من قمة سابقة داخل هذه السنة','الأداء المرجّح زمنيًا','dn');
+ if(Number.isFinite(A.best)&&Number.isFinite(A.worst))r('أفضل / أسوأ فترة',f(A.best)+' / '+f(A.worst),'بين لقطتين متتاليتين','الأداء المرجّح زمنيًا');
+ if(Number.isFinite(A.xS))r('XIRR البورصة',f(A.xS),'عائد سنوي مكافئ لإيداعاتها'+(A.xSfrom?' منذ '+E(A.xSfrom.slice(0,7)):''),'العائد المرجّح بالمال',cl(A.xS));
+ if(Number.isFinite(A.xG))r('XIRR الذهب',f(A.xG),'عائد سنوي مكافئ لمشترياته'+(A.xGfrom?' منذ '+E(A.xGfrom.slice(0,7)):''),'العائد المرجّح بالمال',cl(A.xG));
+ if(Number.isFinite(A.xC))r('XIRR الكريبتو',f(A.xC),'بالدولار (USDT) منذ أول إيداع','العائد المرجّح بالمال',cl(A.xC));
+ if(Number.isFinite(A.certAnn))r('عائد الشهادة المركّب',f(A.certAnn),'سنوي، من آخر النسب الربعية المعلنة','العائد المرجّح بالمال','up');
+ r('أكبر أصل · أكبر 3',P(A.top1)+' · '+P(A.top3),'حصة الأصل الأكبر ومجموع أكبر ثلاثة','التركّز والعملة',A.top1>=.4?'dn':A.top1>=.3?'au':'up');
+ if(Number.isFinite(A.effN))r('عدد الأصول الفعّال',N(A.effN,1),'من '+N(c.rows.filter(x=>x[1]>0).length)+' مكوّنات؛ كلما اقترب من العدد الكلي كان التوزيع أوسع','التركّز والعملة');
+ r('ذهب + كريبتو + نقد أجنبي',P(A.usdL/T),'مرتبطة بسعر الدولار؛ والباقي '+P(A.egpL/T)+' مرتبط بالجنيه','التركّز والعملة');
+ if(A.ob12>0){r('تغطية التزامات 12 شهرًا (فوري)',cv(A.cov0),'النقدية ÷ '+N(A.ob12)+' ج.م','السيولة والالتزامات',A.cov0>=1?'up':'dn');r('التغطية الموسّعة',cv(A.cov1),'بإضافة البورصة والكريبتو','السيولة والالتزامات')}
+ r('أدنى رصيد نقدي خلال 12 شهرًا',sg(A.cfMin),A.cfShort?'يبدأ العجز في '+E(A.cfShort):'دون دخل مستقبلي، وبلا عجز','جدول الالتزامات',A.cfMin<0?'dn':'up');
+ if(Number.isFinite(A.saveRate))r('ضخّ هذه السنة ÷ المستلم',P(A.saveRate),N(A.flowYtd)+' ج.م من '+N(A.teYtd)+' ج.م مستلمة','الأهداف المالية');
+ if(Number.isFinite(A.burden))r('قسط العقار ÷ متوسط المستلم',P(A.burden),'متوسط آخر 6 أشهر','السيولة والالتزامات',A.burden>=.35?'au':'');
+ if(Number.isFinite(A.lev))r('الالتزامات ÷ (الثروة + الالتزامات)',P(A.lev),N(c.liab)+' ج.م التزامات عقارية','قائمة المركز المالي');
+ if(A.nCl>0)r('صفقات البورصة المغلقة',N(A.wins)+' رابحة / '+N(A.losses)+' خاسرة',Number.isFinite(A.pf)?'معامل الربح '+N(A.pf,2)+' (إجمالي الرابح ÷ إجمالي الخاسر)':'لا خسائر مسجَّلة','البورصة: الأرباح المحققة');
+ if(Number.isFinite(A.divY))r('عائد التوزيعات (12 شهرًا)',P(A.divY),N(A.div12)+' ج.م على القيمة السوقية للأسهم','البورصة: الأرباح المحققة');
+ if(!rows.length)return'';
+ const top=c.rows[A.topI],read=[];
+ if(Number.isFinite(A.twrYtd)&&Number.isFinite(A.certAnn)&&Number.isFinite(A.twrYtdAnn))read.push([A.twrYtdAnn>=A.certAnn?'up':'au',`أداء المحفظة (${f(A.twrYtdAnn)} سنويًا) ${A.twrYtdAnn>=A.certAnn?'يفوق':'دون'} الشهادة التي تعطي ≈ ${f(A.certAnn)}. المقارنة وصفية فقط: الشهادة بلا مخاطرة سعر والمحفظة فيها.`]);
+ if(top)read.push([A.top1>=.4?'dn':A.top1>=.3?'au':'',`${E(top[0])} يشكّل ${P(A.top1)} من الثروة: ${A.top1>=.4?'تركّز مرتفع، فتحركه وحده يحرّك ثروتك كلها':A.top1>=.3?'فوق حد التنبيه (30%)':'ضمن الحد المقبول (أقل من 30%)'}.`]);
+ if(A.ob12>0)read.push([A.cov0>=1?'up':'dn',A.cov0>=1?`النقدية تغطي التزامات السنة كاملة (${cv(A.cov0)}).`:`النقدية تغطي ${cv(A.cov0)} فقط من التزامات السنة؛ الباقي يلزم من بيع أصول أو دخل شهري.`]);
+ return`<section class="c" id="ans"><h2>🧮 حصيلة المؤشرات في جدول واحد</h2>${tb(['المؤشر','الرقم','ماذا يعني','أين التفاصيل'],rows)}${rd(read)}${nt('كل رقم هنا مأخوذ من الأقسام أعلاه نفسها بلا إعادة حساب مختلف؛ إن اختلف رقمان فراجع «لماذا تختلف الأرقام بين الأقسام؟». وصف لما حدث وليس توصية استثمارية.')}</section>`}
+function anGuide(){return dl('adf','دليل أرقام «التحليل المالي»: ماذا يعني كل رقم؟',[
+['العائد المرجّح زمنيًا (TWR)','تُقسَّم السنة إلى فترات بين لقطات الأرصدة الربعية. لكل فترة: (الرصيد الأخير − الأول − الضخّ) ÷ (الرصيد الأول + الضخّ مرجَّحًا بزمنه)، ثم تُربط الفترات هندسيًا. لا يتأثر بتوقيت إيداعاتك، فيقيس أداء الأصول نفسها.'],
+['أقصى هبوط','أكبر تراجع من قمة سابقة في مؤشر الأداء (100 = بداية السنة). يُقاس على اللقطات الربعية فقط، فتخفى عنه التقلبات داخل الربع.'],
+['العائد المرجّح بالمال (XIRR)','العائد السنوي المكافئ الذي يجعل كل إيداع وسحب بتاريخه يساوي القيمة الحالية. للبورصة حتى تاريخ آخر تحديث لبياناتها، وللذهب من مشترياته، وللكريبتو من إيداعات USDT. يتأثر بنقد ضخّيته ولم تسجّله.'],
+['عائد الشهادة المركّب','حاصل ضرب (1 + النسبة الربعية) لآخر أربع نسب معلنة، مرفوعًا لقوة 4 ÷ عدد الأرباع، ناقصًا 1.'],
+['التركّز','«أكبر أصل» أكبر حصة من الثروة، و«أكبر 3» مجموع أكبر ثلاث حصص. «عدد الأصول الفعّال» = 1 ÷ مجموع مربعات الحصص: سبعة أصول متساوية = 7، وأصل واحد = 1. حدود التنبيه 30% والخطر 40%.'],
+['التعرّض للدولار','ذهب + كريبتو + نقد غير الجنيه، لأن قيمتها تتحرك مع سعر الدولار. الباقي (بورصة، شهادة، عقار، مكتبة، نقد جنيه) مرتبط بالجنيه.'],
+['مستويات السيولة','نقدية فورية · بورصة وكريبتو خلال 1–3 أيام · ذهب خلال أيام · شهادة حسب شروط الاسترداد · عقار ومكتبة غير سائلين.'],
+['التزامات 12 شهرًا والتغطية','الالتزامات = الزكاة المتبقية (إن كان موعدها خلال سنة) + أقساط العقار حتى 12 قسطًا. التغطية الفورية = النقدية ÷ الالتزامات، والموسّعة تضيف البورصة والكريبتو. فوق 100% = كافية.'],
+['جدول الالتزامات','رصيد النقدية بعد خصم الأقساط والزكاة تراكميًا شهرًا بشهر، دون افتراض أي دخل مستقبلي، فهو أسوأ سيناريو للسيولة لا توقع.'],
+['اختبارات الضغط','تطبّق نسب تغيّر افتراضية على الذهب والأسهم والكريبتو والدولار وتعرض أثرها على إجمالي الثروة. تُظهر حساسية المحفظة ولا تتنبأ بشيء.'],
+['ضخّ هذه السنة ÷ المستلم','ما وُضع في الأصول هذه السنة (إيداعات وتوزيع الدخل) ÷ إجمالي المستلم بالجنيه في أشهر السنة المسجَّلة.'],
+['قسط العقار ÷ المستلم','القسط الشهري ÷ متوسط المستلم لآخر 6 أشهر. فوق 35% يُنبَّه إليه.'],
+['الرافعة','الالتزامات العقارية المتبقية ÷ (الثروة + الالتزامات).'],
+['البورصة: معامل الربح والتوزيعات','معامل الربح = مجموع صفقات الإغلاق الرابحة ÷ مجموع الخاسرة (بدون التوزيعات). عائد التوزيعات = توزيعات آخر 12 شهرًا ÷ القيمة السوقية للأسهم. نسبة التطهير = التطهير ÷ (توزيعات + أرباح الإغلاق الموجبة).'],
+['إسقاط الثروة','يضيف ضخًّا شهريًا ويفترض عائدًا سنويًا ثابتًا يمكنك تعديلهما. أداة تخطيط وليس توقعًا لما سيحدث.'],
+['الأهداف','المطلوب شهريًا = الضخّ الذي يوصل الثروة الحالية، بنموها المفترض، إلى المبلغ في الموعد. «على المسار» إن كان ضخّك الشهري الحالي يكفيه.']])}
+const _an=vAn;vAn=function(c){let h=_an(c);try{h=inj(h,'<section class="c" id="an-why">',anSum(c));h+=anGuide()}catch(e){console.error(e)}return h};
+
+/* ───────── الأرصدة والأسعار: مصادر القيمة وحساسية الأسعار ───────── */
+function pfSum(c){const T=c.total;if(!(T>0))return'';
+ const u=c.u,fx=FX(u),m=S.man,acc=S.cash.reduce((a,x)=>a+num(x[2])*(fx[x[1]]||0),0),fo=S.cash.reduce((a,x)=>a+(x[1]==='EGP'?0:num(x[2])*(fx[x[1]]||0)),0),
+ manual=c.app+c.crV+acc+c.lib,dlk=c.goldV+c.crV+fo,dU=u>0?dlk/u:0,dOz=num(S.oz)>0?c.goldV/num(S.oz)*100:0,
+ src=[['الذهب',c.goldV,'محسوب','جرامات العمليات × (الأونصة ÷ 31.1035) × الدولار — تُدخل هنا الأونصة والدولار'],
+ ['البورصة',c.app,'يدوي','أسهم '+N(m.sm,2)+' + كاش '+N(m.sc,2)+' من صفحة البورصة'],
+ ['شهادة فيصل',c.cv,'محسوب','رأس المال والنسب الربعية من تبويب الاستثمارات'],
+ ['كريبتو',c.crV,'يدوي','الرصيد '+N(m.cr,2)+' USDT × الدولار'],
+ ['نقدية',c.cash,'مختلط','أرصدة الحسابات '+N(acc)+' + نقد الدخل '+N(c.cash-acc)],
+ ['عقار',c.re,'محسوب','المدفوع من العمليات والدخل'],
+ ['مكتبة',c.lib,'يدوي','القيمة الحالية التي تكتبها']],
+ ages=[['الدولار والذهب',S.pd,7],['بيانات البورصة',m.sd,14],['رصيد الكريبتو',m.cd,14]].map(x=>{const a=ageD(x[1]);return[x[0],x[1]?E(x[1]):'—',ago(x[1]),`<b class="${a===null?'au':a<=x[2]?'up':'dn'}">${a===null?'يلزم تسجيل تاريخ':a<=x[2]?'حديث':'قديم'}</b>`,'حتى '+x[2]+' يومًا']}),
+ stale=ages.filter(x=>/dn|au/.test(x[3]));
+ const rows=src.map((x,i)=>{const v=x[1];return[dot(c.rows[i][3])+E(x[0]),N(v),P(v/T),x[2],`<span class="mu" style="white-space:normal">${x[3]}</span>`]}),
+ out=[['',`<b>${P(manual/T)}</b> من ثروتك (${N(manual)} ج.م) يعتمد على أرقام تدخلها بنفسك (رصيد البورصة والكريبتو وأرصدة الحسابات والمكتبة)؛ فدقة الإجمالي من دقة تحديثها.`]];
+ if(dU>0)out.push(['',`لو ارتفع الدولار جنيهًا واحدًا تتغير ثروتك بنحو <b>${sg(dU)}</b> ج.م (${P(dU/T)})، لأن الذهب والكريبتو والنقد الأجنبي (${P(dlk/T)} من الثروة) مرتبطة به.`]);
+ if(dOz>0)out.push(['',`لو ارتفعت أونصة الذهب 100$ تتغير قيمة ذهبك بنحو <b>${sg(dOz)}</b> ج.م (${P(dOz/T)} من الثروة).`]);
+ out.push([stale.length?'au':'up',stale.length?`تحتاج تحديثًا: ${stale.map(x=>x[0]).join('، ')}.`:'كل مصادر الأسعار والأرصدة المسجَّل لها تاريخ حديثة.']);
+ return`<section class="c" id="pfs"><h2>🧮 حصيلة الأرصدة: من أين تأتي كل قيمة؟</h2><div class="ks">${kp('إجمالي الثروة',N(T),'مجموع القيم أدناه')}${kp('معتمد على إدخال يدوي',P(manual/T),N(manual)+' ج.م')}${kp('مرتبط بالدولار',P(dlk/T),'ذهب + كريبتو + نقد أجنبي')}${kp('جرام الذهب 24',N(c.gp),'ج.م · الدولار '+N(u,2),'')}</div>${tb(['الأصل','القيمة','%','النوع','مصدر القيمة'],rows)}<h2 style="margin-top:14px">⏱ حداثة البيانات</h2>${tb(['البيان','آخر تحديث','العمر','الحالة','الحد'],ages)}${rd(out)}${nt('الحساسية تقدير خطي: تغيّر الدولار أو الأونصة وحده مع ثبات الباقي. البورصة والشهادة والعقار والمكتبة تُسعَّر بالجنيه فلا تتأثر مباشرة.')}</section>`}
+function pfGuide(){return dl('pdg','دليل «الأرصدة والأسعار»: ماذا تُدخل وكيف يُحسب؟',[
+['دولار / جنيه','يحوّل الذهب (عبر الأونصة) والكريبتو والنقد الأجنبي إلى جنيه. تعديله يغيّر إجمالي الثروة فورًا. الريال القطري = الدولار ÷ 3.64 والسعودي = الدولار ÷ 3.75.'],
+['أونصة الذهب ($)','سعر الأونصة العالمي بالدولار. جرام 24 = الأونصة ÷ 31.1035 × سعر الدولار، دون مصنعية ولا فرق بيع وشراء.'],
+['البورصة','رصيد التطبيق = قيمة الأسهم السوقية + الكاش، وتُدخل من صفحة البورصة مع Cost Basis. غير المحقق = السوق − التكلفة.'],
+['كريبتو','الرصيد بالـUSDT × سعر الدولار. رأس المال = إيداعات العمليات + ما خُصِّص من الدخل، دون تكرار الشهر الواحد.'],
+['المكتبة','قيمة يدوية تكتبها؛ تكلفتها من العمليات والدخل.'],
+['الشهادة والعقار','محسوبان من العمليات وتبويب الاستثمارات؛ العقار يدخل بالمدفوع فقط.'],
+['النقدية','أرصدة الحسابات × سعر الصرف، مضافًا إليها ما احتُفظ به نقدًا من الدخل الشهري. اكتب في الحسابات ما كان لديك قبل تسجيل ذلك الدخل حتى لا يُحسب مرتين.'],
+['أهداف التوزيع الاستراتيجي','نسب مستهدفة مجموعها 100%. تُقارَن بالتوزيع الحالي في جدول «التوزيع مقابل الهدف» في نظرة عامة.'],
+['ميزانيات المصاريف الأخرى','المبلغ السنوي للبنود السنوية والشهري للشهرية، وتُعبّأ تلقائيًا في نموذج الدخل.'],
+['النوع: يدوي / محسوب / مختلط','«يدوي» رقم تكتبه أنت فيلزم تحديثه، و«محسوب» يُشتق من العمليات والدخل، و«مختلط» جزء من كل منهما.']])}
+const _pf=vPf;vPf=function(c){let h=_pf(c);try{h+=pfSum(c)+pfGuide()}catch(e){console.error(e)}return h};
+
+/* ───────── الزكاة: حصيلة الدورات ───────── */
+function zkSum(c){const base=num(S.zk.base),T=c.total,z=base*.025,paid=num(S.zk.paid),rem=Math.max(0,z-paid),hs=S.zk.h||[],cy=zakatCycle(),ns=85*c.gp;
+ if(!(base>0)&&!hs.length)return'';
+ const dueH=hs.reduce((a,h)=>a+num(h[1])*.025,0),paidH=hs.reduce((a,h)=>a+num(h[2]),0),ar=zkArr(),arS=ar.reduce((a,x)=>a+x[1],0),last=hs[hs.length-1],
+ live=T-c.re,gapB=base-live,days=c.days;
+ const rows=hs.map((h,i)=>{const b=num(h[1]),d=b*.025,p=num(h[2]),pv=i>0?num(hs[i-1][1]):0,r=d-p;return[E(h[0]),N(b),pv>0?`<span class="${cl(b/pv-1)}">${sp(b/pv-1)}</span>`:'—',N(d,2),N(p,2),d>0?P(p/d):'—',`<b class="${Math.abs(r)<.05?'up':'dn'}">${Math.abs(r)<.05?'مسدَّدة':N(r,2)}</b>`]});
+ const lb=num(last&&last[1]);
+ rows.push([`<b>${E(cy.label||'الدورة الحالية')}</b> (جارية)`,N(base),lb>0?`<span class="${cl(base/lb-1)}">${sp(base/lb-1)}</span>`:'—',N(z,2),N(paid,2),z>0?P(paid/z):'—',`<b class="${rem<.05?'up':'au'}">${rem<.05?'مسدَّدة':N(rem,2)}</b>`]);
+ const out=[['',`الدورة الجارية: أساس <b>${N(base)}</b> ← زكاة 2.5% = <b>${N(z)}</b> ج.م، مدفوع ${N(paid)} (${z>0?P(paid/z):'—'})، ومتبقٍ <b>${N(rem)}</b>.`]];
+ if(rem>0&&days!==null&&days>0)out.push([days<=30?'dn':'',`لتغطية المتبقي قبل الموعد (بعد ${N(days)} يوم) ادّخر نحو <b>${N(rem/days)}</b> ج.م يوميًا أو ${N(rem/Math.max(1,days/30.4375))} ج.م شهريًا.`]);
+ else if(rem>0&&days!==null&&days<=0)out.push(['dn','موعد الاستحقاق حلّ ويوجد متبقٍ غير مسدَّد.']);
+ if(!S.zk.manual)out.push(['',`كل 100,000 ج.م تُضاف للثروة قبل 3 شعبان ترفع الزكاة <b>${N(2500)}</b> ج.م؛ والعقار مستبعد من الأساس (${N(c.re)} ج.م).`]);
+ else if(Math.abs(gapB)>1)out.push(['au',`الأساس يدوي (${N(base)}) و${gapB>0?'أعلى':'أقل'} من ثروتك الحالية بعد استثناء العقار (${N(live)}) بمقدار ${N(Math.abs(gapB))} ج.م.`]);
+ if(lb>0&&base>0)out.push([cl(base/lb-1),`الأساس ${base>=lb?'ارتفع':'انخفض'} ${P(Math.abs(base/lb-1))} عن آخر دورة محفوظة (${N(lb)}).`]);
+ out.push([(T-c.re)>=ns?'':'au',(T-c.re)>=ns?`الوعاء (بعد استثناء العقار) يعادل ${LT(N((T-c.re)/ns,1)+'×')} النصاب (${N(ns)} ج.م = 85 جم × ${N(c.gp)}).`:'الوعاء دون النصاب الحالي.']);
+ if(ar.length)out.push(['dn',`متأخرات دورات سابقة: ${ar.map(x=>E(x[0])+' ('+N(x[1],2)+')').join('، ')}.`]);
+ return`<section class="c" id="zks"><h2>🧮 حصيلة الزكاة: الدورات والمبالغ</h2><div class="ks">${kp('زكاة الدورة الجارية',N(z),'2.5% من '+N(base))}${kp('نسبة المسدَّد',z>0?P(paid/z):'—','مدفوع '+N(paid)+' من '+N(z),rem<.05?'up':'au')}${kp('الاستحقاق',days===null?'—':days>0?N(days)+' يوم':days===0?'اليوم':'تجاوز بـ '+N(-days)+' يوم',E(S.zk.due||cy.due||'موعد غير محدد'),days!==null&&days<=30&&rem>0?'dn':'')}${hs.length?kp('إجمالي دورات سابقة',N(paidH),'مدفوع من مستحق '+N(dueH),arS>0?'dn':'up'):''}${days!==null&&rem>0&&days>0?kp('المطلوب يوميًا',N(rem/days),'للمتبقي حتى الموعد'):''}</div>${tb(['الدورة','الأساس','نمو الأساس','2.5%','المدفوع','% السداد','المتبقي'],rows)}${rd(out)}${nt('«نمو الأساس» مقارنة بالدورة التي قبلها، ويجمع أثر الضخّ الجديد وتغيّر الأسعار معًا. الأرقام تقديرية للحساب؛ راجع الديون المستحقة شرعًا عند الإخراج.')}</section>`}
+function zkGuide(){return dl('zdf','دليل أرقام «الزكاة»: ماذا يعني كل رقم؟',[
+['أساس الدورة','إجمالي الثروة بعد استثناء العقار. «تلقائي» يتبع ثروتك حتى 3 شعبان ثم يُثبَّت في السجل، و«يدوي» يتجمّد عند ما تكتبه.'],
+['الزكاة 2.5%','الأساس × 2.5%.'],
+['المتبقي','الزكاة 2.5% − المدفوع في الدورة (لا يقل عن صفر).'],
+['النصاب','85 جرامًا من الذهب عيار 24 × سعر الجرام اليوم، وهو الحد الأدنى للوعاء.'],
+['جاهزية الدفع','النقدية ÷ (متأخرات الدورات السابقة + المتبقي إن كان الموعد خلال 90 يومًا). فوق 100% = تكفي.'],
+['نطاق ±10%','تقدير للزكاة لو تحرّكت أسعار الذهب والبورصة والكريبتو (الأكثر تقلبًا) 10% قبل الاستحقاق.'],
+['المتأخرات','دورة محفوظة مدفوعها أقل من 2.5% من أساسها بأكثر من 0.05 ج.م. سجّل ما سدّدته من «تعديل» في سجل الدورات.'],
+['نمو الأساس','الأساس ÷ أساس الدورة السابقة − 1.'],
+['المطلوب يوميًا','المتبقي ÷ الأيام حتى الاستحقاق، لتوزيع التدبير بدل جمعه في آخر يوم.'],
+['الدورة الهجرية','من 3 شعبان إلى 3 شعبان التالي بتقويم أم القرى؛ يوافق التاريخ الميلادي تقريبًا وقد يختلف يومًا عن الإعلان المحلي.']])}
+const _zk=vZk;vZk=function(c){let h=_zk(c);try{h=inj(h,'<section class="c"><h2>سجل جميع السنوات والدورات</h2>',zkSum(c));h+=zkGuide()}catch(e){console.error(e)}return h};
+
+/* ───────── الصحة والنسخ: حصيلة السجل ───────── */
+function hlSum(c,h){
+ const nTx=S.tx.length,nIm=S.im.length,nQ=S.q.length,nZ=(S.zk.h||[]).length,nG=(S.goals||[]).length,
+ ok=(h.match(/<b class="up">✓<\/b>/g)||[]).length,bad=[...h.matchAll(/<b class="dn">✗<\/b> ([^:<]+):/g)].map(x=>x[1].trim()),tot=ok+bad.length,
+ ds=[...S.tx.map(x=>String(x[1])),...S.im.map(m=>String(m.d))].filter(d=>DRE.test(d)).sort(),
+ kb=(()=>{try{return new Blob([JSON.stringify(S)]).size/1024}catch(e){return 0}})(),
+ bk=(()=>{try{const t=+localStorage.getItem('lastBackup');return t?Math.round((Date.now()-t)/864e5):null}catch(e){return null}})(),
+ au=(()=>{try{return JSON.parse(localStorage.getItem(K+'_auto')||'[]').length}catch(e){return 0}})();
+ const out=[['',`يضم السجل <b>${N(nTx)}</b> عملية و<b>${N(nIm)}</b> شهر دخل و<b>${N(nQ)}</b> لقطة ربعية و<b>${N(nZ)}</b> دورة زكاة${nG?' و'+N(nG)+' هدفًا':''}${ds.length?'، من '+E(ds[0])+' إلى '+E(ds[ds.length-1]):''}.`]];
+ if(tot)out.push([bad.length?'au':'up',bad.length?`تحتاج انتباهًا: ${bad.map(E).join('، ')}. الشرح وطريقة التصحيح في الدليل أدناه.`:'كل الفحوصات سليمة.']);
+ out.push([bk===null?'au':bk<=30?'up':'dn',bk===null?'لم تُنزَّل نسخة احتياطية من هذا الجهاز بعد؛ بياناتك محفوظة على الجهاز فقط.':bk<=30?`آخر نسخة احتياطية ${bk<=0?'اليوم':'منذ '+N(bk)+' يوم'}.`:`آخر نسخة احتياطية منذ ${N(bk)} يومًا — نزّل واحدة جديدة.`]);
+ return`<section class="c" id="hls"><h2>🧮 حصيلة سلامة البيانات</h2><div class="ks">${tot?kp('الفحوصات السليمة',N(ok)+' / '+N(tot),P(ok/tot)+' سليمة',bad.length?'au':'up'):''}${kp('العمليات',N(nTx),'من الذهب والبورصة والكريبتو وغيرها')}${kp('أشهر الدخل',N(nIm),nIm?'آخر شهر '+E(S.im.slice().sort((a,b)=>a.d<b.d?1:-1)[0].d.slice(0,7)):'')}${kp('حجم البيانات',N(kb,1)+' KB','على هذا الجهاز'+(au?' · '+N(au)+' لقطة تلقائية':''))}${kp('آخر نسخة احتياطية',bk===null?'لا توجد':bk<=0?'اليوم':N(bk)+' يوم',bk===null?'نزّل نسخة JSON الآن':'يُنصح بنسخة شهريًا على الأقل',bk===null||bk>30?'dn':'up')}</div>${rd(out)}${nt('الفحوصات تتبع بياناتك الحالية وتتحدّث بعد كل تعديل. وجود بند يحتاج انتباهًا لا يعني خطأ دائمًا (مثل شهر إجازة بلا دخل)، بل أن الأمر يستحق نظرة.')}</section>`}
+function hlGuide(){return dl('hdf','دليل الفحوصات: ماذا يعني كل بند وكيف تصلحه؟',[
+['توزيعات بنفس المبلغ','نفس الشركة بنفس المبلغ (فوق 1,000 ج.م) خلال 45 يومًا قد يكون تسجيلًا مكررًا. قارن بكشف الوساطة واحذف المكرر من «العمليات».'],
+['عمر رصيد كريبتو','تجاوز تاريخ تحديث الرصيد 14 يومًا. حدّث الرصيد والتاريخ من «الأرصدة والأسعار».'],
+['زكاة الأعوام السابقة','المدفوع في كل دورة محفوظة يجب أن يساوي 2.5% من أساسها (±0.05 ج.م)، وإلا تظهر متأخرات تُصحَّح من «تعديل» في الزكاة.'],
+['أشهر دخل ناقصة','شهر بين أول وآخر شهر دخل بلا سجل. أضفه من «الدخل»، أو تجاهل التنبيه إن لم يكن لديك دخل فيه.'],
+['تحويل ريال بلا مبلغ جنيه','شهر فيه محوَّل بالريال ولا يوجد مستلم بالجنيه، فيختل حساب سعر التحويل. أكمل المستلم من «الدخل».'],
+['انحراف الذهب عن الهدف','حصة الذهب تبعد عن هدفها أكثر من 10 نقاط. للعلم فقط؛ عدّل الهدف أو أعد التوزيع إن رغبت.'],
+['مجموع نسب التوزيع التلقائي','نسب خطة توزيع الدخل (بورصة، ذهب، كريبتو، مكتبة، نقد) يجب أن تساوي 100%.'],
+['أساس زكاة الدورة','يحذّر حين يكون الأساس يدويًا فلا يتحدّث مع ثروتك. «العودة للأساس التلقائي» من تبويب الزكاة.'],
+['نسب الشهادة المعلنة','ربع منتهٍ بلا نسبة معلنة يجعل رصيد الشهادة أقل من الواقع. أضف النسبة من «الاستثمارات».'],
+['عمر أسعار الدولار والذهب','تجاوز تاريخ تحديث الأسعار 7 أيام، فتقلّ دقة قيمة الذهب والكريبتو والنقد الأجنبي.'],
+['ذهب مموَّل من الدخل بلا وزن','مبلغ ذهب مخصَّص من الدخل بدون عملية جرامات في نفس الشهر. القيمة لا تُحسب إلا بالجرامات، فسجّل عملية ذهب بوزنها.'],
+['عمر بيانات البورصة','تجاوز تحديث القيمة السوقية والكاش وCost Basis 14 يومًا؛ حدّثها من صفحة البورصة.'],
+['آخر نسخة احتياطية','لا تُحفظ البيانات إلا على هذا الجهاز؛ نزّل نسخة JSON بعد كل تعديل مهم واحفظها خارج الجهاز.'],
+['رصيد الكريبتو مقابل رأس المال','عند خسارة كبيرة يطلب التأكيد أنها حقيقية وليست سحوبات منسية. إن كانت سحوبات فسجّلها في «العمليات».'],
+['مطابقة حساب البورصة','الرصيد المحسوب من العمليات مقابل رصيد التطبيق؛ مقبول حتى 0.5% (عمولات ورسوم غير مسجَّلة).'],
+['نقد الدخل المضاف','للعلم: ما احتُفظ به نقدًا من الدخل يُضاف فوق أرصدة الحسابات، فاكتب في الحسابات ما كان لديك قبل تسجيل الدخل.']])}
+const _hl=vHl;vHl=function(c){let h=_hl(c);try{h=inj(h,'<section class="c"><h2>تثبيت رصيد ربع</h2>',hlSum(c,h));h+=hlGuide()}catch(e){console.error(e)}return h};
+})();
+</script>
+<script>
 /* العمليات: حصيلة بفئات واضحة، فحص جودة السجل، ودليل الأنواع */
 (function(){
 function cats(c){const A=txFiltered(c).map(z=>z[0]);if(!A.length)return'';const sum=(f,k)=>A.filter(f).reduce((a,x)=>a+num(x[k]),0),
@@ -1308,6 +1539,28 @@ return`<section class="c" id="txq"><h2>🔍 فحص جودة السجل</h2>${it.
 function guide(){const d=[['بورصة','المبلغ بالجنيه: موجب = إيداع في حساب الوساطة، سالب = سحب.'],['ذهب','الجرامات عيار 24 والتكلفة بالجنيه. الجرام بتكلفة صفر قد يكون مشتراه من الدخل الشهري.'],['كريبتو','المبلغ بالـUSDT: موجب = إيداع، سالب = سحب أو مصاريف. التكلفة بالجنيه تُحسب بسعر الدولار الحالي.'],['أرباح','موجب = ربح محقق: «توزيع» في الوصف = توزيعات أرباح، وغيره = إغلاق صفقة. سالب = خسارة.'],['تطهير','مبلغ دفعته لتطهير أرباح الأسهم (تكلفة، يظهر موجبًا).'],['رسوم','رسوم اشتراك أو خدمة (تكلفة، تظهر موجبة).'],['شهادة فيصل / مكتبة / عقار / أخرى','دفعات رأس مال في هذه الأصول؛ سالب = سحب.'],['صافي الجنيه / المعادل','مجاميع ميكانيكية لكل الأنواع، لا تُقرأ كربح أو تكلفة. استعمل «حصيلة العمليات حسب الفئة».']];return`<section class="c" id="txg"><details><summary><b>📖 دليل أنواع العمليات: ماذا يعني كل مبلغ؟</b></summary><dl style="margin:10px 0 0">${d.map(x=>`<dt style="font-weight:700;margin-top:8px">${x[0]}</dt><dd style="margin:2px 0 0" class="mu">${x[1]}</dd>`).join('')}</dl></details></section>`}
 const _v=vTx;vTx=function(c){let h=_v(c);try{const k='<section class="c"><h2>السجل (',i=h.indexOf(k);const x=cats(c)+quality(c);h=i<0?h+x:h.slice(0,i)+x+h.slice(i);h+=guide()}catch(e){console.error(e)}return h};
 try{render()}catch(e){}})();
+</script>
+
+<script>
+/* تمركز التبويب النشط في شريط التنقل عند التبديل (دون تحريك الصفحة رأسيًا) */
+(function(){var last='',app=document.getElementById('app');if(!app)return;
+function fix(){var nav=app.querySelector('nav'),on=nav&&nav.querySelector('button.on');if(!on)return;var k=on.textContent;if(k===last)return;last=k;
+var a=nav.getBoundingClientRect(),b=on.getBoundingClientRect();if(b.left>=a.left+8&&b.right<=a.right-8)return;
+nav.scrollLeft+=(b.left+b.width/2)-(a.left+a.width/2)}
+try{new MutationObserver(function(){requestAnimationFrame(fix)}).observe(app,{childList:true})}catch(e){}
+requestAnimationFrame(fix)})();
+</script>
+
+<script>
+/* فهرس سريع لأقسام «نظرة عامة» الطويلة */
+(function(){var app=document.getElementById('app');if(!app)return;
+var MAP=[['السيولة مقابل','jl','السيولة'],['حدود التركّز','jt','التركّز'],['مؤشر صحة','jh','الصحة'],['مساهمة الأصول','jp','الربح والخسارة'],['التوزيع مقابل الهدف','jg','الأهداف'],['حصيلة الثروة','ovs','الحصيلة']];
+function add(){if(app.querySelector('.jump'))return;var hero=app.querySelector('.hero'),lg=app.querySelector('.bleg');if(!hero||!lg)return;
+var items=[],secs=app.querySelectorAll('section');MAP.forEach(function(m){for(var i=0;i<secs.length;i++){var h=secs[i].querySelector('h2');if(h&&h.textContent.indexOf(m[0])>=0){if(!secs[i].id)secs[i].id=m[1];items.push([secs[i].id,m[2]]);break}}});
+if(items.length<3)return;var d=document.createElement('div');d.className='jump';d.setAttribute('role','navigation');d.setAttribute('aria-label','الانتقال السريع بين أقسام نظرة عامة');
+items.forEach(function(x){var a=document.createElement('a');a.href='#'+x[0];a.textContent=x[1];a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(x[0]);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});d.appendChild(a)});
+lg.insertAdjacentElement('afterend',d)}
+try{new MutationObserver(function(){requestAnimationFrame(add)}).observe(app,{childList:true})}catch(e){}requestAnimationFrame(add)})();
 </script>
 </body>
 </html>

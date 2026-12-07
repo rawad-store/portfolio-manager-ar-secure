@@ -1,7 +1,9 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v47';
+const VERSION='v49';
 const CACHE='mahfazati-'+VERSION;
+const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
+const trim=async c=>{try{const ks=await c.keys();for(let i=0;i<ks.length-MAX_ENTRIES;i++)await c.delete(ks[i])}catch(_){}};
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 // cache:'reload' يتجاوز ذاكرة HTTP فلا يُخزَّن إصدار قديم من الصفحة عند التثبيت.
 // allSettled: غياب ملف واحد (مثل أيقونة) لا يُفشل التثبيت كله.
@@ -20,7 +22,7 @@ self.addEventListener('fetch',e=>{
     // no-cache: يتحقق من الخادم (304 رخيص) بدل الاكتفاء بنسخة ذاكرة HTTP التي قد تبقى 10 دقائق.
     // Promise.resolve().then: أي استثناء متزامن يتحول إلى رفض فيسقط الكود إلى النسخة المخزنة.
     // الطلب يُكمل في الخلفية ويحدّث المخزن حتى لو تأخر، والرد الخاطئ (404/500) لا يحلّ محل النسخة المخزنة.
-    const net=Promise.resolve().then(()=>fetch(req,{cache:'no-cache'})).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp))}return r});
+    const net=Promise.resolve().then(()=>fetch(req,{cache:'no-cache'})).then(r=>{if(r&&r.ok&&!r.redirected){const cp=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp))}return r});
     e.waitUntil(net.catch(()=>{}));
     e.respondWith((async()=>{
       try{
@@ -36,7 +38,7 @@ self.addEventListener('fetch',e=>{
   if(url.origin===location.origin&&!req.headers.has('range')){
     e.respondWith((async()=>{
       const c=await caches.open(CACHE),hit=await c.match(req);
-      const net=fetch(req).then(r=>{if(r&&r.status===200&&r.type==='basic')c.put(req,r.clone()).catch(()=>{});return r}).catch(()=>null);
+      const net=fetch(req).then(r=>{if(r&&r.status===200&&r.type==='basic'&&!r.redirected)c.put(req,r.clone()).then(()=>trim(c)).catch(()=>{});return r}).catch(()=>null);
       if(hit){e.waitUntil(net);return hit}
       return (await net)||Response.error();
     })())}
