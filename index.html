@@ -522,6 +522,12 @@ button:active,.jump a:active,.chips button:active,#fab:active{transform:scale(.9
 .egx-wbar{height:4px;background:var(--ln);border-radius:99px;overflow:hidden;margin-top:4px}
 .egx-wbar>i{display:block;height:100%;border-radius:99px;background:var(--ac)}
 .egx-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);margin-bottom:12px}
+.egx-sbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--ln);margin:10px 0 8px;gap:2px}
+.egx-sbar>i{display:block;height:100%;min-width:4px}
+.egx-flt{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.egx-flt input{flex:1;min-width:140px;min-height:36px}
+.egx-flt select{min-height:36px}
+.egx-prev{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 6%,var(--sf));font-size:12.5px;line-height:1.7}
 .egx-sec-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .egx-sec-tag{padding:4px 10px;border-radius:99px;border:1px solid var(--ln);background:var(--bg);font-size:12px}
 .egx-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;align-items:end}
@@ -2053,7 +2059,7 @@ document.addEventListener('click',function(e){
   mig=function(){_migPrev();normEgx()};
   normEgx();
 
-  let egxBusy=false, egxDone=0, egxTotal=0, egxSort='w', egxDir=-1, egxAutoTried=false, egxLastErr='';
+  let egxBusy=false, egxDone=0, egxTotal=0, egxSort='w', egxDir=-1, egxQ='', egxFlt='all', egxAutoTried=false, egxLastErr='';
 
   async function tfetch(url,ms){
     const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),ms||11000);
@@ -2133,7 +2139,13 @@ document.addEventListener('click',function(e){
     const withPct=rows.filter(r=>r.dPct!=null).sort((a,b)=>b.dPct-a.dPct);
     const sec={};rows.forEach(r=>{if(r.w>0)sec[r.sec]=(sec[r.sec]||0)+r.w});
     const upl=tot>0&&cost>0?tot-cost:null;
-    return{rows,tot:r2(tot),cost:r2(cost),upl:upl!=null?r2(upl):null,uplPct:upl!=null&&cost>0?upl/cost:null,chg:r2(chg),pct:prevTot>0?chg/prevTot*100:null,okN,n:rows.length,withCost,best:withPct[0],worst:withPct[withPct.length-1],top:[...rows].sort((a,b)=>b.w-a.w)[0],sec};
+    const secVal={};rows.forEach(r=>{if(r.val>0)secVal[r.sec]=(secVal[r.sec]||0)+r.val});
+    const byW=[...rows].sort((a,b)=>b.w-a.w);
+    const top3W=byW.slice(0,3).reduce((a,r)=>a+r.w,0);
+    const byUpl=rows.filter(r=>r.upl!=null).sort((a,b)=>b.upl-a.upl);
+    const dayUp=rows.filter(r=>r.dPct!=null&&r.dPct>0).length,dayDn=rows.filter(r=>r.dPct!=null&&r.dPct<0).length;
+    const uplUp=rows.filter(r=>r.upl!=null&&r.upl>0).length,uplDn=rows.filter(r=>r.upl!=null&&r.upl<0).length;
+    return{rows,tot:r2(tot),cost:r2(cost),upl:upl!=null?r2(upl):null,uplPct:upl!=null&&cost>0?upl/cost:null,chg:r2(chg),pct:prevTot>0?chg/prevTot*100:null,okN,n:rows.length,withCost,best:withPct[0],worst:withPct[withPct.length-1],top:byW[0],top3W,bestUpl:byUpl[0],worstUpl:byUpl[byUpl.length-1],dayUp,dayDn,uplUp,uplDn,sec,secVal};
   }
 
   function syncEgxToBourse(forceSave,forceReset){
@@ -2191,13 +2203,14 @@ document.addEventListener('click',function(e){
 
   window.vEgx=function(c){
     normEgx();
-    const d=calcEgx(),lim=S.egx.lim||30;
+    const d=calcEgx(),lim=S.egx.lim||30,ss=egxSession();
     const ageMin=S.egx.lastFetch?Math.round((Date.now()-S.egx.lastFetch)/60000):null;
     const pillCls=egxBusy?'busy':navigator.onLine===false?'warn':(ageMin!==null&&ageMin<=15?'live':'warn');
     const pillTxt=egxBusy?'جاري التحديث...':navigator.onLine===false?'دون اتصال (محفوظة)':ageMin===null?'بانتظار التحديث':ageMin<=1?'محدّث الآن':'منذ '+N(ageMin)+' د';
-    const jbar=`<nav class="jump" aria-label="أقسام البورصة الحية"><a href="#egx-kpi">الملخص</a><a href="#egx-list">الأسهم (${d.n})</a><a href="#egx-trade">شراء / بيع</a><a href="#egx-cfg">الربط والاستيراد</a></nav>`;
+    const sessBadge=ss.open?'<span class="egx-pill live">● جلسة البورصة مفتوحة</span>':`<span class="egx-pill">السوق مغلق · جلسة ${E(ss.sessionDate)}</span>`;
+    const jbar=`<nav class="jump" aria-label="أقسام البورصة الحية"><a href="#egx-kpi">الملخص</a><a href="#egx-ana">التحليل والقطاعات</a><a href="#egx-list">الأسهم (${d.n})</a><a href="#egx-trade">شراء / بيع</a><a href="#egx-cfg">الربط والاستيراد</a></nav>`;
 
-    const hdr=`<section class="c" id="egx-kpi"><div class="egx-hdr"><div><h2 style="margin:0">📡 البورصة الحية (تحديث تلقائي)</h2><p class="mu" style="margin:4px 0 0;font-size:12.5px">يُحدّث تلقائياً قيمة الأسهم (<b>${N(S.man.sm,2)}</b> ج.م${S.egx.ovSm?' · معدّل يدوياً':''}) والتكلفة (<b>${N(S.man.cb,2)}</b> ج.م${S.egx.ovCb?' · معدّل يدوياً':''}) في تبويب البورصة</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="egx-pill ${pillCls}">${pillTxt}</span><button type="button" class="p" data-a="egxref"${egxBusy?' disabled':''}>⟳ تحديث ومزامنة</button></div></div>${egxBusy?`<div class="egx-prog"><i id="egxPbar" style="width:${egxTotal?egxDone/egxTotal*100:0}%"></i></div><p class="mu" id="egxPtxt" style="font-size:12px;margin:0">جاري جلب الأسعار... ${egxDone} / ${egxTotal}</p>`:''}
+    const hdr=`<section class="c" id="egx-kpi"><div class="egx-hdr"><div><h2 style="margin:0">📡 البورصة الحية (تحديث تلقائي)</h2><p class="mu" style="margin:4px 0 0;font-size:12.5px">يُحدّث تلقائياً قيمة الأسهم (<b>${N(S.man.sm,2)}</b> ج.م${S.egx.ovSm?' · معدّل يدوياً':''}) والتكلفة (<b>${N(S.man.cb,2)}</b> ج.م${S.egx.ovCb?' · معدّل يدوياً':''}) في تبويب البورصة</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${sessBadge}<span class="egx-pill ${pillCls}">${pillTxt}</span><button type="button" class="p" data-a="egxref"${egxBusy?' disabled':''}>⟳ تحديث ومزامنة</button></div></div>${egxBusy?`<div class="egx-prog"><i id="egxPbar" style="width:${egxTotal?egxDone/egxTotal*100:0}%"></i></div><p class="mu" id="egxPtxt" style="font-size:12px;margin:0">جاري جلب الأسعار... ${egxDone} / ${egxTotal}</p>`:''}
     <div class="ks" style="margin-top:12px">
       ${kp('القيمة السوقية للأسهم',N(d.tot,2)+' ج.م',d.okN+' من '+d.n+' سهم · متزامن مع البورصة')}
       ${kp('التغير اليومي',sg(d.chg)+' ج.م',d.pct==null?'—':LT((d.pct>0?'+':'')+N(d.pct,2)+'%'),cl(d.chg))}
@@ -2206,13 +2219,37 @@ document.addEventListener('click',function(e){
       ${kp('إجمالي البورصة (مع الكاش)',N(d.tot+num(S.man.sc),2)+' ج.م','كاش الوسيط '+N(S.man.sc,2)+' ج.م')}
       ${kp('الأفضل / الأسوأ اليوم',(d.best?E(d.best.sym):'—')+' / '+(d.worst?E(d.worst.sym):'—'),(d.best?LT((d.best.dPct>0?'+':'')+N(d.best.dPct,2)+'%'):'')+' '+(d.worst?LT((d.worst.dPct>0?'+':'')+N(d.worst.dPct,2)+'%'):''))}
     </div>
+    <p class="mu" style="font-size:12px;margin:10px 0 0">اليوم: <b class="up">${N(d.dayUp)}</b> صاعد · <b class="dn">${N(d.dayDn)}</b> هابط &nbsp;|&nbsp; مقارنة بالتكلفة: <b class="up">${N(d.uplUp)}</b> رابح · <b class="dn">${N(d.uplDn)}</b> خاسر</p>
     ${d.top&&d.top.w>lim?`<div class="notice" style="margin-top:10px">⚠ تنبيه تركّز: <b>${E(d.top.sym)}</b> يمثل ${N(d.top.w,1)}% من الأسهم (الحد ${N(lim,0)}%).</div>`:''}
     ${egxLastErr?`<div class="notice" style="margin-top:10px">⚠ تعذّر جلب الأسعار الحية: <span dir="ltr">${E(egxLastErr)}</span></div>`:''}
-    <div class="egx-sec-tags">${Object.entries(d.sec).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="egx-sec-tag">${E(k)}: <b>${N(v,1)}%</b></span>`).join('')}</div>
     </section>`;
 
+    const secCols=['#176652','#2F7F86','#C99A2E','#8A63A8','#B5694A','#6C7FA0','#7FA35C','#8C8C8C'];
+    const secList=Object.entries(d.sec).sort((a,b)=>b[1]-a[1]);
+    const secBar=secList.length?`<div class="egx-sbar" aria-label="توزيع القطاعات">${secList.map(([k,v],i)=>`<i title="${E(k)}: ${N(v,1)}%" style="width:${Math.max(1,v)}%;background:${secCols[i%secCols.length]}"></i>`).join('')}</div><div class="egx-sec-tags">${secList.map(([k,v],i)=>`<span class="egx-sec-tag"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${secCols[i%secCols.length]};margin-inline-end:5px"></i>${E(k)}: <b>${N(v,1)}%</b> <small class="mu">(${N(d.secVal[k]||0,0)} ج.م)</small></span>`).join('')}</div>`:'<p class="mu">لا توجد بيانات قطاعات بعد.</p>';
+    const totCash=d.tot+num(S.man.sc),cashW=totCash>0?num(S.man.sc)/totCash*100:0;
+    const beNeed=d.worstUpl&&d.worstUpl.upl<0&&d.worstUpl.px>0&&d.worstUpl.avg>0?((d.worstUpl.avg/d.worstUpl.px-1)*100):null;
+    const ana=`<section class="c" id="egx-ana"><h2>🧭 تحليل المحفظة والقطاعات</h2>
+    ${secBar}
+    <div class="ks" style="margin-top:12px">
+      ${kp('تركّز أكبر 3 أسهم',N(d.top3W,1)+'%',d.top?'الأكبر: '+E(d.top.sym)+' ('+N(d.top.w,1)+'%)':'—',d.top3W>70?'dn':'up')}
+      ${kp('أكبر رابح (عن التكلفة)',d.bestUpl?E(d.bestUpl.sym):'—',d.bestUpl?sg(d.bestUpl.upl)+' ج.م ('+P(d.bestUpl.uplPct)+')':'—',d.bestUpl?cl(d.bestUpl.upl):'mu')}
+      ${kp('الأكثر تراجعاً (عن التكلفة)',d.worstUpl?E(d.worstUpl.sym):'—',d.worstUpl?sg(d.worstUpl.upl)+' ج.م'+(beNeed!=null?' · للتعادل '+LT('+'+N(beNeed,1)+'%'):''):'—',d.worstUpl?cl(d.worstUpl.upl):'mu')}
+      ${kp('السيولة بالوساطة',N(num(S.man.sc),2)+' ج.م',N(cashW,2)+'% من رصيد البورصة')}
+    </div></section>`;
+
     const sortOpts=[['w','الوزن'],['val','القيمة'],['upl','الربح/الخسارة'],['uplPct','نسبة الربح'],['dPct','التغير اليومي'],['sym','الرمز'],['orig','الترتيب الأصلي']];
-    const sorted=[...d.rows];
+    const fltOpts=[['all','كل الأسهم'],['dup','صاعد اليوم'],['ddn','هابط اليوم'],['uup','رابح عن التكلفة'],['udn','خاسر عن التكلفة']];
+    const qNorm=egxQ.trim().toLowerCase();
+    const filtered=d.rows.filter(r=>{
+      if(qNorm&&!(r.sym.toLowerCase().includes(qNorm)||r.name.toLowerCase().includes(qNorm)||r.sec.toLowerCase().includes(qNorm)))return false;
+      if(egxFlt==='dup')return r.dPct!=null&&r.dPct>0;
+      if(egxFlt==='ddn')return r.dPct!=null&&r.dPct<0;
+      if(egxFlt==='uup')return r.upl!=null&&r.upl>0;
+      if(egxFlt==='udn')return r.upl!=null&&r.upl<0;
+      return true;
+    });
+    const sorted=[...filtered];
     if(egxSort!=='orig'){
       sorted.sort((a,b)=>{
         const x=a[egxSort],y=b[egxSort];
@@ -2220,9 +2257,10 @@ document.addEventListener('click',function(e){
         return (typeof x==='string'?x.localeCompare(y):x-y)*egxDir;
       });
     }
-    const tbl=`<section class="c" id="egx-list"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h2 style="margin:0">📊 الأسهم المملوكة (${d.n})</h2><div style="display:flex;gap:6px;align-items:center"><select data-f="egxSort" aria-label="ترتيب الأسهم" style="min-height:36px">${sortOpts.map(([k,l])=>`<option value="${k}"${egxSort===k?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="ghost" data-a="egxdir" style="min-height:36px;padding:4px 10px">${egxDir>0?'⬆':'⬇'}</button></div></div>
-    <div class="tb"><table><tr><th scope="col">السهم</th><th scope="col">الكمية</th><th scope="col">متوسط التكلفة</th><th scope="col">السعر</th><th scope="col">التغير</th><th scope="col">القيمة</th><th scope="col">الربح/الخسارة</th><th scope="col">الوزن</th><th scope="col">تعديل</th></tr>
-    ${sorted.length?sorted.map(r=>`<tr><td><b>${E(r.sym)}</b><br><small class="mu">${E(r.name)}</small></td><td class="pvn">${N(r.qty)}</td><td class="pvn">${r.avg>0?N(r.avg,2):'—'}</td><td class="pvn"><b>${r.px>0?N(r.px,2):'—'}</b>${r.q&&r.q.source==='ذاكرة محلية'?' <small class="au">◷</small>':''}</td><td class="${r.dPct==null?'mu':cl(r.dPct)} pvn">${r.dPct==null?'—':LT((r.dPct>0?'+':'')+N(r.dPct,2)+'%')}</td><td class="pvn">${r.px>0?N(r.val,2):'—'}</td><td class="${r.upl==null?'mu':cl(r.upl)} pvn">${r.upl==null?'—':sg(r.upl)+'<br><small>'+P(r.uplPct)+'</small>'}</td><td class="pvn">${N(r.w,1)}%<div class="egx-wbar"><i style="width:${Math.min(100,r.w)}%"></i></div></td><td><button type="button" class="ghost" data-a="egxfill" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px">تعديل</button></td></tr>`).join(''):'<tr><td colspan="9" class="mu">لا توجد أسهم مسجلة بعد. أضف أسهمك من النموذج بالأسفل أو استورد نسخة نواة.</td></tr>'}
+    const tbl=`<section class="c" id="egx-list"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h2 style="margin:0">📊 الأسهم المملوكة (${filtered.length}${filtered.length!==d.n?' من '+d.n:''})</h2><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select data-f="egxSort" aria-label="ترتيب الأسهم" style="min-height:36px">${sortOpts.map(([k,l])=>`<option value="${k}"${egxSort===k?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="ghost" data-a="egxdir" style="min-height:36px;padding:4px 10px">${egxDir>0?'⬆':'⬇'}</button><button type="button" class="ghost" data-a="egxcsv" style="min-height:36px;padding:4px 10px;font-size:12px">⬇ CSV</button></div></div>
+    <div class="egx-flt"><input id="egxSearch" type="search" placeholder="ابحث بالرمز أو الاسم أو القطاع..." value="${E(egxQ)}"><select id="egxFltSel" aria-label="فلتر الأسهم">${fltOpts.map(([k,l])=>`<option value="${k}"${egxFlt===k?' selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="tb"><table><tr><th scope="col">السهم</th><th scope="col">الكمية</th><th scope="col">متوسط التكلفة</th><th scope="col">السعر</th><th scope="col">التغير اليومي</th><th scope="col">القيمة</th><th scope="col">الربح/الخسارة</th><th scope="col">الوزن</th><th scope="col">تعديل</th></tr>
+    ${sorted.length?sorted.map(r=>{const rngTxt=(r.q&&r.q.low>0&&r.q.high>0)?`<br><small class="mu" dir="ltr">${N(r.q.low,2)}–${N(r.q.high,2)}</small>`:'';return`<tr><td><b>${E(r.sym)}</b><br><small class="mu">${E(r.name)}</small></td><td class="pvn">${N(r.qty)}</td><td class="pvn">${r.avg>0?N(r.avg,2):'—'}</td><td class="pvn"><b>${r.px>0?N(r.px,2):'—'}</b>${r.q&&r.q.source==='ذاكرة محلية'?' <small class="au">◷</small>':''}${rngTxt}</td><td class="${r.dPct==null?'mu':cl(r.dPct)} pvn">${r.dPct==null?'—':LT((r.dPct>0?'+':'')+N(r.dPct,2)+'%')}${r.dChg!=null?'<br><small>'+sg(r.dChg)+' ج.م</small>':''}</td><td class="pvn">${r.px>0?N(r.val,2):'—'}</td><td class="${r.upl==null?'mu':cl(r.upl)} pvn">${r.upl==null?'—':sg(r.upl)+'<br><small>'+P(r.uplPct)+'</small>'}</td><td class="pvn">${N(r.w,1)}%<div class="egx-wbar"><i style="width:${Math.min(100,r.w)}%"></i></div></td><td><button type="button" class="ghost" data-a="egxfill" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px">تعديل</button></td></tr>`}).join(''):'<tr><td colspan="9" class="mu">لا توجد أسهم مطابقة للبحث أو الفلتر الحالي.</td></tr>'}
     </table></div><p class="mu" style="font-size:12px;margin:8px 0 0">مصدر الأسعار: TradingView عبر الوسيط السحابي ثم Yahoo احتياطياً · <button type="button" class="ghost" data-st="Stocks" style="min-height:28px;padding:2px 8px;font-size:12px">عرض ملخص البورصة في الاستثمارات ›</button></p></section>`;
 
     const dl=`<datalist id="egxSyms">${EGX_LIST.map(([s,n])=>`<option value="${s}">${E(n)}</option>`).join('')}</datalist>`;
@@ -2235,6 +2273,7 @@ document.addEventListener('click',function(e){
       <label>اسم الشركة (للجديد)<input id="egxNm" placeholder="اختياري"></label>
       <label>القطاع (للجديد)<input id="egxSec" placeholder="اختياري"></label>
     </div>
+    <div id="egxPrev" class="egx-prev" hidden></div>
     <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="p" data-a="egxexec">تنفيذ وتحديث البورصة</button><button type="button" class="ghost" data-a="egxdel">حذف السهم المحدد</button></p>
     <p class="mu" style="font-size:12px;margin:6px 0 0">عند الشراء يُحسب متوسط التكلفة المرجّح تلقائياً، وتُحدّث خانات القيمة السوقية وCost Basis في تبويب البورصة فوراً.</p></section>`;
 
@@ -2251,7 +2290,7 @@ document.addEventListener('click',function(e){
       <input type="file" id="egxFile" accept="application/json,.json" hidden>
     </div></section>`;
 
-    return jbar+hdr+tbl+trade+cfg;
+    return jbar+hdr+ana+tbl+trade+cfg;
   };
 
   // ربط تبويب البورصة في الاستثمارات (vBourse) بالبورصة الحية
@@ -2291,6 +2330,15 @@ document.addEventListener('click',function(e){
       return;
     }
     if(a==='egxdir'){egxDir*=-1;render();return}
+    if(a==='egxcsv'){
+      const d=calcEgx(),rows=[['السهم','الاسم','القطاع','الكمية','متوسط التكلفة','السعر','التغير اليومي %','القيمة','الربح/الخسارة','الوزن %']];
+      d.rows.forEach(r=>rows.push([r.sym,r.name,r.sec,r.qty,r.avg,r.px,r.dPct!=null?r.dPct.toFixed(2):'',r.val.toFixed(2),r.upl!=null?r.upl.toFixed(2):'',r.w.toFixed(2)]));
+      const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+      const bl=new Blob([csv],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(bl),ak=document.createElement('a');
+      ak.href=u;ak.download='egx-portfolio-'+td()+'.csv';document.body.appendChild(ak);ak.click();ak.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+      if(typeof st==='function')st('✔ تم تصدير جدول الأسهم CSV');
+      return;
+    }
     if(a==='egxfill'){
       const sym=b.dataset.sym,r=S.egx.h.find(x=>x[0]===sym);if(!r)return;
       const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v};
@@ -2372,6 +2420,44 @@ document.addEventListener('click',function(e){
     if(!S.egx.auto||!S.egx.h.length)return;
     if(Date.now()-(S.egx.lastFetch||0)>(minAgeMs||180000))refreshEgx({silent:true});
   }
+  function updateEgxPrev(){
+    const box=document.getElementById('egxPrev');if(!box)return;
+    const act=document.getElementById('egxAct')?.value||'buy';
+    const sym=nzSym(document.getElementById('egxSym')?.value);
+    const qty=Math.floor(num(document.getElementById('egxQty')?.value));
+    const prc=num(document.getElementById('egxAvg')?.value);
+    if(!sym||qty<=0){box.hidden=true;return}
+    const curR=S.egx.h.find(x=>x[0]===sym),curQ=curR?curR[2]:0,curAvg=curR?curR[4]:0;
+    const qObj=S.egx.q[sym],mktP=prc>0?prc:(qObj&&qObj.price>0?qObj.price:curAvg);
+    let newQ=curQ,newAvg=curAvg,extra='';
+    if(act==='buy'){
+      newQ=curQ+qty;
+      newAvg=prc>0?(curQ*curAvg+qty*prc)/Math.max(1,newQ):curAvg;
+      extra=`قيمة الشراء: <b>${N(qty*prc,2)} ج.م</b>`;
+    }else if(act==='sell'){
+      newQ=Math.max(0,curQ-qty);
+      const estPl=prc>0&&curAvg>0?(prc-curAvg)*Math.min(qty,curQ):null;
+      extra=`قيمة البيع: <b>${N(qty*prc,2)} ج.م</b>`+(estPl!=null?` · ربح/خسارة تقديرية: <b class="${cl(estPl)}">${sg(estPl)} ج.م</b>`:'');
+    }else{
+      newQ=qty;newAvg=prc>0?prc:curAvg;
+      extra=`قيمة المركز: <b>${N(newQ*mktP,2)} ج.م</b>`;
+    }
+    const d=calcEgx(),oldVal=curR?(curQ*(qObj&&qObj.price>0?qObj.price:curAvg)):0;
+    const newVal=newQ*(qObj&&qObj.price>0?qObj.price:mktP),newTot=Math.max(1,d.tot-oldVal+newVal),newW=newVal/newTot*100;
+    const lim=S.egx.lim||30;
+    box.hidden=false;
+    box.innerHTML=`<b>معاينة ${E(sym)}:</b> الكمية بعد التنفيذ <b>${N(newQ)}</b> · المتوسط الجديد <b>${N(newAvg,2)}</b> ج.م · ${extra} · الوزن المتوقع <b>${N(newW,1)}%</b>${newW>lim?' <span class="dn">⚠ يتجاوز حد التركّز ('+N(lim,0)+'%)</span>':''}`;
+  }
+  document.addEventListener('input',e=>{
+    const id=e.target&&e.target.id;
+    if(id==='egxSearch'){egxQ=e.target.value||'';const pos=e.target.selectionStart;render();const el=document.getElementById('egxSearch');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}return}
+    if(id==='egxSym'||id==='egxQty'||id==='egxAvg')updateEgxPrev();
+  });
+  document.addEventListener('change',e=>{
+    const id=e.target&&e.target.id;
+    if(id==='egxFltSel'){egxFlt=e.target.value||'all';render();return}
+    if(id==='egxAct'||id==='egxSym'||id==='egxQty'||id==='egxAvg')updateEgxPrev();
+  });
   addEventListener('load',()=>setTimeout(()=>{if(!egxAutoTried){egxAutoTried=true;maybeAutoRefresh(180000)}},900));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeAutoRefresh(300000)});
   document.addEventListener('click',e=>{
