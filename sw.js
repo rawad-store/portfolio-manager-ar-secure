@@ -1,6 +1,6 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v64';
+const VERSION='v66';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
@@ -10,7 +10,7 @@ const trim=async c=>{try{const ks=await c.keys(),ex=ks.filter(k=>{const u=new UR
 // cache:'reload' يتجاوز ذاكرة HTTP فلا يُخزَّن إصدار قديم من الصفحة عند التثبيت.
 // allSettled: غياب ملف واحد (مثل أيقونة) لا يُفشل التثبيت كله.
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mahfazati-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mahfazati-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>{const np=self.registration.navigationPreload;return np?np.enable().catch(()=>{}):null}).then(()=>self.clients.claim()))});
 const offline=()=>new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body dir="rtl" style="font-family:system-ui;padding:2rem"><h1>لا يوجد اتصال</h1><p>افتح التطبيق مرة واحدة متصلًا بالإنترنت ليُحفظ للعمل دون اتصال.</p>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
 const cachedPage=async()=>(await caches.match('./index.html',{ignoreSearch:true}))||(await caches.match('./'));
 self.addEventListener('fetch',e=>{
@@ -22,9 +22,10 @@ self.addEventListener('fetch',e=>{
   if(req.mode==='navigate'){
     // الصفحة: الأحدث من الشبكة إن ردّت خلال 3 ثوانٍ وإلا النسخة المخزنة (تتجاهل ?a= و ?t=).
     // no-cache: يتحقق من الخادم (304 رخيص) بدل الاكتفاء بنسخة ذاكرة HTTP التي قد تبقى 10 دقائق.
+    // Navigation Preload: الرد الذي بدأه المتصفح بالتوازي مع إقلاع العامل يُستخدم أولًا فتقصر مدة الفتح.
     // Promise.resolve().then: أي استثناء متزامن يتحول إلى رفض فيسقط الكود إلى النسخة المخزنة.
     // الطلب يُكمل في الخلفية ويحدّث المخزن حتى لو تأخر، والرد الخاطئ (404/500) لا يحلّ محل النسخة المخزنة.
-    const net=Promise.resolve().then(()=>fetch(req,{cache:'no-cache'})).then(r=>{if(r&&r.ok&&!r.redirected){const cp=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp))}return r});
+    const net=Promise.resolve().then(async()=>{let p=null;try{p=await e.preloadResponse}catch(_){}return p||fetch(req,{cache:'no-cache'})}).then(r=>{if(r&&r.ok&&!r.redirected){const cp=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp))}return r});
     e.waitUntil(net.catch(()=>{}));
     e.respondWith((async()=>{
       try{
