@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="محفظتي"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="لوحة تحكم مالية شخصية: الثروة والاستثمارات والدخل والزكاة"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="لوحة تحكم مالية شخصية: الثروة والاستثمارات والدخل والزكاة"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>محفظتي الاحترافية</title>
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
@@ -2048,12 +2048,17 @@ document.addEventListener('click',function(e){
   mig=function(){_migPrev();normEgx()};
   normEgx();
 
-  let egxBusy=false, egxDone=0, egxTotal=0, egxSort='w', egxDir=-1, egxAutoTried=false;
+  let egxBusy=false, egxDone=0, egxTotal=0, egxSort='w', egxDir=-1, egxAutoTried=false, egxLastErr='';
 
   async function tfetch(url,ms){
     const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),ms||11000);
-    try{return await fetch(url,{signal:ctrl.signal,cache:'no-store'})}
-    finally{clearTimeout(tm)}
+    try{
+      try{return await fetch(url,{signal:ctrl.signal,cache:'no-store'})}
+      catch(e){
+        if(e&&e.name==='AbortError')throw e;
+        return await fetch(url,{signal:ctrl.signal});
+      }
+    }finally{clearTimeout(tm)}
   }
   async function viaProxy(url,custom){
     const enc=encodeURIComponent(url),px=((custom||'').trim()||DEF_PX).replace(/\/+$/,'');
@@ -2069,6 +2074,7 @@ document.addEventListener('click',function(e){
     if(navigator.onLine===false){
       const c=S.egx.q[sym];return c&&c.price>0?{...c,source:'ذاكرة محلية',status:'دون اتصال'}:{err:'دون اتصال'};
     }
+    let lastReason='';
     try{
       const r=await tfetch(px+'/tv?s='+encodeURIComponent(sym),10000);
       if(r.ok){
@@ -2077,8 +2083,11 @@ document.addEventListener('click',function(e){
           const ss=egxSession();
           return{price:+d[0],chgPct:d[1]!=null&&isFinite(+d[1])?+d[1]:null,vol:d[2]!=null&&isFinite(+d[2])?+d[2]:null,high:d[3]!=null&&isFinite(+d[3])?+d[3]:null,low:d[4]!=null&&isFinite(+d[4])?+d[4]:null,prev:d[5]!=null&&isFinite(+d[5])&&+d[5]>0?+d[5]:null,time:Date.now(),source:'TradingView',status:ss.open?'متأخر':'آخر إغلاق',sess:ss.sessionDate};
         }
+        lastReason='TV: بيانات فارغة';
+      }else{
+        lastReason='TV HTTP '+r.status;
       }
-    }catch(e){}
+    }catch(e){lastReason='TV: '+(e&&e.message?e.message:'فشل الاتصال')}
     try{
       const j=await viaProxy(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym+'.CA')}?range=1mo&interval=1d&includePrePost=false`,px);
       const r=j&&j.chart&&j.chart.result&&j.chart.result[0];
@@ -2091,9 +2100,10 @@ document.addEventListener('click',function(e){
           return{price,prev:prev>0?prev:null,time:mt,status:age<=30?'متأخر':age<=7200?'آخر إغلاق':'تاريخي',source:'Yahoo (احتياطي)',high:m.regularMarketDayHigh||(same&&L.h>0?L.h:null),low:m.regularMarketDayLow||(same&&L.l>0?L.l:null),vol:m.regularMarketVolume||(same?L.v:null),sess:cairoParts(mt).date};
         }
       }
-    }catch(e){}
+    }catch(e){if(!lastReason)lastReason=e&&e.message?e.message:'فشل الاتصال'}
+    if(lastReason)egxLastErr=lastReason;
     const c=S.egx.q[sym];
-    return c&&c.price>0?{...c,source:'ذاكرة محلية',status:'محفوظ'}:{err:'تعذّر الجلب'};
+    return c&&c.price>0?{...c,source:'ذاكرة محلية',status:'محفوظ',errReason:lastReason}:{err:lastReason||'تعذّر الجلب'};
   }
 
   function calcEgx(){
@@ -2142,7 +2152,7 @@ document.addEventListener('click',function(e){
     const silent=!!(opts&&opts.silent);
     if(!S.egx.h.length){if(!silent&&typeof st==='function')st('قائمة الأسهم فارغة');return}
     if(navigator.onLine===false){if(!silent&&typeof st==='function')st('لا يوجد اتصال — تُعرض الأسعار المحفوظة');return}
-    egxBusy=true;egxDone=0;egxTotal=S.egx.h.length;
+    egxBusy=true;egxDone=0;egxTotal=S.egx.h.length;egxLastErr='';
     if(tab==='egx')render();
     const queue=S.egx.h.map(r=>r[0]),px=S.egx.px;
     let liveOk=0;
@@ -2162,7 +2172,7 @@ document.addEventListener('click',function(e){
     };
     try{
       await Promise.all([worker(),worker(),worker()]);
-      if(liveOk>0)S.egx.lastFetch=Date.now();
+      if(liveOk>0){S.egx.lastFetch=Date.now();egxLastErr=''}
       syncEgxToBourse(true);
       if(!silent&&typeof st==='function')st(liveOk?'✔ تم تحديث '+liveOk+' سهم ومزامنة تبويب البورصة':'⚠ تعذّر جلب أسعار جديدة — تم استخدام المحفوظة');
     }catch(e){
@@ -2184,13 +2194,14 @@ document.addEventListener('click',function(e){
     const hdr=`<section class="c" id="egx-kpi"><div class="egx-hdr"><div><h2 style="margin:0">📡 البورصة الحية (تحديث تلقائي)</h2><p class="mu" style="margin:4px 0 0;font-size:12.5px">يُحدّث تلقائياً قيمة الأسهم (<b>${N(S.man.sm,2)}</b> ج.م) والتكلفة (<b>${N(S.man.cb,2)}</b> ج.م) في تبويب البورصة</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="egx-pill ${pillCls}">${pillTxt}</span><button type="button" class="p" data-a="egxref"${egxBusy?' disabled':''}>⟳ تحديث ومزامنة</button></div></div>${egxBusy?`<div class="egx-prog"><i id="egxPbar" style="width:${egxTotal?egxDone/egxTotal*100:0}%"></i></div><p class="mu" id="egxPtxt" style="font-size:12px;margin:0">جاري جلب الأسعار... ${egxDone} / ${egxTotal}</p>`:''}
     <div class="ks" style="margin-top:12px">
       ${kp('القيمة السوقية للأسهم',N(d.tot,2)+' ج.م',d.okN+' من '+d.n+' سهم · متزامن مع البورصة')}
-      ${kp('التغير اليومي',sg(d.chg)+' ج.م',d.pct==null?'—':(d.pct>0?'+':'')+N(d.pct,2)+'%',cl(d.chg))}
+      ${kp('التغير اليومي',sg(d.chg)+' ج.م',d.pct==null?'—':LT((d.pct>0?'+':'')+N(d.pct,2)+'%'),cl(d.chg))}
       ${kp('التكلفة (Cost Basis)',d.cost>0?N(d.cost,2)+' ج.م':'—','متوسط التكلفة × الكمية')}
       ${kp('الربح غير المحقق',d.upl==null?'—':sg(d.upl)+' ج.م',d.uplPct==null?'—':P(d.uplPct),d.upl==null?'mu':cl(d.upl))}
       ${kp('إجمالي البورصة (مع الكاش)',N(d.tot+num(S.man.sc),2)+' ج.م','كاش الوسيط '+N(S.man.sc,2)+' ج.م')}
       ${kp('الأفضل / الأسوأ اليوم',(d.best?E(d.best.sym):'—')+' / '+(d.worst?E(d.worst.sym):'—'),(d.best?LT((d.best.dPct>0?'+':'')+N(d.best.dPct,2)+'%'):'')+' '+(d.worst?LT((d.worst.dPct>0?'+':'')+N(d.worst.dPct,2)+'%'):''))}
     </div>
     ${d.top&&d.top.w>lim?`<div class="notice" style="margin-top:10px">⚠ تنبيه تركّز: <b>${E(d.top.sym)}</b> يمثل ${N(d.top.w,1)}% من الأسهم (الحد ${N(lim,0)}%).</div>`:''}
+    ${egxLastErr?`<div class="notice" style="margin-top:10px">⚠ تعذّر جلب الأسعار الحية: <span dir="ltr">${E(egxLastErr)}</span></div>`:''}
     <div class="egx-sec-tags">${Object.entries(d.sec).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="egx-sec-tag">${E(k)}: <b>${N(v,1)}%</b></span>`).join('')}</div>
     </section>`;
 
