@@ -438,7 +438,56 @@ body.pv .bleg b{filter:blur(8px);user-select:none}
 body.pv .pvn{filter:blur(8px);user-select:none}
 #pfs td:first-child,#pfs th:first-child{min-width:130px}#pfs td:nth-child(4),#pfs th:nth-child(4){white-space:nowrap}
 @media(pointer:coarse){button,select,.bi,.chips button,button.ghost,button.p{min-height:44px}.ib{width:44px;height:44px}nav button{min-height:44px}.chips.fw button,.gapc button,.fh .ghost,.chip{min-height:44px}}
-:root,:root[data-theme=dark]{--hb:#17695F} @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb:#17695F}} </style>
+:root,:root[data-theme=dark]{--hb:#17695F} @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb:#17695F}} 
+/* v72: لمسات بصرية وبيانية محسّنة */
+.c{border-radius:14px;box-shadow:0 1px 2px rgba(13,33,42,.04),0 8px 22px rgba(13,33,42,.035);transition:border-color .2s ease,box-shadow .2s ease}
+:root[data-theme=dark] .c{box-shadow:0 2px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .c{box-shadow:0 2px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04)}}
+.k{padding:11px 13px;border-radius:10px;background:color-mix(in srgb,var(--sf) 88%,var(--bg));border:1px solid color-mix(in srgb,var(--ln) 65%,transparent);border-top:3px solid var(--ln);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.k:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(13,33,42,.06)}
+.k.up{border-top-color:var(--up)}.k.dn{border-top-color:var(--dn)}.k.au{border-top-color:var(--au)}
+.dv svg .ds{transition:opacity .2s ease,stroke-width .2s ease;cursor:pointer}
+.dv svg:hover .ds{opacity:.72}.dv svg .ds:hover{opacity:1;stroke-width:17.5}
+.dc-lbl{font-size:5.4px;fill:var(--mu);font-weight:500}
+.dc-val{font-size:10.5px;fill:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.dc-sub{font-size:5.1px;fill:var(--mu)}
+body.pv .dc-val{filter:blur(3px);user-select:none}
+.ic svg .ln{stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.end-ring{fill:var(--ac2,var(--ac));opacity:.22;pointer-events:none}
+.end-dot{fill:var(--ac2,var(--ac));stroke:var(--sf);stroke-width:1.8;pointer-events:none}
+.tb tbody tr{transition:background-color .15s ease}
+.tb tbody tr:hover td{background:color-mix(in srgb,var(--ac2,var(--ac)) 6%,transparent)}
+.bar,.pb{border-radius:999px;overflow:hidden}
+.bar>div,.pb>i{transition:width .45s cubic-bezier(.22,1,.36,1)}
+nav button{border-radius:999px;transition:background .18s ease,color .18s ease,border-color .18s ease}
+nav button.on{background:color-mix(in srgb,var(--ac2,var(--ac)) 12%,var(--sf))}
+@keyframes vFadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#app>section.c{animation:vFadeUp .2s ease-out both}
+@media(prefers-reduced-motion:reduce){#app>section.c,.k,.bar>div,.pb>i,.dv svg .ds{animation:none!important;transition:none!important;transform:none!important}}
+@media print{.c,.k{box-shadow:none!important;transform:none!important;animation:none!important}}
+
+/* v73: حماية السحب للأسفل ومنع إغلاق التطبيق + لمسات حركية واهتزاز */
+html,body{overscroll-behavior-y:contain}
+#ptr{position:fixed;top:-52px;left:50%;transform:translate(-50%,0);z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);box-shadow:0 8px 24px rgba(13,33,42,.14);font-size:13px;font-weight:600;color:var(--mu);opacity:0;pointer-events:none;transition:opacity .18s ease,color .18s ease,border-color .18s ease}
+#ptr.show{opacity:1}
+#ptr.armed{color:var(--up);border-color:var(--up)}
+#ptr .ptr-ic{display:inline-block;font-size:15px;line-height:1;transition:transform .12s linear}
+@keyframes vSlideL{from{opacity:.4;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes vSlideR{from{opacity:.4;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes vPtrFlash{0%{opacity:.72;transform:scale(.992)}100%{opacity:1;transform:none}}
+@keyframes secPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac2,var(--ac)) 45%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+#app[data-dir="l"]>section.c,#app[data-dir="l"]>.hero{animation:vSlideL .22s cubic-bezier(.22,1,.36,1) both}
+#app[data-dir="r"]>section.c,#app[data-dir="r"]>.hero{animation:vSlideR .22s cubic-bezier(.22,1,.36,1) both}
+#app.ptr-spin{animation:vPtrFlash .32s cubic-bezier(.22,1,.36,1) both}
+#app>section.c:nth-of-type(1){animation-delay:0ms}
+#app>section.c:nth-of-type(2){animation-delay:22ms}
+#app>section.c:nth-of-type(3){animation-delay:44ms}
+#app>section.c:nth-of-type(4){animation-delay:66ms}
+.sec-pulse{animation:secPulse .65s ease-out}
+button:active,.jump a:active,.chips button:active,#fab:active{transform:scale(.97);transition:transform .08s ease}
+@media(prefers-reduced-motion:reduce){#app[data-dir]>section.c,#app[data-dir]>.hero,#app.ptr-spin,.sec-pulse,#ptr{animation:none!important;transition:none!important}button:active,.jump a:active,.chips button:active,#fab:active{transform:none!important}}
+@media print{#ptr{display:none!important}}
+</style>
 
 
 
@@ -482,8 +531,8 @@ const total=rows.reduce((a,r)=>a+r[1],0),i26=flowList((+td().slice(0,4)-1)+'-12-
 return{inc,liab:Math.max(0,RT()-re),rn:S.re.mo>0?Math.ceil(Math.max(0,S.re.mo*S.re.n-Math.max(0,re-S.re.up-S.re.x.reduce((s,x)=>s+num(x[2]),0)))/S.re.mo):0,u,gp,g,goldV,goldC,cap,crV,dep,fee,th,pn,inv,app,prof,cv,cash,re,lib,libC,rows,total,i26,days:/^\d{4}-\d{2}-\d{2}$/.test(S.due||'')?Math.ceil((new Date(S.due+'T00:00:00')-new Date(td()+'T00:00:00'))/864e5):null}}
 const inp=(p,v,t='number')=>t=='number'?`<input data-p="${E(p)}" data-num="1" type="text" dir="ltr" inputmode="decimal" autocomplete="off" value="${E(v)}">`:`<input data-p="${E(p)}" type="${E(t)}" inputmode="text" value="${E(v)}">`;
 const fl=(l,p,v,t)=>`<label>${l}${inp(p,v,t)}</label>`,kp=(l,v,s,c='')=>`<div class="k${c?' k-'+c:''}"><span>${l}</span><b class="${c}">${v}</b><i>${s||''}</i></div>`;
-function donut(c){const R=40,L=2*Math.PI*R,rs=c.rows.filter(r=>r[1]>0);let a=0;const sg_=rs.map(r=>{const l=c.total>0?r[1]/c.total*L:0,e=`<circle r="${R}" cx="50" cy="50" fill="none" stroke="${r[3]}" stroke-width="16" stroke-dasharray="${l.toFixed(2)} ${(L-l).toFixed(2)}" stroke-dashoffset="${(-a).toFixed(2)}" data-tip="${E(r[0])}
-${N(r[1])} ج.م · ${P(c.total?r[1]/c.total:0)}"/>`;a+=l;return e}).join('');return`<div class="dv"><svg viewBox="0 0 100 100" role="img" aria-label="توزيع الثروة"><g transform="rotate(-90 50 50)">${sg_}</g></svg><ul>${rs.map(r=>`<li><s aria-hidden="true" style="background:${r[3]}"></s>${E(r[0])} <b>${P(r[1]/c.total)}</b></li>`).join('')}</ul></div>`}
+function donut(c){const R=40,L=2*Math.PI*R,rs=c.rows.filter(r=>r[1]>0);let a=0;const sg_=rs.map(r=>{const l=c.total>0?r[1]/c.total*L:0,e=`<circle class="ds" r="${R}" cx="50" cy="50" fill="none" stroke="${r[3]}" stroke-width="15.5" stroke-dasharray="${Math.max(0,l-.4).toFixed(2)} ${(L-Math.max(0,l-.4)).toFixed(2)}" stroke-dashoffset="${(-a).toFixed(2)}" data-tip="${E(r[0])}
+${N(r[1])} ج.م · ${P(c.total?r[1]/c.total:0)}"/>`;a+=l;return e}).join('');return`<div class="dv"><svg viewBox="0 0 100 100" role="img" aria-label="توزيع الثروة"><g transform="rotate(-90 50 50)">${sg_}</g><text x="50" y="42" text-anchor="middle" class="dc-lbl">إجمالي الثروة</text><text x="50" y="55" text-anchor="middle" class="dc-val pvn">${K2(c.total)}</text><text x="50" y="65" text-anchor="middle" class="dc-sub">${rs.length} أصول</text></svg><ul>${rs.map(r=>`<li><s aria-hidden="true" style="background:${r[3]}"></s>${E(r[0])} <b>${P(r[1]/c.total)}</b></li>`).join('')}</ul></div>`}
 function vScore(c){const D=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?Math.round((new Date(td())-new Date(v))/864e5):null,need=(c.days!==null&&c.days<=90?Math.max(0,num(S.zk.base??c.total)*.025-num(S.zk.paid)):0)+num(S.re.mo)*3,drift=c.rows.reduce((a,r)=>a+Math.abs((c.total>0?r[1]/c.total:0)-r[2]),0)/2,mxs=c.total>0?Math.max(...c.rows.map(r=>r[1]/c.total)):0,pa=D(S.pd),ca=D(S.man.cd),g6=gaps().filter(m=>m>=MN(td(),-6).slice(0,7)).length,q=v=>Math.round(Math.max(0,Math.min(100,v))),
 d=[['التوازن مع الأهداف',q(100-drift/.5*100),'انحراف '+P(drift)],['السيولة',need?q(c.cash/need/1.5*100):100,need?'تغطية '+P(c.cash/need):'لا التزامات'],['التركّز',q(100-Math.max(0,mxs-.3)/.5*100),'أكبر أصل '+P(mxs)],['حداثة البيانات',q(((pa!==null&&pa<=7)+(ca!==null&&ca<=14))*50),'الأسعار '+(pa===null?'؟':pa+' يوم')+' · الكريبتو '+(ca===null?'؟':ca+' يوم')],['اكتمال سجل الدخل',q(100-g6*25),g6?g6+' أشهر ناقصة في آخر 6':'مكتمل']],
 t=Math.round(d.reduce((a,x)=>a+x[1],0)/d.length),w=d.slice().sort((a,b)=>a[1]-b[1])[0],k=v=>v>=70?'up':v>=45?'au':'dn';
@@ -849,12 +898,12 @@ const f=o.f||(v=>N(v)),W=600,H=210,pl=10,pr=10,pt=16,pb=26,vs=pts.map(p=>num(p[1
 const sp_=mx-mn||Math.abs(mx)||1;if(!o.zero)mn-=sp_*.12;mx+=sp_*.12;
 let xs=pts.every(p=>Number.isFinite(p[2]))?pts.map(p=>+p[2]):null;if(xs&&!xs.every((v,i)=>!i||v>=xs[i-1]))xs=null;const x0=xs?xs[0]:0,x1=xs?xs[n-1]:0,X=i=>n==1?W/2:xs&&x1>x0?pl+(xs[i]-x0)/(x1-x0)*(W-pl-pr):pl+i*(W-pl-pr)/(n-1),Y=v=>pt+(1-(v-mn)/(mx-mn))*(H-pt-pb),id='lg'+(++_cid),slot=n==1?W:(W-pl-pr)/(n-1),step=Math.ceil(n/6);
 const grid=[0,1,2,3].map(k=>{const v=mn+(mx-mn)*k/3,y=Y(v);return`<line class="gl" x1="0" x2="${W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text class="gt" x="${pl}" y="${(y-3).toFixed(1)}">${K2(v)}</text>`}).join('');
-const path=vs.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join('');
+const ptsXY=vs.map((v,i)=>[X(i),Y(v)]);const path=n<3?ptsXY.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(''):(()=>{let d='M'+ptsXY[0][0].toFixed(1)+','+ptsXY[0][1].toFixed(1);for(let i=0;i<n-1;i++){const p0=ptsXY[Math.max(0,i-1)],p1=ptsXY[i],p2=ptsXY[i+1],p3=ptsXY[Math.min(n-1,i+2)];const dx=p2[0]-p1[0]||1,c1x=p1[0]+dx/3,c2x=p2[0]-dx/3;const m1=(p2[1]-p0[1])/((p2[0]-p0[0])||1),m2=(p3[1]-p1[1])/((p3[0]-p1[0])||1);const loY=Math.min(p1[1],p2[1]),hiY=Math.max(p1[1],p2[1]);const c1y=Math.max(loY,Math.min(hiY,p1[1]+m1*dx/3)),c2y=Math.max(loY,Math.min(hiY,p2[1]-m2*dx/3));d+=`C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;}return d})();
 const area=n>1?`<path d="${path}L${X(n-1).toFixed(1)},${H-pb}L${X(0).toFixed(1)},${H-pb}Z" fill="url(#${id})"/>`:'';
 const dots=pts.map((p,i)=>{const r=i&&vs[i-1]?vs[i]/vs[i-1]-1:null,tip=String(p[0])+'\n'+f(vs[i])+(r===null?'':' ('+LT((r>0?'+':'')+(r*100).toFixed(1)+'%')+')'),x=X(i).toFixed(1),lo=i?(X(i-1)+X(i))/2:X(i)-12,hi=i<n-1?(X(i)+X(i+1))/2:X(i)+12;
 return`<g class="pt${n==1?' on':''}"><line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}"/><circle cx="${x}" cy="${Y(vs[i]).toFixed(1)}" r="5"/><rect x="${lo.toFixed(1)}" y="0" width="${Math.max(2,hi-lo).toFixed(1)}" height="${H}" data-tip="${E(tip)}"/></g>`}).join('');
 let lk=null;const lbs=[];for(let i=n-1;i>=0;i--){const x=X(i);if(lk===null||lk-x>=108){lbs.push(`<text class="lb" x="${x.toFixed(1)}" y="${H-8}"${n>1&&i==0?' style="text-anchor:start"':n>1&&i==n-1?' style="text-anchor:end"':''}>${E(String(pts[i][0]).slice(0,10))}</text>`);lk=x}}const lb=lbs.join('');
-return`<div class="ic"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(o.label||'رسم بياني')}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.32"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:0"/></linearGradient></defs>${grid}${area}<path class="ln" d="${path}"/>${dots}${lb}</svg></div>`}
+return`<div class="ic"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(o.label||'رسم بياني')}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--ac);stop-opacity:.36"/><stop offset="55%" style="stop-color:var(--ac);stop-opacity:.11"/><stop offset="100%" style="stop-color:var(--ac);stop-opacity:0"/></linearGradient></defs>${grid}${area}<path class="ln" d="${path}"/>${n>0?`<circle class="end-ring" cx="${X(n-1).toFixed(1)}" cy="${Y(vs[n-1]).toFixed(1)}" r="7"/><circle class="end-dot" cx="${X(n-1).toFixed(1)}" cy="${Y(vs[n-1]).toFixed(1)}" r="3.5"/>`:""}${dots}${lb}</svg></div>`}
 function cmpBars(c){return`<div class="cmp">${c.rows.map(r=>{const p=c.total>0?Math.max(0,r[1]/c.total):0,t=r[2];return`<div class="cr" data-tip="${E(r[0])}\nالحالي ${P(p)}\nالهدف ${t?P(t):'—'}"><span>${E(r[0])}</span><div><i style="width:${Math.min(100,p*100).toFixed(1)}%;background:${r[3]}"></i>${t?`<u style="inset-inline-start:${Math.min(100,t*100).toFixed(1)}%"></u>`:''}</div><b>${P(p)}</b></div>`}).join('')}</div>`}
 (function(){const t=document.createElement('div');t.id='tt';t.setAttribute('aria-hidden','true');document.body.appendChild(t);let last=null;
 const show=(x,y,el)=>{t.textContent=document.body.classList.contains('pv')?'••••':el.getAttribute('data-tip');t.style.opacity=1;const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(6,Math.min(innerWidth-w-6,x-w/2))+'px';t.style.top=Math.max(6,y-h-14)+'px'},
@@ -1300,12 +1349,18 @@ const j=h.indexOf('<section class="c"><h2>سجل جميع');return j<0?h+card:h.
 </script>
 <script>
 (function(){var coarse=matchMedia('(pointer:coarse)').matches;
-if(coarse){document.addEventListener('click',function(e){if(navigator.vibrate&&e.target.closest&&e.target.closest('button,[data-a]'))navigator.vibrate(6)},true);
+if(coarse){document.addEventListener('click',function(e){if(navigator.vibrate&&e.target.closest&&e.target.closest('button,[data-a],.jump a'))navigator.vibrate(8)},true);
 document.addEventListener('focusin',function(e){var t=e.target;if(t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]),select,textarea')&&t.closest('#app,.ov'))setTimeout(function(){try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},300)})}
-var x0,y0,t0,ok=false;function sx(el){while(el&&el!==document.body){var cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+2)return true;el=el.parentElement}return false}
-addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();var el=e.target;ok=e.touches.length===1&&!document.querySelector('.ov')&&!(el.closest&&el.closest('input,select,textarea,svg,nav,header,#fab'))&&!sx(el)},{passive:true});
-addEventListener('touchend',function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0>600||Math.abs(dx)<90||Math.abs(dy)>Math.abs(dx)*.5)return;
-var b=[].slice.call(document.querySelectorAll('nav button[data-t]')),i=b.findIndex(function(x){return x.classList.contains('on')});if(i<0)return;var n=dx<0?i+1:i-1;if(b[n])b[n].click()},{passive:true})})();
+var x0,y0,t0,ok=false,ptrOk=false,ptrDy=0,ptrArmed=false,ptrEl=null;
+function ensurePtr(){if(ptrEl)return ptrEl;ptrEl=document.createElement('div');ptrEl.id='ptr';ptrEl.setAttribute('aria-hidden','true');ptrEl.innerHTML='<span class="ptr-ic">↻</span><span class="ptr-tx">اسحب للتحديث</span>';document.body.appendChild(ptrEl);return ptrEl}
+function sx(el){while(el&&el!==document.body){var cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+2)return true;el=el.parentElement}return false}
+function sy(el){while(el&&el!==document.body){var cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+2&&el.scrollTop>0)return true;el=el.parentElement}return false}
+addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();ptrDy=0;ptrArmed=false;var el=e.target,blk=!!document.querySelector('.ov')||(el.closest&&el.closest('input,select,textarea,svg,nav,header,#fab'));ok=e.touches.length===1&&!blk&&!sx(el);ptrOk=e.touches.length===1&&!document.querySelector('.ov')&&!(el.closest&&el.closest('input,select,textarea'))&&(window.scrollY||0)<=2&&!sy(el)},{passive:true});
+addEventListener('touchmove',function(e){if(!ptrOk)return;var t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(dy<8||Math.abs(dx)>dy*.7){if(ptrDy>0){ptrDy=0;if(ptrEl)ptrEl.classList.remove('show','armed')}return}ptrDy=Math.min(110,dy);var p=ensurePtr();p.classList.add('show');p.style.transform='translate(-50%,'+Math.round(Math.min(70,ptrDy*.65))+'px)';var ic=p.querySelector('.ptr-ic');if(ic)ic.style.transform='rotate('+Math.round(ptrDy*2.4)+'deg)';var armed=ptrDy>=72;if(armed!==ptrArmed){ptrArmed=armed;p.classList.toggle('armed',armed);var tx=p.querySelector('.ptr-tx');if(tx)tx.textContent=armed?'أفلت للتحديث':'اسحب للتحديث';if(armed&&navigator.vibrate)navigator.vibrate(10)}},{passive:true});
+function resetPtr(){ptrOk=false;ptrDy=0;ptrArmed=false;if(ptrEl){ptrEl.classList.remove('show','armed');ptrEl.style.transform=''}}
+addEventListener('touchcancel',resetPtr,{passive:true});
+addEventListener('touchend',function(e){if(ptrOk&&ptrArmed){resetPtr();if(navigator.vibrate)navigator.vibrate([10,30,14]);var app=document.getElementById('app');if(app){app.classList.remove('ptr-spin');void app.offsetWidth;app.classList.add('ptr-spin');setTimeout(function(){app.classList.remove('ptr-spin')},360)}try{if(typeof render==='function')render();if(typeof toast==='function')toast('تم تحديث العرض ✓');if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.update)r.update()}).catch(function(){})}catch(_){}}else{resetPtr()}if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0>600||Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.55)return;var b=[].slice.call(document.querySelectorAll('nav button[data-t]')),i=b.findIndex(function(x){return x.classList.contains('on')});if(i<0)return;var n=dx<0?i+1:i-1;if(b[n]){if(navigator.vibrate)navigator.vibrate(14);var app2=document.getElementById('app');if(app2){app2.dataset.dir=dx<0?'l':'r';setTimeout(function(){delete app2.dataset.dir},260)}b[n].click()}},{passive:true});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.jump a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1),tg=document.getElementById(id);if(tg){tg.classList.remove('sec-pulse');void tg.offsetWidth;tg.classList.add('sec-pulse');setTimeout(function(){tg.classList.remove('sec-pulse')},700)}},true)})();
 </script>
 <script>
 (function(){function cn(){var b=document.querySelector('nav button.on');if(b&&b.scrollIntoView)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
