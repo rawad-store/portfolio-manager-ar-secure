@@ -84,6 +84,10 @@ body.pv .bx b,body.pv .bx i,body.pv .bx input,body.pv input[type=number],body.pv
 .br.tot>b{background:var(--gb);font-size:19px}
 .br.tot>span{font-weight:600}
 .br.bl>b{background:var(--bb)}
+.tagG{display:inline-block;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--up) 13%,var(--sf));color:var(--up);border:1px solid color-mix(in srgb,var(--up) 45%,transparent);border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle;cursor:pointer;line-height:1.5}
+.br.auto-ed>b{padding:0;background:color-mix(in srgb,var(--up) 8%,var(--sf))}
+.br.auto-ed input{border:0;border-radius:0;background:transparent;color:var(--up);text-align:center;font-weight:700;font-size:17px;height:100%;min-height:46px;direction:ltr}
+.br.auto-ed input:focus{outline:3px solid var(--up);outline-offset:-3px}
 .br.in>b{padding:0;background:var(--yb)}
 .br.in input{border:0;border-radius:0;background:var(--yb);color:var(--yt);text-align:center;font-weight:600;font-size:17px;height:100%;min-height:46px;direction:ltr}
 .br.in input:focus{outline:3px solid var(--yb2);outline-offset:-3px}
@@ -594,14 +598,14 @@ const BIN=[['sm','قيمة الأسهم السوقية','من تطبيق شرك�
 function bInput(k){const v=S.man[k],t=BIN.find(x=>x[0]==k);return`<input class="bi" data-bi="${k}" type="text" inputmode="decimal" dir="ltr" autocomplete="off" aria-label="${E(t[1])}" value="${E(num(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))}">`}
 function vBourse(c){const b=B(),row=(cls,l,sub,mid,side)=>`<div class="br ${cls}"><span>${l}${sub?`<small>${sub}</small>`:''}</span>${mid}<i>${side||''}</i></div>`,
 au=(key,cls,sc)=>`<b data-bv="${key}"${sc?` data-bc="${sc}"`:''} class="${sc?cl(b[sc]):''}">${BF[key](b)}</b>`,sec=t=>`<div class="bsec">${t}</div>`,
-inr=k=>{const t=BIN.find(x=>x[0]==k),autoK=(k==='sm'||k==='cb'),ov=autoK&&S.egx&&(k==='sm'?S.egx.ovSm:S.egx.ovCb),tag=autoK?(ov?`<span class="tagY" data-egx-tag="${k}">معدّل يدوياً</span><button type="button" class="ghost" data-a="egxrst" data-k="${k}" style="min-height:24px;padding:1px 7px;font-size:11px;margin-inline-start:4px">↺ تلقائي</button>`:`<span class="tagA" data-egx-tag="${k}">تلقائي · قابل للتعديل</span>`):'<span class="tagY">يدوي</span>';return row('in',t[1]+tag,t[2],`<b>${bInput(k)}</b>`,'')};
+inr=k=>{const t=BIN.find(x=>x[0]==k),autoK=(k==='sm'||k==='cb'),ov=autoK&&S.egx&&(k==='sm'?S.egx.ovSm:S.egx.ovCb),cls=autoK?(ov?'in':'auto-ed'):'in',tag=autoK?(ov?`<button type="button" class="tagY" data-a="egxtog" data-k="${k}" data-egx-tag="${k}" style="cursor:pointer">✎ يدوي · تفعيل التلقائي ↺</button>`:`<button type="button" class="tagG" data-a="egxtog" data-k="${k}" data-egx-tag="${k}">✓ تلقائي · قابل للتعديل</button>`):'<span class="tagY">يدوي</span>';return row(cls,t[1]+tag,t[2],`<b>${bInput(k)}</b>`,'')};
 return`<div class="bx"><h3>البورصة المصرية</h3>
 ${sec('① رأس المال المستثمر <span class="tagA">تلقائي من العمليات والدخل</span>')}
 ${row('auto','إجمالي الإيداعات','عمليات + مدخولات الدخل الشهري',au('dep'),`<span data-bv="depS">${BF.depS(b)}</span>`)}
 ${row('auto','رسوم اشتراك','',au('fee'),'')}
 ${row('auto bl','تطهير مدفوع','من العمليات',au('th'),'')}
 ${row('tot','الإجمالي المستثمر','إيداع + رسوم + تطهير',au('inv'),'رأس المال الأساسي')}
-${sec('② بيانات التطبيق <span class="tagA">تُجلب تلقائياً وتُعدّل يدوياً عند الحاجة</span>')}
+${sec('② بيانات التطبيق <span class="tagG" style="cursor:default">✓ القيمة والتكلفة تلقائي (وتُعدّل يدوياً)</span>')}
 ${inr('sm')}${inr('sc')}
 ${row('tot','رصيد التطبيق الكلي','قيمة الأسهم + الكاش',au('bal'),'')}
 ${inr('cb')}
@@ -916,7 +920,7 @@ let droppedBackup=null;async function restoreFile(file){file=file||droppedBackup
 // ===== خانات البورصة الصفراء: حفظ فوري وتحديث الأرقام التلقائية بدون إعادة رسم (لا يضيع المؤشر) =====
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.bi)return;const k=t.dataset.bi,v=pn(t.value),m=$('#bmsg');
 if(!Number.isFinite(v)||v<0||v>1e12){t.classList.add('bad');t.setAttribute('aria-invalid','true');if(m)m.firstElementChild.textContent='⚠ أدخل رقمًا صحيحًا (0 أو أكبر) — لم يُحفظ هذا التغيير';return}
-t.classList.remove('bad');t.removeAttribute('aria-invalid');mhSeed();S.man[k]=r2(v);if(S.egx&&(k==='sm'||k==='cb')){if(k==='sm')S.egx.ovSm=true;else S.egx.ovCb=true;const tg=document.querySelector('[data-egx-tag="'+k+'"]');if(tg){tg.className='tagY';tg.textContent='معدّل يدوياً'}}S.man.sd=td();mhRec();save();bFill()});
+t.classList.remove('bad');t.removeAttribute('aria-invalid');mhSeed();S.man[k]=r2(v);if(S.egx&&(k==='sm'||k==='cb')){if(k==='sm')S.egx.ovSm=true;else S.egx.ovCb=true;const tg=document.querySelector('[data-egx-tag="'+k+'"]');if(tg){tg.className='tagY';tg.textContent='✎ يدوي · تفعيل التلقائي ↺';const br=tg.closest('.br');if(br){br.classList.remove('auto-ed');br.classList.add('in')}}}S.man.sd=td();mhRec();save();bFill()});
 document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.bi){const raw=pn(t.value);if(Number.isFinite(raw))t.value=String(raw);try{t.select()}catch(x){}}});
 document.addEventListener('focusout',e=>{const t=e.target;if(!t.dataset||!t.dataset.bi)return;const k=t.dataset.bi;t.classList.remove('bad');t.removeAttribute('aria-invalid');t.value=num(S.man[k]).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});bFill()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.bi){e.preventDefault();const all=[...document.querySelectorAll('[data-bi]')],i=all.indexOf(e.target);(all[i+1]||e.target).focus()}});
@@ -2256,7 +2260,7 @@ document.addEventListener('click',function(e){
     vBourse=function(c){
       normEgx();
       const d=calcEgx(),age=S.egx.lastFetch?Math.round((Date.now()-S.egx.lastFetch)/60000):null;
-      const bar=`<div class="egx-bar"><span>📡 <b>البورصة الحية:</b> ${N(d.n)} أسهم (${N(d.tot,2)} ج.م)${age!==null?' · محدّثة منذ '+N(age)+' د':''}</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="p" data-a="egxref" style="min-height:34px;padding:4px 12px;font-size:12.5px"${egxBusy?' disabled':''}>${egxBusy?'جاري التحديث...':'⟳ تحديث الآن'}</button><button type="button" class="ghost" data-t="egx" style="min-height:34px;padding:4px 12px;font-size:12.5px">إدارة الأسهم ›</button></span></div>`;
+      const bar=`<div class="egx-bar"><span>📡 <b>البورصة الحية:</b> ${N(d.n)} أسهم (${N(d.tot,2)} ج.م)${age!==null?' · محدّثة منذ '+N(age)+' د':''} · ${S.egx.auto?'<b style="color:var(--up)">التلقائي مفعّل ✓</b>':'<span style="color:var(--dn)">التلقائي متوقف</span>'}</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="p" data-a="egxref" style="min-height:34px;padding:4px 12px;font-size:12.5px"${egxBusy?' disabled':''}>${egxBusy?'جاري التحديث...':'⟳ تحديث الآن'}</button><button type="button" class="ghost" data-t="egx" style="min-height:34px;padding:4px 12px;font-size:12.5px">إدارة الأسهم ›</button></span></div>`;
       const out=_vb(c);
       return out.replace('<section class="c">', '<section class="c">'+bar);
     };
@@ -2266,15 +2270,24 @@ document.addEventListener('click',function(e){
     const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;
     const a=b.dataset.a;
     if(a==='egxref'){refreshEgx({silent:false});return}
-    if(a==='egxrst'){
+    if(a==='egxrst'||a==='egxtog'){
       normEgx();
       const k=b.dataset.k;
-      if(k==='sm')S.egx.ovSm=false;
-      else if(k==='cb')S.egx.ovCb=false;
-      else{S.egx.ovSm=false;S.egx.ovCb=false}
-      syncEgxToBourse(true);
-      render();
-      if(typeof st==='function')st('✔ تم استرجاع القيمة التلقائية من البورصة الحية');
+      const isManual=(k==='sm'?S.egx.ovSm:k==='cb'?S.egx.ovCb:true);
+      if(a==='egxtog'&&!isManual){
+        if(k==='sm')S.egx.ovSm=true;
+        else if(k==='cb')S.egx.ovCb=true;
+        save();render();
+        setTimeout(()=>{const inp=document.querySelector('[data-bi="'+k+'"]');if(inp)inp.focus()},30);
+        if(typeof st==='function')st('✎ تم التحويل للتعديل اليدوي — عدّل الرقم الآن');
+      }else{
+        if(k==='sm')S.egx.ovSm=false;
+        else if(k==='cb')S.egx.ovCb=false;
+        else{S.egx.ovSm=false;S.egx.ovCb=false}
+        syncEgxToBourse(true);
+        render();
+        if(typeof st==='function')st('✔ تم تفعيل الجلب التلقائي من البورصة الحية');
+      }
       return;
     }
     if(a==='egxdir'){egxDir*=-1;render();return}
@@ -2362,7 +2375,7 @@ document.addEventListener('click',function(e){
   addEventListener('load',()=>setTimeout(()=>{if(!egxAutoTried){egxAutoTried=true;maybeAutoRefresh(180000)}},900));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeAutoRefresh(300000)});
   document.addEventListener('click',e=>{
-    const b=e.target.closest&&e.target.closest('[data-t="egx"],[data-st="Stocks"]');
+    const b=e.target.closest&&e.target.closest('[data-t="egx"],[data-st="Stocks"],[data-t="inv"]');
     if(b)setTimeout(()=>maybeAutoRefresh(180000),120);
   });
 })();
