@@ -1745,5 +1745,19 @@ try{new MutationObserver(function(){requestAnimationFrame(add)}).observe(app,{ch
  new MutationObserver(add).observe(document.getElementById('sh'),{childList:true});
 })();
 </script>
+<script>
+/* زر ± لإدخال القيم السالبة: لوحة أرقام iOS العشرية بلا علامة (−) */
+(function(){
+ const SEL='#tf input[name=eg],#tf input[name=us],#tf input[name=gm],#ef input[name=eg],#ef input[name=us],#ef input[name=gm],#qf input[name=eg],#qf input[name=us]';
+ function add(){document.querySelectorAll(SEL).forEach(i=>{if(i.dataset.neg)return;i.dataset.neg='1';
+  const b=document.createElement('button');b.type='button';b.textContent='±';b.setAttribute('aria-label','تبديل الإشارة (موجب/سالب)');
+  b.style.cssText='margin-top:4px;min-height:32px;padding:2px 10px;align-self:flex-start';
+  b.onclick=()=>{const v=i.value.trim();i.value=/^[-\u2212\u2013]/.test(v)?v.replace(/^[-\u2212\u2013]\s*/,''):(v?'-'+v:'-');i.focus();i.dispatchEvent(new Event('input',{bubbles:true}))};
+  i.after(b)})}
+ RENDER_HOOKS.push(add);
+ try{new MutationObserver(add).observe(document.getElementById('sh'),{childList:true,subtree:true})}catch(e){}
+ add();
+})();
+</script>
 </body>
 </html>
