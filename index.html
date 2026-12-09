@@ -594,14 +594,14 @@ const BIN=[['sm','قيمة الأسهم السوقية','من تطبيق شرك�
 function bInput(k){const v=S.man[k],t=BIN.find(x=>x[0]==k);return`<input class="bi" data-bi="${k}" type="text" inputmode="decimal" dir="ltr" autocomplete="off" aria-label="${E(t[1])}" value="${E(num(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))}">`}
 function vBourse(c){const b=B(),row=(cls,l,sub,mid,side)=>`<div class="br ${cls}"><span>${l}${sub?`<small>${sub}</small>`:''}</span>${mid}<i>${side||''}</i></div>`,
 au=(key,cls,sc)=>`<b data-bv="${key}"${sc?` data-bc="${sc}"`:''} class="${sc?cl(b[sc]):''}">${BF[key](b)}</b>`,sec=t=>`<div class="bsec">${t}</div>`,
-inr=k=>{const t=BIN.find(x=>x[0]==k);return row('in',t[1]+'<span class="tagY">يدوي</span>',t[2],`<b>${bInput(k)}</b>`,'')};
+inr=k=>{const t=BIN.find(x=>x[0]==k),autoK=(k==='sm'||k==='cb'),ov=autoK&&S.egx&&(k==='sm'?S.egx.ovSm:S.egx.ovCb),tag=autoK?(ov?`<span class="tagY" data-egx-tag="${k}">معدّل يدوياً</span><button type="button" class="ghost" data-a="egxrst" data-k="${k}" style="min-height:24px;padding:1px 7px;font-size:11px;margin-inline-start:4px">↺ تلقائي</button>`:`<span class="tagA" data-egx-tag="${k}">تلقائي · قابل للتعديل</span>`):'<span class="tagY">يدوي</span>';return row('in',t[1]+tag,t[2],`<b>${bInput(k)}</b>`,'')};
 return`<div class="bx"><h3>البورصة المصرية</h3>
 ${sec('① رأس المال المستثمر <span class="tagA">تلقائي من العمليات والدخل</span>')}
 ${row('auto','إجمالي الإيداعات','عمليات + مدخولات الدخل الشهري',au('dep'),`<span data-bv="depS">${BF.depS(b)}</span>`)}
 ${row('auto','رسوم اشتراك','',au('fee'),'')}
 ${row('auto bl','تطهير مدفوع','من العمليات',au('th'),'')}
 ${row('tot','الإجمالي المستثمر','إيداع + رسوم + تطهير',au('inv'),'رأس المال الأساسي')}
-${sec('② بيانات التطبيق <span class="tagY">الخانات الصفراء هي الوحيدة التي تُدخلها</span>')}
+${sec('② بيانات التطبيق <span class="tagA">تُجلب تلقائياً وتُعدّل يدوياً عند الحاجة</span>')}
 ${inr('sm')}${inr('sc')}
 ${row('tot','رصيد التطبيق الكلي','قيمة الأسهم + الكاش',au('bal'),'')}
 ${inr('cb')}
@@ -916,7 +916,7 @@ let droppedBackup=null;async function restoreFile(file){file=file||droppedBackup
 // ===== خانات البورصة الصفراء: حفظ فوري وتحديث الأرقام التلقائية بدون إعادة رسم (لا يضيع المؤشر) =====
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.bi)return;const k=t.dataset.bi,v=pn(t.value),m=$('#bmsg');
 if(!Number.isFinite(v)||v<0||v>1e12){t.classList.add('bad');t.setAttribute('aria-invalid','true');if(m)m.firstElementChild.textContent='⚠ أدخل رقمًا صحيحًا (0 أو أكبر) — لم يُحفظ هذا التغيير';return}
-t.classList.remove('bad');t.removeAttribute('aria-invalid');mhSeed();S.man[k]=r2(v);S.man.sd=td();mhRec();save();bFill()});
+t.classList.remove('bad');t.removeAttribute('aria-invalid');mhSeed();S.man[k]=r2(v);if(S.egx&&(k==='sm'||k==='cb')){if(k==='sm')S.egx.ovSm=true;else S.egx.ovCb=true;const tg=document.querySelector('[data-egx-tag="'+k+'"]');if(tg){tg.className='tagY';tg.textContent='معدّل يدوياً'}}S.man.sd=td();mhRec();save();bFill()});
 document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.bi){const raw=pn(t.value);if(Number.isFinite(raw))t.value=String(raw);try{t.select()}catch(x){}}});
 document.addEventListener('focusout',e=>{const t=e.target;if(!t.dataset||!t.dataset.bi)return;const k=t.dataset.bi;t.classList.remove('bad');t.removeAttribute('aria-invalid');t.value=num(S.man[k]).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});bFill()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.bi){e.preventDefault();const all=[...document.querySelectorAll('[data-bi]')],i=all.indexOf(e.target);(all[i+1]||e.target).focus()}});
@@ -2042,6 +2042,7 @@ document.addEventListener('click',function(e){
     if(!Array.isArray(x.h))x.h=[];
     x.h=x.h.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&r[0].trim()).map(r=>[nzSym(r[0]),String(r[1]||r[0]),Math.max(0,num(r[2])),String(r[3]||'غير محدد'),Math.max(0,num(r[4]))]);
     if(!x.q||typeof x.q!=='object'||Array.isArray(x.q))x.q={};
+    x.ovSm=!!x.ovSm;x.ovCb=!!x.ovCb;
   }
 
   const _migPrev=mig;
@@ -2131,12 +2132,13 @@ document.addEventListener('click',function(e){
     return{rows,tot:r2(tot),cost:r2(cost),upl:upl!=null?r2(upl):null,uplPct:upl!=null&&cost>0?upl/cost:null,chg:r2(chg),pct:prevTot>0?chg/prevTot*100:null,okN,n:rows.length,withCost,best:withPct[0],worst:withPct[withPct.length-1],top:[...rows].sort((a,b)=>b.w-a.w)[0],sec};
   }
 
-  function syncEgxToBourse(forceSave){
+  function syncEgxToBourse(forceSave,forceReset){
     const d=calcEgx();
     if(d.n>0&&d.okN>0){
       mhSeed();
-      S.man.sm=d.tot;
-      if(d.cost>0)S.man.cb=d.cost;
+      if(forceReset){S.egx.ovSm=false;S.egx.ovCb=false}
+      if(!S.egx.ovSm)S.man.sm=d.tot;
+      if(d.cost>0&&!S.egx.ovCb)S.man.cb=d.cost;
       const sessDates=d.rows.map(r=>r.q&&r.q.sess).filter(Boolean);
       S.man.sd=sessDates.length?sessDates.sort().pop():td();
       mhRec();
@@ -2191,7 +2193,7 @@ document.addEventListener('click',function(e){
     const pillTxt=egxBusy?'جاري التحديث...':navigator.onLine===false?'دون اتصال (محفوظة)':ageMin===null?'بانتظار التحديث':ageMin<=1?'محدّث الآن':'منذ '+N(ageMin)+' د';
     const jbar=`<nav class="jump" aria-label="أقسام البورصة الحية"><a href="#egx-kpi">الملخص</a><a href="#egx-list">الأسهم (${d.n})</a><a href="#egx-trade">شراء / بيع</a><a href="#egx-cfg">الربط والاستيراد</a></nav>`;
 
-    const hdr=`<section class="c" id="egx-kpi"><div class="egx-hdr"><div><h2 style="margin:0">📡 البورصة الحية (تحديث تلقائي)</h2><p class="mu" style="margin:4px 0 0;font-size:12.5px">يُحدّث تلقائياً قيمة الأسهم (<b>${N(S.man.sm,2)}</b> ج.م) والتكلفة (<b>${N(S.man.cb,2)}</b> ج.م) في تبويب البورصة</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="egx-pill ${pillCls}">${pillTxt}</span><button type="button" class="p" data-a="egxref"${egxBusy?' disabled':''}>⟳ تحديث ومزامنة</button></div></div>${egxBusy?`<div class="egx-prog"><i id="egxPbar" style="width:${egxTotal?egxDone/egxTotal*100:0}%"></i></div><p class="mu" id="egxPtxt" style="font-size:12px;margin:0">جاري جلب الأسعار... ${egxDone} / ${egxTotal}</p>`:''}
+    const hdr=`<section class="c" id="egx-kpi"><div class="egx-hdr"><div><h2 style="margin:0">📡 البورصة الحية (تحديث تلقائي)</h2><p class="mu" style="margin:4px 0 0;font-size:12.5px">يُحدّث تلقائياً قيمة الأسهم (<b>${N(S.man.sm,2)}</b> ج.م${S.egx.ovSm?' · معدّل يدوياً':''}) والتكلفة (<b>${N(S.man.cb,2)}</b> ج.م${S.egx.ovCb?' · معدّل يدوياً':''}) في تبويب البورصة</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="egx-pill ${pillCls}">${pillTxt}</span><button type="button" class="p" data-a="egxref"${egxBusy?' disabled':''}>⟳ تحديث ومزامنة</button></div></div>${egxBusy?`<div class="egx-prog"><i id="egxPbar" style="width:${egxTotal?egxDone/egxTotal*100:0}%"></i></div><p class="mu" id="egxPtxt" style="font-size:12px;margin:0">جاري جلب الأسعار... ${egxDone} / ${egxTotal}</p>`:''}
     <div class="ks" style="margin-top:12px">
       ${kp('القيمة السوقية للأسهم',N(d.tot,2)+' ج.م',d.okN+' من '+d.n+' سهم · متزامن مع البورصة')}
       ${kp('التغير اليومي',sg(d.chg)+' ج.م',d.pct==null?'—':LT((d.pct>0?'+':'')+N(d.pct,2)+'%'),cl(d.chg))}
@@ -2264,6 +2266,17 @@ document.addEventListener('click',function(e){
     const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;
     const a=b.dataset.a;
     if(a==='egxref'){refreshEgx({silent:false});return}
+    if(a==='egxrst'){
+      normEgx();
+      const k=b.dataset.k;
+      if(k==='sm')S.egx.ovSm=false;
+      else if(k==='cb')S.egx.ovCb=false;
+      else{S.egx.ovSm=false;S.egx.ovCb=false}
+      syncEgxToBourse(true);
+      render();
+      if(typeof st==='function')st('✔ تم استرجاع القيمة التلقائية من البورصة الحية');
+      return;
+    }
     if(a==='egxdir'){egxDir*=-1;render();return}
     if(a==='egxfill'){
       const sym=b.dataset.sym,r=S.egx.h.find(x=>x[0]===sym);if(!r)return;
