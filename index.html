@@ -5300,36 +5300,51 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   font-size: 13px;
 }
 
-/* === Pro Visual & Interactive Polish v2 === */
-header{align-items:center !important;gap:12px}
-.hdr-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.mf-cmd-trigger,.mf-lab-trigger{width:auto !important;min-width:40px;padding:0 10px !important;gap:6px;display:inline-flex;align-items:center;justify-content:center}
+/* === Pro Visual & Interactive Polish v3 (Mobile & Performance Fix) === */
+.mf-overlay-backdrop[hidden]{display:none !important}
+.mf-overlay-backdrop{overflow-y:auto !important;align-items:flex-start !important;padding:max(12px,env(safe-area-inset-top,12px)) 12px max(16px,env(safe-area-inset-bottom,16px)) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+.mf-dialog{margin:auto !important;max-height:calc(100dvh - 28px) !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch !important}
+@media(pointer:coarse){
+  header,nav{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:var(--bg) !important}
+}
+#app > section,#app > div,#app > details,#app > *{animation:none !important}
+header{align-items:center !important;justify-content:space-between !important;gap:8px !important;flex-wrap:nowrap !important}
+header .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+header .brandmark{flex-shrink:0 !important;width:38px !important;height:38px !important;display:flex !important;align-items:center !important;justify-content:center !important}
+header .brand h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(16px,4.2vw,21px) !important;margin:0}
+header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-actions{display:flex;align-items:center;gap:6px;flex-wrap:nowrap !important;flex-shrink:0 !important}
+.mf-cmd-trigger,.mf-lab-trigger{width:auto !important;min-width:38px;padding:0 10px !important;gap:6px;display:inline-flex;align-items:center;justify-content:center}
 .mf-cmd-pill,.mf-lab-pill{display:none;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--ln) 45%,transparent);color:var(--mu)}
 .mf-cmd-pill{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 @media(min-width:640px){.mf-cmd-pill,.mf-lab-pill{display:inline-block}}
+@media(max-width:520px){
+  header{padding:10px 12px !important}
+  header .brand small{font-size:11px}
+  .hdr-actions{gap:5px}
+  .hdr-actions .ib,.mf-cmd-trigger,.mf-lab-trigger{width:34px !important;min-width:34px !important;height:34px !important;padding:0 !important;font-size:14px !important}
+}
 [dir="ltr"],bdi{unicode-bidi:isolate}
 .mf-ov-pill b[dir="ltr"]{display:inline-block;direction:ltr;unicode-bidi:isolate}
-#st{inset-inline-start:20px !important;inset-inline-end:auto !important;bottom:calc(20px + env(safe-area-inset-bottom,0px)) !important;max-width:min(360px,calc(100vw - 104px)) !important;width:fit-content !important;margin:0 !important;padding:9px 14px !important;border-radius:12px !important;font-size:12.5px !important;box-shadow:0 10px 28px rgba(0,0,0,.16) !important;animation:mfToastIn .18s ease-out}
-@keyframes mfToastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes mfTabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-#app > *{animation:mfTabIn .2s ease-out}
-@media(prefers-reduced-motion:reduce){#st,#app > *{animation:none !important}}
-.mf-lab-box{max-width:660px !important}
-.mf-lab-tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--ln);padding-bottom:10px}
-.mf-lab-tab{border:1px solid var(--ln);background:var(--bg);color:var(--ink);padding:7px 14px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.mf-lab-tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.mf-lab-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#st{inset-inline-start:16px !important;inset-inline-end:auto !important;bottom:calc(18px + env(safe-area-inset-bottom,0px)) !important;max-width:min(340px,calc(100vw - 96px)) !important;width:fit-content !important;margin:0 !important;padding:8px 13px !important;border-radius:12px !important;font-size:12.5px !important;box-shadow:0 8px 24px rgba(0,0,0,.15) !important}
+.mf-lab-box{max-width:640px !important;padding:16px !important}
+.mf-lab-head{position:sticky;top:-16px;z-index:2;background:var(--sf,#fff);padding:4px 0 10px;margin:-4px 0 10px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mf-lab-tabs{display:flex;gap:8px;margin-bottom:12px}
+.mf-lab-tab{flex:1;border:1px solid var(--ln);background:var(--bg);color:var(--ink);padding:8px 10px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.mf-lab-tab.on{background:var(--up,#176652);color:#fff;border-color:transparent}
+.mf-lab-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .mf-lab-preset{border:1px solid var(--ln);background:color-mix(in srgb,var(--sf) 80%,var(--bg));color:var(--ink);padding:5px 10px;border-radius:999px;font:inherit;font-size:12px;cursor:pointer}
-.mf-lab-preset:hover{border-color:var(--ac)}
-.mf-lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.mf-lab-preset:hover{border-color:var(--up,#176652)}
+.mf-lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
 .mf-lab-ctrl{background:color-mix(in srgb,var(--bg) 75%,var(--sf));border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
 .mf-lab-ctrl label{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;margin-bottom:6px;gap:8px}
-.mf-lab-ctrl input[type="range"]{width:100%;accent-color:var(--ac);cursor:pointer}
-.mf-lab-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:12px}
-.mf-lab-kpi{background:color-mix(in srgb,var(--bg) 82%,var(--ac) 6%);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.mf-lab-ctrl input[type="range"]{width:100%;accent-color:var(--up,#176652);cursor:pointer}
+.mf-lab-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media(min-width:540px){.mf-lab-kpis{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}}
+.mf-lab-kpi{background:color-mix(in srgb,var(--bg) 82%,var(--up,#176652) 6%);border:1px solid var(--ln);border-radius:12px;padding:9px 11px}
 .mf-lab-kpi small{display:block;font-size:11.5px;color:var(--mu);margin-bottom:3px}
-.mf-lab-kpi strong{font-size:16px;font-weight:800;display:block}
-.mf-lab-chart-wrap{position:relative;height:230px;margin-top:12px}
+.mf-lab-kpi strong{font-size:15px;font-weight:800;display:block}
+.mf-lab-chart-wrap{position:relative;height:210px;margin-top:12px}
 
 </style>
 
@@ -5347,7 +5362,7 @@ header{align-items:center !important;gap:12px}
 
 <div id="mfLabBackdrop" class="mf-overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="mfLabTitle" hidden>
   <div class="mf-dialog mf-lab-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+    <div class="mf-lab-head">
       <h3 id="mfLabTitle" class="mf-dialog-title" style="margin:0">⚡ مختبر الضغط والمحاكاة المالية</h3>
       <button type="button" id="mfLabClose" class="mf-btn mf-btn-ghost" style="padding:5px 11px">إغلاق</button>
     </div>
@@ -5608,28 +5623,38 @@ header{align-items:center !important;gap:12px}
     }
     const cv = document.getElementById('mfLabChart');
     if(cv && typeof Chart !== 'undefined'){
-      if(labChartInst){ try{labChartInst.destroy()}catch(_){} }
-      labChartInst = new Chart(cv.getContext('2d'), {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [
-            {label:'القيمة الاسمية', data: nom, borderColor:'#0d9488', backgroundColor:'rgba(13,148,136,.12)', fill:true, tension:.3},
-            {label:'القوة الشرائية الحقيقية', data: real, borderColor:'#d97706', borderDash:[5,4], tension:.3},
-            {label:'رأس المال المُضاف', data: contrib, borderColor:'#64748b', borderDash:[2,3], tension:.2}
-          ]
-        },
-        options: {
-          responsive:true, maintainAspectRatio:false,
-          plugins:{legend:{position:'bottom', labels:{boxWidth:12, font:{size:11}}}},
-          scales:{y:{ticks:{callback:v=> (v>=1e6?(v/1e6).toFixed(1)+'م':Math.round(v/1e3)+'أ')}}}
-        }
-      });
+      if(labChartInst && labChartInst.canvas === cv){
+        labChartInst.data.labels = labels;
+        labChartInst.data.datasets[0].data = nom;
+        labChartInst.data.datasets[1].data = real;
+        labChartInst.data.datasets[2].data = contrib;
+        labChartInst.update('none');
+      } else {
+        if(labChartInst){ try{labChartInst.destroy()}catch(_){} }
+        labChartInst = new Chart(cv.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {label:'القيمة الاسمية', data: nom, borderColor:'#0d9488', backgroundColor:'rgba(13,148,136,.12)', fill:true, tension:.3},
+              {label:'القوة الشرائية الحقيقية', data: real, borderColor:'#d97706', borderDash:[5,4], tension:.3},
+              {label:'رأس المال المُضاف', data: contrib, borderColor:'#64748b', borderDash:[2,3], tension:.2}
+            ]
+          },
+          options: {
+            animation:false,
+            responsive:true, maintainAspectRatio:false,
+            plugins:{legend:{position:'bottom', labels:{boxWidth:12, font:{size:11}}}},
+            scales:{y:{ticks:{callback:v=> (v>=1e6?(v/1e6).toFixed(1)+'م':Math.round(v/1e3)+'أ')}}}
+          }
+        });
+      }
     }
   }
 
   window.openWealthLab = function(defaultTab){
     if(!labBack) return;
+    document.body.style.overflow = 'hidden';
     labBack.hidden = false;
     requestAnimationFrame(()=>{ labBack.classList.add('open'); });
     const target = defaultTab || 'shock';
@@ -5642,6 +5667,7 @@ header{align-items:center !important;gap:12px}
   function closeLab(){
     if(!labBack || labBack.hidden) return;
     labBack.classList.remove('open');
+    document.body.style.overflow = '';
     setTimeout(()=>{ labBack.hidden = true; }, 160);
   }
   if(labClose) labClose.addEventListener('click', closeLab);
