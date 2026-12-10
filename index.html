@@ -642,14 +642,18 @@ nav button,.jump a{scroll-snap-align:start}
 .mf-qbtn:active{transform:scale(.97)}
 .mf-qbtn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
 @media(max-width:600px){
-  .hero{padding:14px 13px !important}
-  .hero>b{font-size:clamp(26px,7vw,34px) !important}
-  .hrow{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px !important;margin-top:10px !important}
-  .hrow>span{padding:7px 8px !important;min-width:0 !important}
-  .hrow>span i{font-size:10px !important;line-height:1.25}
-  .hrow>span b{font-size:12px !important;margin-top:2px;display:block;direction:ltr;unicode-bidi:isolate}
-  .hnote{font-size:10.5px !important;margin-top:4px !important}
-  .bleg{gap:5px 10px !important;font-size:11.5px !important}
+  .hero{padding:15px 14px 14px !important;border-radius:20px !important}
+  .hero>b{font-size:clamp(28px,7.5vw,36px) !important;margin-block:2px 4px !important}
+  .hero>small{font-size:12px !important;line-height:1.55 !important}
+  .hero .hrow{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important;margin-top:10px !important}
+  .hero .hrow>span{padding:7px 6px !important;min-width:0 !important;border-radius:11px !important;grid-column:auto !important;text-align:center}
+  .hero .hrow>span i{font-size:10px !important;line-height:1.25 !important;margin-bottom:2px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero .hrow>span b{font-size:11.5px !important;line-height:1.25 !important;margin-top:1px;display:block;direction:ltr;unicode-bidi:isolate;white-space:normal !important;word-break:break-word}
+  .hero .hnote{font-size:10.5px !important;line-height:1.45 !important;margin-top:7px !important}
+  .mf-ov-pulse{gap:5px !important;margin-top:9px !important;padding-top:9px !important}
+  .mf-ov-pill{padding:3px 8px !important;font-size:10.8px !important}
+  .bleg{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(108px,1fr)) !important;gap:6px !important;margin-bottom:12px !important}
+  .bleg span{display:flex !important;align-items:center;justify-content:center;gap:5px;padding:5px 8px !important;border-radius:10px !important;font-size:11.5px !important;white-space:nowrap}
 }
 </style>
 </head>
@@ -3386,25 +3390,31 @@ document.addEventListener('click',function(e){
     }
     techErr[sym]='';
     if(sym==='VLMRA'){
-      const paths=['./data/vlmra-egp-history.json','../data/vlmra-egp-history.json','/data/vlmra-egp-history.json'];
+      const EMB_VLMRA=[[1775347200000,32.77,33.3,32.3,32.5,1226562],[1775433600000,32.5,35.3,32.5,34.2,5456307],[1775520000000,34.2,35.0,33.75,34.5,6155119],[1775606400000,34.5,34.5,31.75,32.61,7161292],[1775692800000,32.64,33.3,32.1,32.64,3497207],[1776124800000,32.64,33.12,32.0,32.15,2495932],[1776211200000,32.15,32.5,32.0,32.04,2605532],[1776297600000,32.04,32.65,31.7,32.0,5474636],[1776643200000,31.8,32.08,31.6,31.96,3450197],[1776902400000,34.33,34.77,33.33,34.25,5022330],[1777334400000,32.47,32.7,32.32,32.5,2348002],[1777420800000,32.5,32.67,32.05,32.21,1347374],[1777507200000,32.21,33.4,32.21,33.4,5127510],[1777766400000,33.4,33.65,32.76,32.82,2461309],[1777852800000,32.82,32.98,31.36,31.7,6086624],[1777939200000,31.51,31.81,31.22,31.51,2070133],[1778025600000,31.78,31.99,31.47,31.78,3273772],[1778371200000,31.39,31.89,31.31,31.39,2099746],[1778457600000,31.74,31.91,31.46,31.74,2804575],[1778544000000,32.52,32.64,32.0,32.52,4586173],[1778630400000,32.21,32.79,31.8,32.21,2257910],[1778716800000,31.62,32.35,31.61,31.62,2614012],[1778976000000,31.61,32.15,31.55,31.61,1409192],[1779062400000,31.42,32.08,31.4,31.42,1621069],[1779148800000,31.6,31.75,31.41,31.6,560530],[1779235200000,30.61,31.8,30.3,30.61,1694929],[1779321600000,30.39,30.61,29.6,30.39,1801930],[1779580800000,29.44,30.5,29.25,29.44,2529604],[1779667200000,28.85,29.8,28.76,28.85,5134216],[1780272000000,29.36,29.44,28.77,29.36,2411325],[1780358400000,29.64,29.85,29.42,29.64,2158273],[1780444800000,29.09,29.8,28.95,29.09,3844839],[1780531200000,29.07,29.17,28.52,29.07,6320749],[1780790400000,29.12,29.45,28.9,29.12,1408618],[1780876800000,28.8,29.5,28.79,28.8,3255001],[1780963200000,28.92,29.11,28.83,28.92,1843156],[1781049600000,27.79,29.28,27.71,27.79,2965038],[1781136000000,27.25,28.25,26.73,27.25,2355905],[1781481600000,27.94,28.35,27.32,27.94,2298402],[1781568000000,28.53,28.85,27.95,28.53,1987765],[1781654400000,28.33,28.7,28.2,28.33,622173],[1782000000000,28.33,30.0,28.33,29.94,4042311],[1782086400000,29.94,30.3,29.03,29.36,1040361],[1782172800000,29.36,29.5,28.83,28.85,1516011],[1782259200000,28.76,28.9,28.55,28.76,710774],[1782345600000,28.55,28.85,28.5,28.55,773538],[1782604800000,27.36,28.78,27.31,27.36,912645],[1782691200000,27.7,27.98,27.3,27.7,733116],[1782777600000,28.51,28.58,27.72,28.51,1005682],[1782864000000,28.79,28.85,28.13,28.79,790249],[1783209600000,29.25,29.44,28.82,29.25,1023104],[1783296000000,29.75,30.0,29.07,29.75,1698639],[1783382400000,28.88,29.99,28.83,28.88,1592327],[1783468800000,29.03,29.32,28.86,29.03,895205],[1783555200000,29.29,29.29,28.9,29.29,777415],[1783814400000,28.95,29.4,28.86,28.95,916190],[1783900800000,29.01,29.16,28.9,29.01,763396],[1783987200000,29.8,29.8,29.2,29.8,2086034],[1784073600000,29.68,30.3,29.51,29.68,3265325],[1784160000000,29.85,29.98,29.45,29.85,1637029],[1784419200000,30.65,31.1,29.8,30.65,5232746],[1784505600000,30.32,30.97,30.19,30.32,1500812],[1784592000000,29.87,30.45,29.86,29.87,1544711],[1784678400000,30.6,30.8,29.86,30.6,2636563],[1785024000000,29.81,30.8,29.76,29.81,1219872],[1785110400000,29.81,30.11,29.63,29.81,773230],[1785196800000,29.85,30.25,29.78,29.85,434979],[1785283200000,29.9,30.08,29.66,29.9,670295],[1785369600000,29.6,30.3,29.53,29.6,1676143],[1785628800000,30.97,31.1,30.02,30.97,3259085],[1785715200000,30.6,31.49,30.6,30.6,2338939],[1785801600000,30.6,30.9,30.15,30.6,1305216],[1785888000000,30.21,30.69,30.21,30.21,1048526],[1785974400000,30.5,30.7,30.2,30.5,423292],[1786233600000,30.69,30.75,30.36,30.69,1778946],[1786320000000,30.3,30.7,30.22,30.3,743323],[1786406400000,30.6,30.8,30.19,30.6,1544461],[1786492800000,30.8,31.36,30.5,30.8,3287896],[1786579200000,31.11,31.29,30.85,31.11,1009667],[1786838400000,29.96,30.9,29.88,29.96,4155545],[1786924800000,30.01,30.3,29.9,30.01,1080919],[1787011200000,29.92,30.29,29.89,29.92,1149504],[1787097600000,29.93,30.12,29.77,29.93,1201668],[1787184000000,29.25,29.95,29.1,29.25,1135633],[1787443200000,29.43,29.84,29.25,29.43,481001],[1787529600000,29.62,29.88,29.51,29.62,2137350],[1787616000000,30.08,30.39,29.64,30.08,1283834],[1787702400000,29.81,30.28,29.51,29.81,627948],[1788048000000,29.8,29.9,29.63,29.8,485529],[1788134400000,30.35,30.4,29.7,30.35,1146927],[1788220800000,30.74,30.99,30.25,30.74,2669278],[1788307200000,31.5,31.73,30.8,31.5,5054657],[1788393600000,31.99,32.77,31.61,31.99,5516624],[1788652800000,31.53,32.44,31.49,31.53,2966368],[1788739200000,32.42,32.6,31.61,32.42,4634801],[1788825600000,32.9,32.9,32.4,32.9,2469977],[1788912000000,32.59,33.47,32.24,32.59,4541398],[1788998400000,32.01,32.98,31.86,32.01,1458395],[1789257600000,31.8,32.66,31.5,31.8,1036713],[1789344000000,31.1,31.95,30.9,31.1,1031193],[1789430400000,31.34,31.56,30.92,31.34,746388],[1789516800000,31.54,31.67,31.34,31.54,1225303],[1789603200000,32.27,33.1,31.6,32.27,3280052],[1789862400000,32.33,33.05,32.21,32.33,1960557],[1789948800000,31.44,32.9,30.97,31.44,997185],[1790035200000,31.8,32.9,31.31,31.8,559919],[1790121600000,31.2,32.3,31.11,31.2,638505],[1790208000000,30.25,31.5,29.51,30.25,2250463],[1790467200000,29.02,30.95,29.0,29.02,1041596],[1790553600000,28.0,29.79,25.0,28.0,1240303],[1790640000000,28.51,29.16,28.25,28.51,579807],[1790726400000,29.0,29.25,28.3,29.0,969635],[1790812800000,29.7,30.0,28.92,29.7,1658322],[1791072000000,29.51,30.4,29.38,29.51,936182],[1791158400000,29.1,29.78,28.9,29.1,811135],[1791244800000,29.05,29.29,28.8,29.05,887761],[1791331200000,28.62,29.27,28.37,28.62,1970728],[1791676800000,28.41,28.92,28.38,28.41,790116],[1791763200000,27.7,28.84,27.51,27.7,1915696],[1791849600000,27.22,27.9,26.75,27.22,1308357],[1791936000000,27.4,27.75,27.25,27.4,967742],[1792022400000,27.5,27.78,26.97,27.5,1423735],[1792281600000,26.68,27.5,26.22,26.68,781917],[1792368000000,26.4,26.96,26.1,26.4,2184451],[1792454400000,27.5,27.5,26.44,27.5,2833460],[1792540800000,27.41,27.99,27.35,27.41,1356821],[1792627200000,26.74,27.8,26.53,26.74,628660],[1792886400000,25.96,26.71,25.4,25.96,1149099],[1792972800000,25.5,26.34,25.25,25.5,1357530],[1793059200000,26.19,26.19,25.59,26.19,1220703],[1793145600000,25.41,26.66,25.38,25.41,2479025],[1793232000000,25.35,25.68,25.1,25.35,2121088],[1793491200000,24.83,25.55,24.79,24.83,1567182],[1793577600000,23.91,25.02,23.66,23.91,3105657],[1793664000000,23.31,23.91,23.0,23.31,5078124]];
+      const paths=['./data/vlmra-egp-history.json','../data/vlmra-egp-history.json','/data/vlmra-egp-history.json','../nawa/data/vlmra-egp-history.json','/nawa/data/vlmra-egp-history.json'];
+      let rawBars=null;
       for(const p of paths){
         try{
-          const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),8000);
+          const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),4000);
           const r=await fetch(p,{signal:ctrl.signal,cache:'no-store'});clearTimeout(tm);
           if(!r.ok)continue;
           const j=await r.json();
           if(j&&j.symbol==='VLMRA'&&j.currency==='EGP'&&Array.isArray(j.bars)&&j.bars.length>=15){
-            const bars=j.bars.map(b=>({d:new Date(+b.t).toISOString().slice(0,10),o:+b.o,h:+b.h,l:+b.l,c:+b.c,v:+b.v||0}));
-            const q=(typeof S!=='undefined'&&S.egx&&S.egx.q&&S.egx.q.VLMRA)||null;
-            if(q&&q.price>0&&q.sess&&bars.length&&q.sess>bars[bars.length-1].d){
-              bars.push({d:q.sess,o:+(q.prev||q.price),h:+(q.high||q.price),l:+(q.low||q.price),c:+q.price,v:+(q.vol||0)});
-            }
-            const entry={bars:bars.slice(-130),div1Y:(S.egx?.q?.VLMRA?.div1Y||0),ts:Date.now()};
-            hist[sym]=entry;saveHist(hist);
-            return entry;
+            rawBars=j.bars.map(b=>({d:new Date(+b.t).toISOString().slice(0,10),o:+b.o,h:+b.h,l:+b.l,c:+b.c,v:+b.v||0}));
+            break;
           }
         }catch(_){}
       }
+      if(!rawBars){
+        rawBars=EMB_VLMRA.map(b=>({d:new Date(+b[0]).toISOString().slice(0,10),o:+b[1],h:+b[2],l:+b[3],c:+b[4],v:+b[5]||0}));
+      }
+      const q=(typeof S!=='undefined'&&S.egx&&S.egx.q&&S.egx.q.VLMRA)||null;
+      if(q&&q.price>0&&q.sess&&rawBars.length&&q.sess>rawBars[rawBars.length-1].d){
+        rawBars.push({d:q.sess,o:+(q.prev||q.price),h:+(q.high||q.price),l:+(q.low||q.price),c:+q.price,v:+(q.vol||0)});
+      }
+      const entry={bars:rawBars.slice(-130),div1Y:(S.egx?.q?.VLMRA?.div1Y||0),ts:Date.now()};
+      hist[sym]=entry;saveHist(hist);
+      return entry;
     }
     const px=((typeof S!=='undefined'&&S.egx&&S.egx.px)?S.egx.px:'https://yahoo-proxy.tarek500500.workers.dev/').replace(/\/+$/,'');
     const ALIAS={VLMRA:['VLMRA.CA','EKHOA.CA','VLMR.CA','EKHO.CA'],VLMR:['VLMR.CA','EKHO.CA','VLMRA.CA']};
@@ -3573,7 +3583,7 @@ document.addEventListener('click',function(e){
       </div>
       ${lo60!=null?`<div style="margin:10px 0 4px;font-size:11.5px;display:flex;justify-content:space-between" class="mu"><span>قاع 60 جلسة: <b dir="ltr">${lo60.toFixed(2)}</b></span><span>قمة 60 جلسة: <b dir="ltr">${hi60.toFixed(2)}</b></span></div><div class="mf-range-bar"><i style="right:${posPct}%"></i></div>`:''}
       <div style="position:relative;height:220px;margin-top:12px">
-        ${bars60.length?'<canvas id="mfChartEgxTech"></canvas>':'<div style="display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;height:100%;border:1px dashed var(--ln);border-radius:12px;padding:12px;text-align:center"><button type="button" class="p" id="mfTechLoadNow">📡 تحميل رسم 60 جلسة والمؤشرات لـ '+E(selSym)+'</button>'+(techErr[selSym]?'<small style="color:#dc2626">'+E(techErr[selSym])+'</small>':'')+'</div>'}
+        ${bars60.length?'<canvas id="mfChartEgxTech"></canvas>':'<div style="display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;height:100%;border:1px dashed var(--ln);border-radius:12px;padding:12px;text-align:center"><button type="button" class="p" id="mfTechLoadNow">📡 تحميل رسم 60 جلسة والمؤشرات لـ '+E(selSym)+'</button>'+(selSym==='VLMRA'?'<label class="ghost" style="cursor:pointer;min-height:32px;padding:4px 12px;font-size:12px;display:inline-flex;align-items:center;gap:4px">📂 استيراد vlmra-egp-history.json<input type="file" id="mfVlmraFile" accept=".json,application/json" style="display:none"></label>':'')+(techErr[selSym]?'<small style="color:#dc2626">'+E(techErr[selSym])+'</small>':'')+'</div>'}
       </div>`;
 
     techSec.querySelectorAll('[data-techsym]').forEach(btn=>{
@@ -3589,6 +3599,23 @@ document.addEventListener('click',function(e){
     });
     const bOne=document.getElementById('mfTechFetchOne');
     if(bOne)bOne.onclick=async()=>{techBusy=true;renderTechCard();const ok=await fetchStockHist(selSym,true);techBusy=false;renderTechCard();if(typeof toast==='function')toast(ok?'✔ تم تحديث المؤشرات الفنية لـ '+selSym:(techErr[selSym]||'تعذر جلب البيانات التاريخية'),!ok)};
+    const fVlm=document.getElementById('mfVlmraFile');
+    if(fVlm)fVlm.onchange=async(ev)=>{
+      const fl=ev.target.files&&ev.target.files[0];if(!fl)return;
+      try{
+        const j=JSON.parse(await fl.text());
+        if(!j||j.symbol!=='VLMRA'||j.currency!=='EGP'||!Array.isArray(j.bars)||j.bars.length<15)throw Error('ملف غير مطابق لـ VLMRA');
+        const bars=j.bars.map(b=>({d:new Date(+b.t).toISOString().slice(0,10),o:+b.o,h:+b.h,l:+b.l,c:+b.c,v:+b.v||0}));
+        const q=(typeof S!=='undefined'&&S.egx&&S.egx.q&&S.egx.q.VLMRA)||null;
+        if(q&&q.price>0&&q.sess&&bars.length&&q.sess>bars[bars.length-1].d){
+          bars.push({d:q.sess,o:+(q.prev||q.price),h:+(q.high||q.price),l:+(q.low||q.price),c:+q.price,v:+(q.vol||0)});
+        }
+        const hAll=loadHist();
+        hAll.VLMRA={bars:bars.slice(-130),div1Y:(S.egx?.q?.VLMRA?.div1Y||0),ts:Date.now()};
+        saveHist(hAll);techErr.VLMRA='';renderTechCard();
+        if(typeof toast==='function')toast('✔ تم استيراد وحفظ أرشيف VLMRA بنجاح');
+      }catch(er){if(typeof toast==='function')toast('⚠ '+(er.message||'تعذر قراءة الملف'),true);}
+    };
     const bLoad=document.getElementById('mfTechLoadNow');
     if(bLoad)bLoad.onclick=async()=>{techBusy=true;renderTechCard();const ok=await fetchStockHist(selSym,true);techBusy=false;renderTechCard();if(!ok&&typeof toast==='function')toast(techErr[selSym]||'تعذر جلب البيانات التاريخية',true)};
     const bAll=document.getElementById('mfTechFetchAll');
