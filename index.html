@@ -5345,6 +5345,16 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
 .mf-lab-kpi small{display:block;font-size:11.5px;color:var(--mu);margin-bottom:3px}
 .mf-lab-kpi strong{font-size:15px;font-weight:800;display:block}
 .mf-lab-chart-wrap{position:relative;height:210px;margin-top:12px}
+.mf-lab-auto-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:11px;background:color-mix(in srgb,var(--up,#176652) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--up,#176652) 22%,var(--ln));margin-bottom:10px;font-size:12px}
+.mf-lab-live-dot{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--up,#176652)}
+.mf-lab-live-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--up,#176652);display:inline-block}
+.mf-lab-insights{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.mf-lab-ins{padding:8px 11px;border-radius:10px;font-size:12.5px;line-height:1.5;border:1px solid var(--ln);background:color-mix(in srgb,var(--sf) 85%,var(--bg))}
+.mf-lab-ins.warn{border-color:color-mix(in srgb,#d97706 45%,var(--ln));background:color-mix(in srgb,#d97706 8%,var(--sf))}
+.mf-lab-ins.good{border-color:color-mix(in srgb,#15803d 40%,var(--ln));background:color-mix(in srgb,#15803d 7%,var(--sf))}
+.mf-lab-sync-btn{border:1px solid var(--up,#176652);background:transparent;color:var(--up,#176652);padding:4px 9px;border-radius:8px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.mf-lab-sync-btn.on{background:var(--up,#176652);color:#fff}
+
 
 </style>
 
@@ -5363,20 +5373,20 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
 <div id="mfLabBackdrop" class="mf-overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="mfLabTitle" hidden>
   <div class="mf-dialog mf-lab-box">
     <div class="mf-lab-head">
-      <h3 id="mfLabTitle" class="mf-dialog-title" style="margin:0">⚡ مختبر الضغط والمحاكاة المالية</h3>
-      <button type="button" id="mfLabClose" class="mf-btn mf-btn-ghost" style="padding:5px 11px">إغلاق</button>
+      <h3 id="mfLabTitle" class="mf-dialog-title" style="margin:0">⚡ مختبر المحاكاة الذكي (تلقائي ولحظي)</h3>
+      <button type="button" id="mfLabClose" class="mf-btn mf-btn-ghost" style="padding:5px 11px;flex-shrink:0">إغلاق</button>
     </div>
+    <div class="mf-lab-auto-bar">
+      <span class="mf-lab-live-dot" id="mfLabTelemetry">متصل ببيانات محفظتك الحية</span>
+      <button type="button" id="mfLabAutoBtn" class="mf-lab-sync-btn on" title="ضبط المنزلقات تلقائياً من الأداء الفعلي لمحفظتك">↺ مزامنة تلقائية مع بياناتي</button>
+    </div>
+    <div id="mfLabInsights" class="mf-lab-insights"></div>
     <div class="mf-lab-tabs" role="tablist">
-      <button type="button" class="mf-lab-tab on" data-lab-tab="shock">اختبار الضغط الفوري</button>
-      <button type="button" class="mf-lab-tab" data-lab-tab="proj">محاكاة النمو والتضخم</button>
+      <button type="button" class="mf-lab-tab on" data-lab-tab="shock">اختبار الضغط التلقائي</button>
+      <button type="button" class="mf-lab-tab" data-lab-tab="proj">محاكاة النمو والأداء الفعلي</button>
     </div>
     <div id="mfLabShockPane">
-      <div class="mf-lab-presets">
-        <button type="button" class="mf-lab-preset" data-preset="0,0,0">إعادة ضبط (0%)</button>
-        <button type="button" class="mf-lab-preset" data-preset="25,15,-10">صدمة تعويم (+25% دولار)</button>
-        <button type="button" class="mf-lab-preset" data-preset="0,-15,-20">تصحيح أسواق (-20%)</button>
-        <button type="button" class="mf-lab-preset" data-preset="10,25,15">موجة صعود ذهب وأسهم</button>
-      </div>
+      <div id="mfLabPresets" class="mf-lab-presets"></div>
       <div class="mf-lab-grid">
         <div class="mf-lab-ctrl">
           <label><span>تغيّر الدولار (USD/EGP)</span><bdi dir="ltr" id="mfSUsdV">0%</bdi></label>
@@ -5396,16 +5406,16 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
     <div id="mfLabProjPane" hidden>
       <div class="mf-lab-grid">
         <div class="mf-lab-ctrl">
-          <label><span>إضافة شهرية (ج.م)</span><bdi dir="ltr" id="mfPMoV">10,000</bdi></label>
-          <input id="mfPMo" type="range" min="0" max="100000" step="1000" value="10000">
+          <label><span>إضافة شهرية (ج.م)</span><bdi dir="ltr" id="mfPMoV">0</bdi></label>
+          <input id="mfPMo" type="range" min="0" max="150000" step="500" value="10000">
         </div>
         <div class="mf-lab-ctrl">
-          <label><span>العائد السنوي المتوقع</span><bdi dir="ltr" id="mfPRetV">18%</bdi></label>
-          <input id="mfPRet" type="range" min="0" max="45" step="1" value="18">
+          <label><span>العائد السنوي المتوقع</span><bdi dir="ltr" id="mfPRetV">0%</bdi></label>
+          <input id="mfPRet" type="range" min="0" max="50" step="1" value="18">
         </div>
         <div class="mf-lab-ctrl">
-          <label><span>التضخم السنوي</span><bdi dir="ltr" id="mfPInfV">15%</bdi></label>
-          <input id="mfPInf" type="range" min="0" max="40" step="1" value="15">
+          <label><span>التضخم السنوي</span><bdi dir="ltr" id="mfPInfV">0%</bdi></label>
+          <input id="mfPInf" type="range" min="0" max="45" step="1" value="15">
         </div>
         <div class="mf-lab-ctrl">
           <label><span>الأفق الزمني</span><bdi dir="ltr" id="mfPYrsV">5 سنوات</bdi></label>
@@ -5537,64 +5547,171 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
     dlCsv('egx-portfolio-' + (new Date().toISOString().slice(0,10)) + '.csv', rows);
   };
 
-  // === Wealth Stress-Test & Growth Lab ===
+  // === Automatic Portfolio-Driven & Real-Time Reactive Wealth Lab ===
   const labBack = document.getElementById('mfLabBackdrop');
   const labClose = document.getElementById('mfLabClose');
+  const labAutoBtn = document.getElementById('mfLabAutoBtn');
   let labChartInst = null;
+  let labAutoMode = true;
+  let labTopSymShock = 0; // optional single-stock shock %
   const fmtN = n => Math.round(Number(n)||0).toLocaleString('en-US');
+  const safeN = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
-  function calcShock(){
-    if(typeof C !== 'function') return;
-    const c = C();
-    const u = Number(document.getElementById('mfSUsd')?.value || 0) / 100;
-    const g = Number(document.getElementById('mfSGold')?.value || 0) / 100;
-    const e = Number(document.getElementById('mfSEgx')?.value || 0) / 100;
-    document.getElementById('mfSUsdV').textContent = (u>=0?'+':'') + Math.round(u*100) + '%';
-    document.getElementById('mfSGoldV').textContent = (g>=0?'+':'') + Math.round(g*100) + '%';
-    document.getElementById('mfSEgxV').textContent = (e>=0?'+':'') + Math.round(e*100) + '%';
+  function getAutoBaseline(){
+    const c = (typeof C === 'function') ? C() : {total:0,goldV:0,goldC:0,app:0,crV:0,cv:0,cash:0,usd:50,liab:0,days:0};
+    const b = (typeof B === 'function') ? B() : {inv:0,bal:0,unrl:0,net:0};
+    const baseTotal = Math.max(0, safeN(c.total));
 
-    const newGold = (c.goldV||0) * (1 + g);
-    const newEgx = (c.app||0) * (1 + e);
-    const newCr = (c.crV||0) * (1 + u);
-    const safe = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
-    const usdRate = safe(c.usd || (typeof S !== 'undefined' && S.p && S.p.usd) || 50);
-    const fxRates = {USD:usdRate, QAR:usdRate/3.64, SAR:usdRate/3.75, EUR:usdRate*1.08, GBP:usdRate*1.27, EGP:1};
+    // 1. Auto monthly investment from recent S.im history (up to last 6 active months)
+    let autoMonthly = 10000;
+    if(typeof S !== 'undefined' && Array.isArray(S.im) && S.im.length){
+      const recent = [...S.im].sort((a,b)=>String(b.d||'').localeCompare(String(a.d||''))).slice(0, 6);
+      const sums = recent.map(m => Object.values(m.a||{}).reduce((t,v)=>t+safeN(v), 0)).filter(v=>v>0);
+      if(sums.length){
+        const avg = sums.reduce((t,v)=>t+v, 0) / sums.length;
+        autoMonthly = Math.min(150000, Math.max(0, Math.round(avg / 500) * 500));
+      }
+    }
+
+    // 2. Auto annual return from actual portfolio unrealized + realized performance & gold gain
+    let autoReturnPct = 18;
+    const totalInvested = Math.max(0, safeN(b.inv) + safeN(c.goldC) + safeN(c.cv) + safeN(c.cash));
+    const totalGain = safeN(b.unrl) + safeN(b.net) + (safeN(c.goldV) - safeN(c.goldC));
+    if(typeof PJ !== 'undefined' && safeN(PJ.r) > 0){
+      autoReturnPct = Math.min(50, Math.max(0, Math.round(safeN(PJ.r))));
+    } else if(totalInvested > 0){
+      const rawPct = (totalGain / totalInvested) * 100;
+      autoReturnPct = Math.min(50, Math.max(4, Math.round(rawPct * 0.45 + 12)));
+    }
+
+    // 3. Auto inflation from live PJ.pi (World Bank / IMF) or fallback 15%
+    let autoInfPct = 15;
+    if(typeof PJ !== 'undefined' && safeN(PJ.pi) > 0){
+      autoInfPct = Math.min(45, Math.max(1, Math.round(safeN(PJ.pi))));
+    }
+
+    // 4. Live EGX top holding & daily change
+    let topSym = '', topVal = 0, egxDayChg = 0, egxDayPct = 0;
+    if(typeof S !== 'undefined' && S.egx && Array.isArray(S.egx.h)){
+      const q = S.egx.q || {};
+      let mktSum = 0;
+      S.egx.h.forEach(h => {
+        const px = safeN(q[h.s]?.p ?? h.c);
+        const val = safeN(h.sh) * px;
+        mktSum += val;
+        if(val > topVal){ topVal = val; topSym = String(h.s||''); }
+        const chg = safeN(q[h.s]?.d);
+        if(chg) egxDayChg += safeN(h.sh) * chg;
+      });
+      if(mktSum > 0 && egxDayChg) egxDayPct = (egxDayChg / (mktSum - egxDayChg)) * 100;
+    }
+    const topPct = safeN(c.app) > 0 ? (topVal / safeN(c.app) * 100) : 0;
+
+    // 5. Foreign currency & hedge shield
+    const usdRate = safeN(c.usd || (typeof S !== 'undefined' && S.p && S.p.usd) || 50);
+    const fxRates = (typeof FX === 'function') ? FX(usdRate) : {USD:usdRate, QAR:usdRate/3.64, SAR:usdRate/3.75, EUR:usdRate*1.08, GBP:usdRate*1.27, EGP:1};
     const fxCash = (typeof S !== 'undefined' && Array.isArray(S.cash))
       ? S.cash.reduce((sum,a)=>{
           if(!Array.isArray(a)) return sum;
           const cur = String(a[1]||'EGP').toUpperCase();
           if(cur === 'EGP') return sum;
-          const amt = safe(a[2]);
-          const rate = safe(fxRates[cur] || usdRate);
-          return sum + amt * rate;
+          return sum + safeN(a[2]) * safeN(fxRates[cur] || usdRate);
         }, 0)
       : 0;
-    const baseTotal = safe(c.total);
-    const otherTotal = Math.max(0, baseTotal - safe(c.goldV) - safe(c.app) - safe(c.crV));
-    const newTotal = newGold + newEgx + newCr + otherTotal + (fxCash * u);
-    const diff = newTotal - baseTotal;
-    const pct = baseTotal > 0 ? (diff / baseTotal * 100) : 0;
-    const hedgeShare = newTotal > 0 ? ((newGold + newCr + fxCash*(1+u)) / newTotal * 100) : 0;
+    const hedgeVal = safeN(c.goldV) + safeN(c.crV) + fxCash;
+    const hedgePct = baseTotal > 0 ? (hedgeVal / baseTotal * 100) : 0;
+
+    return {
+      c, b, baseTotal, autoMonthly, autoReturnPct, autoInfPct,
+      topSym, topVal, topPct, egxDayChg, egxDayPct, fxCash, hedgeVal, hedgePct
+    };
+  }
+
+  function renderAutoDiagnostics(meta){
+    const tel = document.getElementById('mfLabTelemetry');
+    if(tel){
+      const egxTxt = meta.egxDayPct ? ` · البورصة اليوم ${meta.egxDayPct>=0?'+':''}${meta.egxDayPct.toFixed(2)}%` : '';
+      tel.textContent = `بيانات محفظتك الحية: ${fmtN(meta.baseTotal)} ج.م${egxTxt}`;
+    }
+
+    const insBox = document.getElementById('mfLabInsights');
+    if(insBox){
+      const items = [];
+      const realSpread = meta.autoReturnPct - meta.autoInfPct;
+      if(meta.topSym && meta.topPct >= 25){
+        items.push(`<div class="mf-lab-ins warn">⚠ <b>تنبيه تركز تلقائي:</b> سهم <b dir="ltr">${meta.topSym}</b> يمثّل <b>${meta.topPct.toFixed(1)}%</b> من محفظة البورصة (${fmtN(meta.topVal)} ج.م) — جرّب سيناريو هبوطه أدناه.</div>`);
+      }
+      if(realSpread >= 3){
+        const yrsDouble = Math.max(1, Math.round(72 / realSpread));
+        items.push(`<div class="mf-lab-ins good">✓ <b>عائدك الحقيقي التقديري:</b> <b dir="ltr">+${realSpread}%</b> سنوياً فوق التضخم (${meta.autoInfPct}%) — تضاعف القوة الشرائية متوقع خلال ~${yrsDouble} سنوات.</div>`);
+      } else {
+        items.push(`<div class="mf-lab-ins warn">⚠ <b>هامش التحوّط للتضخم ضيق:</b> العائد التقديري (${meta.autoReturnPct}%) قريب من التضخم (${meta.autoInfPct}%) — راجع توزيع الأصول ذات العائد الأعلى.</div>`);
+      }
+      insBox.innerHTML = items.join('');
+    }
+
+    const presetsEl = document.getElementById('mfLabPresets');
+    if(presetsEl){
+      const topChip = (meta.topSym && meta.topVal > 0)
+        ? `<button type="button" class="mf-lab-preset" data-preset-top="-25">📉 هبوط ${meta.topSym} -25%</button>`
+        : '';
+      presetsEl.innerHTML = `
+        <button type="button" class="mf-lab-preset" data-preset="0,0,0">↺ تصفير (0%)</button>
+        <button type="button" class="mf-lab-preset" data-preset="25,15,-10">💱 تعويم (+25% دولار)</button>
+        <button type="button" class="mf-lab-preset" data-preset="0,-15,-20">📉 تصحيح أسواق (-20%)</button>
+        ${topChip}
+        <button type="button" class="mf-lab-preset" data-preset="10,25,15">🚀 موجة صعود شاملة</button>
+      `;
+    }
+  }
+
+  function applyAutoSliders(meta){
+    const mEl = document.getElementById('mfPMo');
+    const rEl = document.getElementById('mfPRet');
+    const iEl = document.getElementById('mfPInf');
+    if(mEl) mEl.value = String(meta.autoMonthly);
+    if(rEl) rEl.value = String(meta.autoReturnPct);
+    if(iEl) iEl.value = String(meta.autoInfPct);
+  }
+
+  function calcShock(){
+    const meta = getAutoBaseline();
+    const u = safeN(document.getElementById('mfSUsd')?.value) / 100;
+    const g = safeN(document.getElementById('mfSGold')?.value) / 100;
+    const e = safeN(document.getElementById('mfSEgx')?.value) / 100;
+    document.getElementById('mfSUsdV').textContent = (u>=0?'+':'') + Math.round(u*100) + '%';
+    document.getElementById('mfSGoldV').textContent = (g>=0?'+':'') + Math.round(g*100) + '%';
+    document.getElementById('mfSEgxV').textContent = (e>=0?'+':'') + Math.round(e*100) + '%';
+
+    const topImpact = labTopSymShock ? (meta.topVal * (labTopSymShock / 100)) : 0;
+    const newGold = safeN(meta.c.goldV) * (1 + g);
+    const newEgx = Math.max(0, safeN(meta.c.app) * (1 + e) + topImpact);
+    const newCr = safeN(meta.c.crV) * (1 + u);
+    const otherTotal = Math.max(0, meta.baseTotal - safeN(meta.c.goldV) - safeN(meta.c.app) - safeN(meta.c.crV));
+    const newTotal = newGold + newEgx + newCr + otherTotal + (meta.fxCash * u);
+    const diff = newTotal - meta.baseTotal;
+    const pct = meta.baseTotal > 0 ? (diff / meta.baseTotal * 100) : 0;
+    const hedgeShare = newTotal > 0 ? ((newGold + newCr + meta.fxCash * (1 + u)) / newTotal * 100) : 0;
+    const afterLiab = Math.max(0, newTotal - safeN(meta.c.liab));
 
     const out = document.getElementById('mfLabShockOut');
     if(out){
       out.innerHTML = `
         <div class="mf-lab-kpi"><small>الثروة المتوقعة</small><strong dir="ltr">${fmtN(newTotal)} ج.م</strong></div>
         <div class="mf-lab-kpi"><small>صافي الأثر</small><strong dir="ltr" style="color:${diff>=0?'#15803d':'#b91c1c'}">${diff>=0?'+':''}${fmtN(diff)} (${pct>=0?'+':''}${pct.toFixed(1)}%)</strong></div>
-        <div class="mf-lab-kpi"><small>الذهب بعد الصدمة</small><strong dir="ltr">${fmtN(newGold)} ج.م</strong></div>
-        <div class="mf-lab-kpi"><small>نسبة التحوط بالعملة والذهب</small><strong dir="ltr">${hedgeShare.toFixed(1)}%</strong></div>
+        <div class="mf-lab-kpi"><small>الصافي بعد الأقساط</small><strong dir="ltr">${fmtN(afterLiab)} ج.م</strong></div>
+        <div class="mf-lab-kpi"><small>نسبة التحوط الفعلية</small><strong dir="ltr">${hedgeShare.toFixed(1)}%</strong></div>
       `;
     }
   }
 
   function calcProj(){
-    if(typeof C !== 'function') return;
-    const c = C();
-    const base = Math.max(0, c.total||0);
-    const mo = Number(document.getElementById('mfPMo')?.value || 0);
-    const ret = Number(document.getElementById('mfPRet')?.value || 0) / 100;
-    const inf = Number(document.getElementById('mfPInf')?.value || 0) / 100;
-    const yrs = Math.max(1, Number(document.getElementById('mfPYrs')?.value || 5));
+    const meta = getAutoBaseline();
+    const base = meta.baseTotal;
+    const mo = safeN(document.getElementById('mfPMo')?.value);
+    const ret = safeN(document.getElementById('mfPRet')?.value) / 100;
+    const inf = safeN(document.getElementById('mfPInf')?.value) / 100;
+    const yrs = Math.max(1, safeN(document.getElementById('mfPYrs')?.value || 5));
     document.getElementById('mfPMoV').textContent = fmtN(mo);
     document.getElementById('mfPRetV').textContent = Math.round(ret*100) + '%';
     document.getElementById('mfPInfV').textContent = Math.round(inf*100) + '%';
@@ -5613,11 +5730,13 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
       contrib.push(Math.round(cSum));
     }
     const endNom = nom[nom.length-1], endReal = real[real.length-1];
+    const realGain = endReal - base;
     const out = document.getElementById('mfLabProjOut');
     if(out){
       out.innerHTML = `
-        <div class="mf-lab-kpi"><small>القيمة الاسمية بعد ${yrs} س</small><strong dir="ltr">${fmtN(endNom)} ج.م</strong></div>
+        <div class="mf-lab-kpi"><small>القيمة الاسمية (${yrs} س)</small><strong dir="ltr">${fmtN(endNom)} ج.م</strong></div>
         <div class="mf-lab-kpi"><small>القوة الشرائية الحقيقية</small><strong dir="ltr" style="color:#0f766e">${fmtN(endReal)} ج.م</strong></div>
+        <div class="mf-lab-kpi"><small>النمو الحقيقي الصافي</small><strong dir="ltr" style="color:${realGain>=0?'#15803d':'#b91c1c'}">${realGain>=0?'+':''}${fmtN(realGain)} ج.م</strong></div>
         <div class="mf-lab-kpi"><small>إجمالي المساهمات</small><strong dir="ltr">${fmtN(cSum)} ج.م</strong></div>
       `;
     }
@@ -5652,6 +5771,14 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
     }
   }
 
+  function refreshLabLive(forceAuto){
+    const meta = getAutoBaseline();
+    renderAutoDiagnostics(meta);
+    if(forceAuto || labAutoMode) applyAutoSliders(meta);
+    calcShock();
+    if(!document.getElementById('mfLabProjPane')?.hidden) calcProj();
+  }
+
   window.openWealthLab = function(defaultTab){
     if(!labBack) return;
     document.body.style.overflow = 'hidden';
@@ -5661,8 +5788,7 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
     labBack.querySelectorAll('[data-lab-tab]').forEach(b=>b.classList.toggle('on', b.dataset.labTab===target));
     document.getElementById('mfLabShockPane').hidden = target !== 'shock';
     document.getElementById('mfLabProjPane').hidden = target !== 'proj';
-    calcShock();
-    if(target === 'proj') calcProj();
+    refreshLabLive(labAutoMode);
   };
   function closeLab(){
     if(!labBack || labBack.hidden) return;
@@ -5671,6 +5797,17 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
     setTimeout(()=>{ labBack.hidden = true; }, 160);
   }
   if(labClose) labClose.addEventListener('click', closeLab);
+  if(labAutoBtn){
+    labAutoBtn.addEventListener('click', ()=>{
+      labAutoMode = true;
+      labTopSymShock = 0;
+      labAutoBtn.classList.add('on');
+      document.getElementById('mfSUsd').value = '0';
+      document.getElementById('mfSGold').value = '0';
+      document.getElementById('mfSEgx').value = '0';
+      refreshLabLive(true);
+    });
+  }
   if(labBack){
     labBack.addEventListener('click', e=>{
       if(e.target === labBack) closeLab();
@@ -5684,15 +5821,39 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
       }
       const pr = e.target.closest('[data-preset]');
       if(pr){
+        labTopSymShock = 0;
         const [u,g,eVal] = pr.dataset.preset.split(',');
         document.getElementById('mfSUsd').value = u;
         document.getElementById('mfSGold').value = g;
         document.getElementById('mfSEgx').value = eVal;
         calcShock();
       }
+      const prTop = e.target.closest('[data-preset-top]');
+      if(prTop){
+        labTopSymShock = safeN(prTop.dataset.presetTop);
+        document.getElementById('mfSUsd').value = '0';
+        document.getElementById('mfSGold').value = '0';
+        document.getElementById('mfSEgx').value = '0';
+        calcShock();
+      }
     });
-    ['mfSUsd','mfSGold','mfSEgx'].forEach(id=>document.getElementById(id)?.addEventListener('input', calcShock));
-    ['mfPMo','mfPRet','mfPInf','mfPYrs'].forEach(id=>document.getElementById(id)?.addEventListener('input', calcProj));
+    ['mfSUsd','mfSGold','mfSEgx'].forEach(id=>document.getElementById(id)?.addEventListener('input', ()=>{ labTopSymShock = 0; calcShock(); }));
+    ['mfPMo','mfPRet','mfPInf','mfPYrs'].forEach(id=>document.getElementById(id)?.addEventListener('input', ()=>{
+      labAutoMode = false;
+      if(labAutoBtn) labAutoBtn.classList.remove('on');
+      calcProj();
+    }));
+  }
+
+  // Real-time reactive hook: whenever app re-renders (tx, live EGX prices, backup restore, prices), sync open Lab automatically
+  if(typeof window.render === 'function' && !window.render._mfLabHooked){
+    const origRender = window.render;
+    window.render = function(){
+      const res = origRender.apply(this, arguments);
+      if(labBack && !labBack.hidden){ try{ refreshLabLive(false); }catch(_){} }
+      return res;
+    };
+    window.render._mfLabHooked = true;
   }
 
   function buildCmdItems(){
