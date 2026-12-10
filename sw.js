@@ -1,9 +1,9 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v103';
+const VERSION='v105';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
-const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js'];
+const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./chart.umd.min.js'];
 // ملفات القشرة الأساسية لا تُحذف أبدًا عند التقليم: المفاتيح مرتبة بترتيب الإضافة فكانت أقدمها (وهي ملفات CORE) أول ما يُحذف.
 const CORE_PATHS=new Set(CORE.map(u=>new URL(u,self.location).pathname));
 const trim=async c=>{try{const ks=await c.keys();if(ks.length<=MAX_ENTRIES)return;const ex=ks.filter(k=>{const u=new URL(k.url);return u.search||!CORE_PATHS.has(u.pathname)});const excess=ks.length-MAX_ENTRIES;for(let i=0;i<Math.min(excess,ex.length);i++)await c.delete(ex[i])}catch(_){}};
@@ -33,20 +33,17 @@ self.addEventListener('fetch',e=>{
         const r=await Promise.race([net,new Promise((_,no)=>{tm=setTimeout(()=>no(new Error('timeout')),3000)})]).finally(()=>clearTimeout(tm));
         if(r&&r.ok)return r;
         return (await cachedPage())||r;
-      }catch(_){return (await cachedPage())||offline()}
+      }catch(_){
+        // انتهت مهلة الـ3 ثوانٍ أو فشلت الشبكة: النسخة المخزنة أولًا.
+        const cp=await cachedPage();if(cp)return cp;
+        // لا نسخة مخزنة (أول فتح على شبكة بطيئة): ننتظر الشبكة بدل عرض صفحة «لا يوجد اتصال» خطأً.
+        try{const r=await net;if(r)return r}catch(_e){}
+        return offline();
+      }
     })());
     return}
-  // الملفات المحلية فقط (لا خطوط خارجية): من الذاكرة فورًا مع تحديثها بالخلفية.
+  // الملفات المحلية فقط (Chart.js صار محليًا ولا اعتماد على CDN): من الذاكرة فورًا مع تحديثها بالخلفية.
   // نخزّن الردود الناجحة (ok) من نفس الأصل فقط — الردود المعتمة (opaque) ليست ok فلا تُخزَّن، وهي تُحسب كحصة تخزين كبيرة.
-  if(url.href==='https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js'){
-    e.respondWith((async()=>{
-      const c=await caches.open(CACHE),hit=await c.match(req);
-      if(hit)return hit;
-      const net=await fetch(req).catch(()=>null);
-      if(net&&net.ok)c.put(req,net.clone()).catch(()=>{});
-      return net||Response.error();
-    })());
-    return}
   if(url.origin===location.origin&&!req.headers.has('range')){
     e.respondWith((async()=>{
       const c=await caches.open(CACHE),hit=await c.match(req);
