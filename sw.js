@@ -3,7 +3,7 @@
 const VERSION='v129';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
-const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./chart.umd.min.js'];
+const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 // ملفات القشرة الأساسية لا تُحذف أبدًا عند التقليم: المفاتيح مرتبة بترتيب الإضافة فكانت أقدمها (وهي ملفات CORE) أول ما يُحذف.
 const CORE_PATHS=new Set(CORE.map(u=>new URL(u,self.location).pathname));
 const trim=async c=>{try{const ks=await c.keys();if(ks.length<=MAX_ENTRIES)return;const ex=ks.filter(k=>{const u=new URL(k.url);return u.search||!CORE_PATHS.has(u.pathname)});const excess=ks.length-MAX_ENTRIES;for(let i=0;i<Math.min(excess,ex.length);i++)await c.delete(ex[i])}catch(_){}};
