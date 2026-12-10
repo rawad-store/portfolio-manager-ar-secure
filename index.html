@@ -3372,7 +3372,7 @@ document.addEventListener('click',function(e){
 (()=>{
   const HIST_KEY='mf_egx_hist_v1';
   const FLOW_KEY='mf_egx_flows_v1';
-  let selSym=null, techBusy=false, techChart=null;
+  let selSym=null, techBusy=false, techChart=null, techErr={};
 
   function loadHist(){try{return JSON.parse(localStorage.getItem(HIST_KEY)||'{}')}catch(_){return{}}}
   function saveHist(obj){try{localStorage.setItem(HIST_KEY,JSON.stringify(obj))}catch(_){}}
@@ -3383,25 +3383,33 @@ document.addEventListener('click',function(e){
     if(!force&&cached&&Array.isArray(cached.bars)&&cached.bars.length>=20&&(Date.now()-(cached.ts||0))<6*3600*1000){
       return cached;
     }
+    techErr[sym]='';
     const px=((typeof S!=='undefined'&&S.egx&&S.egx.px)?S.egx.px:'https://yahoo-proxy.tarek500500.workers.dev/').replace(/\/+$/,'');
-    const ALIAS={VLMRA:['VLMRA.CA','EKHOA.CA','VLMR.CA'],VLMR:['VLMR.CA','EKHO.CA']};
+    const ALIAS={VLMRA:['VLMRA.CA','EKHOA.CA','VLMR.CA','EKHO.CA'],VLMR:['VLMR.CA','EKHO.CA','VLMRA.CA']};
     const syms=ALIAS[sym]||[sym.endsWith('.CA')?sym:sym+'.CA'];
     const tries=[];
     for(const tk of syms){
       const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=1y&interval=1d&includePrePost=false&events=div`;
       const enc=encodeURIComponent(url);
-      tries.push(px+'/?url='+enc,'https://api.allorigins.win/raw?url='+enc,'https://corsproxy.io/?'+enc,'https://api.codetabs.com/v1/proxy?quest='+enc);
+      tries.push({u:px+'/?url='+enc,tk},{u:'https://api.allorigins.win/raw?url='+enc,tk},{u:'https://corsproxy.io/?'+enc,tk},{u:'https://api.codetabs.com/v1/proxy?quest='+enc,tk});
     }
-    for(const t of tries){
+    const usdRate=(typeof S!=='undefined'&&S.usd>0)?+S.usd:50;
+    const livePx=(typeof S!=='undefined'&&S.egx&&S.egx.q&&S.egx.q[sym]&&S.egx.q[sym].price>0)?+S.egx.q[sym].price:0;
+    for(const item of tries){
       try{
         const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),11000);
-        const r=await fetch(t,{signal:ctrl.signal,cache:'no-store'});clearTimeout(tm);
+        const r=await fetch(item.u,{signal:ctrl.signal,cache:'no-store'});clearTimeout(tm);
         if(!r.ok)continue;
         const j=await r.json();
         const res=j&&j.chart&&j.chart.result&&j.chart.result[0];
         if(!res)continue;
         const m=res.meta||{};
-        if(m.currency&&String(m.currency).trim()!=='EGP')continue;
+        const cur=String(m.currency||'').trim();
+        let mult=1;
+        if(cur&&cur!=='EGP'){
+          if(cur==='USD'&&item.tk==='EKHO.CA'&&livePx>5){mult=usdRate;}
+          else continue;
+        }
         const qq=(res.indicators&&res.indicators.quote&&res.indicators.quote[0])||{};
         const ts=res.timestamp||[],bars=[];
         ts.forEach((t0,i)=>{
@@ -3409,10 +3417,10 @@ document.addEventListener('click',function(e){
           if(c>0&&isFinite(c)){
             bars.push({
               d:new Date(t0*1000).toISOString().slice(0,10),
-              o:+(qq.open&&qq.open[i])||c,
-              h:+(qq.high&&qq.high[i])||c,
-              l:+(qq.low&&qq.low[i])||c,
-              c:+c,
+              o:+(((qq.open&&qq.open[i])||c)*mult).toFixed(4),
+              h:+(((qq.high&&qq.high[i])||c)*mult).toFixed(4),
+              l:+(((qq.low&&qq.low[i])||c)*mult).toFixed(4),
+              c:+(c*mult).toFixed(4),
               v:+(qq.volume&&qq.volume[i])||0
             });
           }
@@ -3434,6 +3442,28 @@ document.addEventListener('click',function(e){
         return entry;
       }catch(_){}
     }
+    if(sym==='VLMRA'){
+      const paths=['./data/vlmra-egp-history.json','../data/vlmra-egp-history.json','/data/vlmra-egp-history.json'];
+      for(const p of paths){
+        try{
+          const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),8000);
+          const r=await fetch(p,{signal:ctrl.signal,cache:'no-store'});clearTimeout(tm);
+          if(!r.ok)continue;
+          const j=await r.json();
+          if(j&&j.symbol==='VLMRA'&&j.currency==='EGP'&&Array.isArray(j.bars)&&j.bars.length>=15){
+            const bars=j.bars.map(b=>({d:new Date(+b.t).toISOString().slice(0,10),o:+b.o,h:+b.h,l:+b.l,c:+b.c,v:+b.v||0}));
+            const q=(typeof S!=='undefined'&&S.egx&&S.egx.q&&S.egx.q.VLMRA)||null;
+            if(q&&q.price>0&&q.sess&&bars.length&&q.sess>bars[bars.length-1].d){
+              bars.push({d:q.sess,o:+(q.prev||q.price),h:+(q.high||q.price),l:+(q.low||q.price),c:+q.price,v:+(q.vol||0)});
+            }
+            const entry={bars:bars.slice(-130),div1Y:(S.egx?.q?.VLMRA?.div1Y||0),ts:Date.now()};
+            hist[sym]=entry;saveHist(hist);
+            return entry;
+          }
+        }catch(_){}
+      }
+    }
+    techErr[sym]='تعذر جلب البيانات التاريخية لـ '+sym+' (تأكد من وجود ملف data/vlmra-egp-history.json أو اتصال الإنترنت)';
     return cached||null;
   }
 
@@ -3541,7 +3571,7 @@ document.addEventListener('click',function(e){
       </div>
       ${lo60!=null?`<div style="margin:10px 0 4px;font-size:11.5px;display:flex;justify-content:space-between" class="mu"><span>قاع 60 جلسة: <b dir="ltr">${lo60.toFixed(2)}</b></span><span>قمة 60 جلسة: <b dir="ltr">${hi60.toFixed(2)}</b></span></div><div class="mf-range-bar"><i style="right:${posPct}%"></i></div>`:''}
       <div style="position:relative;height:220px;margin-top:12px">
-        ${bars60.length?'<canvas id="mfChartEgxTech"></canvas>':'<div style="display:flex;align-items:center;justify-content:center;height:100%;border:1px dashed var(--ln);border-radius:12px"><button type="button" class="p" id="mfTechLoadNow">📡 تحميل رسم 60 جلسة والمؤشرات لـ '+E(selSym)+'</button></div>'}
+        ${bars60.length?'<canvas id="mfChartEgxTech"></canvas>':'<div style="display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;height:100%;border:1px dashed var(--ln);border-radius:12px;padding:12px;text-align:center"><button type="button" class="p" id="mfTechLoadNow">📡 تحميل رسم 60 جلسة والمؤشرات لـ '+E(selSym)+'</button>'+(techErr[selSym]?'<small style="color:#dc2626">'+E(techErr[selSym])+'</small>':'')+'</div>'}
       </div>`;
 
     techSec.querySelectorAll('[data-techsym]').forEach(btn=>{
@@ -3556,9 +3586,9 @@ document.addEventListener('click',function(e){
       };
     });
     const bOne=document.getElementById('mfTechFetchOne');
-    if(bOne)bOne.onclick=async()=>{techBusy=true;renderTechCard();await fetchStockHist(selSym,true);techBusy=false;renderTechCard();if(typeof toast==='function')toast('✔ تم تحديث المؤشرات الفنية لـ '+selSym)};
+    if(bOne)bOne.onclick=async()=>{techBusy=true;renderTechCard();const ok=await fetchStockHist(selSym,true);techBusy=false;renderTechCard();if(typeof toast==='function')toast(ok?'✔ تم تحديث المؤشرات الفنية لـ '+selSym:(techErr[selSym]||'تعذر جلب البيانات التاريخية'),!ok)};
     const bLoad=document.getElementById('mfTechLoadNow');
-    if(bLoad)bLoad.onclick=async()=>{techBusy=true;renderTechCard();await fetchStockHist(selSym,true);techBusy=false;renderTechCard()};
+    if(bLoad)bLoad.onclick=async()=>{techBusy=true;renderTechCard();const ok=await fetchStockHist(selSym,true);techBusy=false;renderTechCard();if(!ok&&typeof toast==='function')toast(techErr[selSym]||'تعذر جلب البيانات التاريخية',true)};
     const bAll=document.getElementById('mfTechFetchAll');
     if(bAll)bAll.onclick=async()=>{
       techBusy=true;renderTechCard();
