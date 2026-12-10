@@ -2705,8 +2705,8 @@ document.addEventListener('click',function(e){
     if(kpiBox&&!document.getElementById('mfV86Flows')){
       const flows=loadFlows();
       const latest=flows[flows.length-1]||{};
-      const sg=v=>v==null?'—':(v>=0?'+':'')+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' م';
-      const sg1=v=>v==null?'—':(v>=0?'+':'')+Number(v).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+      const sg=v=>v==null?'—':`<span dir="ltr">${v>=0?'+':'-'}${Math.abs(Number(v)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span> م`;
+      const sg1=v=>v==null?'—':`<span dir="ltr">${v>=0?'+':'-'}${Math.abs(Number(v)).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})}</span>`;
       const cls=v=>v>=0?'color:#059669':'color:#dc2626';
       const subRow=(iVal,oVal)=>(iVal!=null||oVal!=null)?`<div class="mf-v86-sub pvn">أفراد: ${sg1(iVal)} • مؤسسات: ${sg1(oVal)}</div>`:'';
 
@@ -2748,13 +2748,13 @@ document.addEventListener('click',function(e){
         </div>
         <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
           <span class="mf-sig-pill" style="color:${sigColor}">● ${signal}</span>
-          <span class="pvn" style="font-size:11px;opacity:.75" dir="ltr">تراكمي (${flows.length} جلسات): أجانب ${sg1(cumFo)} م • مؤسسات ${sg1(cumInst)} م</span>
+          <span class="pvn" style="font-size:11px;opacity:.75">تراكمي (${flows.length} جلسات): أجانب ${sg1(cumFo)} م • مؤسسات ${sg1(cumInst)} م</span>
         </div>
         <div class="mf-v86-grid">
-          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي المصريين</div><b class="pvn" dir="ltr" style="${cls(latest.eg)}">${sg(latest.eg)}</b>${subRow(latest.egI,latest.egO)}</div>
-          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي العرب</div><b class="pvn" dir="ltr" style="${cls(latest.ar)}">${sg(latest.ar)}</b>${subRow(latest.arI,latest.arO)}</div>
-          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي الأجانب</div><b class="pvn" dir="ltr" style="${cls(latest.fo)}">${sg(latest.fo)}</b>${subRow(latest.foI,latest.foO)}</div>
-          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي المؤسسات</div><b class="pvn" dir="ltr" style="${cls(latest.inst)}">${sg(latest.inst)}</b>${subRow(latest.ind,latest.inst)}</div>
+          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي المصريين</div><b class="pvn" style="${cls(latest.eg)}">${sg(latest.eg)}</b>${subRow(latest.egI,latest.egO)}</div>
+          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي العرب</div><b class="pvn" style="${cls(latest.ar)}">${sg(latest.ar)}</b>${subRow(latest.arI,latest.arO)}</div>
+          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي الأجانب</div><b class="pvn" style="${cls(latest.fo)}">${sg(latest.fo)}</b>${subRow(latest.foI,latest.foO)}</div>
+          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي المؤسسات</div><b class="pvn" style="${cls(latest.inst)}">${sg(latest.inst)}</b>${subRow(latest.ind,latest.inst)}</div>
           ${divRow}
         </div>
         <div id="mfTradeBox" class="mf-trade-box" style="display:${tradeOpen?'grid':'none'}">
@@ -3065,7 +3065,8 @@ document.addEventListener('click',function(e){
       }catch(_){}
     },1800000);
   }catch(_){}
-  try{if(!localStorage.getItem(FLOW_KEY))saveFlows(loadFlows());}catch(_){}
+  window.__mfLoadFlows=loadFlows;
+  try{saveFlows(loadFlows());}catch(_){}
   const obs=new MutationObserver(()=>injectV86Widgets());
   addEventListener('load',()=>{
     injectV86Widgets();
@@ -3108,7 +3109,7 @@ document.addEventListener('click',function(e){
       }
       let latestFo=null,latestInst=null;
       try{
-        const fl=JSON.parse(localStorage.getItem('mf_egx_flows_v1')||'[]');
+        const fl=typeof window.__mfLoadFlows==='function'?window.__mfLoadFlows():JSON.parse(localStorage.getItem('mf_egx_flows_v1')||'[]');
         if(Array.isArray(fl)&&fl.length){
           const last=fl[fl.length-1];
           latestFo=last.fo;latestInst=last.inst;
@@ -3127,7 +3128,7 @@ document.addEventListener('click',function(e){
       const dayPctSign=(dayPct||0)>=0?'+':'-';
       const dayTxt=dayPct!=null?`${daySign}${Math.abs(Math.round(egxDayChg)).toLocaleString('en-US')} (${dayPctSign}${Math.abs(dayPct).toFixed(2)}%)`:'';
       const foSign=(latestFo||0)>=0?'+':'-';
-      const foTxt=latestFo==null?'—':`${foSign}${Math.abs(Number(latestFo)).toFixed(1)} م`;
+      const foTxt=latestFo==null?'—':`<b dir="ltr">${foSign}${Math.abs(Number(latestFo)).toFixed(1)}</b> م`;
 
       const pulse=document.createElement('div');
       pulse.id='mfOvPulse';
@@ -3136,7 +3137,7 @@ document.addEventListener('click',function(e){
         <span class="mf-ov-pill"><i style="background:${ses.dot}"></i>${ses.txt}</span>
         <span class="mf-ov-pill"><b dir="ltr">USD ${usd} • Gold $${oz}</b></span>
         ${dayPct!=null?`<span class="mf-ov-pill">البورصة اليوم: <b dir="ltr" style="color:${egxDayChg>=0?'#6ee7b7':'#fda4af'}">${dayTxt}</b></span>`:`<span class="mf-ov-pill">أكبر سهم: <b dir="ltr">${topSym}</b> (${egxVal>0?(topW/egxVal*100).toFixed(1):'0'}%)</span>`}
-        <span class="mf-ov-pill">صافي الأجانب: <b dir="ltr" style="color:${latestFo==null?'inherit':latestFo>=0?'#6ee7b7':'#fda4af'}">${foTxt}</b></span>
+        <span class="mf-ov-pill">صافي الأجانب: <span style="color:${latestFo==null?'inherit':latestFo>=0?'#6ee7b7':'#fda4af'}">${foTxt}</span></span>
       `;
       hero.appendChild(pulse);
     }
@@ -3367,6 +3368,7 @@ document.addEventListener('click',function(e){
 
   function renderEgxFlowChart(){
     if(typeof Chart==='undefined')return;
+    if(typeof window.__mfRenderDeepFlowsChart==='function'&&window.__mfRenderDeepFlowsChart())return;
     const flowsBox=document.getElementById('mfV86Flows');
     if(!flowsBox)return;
     if(!document.getElementById('mfChartFlowsBox')){
@@ -3494,16 +3496,16 @@ document.addEventListener('click',function(e){
       const paths=['./data/vlmra-egp-history.json','../data/vlmra-egp-history.json','/data/vlmra-egp-history.json','../nawa/data/vlmra-egp-history.json','/nawa/data/vlmra-egp-history.json'];
       let rawBars=null;
       for(const p of paths){
+        const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),4000);
         try{
-          const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),4000);
-          const r=await fetch(p,{signal:ctrl.signal,cache:'no-store'});clearTimeout(tm);
+          const r=await fetch(p,{signal:ctrl.signal,cache:'no-store'});
           if(!r.ok)continue;
           const j=await r.json();
           if(j&&j.symbol==='VLMRA'&&j.currency==='EGP'&&Array.isArray(j.bars)&&j.bars.length>=15){
             rawBars=j.bars.map(b=>({d:new Date(+b.t).toISOString().slice(0,10),o:+b.o,h:+b.h,l:+b.l,c:+b.c,v:+b.v||0}));
             break;
           }
-        }catch(_){}
+        }catch(_){}finally{clearTimeout(tm);}
       }
       if(!rawBars){
         rawBars=EMB_VLMRA.map(b=>({d:new Date(+b[0]).toISOString().slice(0,10),o:+b[1],h:+b[2],l:+b[3],c:+b[4],v:+b[5]||0}));
@@ -3528,9 +3530,9 @@ document.addEventListener('click',function(e){
     const usdRate=(typeof S!=='undefined'&&S.usd>0)?+S.usd:50;
     const livePx=(typeof S!=='undefined'&&S.egx&&S.egx.q&&S.egx.q[sym]&&S.egx.q[sym].price>0)?+S.egx.q[sym].price:0;
     for(const item of tries){
+      const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),11000);
       try{
-        const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),11000);
-        const r=await fetch(item.u,{signal:ctrl.signal,cache:'no-store'});clearTimeout(tm);
+        const r=await fetch(item.u,{signal:ctrl.signal,cache:'no-store'});
         if(!r.ok)continue;
         const j=await r.json();
         const res=j&&j.chart&&j.chart.result&&j.chart.result[0];
@@ -3572,7 +3574,7 @@ document.addEventListener('click',function(e){
           if(typeof save==='function')save();
         }
         return entry;
-      }catch(_){}
+      }catch(_){}finally{clearTimeout(tm);}
     }
 
     techErr[sym]='تعذر جلب البيانات التاريخية لـ '+sym+' (تأكد من وجود ملف data/vlmra-egp-history.json أو اتصال الإنترنت)';
@@ -3845,7 +3847,7 @@ document.addEventListener('click',function(e){
     flowsBox.dataset.deepDone='1';
 
     let flows=[];
-    try{flows=JSON.parse(localStorage.getItem(FLOW_KEY)||'[]')}catch(_){}
+    try{flows=typeof window.__mfLoadFlows==='function'?window.__mfLoadFlows():JSON.parse(localStorage.getItem(FLOW_KEY)||'[]')}catch(_){}
     if(firstRun&&flows.length>=2){
       const last10=flows.slice(-10),n=last10.length;
       const sum=(a,k)=>a.reduce((x,y)=>x+(+y[k]||0),0);
@@ -3857,7 +3859,7 @@ document.addEventListener('click',function(e){
       const turns=last10.map(r=>+r.turn||0).filter(v=>v>0);
       const avgT=turns.length?turns.reduce((a,b)=>a+b,0)/turns.length:null;
       const lastT=turns.length?turns[turns.length-1]:null;
-      const sg=v=>(v>=0?'+':'')+v.toFixed(1)+' م';
+      const sg=v=>`<b dir="ltr">${v>=0?'+':'-'}${Math.abs(v).toFixed(1)}</b> م`;
       const cash=typeof S!=='undefined'&&S.man?(+S.man.sc||0):0;
       const m1=cFo>250&&egOCum<-250?`تبادل أدوار: الأجانب صافي شراء (${sg(cFo)}) في ${foBuyD}/${n} جلسات مقابل بيع مؤسسات محلية (${sg(egOCum)}).`:`تراكمي الأجانب (${sg(cFo)}) والمؤسسات (${sg(cInst)}) خلال ${n} جلسات.`;
       const m2=exS&&exE?`المؤشر EGX30 يتحرك عرضياً (${exS.toLocaleString('en-US')} ← ${exE.toLocaleString('en-US')}) بمتوسط سيولة ${avgT?avgT.toFixed(2)+' مليار':'—'}، وأحدث جلسة سيولة ${lastT?lastT.toFixed(2)+' مليار':'—'} بدون بيع هستيري.`:`زخم آخر 3 جلسات: أجانب ${sg(l3Fo)} · مؤسسات ${sg(l3Inst)}.`;
@@ -3868,7 +3870,7 @@ document.addEventListener('click',function(e){
       intel.innerHTML=`
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
           <b>🧠 خلاصة آخر ${n} جلسات والتوصيات</b>
-          <span class="pvn" dir="ltr" style="opacity:.8">زخم 3 جلسات: أجانب ${sg(l3Fo)} · مؤسسات ${sg(l3Inst)}</span>
+          <span class="pvn" style="opacity:.8">زخم 3 جلسات: أجانب ${sg(l3Fo)} · مؤسسات ${sg(l3Inst)}</span>
         </div>
         <div style="opacity:.88">• <b>المعنى:</b> ${m1} ${m2}</div>
         <div style="opacity:.92;color:#059669">• <b>التوصية:</b> ${r1} ${r2}</div>
@@ -3920,10 +3922,12 @@ document.addEventListener('click',function(e){
     };
     }
 
-    // Upgrade mfChartFlows to multi-session grouped bar chart when 2+ sessions exist (only once per render)
-    if(firstRun&&flows.length>=2&&typeof Chart!=='undefined'){
+    // Upgrade mfChartFlows to multi-session grouped bar chart when 2+ sessions exist (only once per render or on theme change)
+    const drawDeepFlowsChart=()=>{
+      if(flows.length<2||typeof Chart==='undefined')return false;
       const cv=document.getElementById('mfChartFlows');
-      if(cv){
+      if(!cv)return false;
+      {
         const ex=Chart.getChart(cv);if(ex)ex.destroy();
         const recent=flows.slice(-10);
         const attr=document.documentElement.getAttribute('data-theme');const dark=attr==='dark'||(!attr&&matchMedia('(prefers-color-scheme:dark)').matches);
@@ -3945,7 +3949,10 @@ document.addEventListener('click',function(e){
           }
         });
       }
-    }
+      return true;
+    };
+    window.__mfRenderDeepFlowsChart=drawDeepFlowsChart;
+    if(firstRun)drawDeepFlowsChart();
   }
 
   document.addEventListener('click',e=>{
@@ -4002,7 +4009,7 @@ function atr(b,p=14){if(b.length<=p)return null;const t=[];for(let i=1;i<b.lengt
 function lcg(seed){let s=seed>>>0||1;return()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)}
 function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 const loadHist=()=>{try{return JSON.parse(localStorage.getItem(HIST_KEY)||'{}')||{}}catch(e){return{}}};
-const loadFlows=()=>{try{const a=JSON.parse(localStorage.getItem(FLOW_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const loadFlows=()=>{try{if(typeof window.__mfLoadFlows==='function')return window.__mfLoadFlows();const a=JSON.parse(localStorage.getItem(FLOW_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 
 /* ---------- مؤشرات سهم واحد (بالسعر اللحظي كآخر شمعة) ---------- */
 function metrics(sym,q,hist){
