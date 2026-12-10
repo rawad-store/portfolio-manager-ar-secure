@@ -60,7 +60,7 @@ table tr{transition:background .15s}tbody tr:hover,table tr:hover{background:var
 @media print{#fab,#tbtn,nav,button{display:none!important}.w{max-width:none;padding:0}.c,.hero{box-shadow:none;break-inside:avoid}}
 .ib{border:1px solid var(--ln);background:var(--sf);border-radius:50%;width:34px;height:34px;padding:0;margin-inline-start:8px;display:inline-flex;align-items:center;justify-content:center}
 .miniBars{display:flex;align-items:flex-end;gap:4px;height:72px;border-bottom:1px solid var(--ln)}.miniBars i{flex:1;border-radius:4px 4px 0 0;min-height:3px;opacity:.9}.filterBox>b{display:block;margin-bottom:6px;font-size:13px}.gr{font-size:11px}
-body.pv .hero b,body.pv .k b,body.pv td,body.pv .ir b,body.pv .ch em{filter:blur(8px);user-select:none}
+body.pv .hero b,body.pv .hero .mf-hpct,body.pv .k b,body.pv td,body.pv .ir b,body.pv .ch em{filter:blur(8px);user-select:none}
 .dv{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.dv svg{width:150px;height:150px;flex:none}.dv ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;flex:1;min-width:160px}
 tr[data-st]:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -558,18 +558,46 @@ body.pv #mfOvPulse b,body.pv #mfOvExec b,body.pv #mfOvIntel b,body.pv #mfV86Flow
 <style id="mahfazati-ov-v87">
 /* Mahfazati v87 Executive Overview Design */
 .hero{
-  position:relative;
+  position:relative;overflow:hidden;
   border-radius:24px !important;
-  padding:24px 22px 20px !important;
-  background:radial-gradient(circle at 12% 10%,rgba(234,179,8,.16),transparent 42%),radial-gradient(circle at 88% 85%,rgba(16,185,129,.22),transparent 48%),linear-gradient(145deg,#093b31,#062922 55%,#051f1a) !important;
-  border:1px solid rgba(255,255,255,.14) !important;
-  box-shadow:0 20px 48px rgba(4,28,22,.32),inset 0 1px 0 rgba(255,255,255,.12) !important;
+  padding:22px 20px 18px !important;
+  background:radial-gradient(circle at 14% 8%,rgba(234,179,8,.20),transparent 44%),radial-gradient(circle at 88% 86%,rgba(16,185,129,.22),transparent 48%),linear-gradient(145deg,#0a3f34,#062b23 56%,#041d18) !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:0 20px 48px rgba(4,28,22,.34),inset 0 1px 0 rgba(255,255,255,.15) !important;
+}
+.hero::before{
+  content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(250,204,21,.55),transparent);pointer-events:none;
 }
 .hero > b{
-  font-size:clamp(1.9rem,4.4vw,2.65rem) !important;
-  letter-spacing:-0.02em;
-  text-shadow:0 4px 18px rgba(0,0,0,.22);
+  font-size:clamp(2rem,5vw,2.75rem) !important;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-0.02em;line-height:1.12;
+  background:linear-gradient(180deg,#ffffff 35%,#e2e8f0 100%);
+  -webkit-background-clip:text;background-clip:text;
+  text-shadow:0 4px 18px rgba(0,0,0,.2);
 }
+.mf-hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.mf-hero-chip{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);color:rgba(248,250,252,.94);
+  backdrop-filter:blur(6px);
+}
+.mf-hero-chip.gold{border-color:rgba(250,204,21,.32);background:rgba(250,204,21,.10);color:#fef08a}
+.mf-hero-net{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:2px;
+  padding:4px 10px;border-radius:10px;font-size:11.5px;
+  background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.09);color:rgba(241,245,249,.9);
+}
+.hero .hrow .hnote{grid-column:1 / -1 !important;text-align:center;opacity:.76;font-size:11px;line-height:1.5;margin-top:2px}
+.hero .hrow > span .mf-hpct{
+  display:inline-block;margin-top:4px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;
+  background:rgba(255,255,255,.09);direction:ltr;unicode-bidi:isolate;
+}
+.hero .hrow > span .mf-hpct.up{color:#6ee7b7;background:rgba(16,185,129,.16)}
+.hero .hrow > span .mf-hpct.dn{color:#fda4af;background:rgba(244,63,94,.18)}
+.hero .hrow > span .mf-hpct.au{color:#fde68a;background:rgba(250,204,21,.15)}
 .hero .hrow{
   display:grid !important;
   grid-template-columns:repeat(auto-fit,minmax(160px,1fr)) !important;
@@ -593,7 +621,7 @@ body.pv #mfOvPulse b,body.pv #mfOvExec b,body.pv #mfOvIntel b,body.pv #mfV86Flow
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#f8fafc
 }
 .mf-ov-pill i{width:7px;height:7px;border-radius:50%;display:inline-block}
-.hero .mf-ov-pill b,.hero .mf-ov-pill strong{font-size:11.5px !important;line-height:1.25 !important;display:inline !important;font-weight:800 !important;text-shadow:none !important}
+.hero .mf-ov-pill b,.hero .mf-ov-pill strong,.hero .mf-hero-chip b,.hero .mf-hero-net b{font-size:11.5px !important;line-height:1.25 !important;display:inline !important;font-weight:800 !important;text-shadow:none !important;margin:0 !important;letter-spacing:normal !important;background:none !important;-webkit-background-clip:border-box !important}
 .mf-chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin:14px 0 16px}
 .mf-chart-card{border-radius:18px;padding:15px 16px;border:1px solid rgba(148,163,184,.22);background:var(--sf);box-shadow:0 8px 24px rgba(15,23,42,.05)}
 .mf-chart-box{position:relative;height:265px;width:100%}
@@ -760,10 +788,9 @@ function bkNotice(){let t=null;try{t=+localStorage.getItem('lastBackup')||null}c
 function spark(qs){const v=qs.map(x=>num(x[1])).filter(x=>x>0);if(v.length<2)return'';const mx=Math.max(...v),mn=Math.min(...v),pt=v.map((y,i)=>(i/(v.length-1)*120).toFixed(1)+','+(32-(y-mn)/(mx-mn||1)*28).toFixed(1));return`<svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,36 ${pt.join(' ')} 120,36"/><polyline points="${pt.join(' ')}"/></svg>`}
 function vOv(c){const Y0=+td().slice(0,4)-1,base=num((S.q.find(x=>x[0]==Y0+'-Q4')||['',0])[1]),net=c.total-base-c.i26,qs=[...S.q,['الآن',c.total]],mx=Math.max(0,...qs.map(x=>num(x[1])));
 const zk=Math.max(0,num(S.zk.base??c.total)*.025-num(S.zk.paid)),zc=c.days===null?'mu':c.days<=30?'dn':c.days<=60?'au':'up',gg=c.goldV-c.goldC,sg2=c.app-c.inv,need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3;
-return`${bkNotice()}<div class="hero"><small>إجمالي الثروة (ج.م)</small><b>${N(c.total)}</b><small>≈ ${LT('$'+N(c.total/c.u))}${(()=>{const z=num(S.zk.base)*.025,rem=Math.max(0,z-num(S.zk.paid)),dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||'')?Math.round((D0(S.zk.due)-D0(td()))/864e5):null;return` · ≈ ${N(c.total/c.u*3.64,0)} ر.ق${rem>0?` · زكاة متبقية ${N(rem)} ج.م${dy!==null?` (${dy>=0?dy+' يوم':'متأخر '+Math.abs(dy)+' يوم'})`:''}`:' · الزكاة مسددة ✓'}`})()}</small><small class="pvn" style="display:block;margin-top:2px">بعد الزكاة وأقساط العقار المتبقية ≈ ${N(c.total-zk-c.liab)} ج.م</small>${base>0?`<div class="hrow"><span title="إجمالي التغيّر في الثروة منذ رصيد نهاية ${Y0}"><i>التغيّر منذ نهاية ${Y0}</i><b class="${cl(c.total-base)}">${sg(c.total-base)} · ${P((c.total-base)/base)}</b></span><span title="ما أضفتَه من مال جديد (عمليات + دخل موزَّع) منذ نهاية ${Y0}"><i>ضخّ هذه السنة</i><b>${N(c.i26)} · ${P(c.i26/base)}</b></span><span title="التغيّر في الثروة بعد خصم المال الجديد الذي ضخَخته"><i>نمو الأصول (بلا الضخّ)</i><b class="${cl(net)}">${sg(net)} · ${P(net/base)}</b></span><small class="hnote">النسب من رصيد نهاية ${Y0} · نمو الأصول = التغيّر − الضخّ · العقار محسوب بالمدفوع فقط</small></div>`:'<small style="display:block;margin-top:6px">ثبّت رصيد الربع الرابع للسنة الماضية من «الصحة» لتظهر مقارنة السنة</small>'}${spark(qs)}</div>
+return`${bkNotice()}<div class="hero"><small style="letter-spacing:.01em;opacity:.88">إجمالي الثروة (ج.م)</small><b>${N(c.total)}</b>${(()=>{const z=num(S.zk.base)*.025,rem=Math.max(0,z-num(S.zk.paid)),dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||'')?Math.round((D0(S.zk.due)-D0(td()))/864e5):null;const zkChip=rem>0?`<span class="mf-hero-chip gold">🕌 زكاة متبقية: <b dir="ltr">${N(rem)}</b> ج.م${dy!==null?` (${dy>=0?dy+' يوم':'متأخر '+Math.abs(dy)+' يوم'})`:''}</span>`:`<span class="mf-hero-chip">✓ الزكاة مسددة</span>`;return`<div class="mf-hero-chips"><span class="mf-hero-chip">≈ <b dir="ltr">$${N(c.total/c.u)}</b></span><span class="mf-hero-chip">≈ <b dir="ltr">${N(c.total/c.u*3.64,0)}</b> ر.ق</span>${zkChip}</div>`})()}<div class="mf-hero-net pvn"><span>🛡️ الصافي بعد الزكاة والأقساط المتبقية:</span><b dir="ltr">≈ ${N(c.total-zk-c.liab)} ج.م</b></div>${base>0?`<div class="hrow"><span title="إجمالي التغيّر في الثروة منذ رصيد نهاية ${Y0}"><i>التغيّر منذ نهاية ${Y0}</i><b class="${cl(c.total-base)}" dir="ltr">${sg(c.total-base)}</b><em class="mf-hpct ${c.total-base>=0?'up':'dn'}">${c.total-base>=0?'▲':'▼'} ${P(Math.abs(c.total-base)/base)}</em></span><span title="ما أضفتَه من مال جديد (عمليات + دخل موزَّع) منذ نهاية ${Y0}"><i>ضخّ هذه السنة</i><b dir="ltr">${N(c.i26)}</b><em class="mf-hpct au">${P(c.i26/base)}</em></span><span title="التغيّر في الثروة بعد خصم المال الجديد الذي ضخَخته"><i>نمو الأصول (بلا الضخّ)</i><b class="${cl(net)}" dir="ltr">${sg(net)}</b><em class="mf-hpct ${net>=0?'up':'dn'}">${net>=0?'▲':'▼'} ${P(Math.abs(net)/base)}</em></span><small class="hnote">النسب من رصيد نهاية ${Y0} · نمو الأصول = التغيّر − الضخّ · العقار محسوب بالمدفوع فقط</small></div>`:'<small style="display:block;margin-top:6px">ثبّت رصيد الربع الرابع للسنة الماضية من «الصحة» لتظهر مقارنة السنة</small>'}${spark(qs)}</div>
 <div class="bar">${c.rows.map(r=>`<i data-tip="${E(r[0])}
 ${N(r[1])} ج.م · ${P(c.total?r[1]/c.total:0)}" style="width:${c.total>0?Math.max(0,r[1]/c.total*100):0}%;background:${r[3]}"></i>`).join('')}</div>
-<div class="bleg" aria-hidden="true">${c.rows.filter(r=>r[1]>0&&c.total>0).map(r=>`<span><s style="background:${r[3]}"></s>${E(r[0])} <b>${P(r[1]/c.total)}</b></span>`).join('')}</div>
 ${reviewCard(c)}${(()=>{
   const acts=[];
   if(zk>0&&c.days!==null&&c.days<=60)acts.push(['dn','🕌 الزكاة المستحقة','متبقي '+N(zk)+' ج.م خلال '+c.days+' يومًا'+(c.days>0?' (≈ '+N(zk/Math.max(1,c.days/30.4375))+' ج.م/شهر)':''),'zk','فتح الزكاة']);
@@ -1964,7 +1991,7 @@ requestAnimationFrame(fix)})();
 /* فهرس سريع لأقسام «نظرة عامة» الطويلة */
 (function(){var app=document.getElementById('app');if(!app)return;
 var MAP=[['أولويات التنفيذ','ov-act','الأولويات'],['هيكل العملة','ov-cur','العملة والسيولة'],['الأداء عبر الزمن','jperf','الأداء'],['السيولة مقابل','jl','السيولة'],['حدود التركّز','jt','التركّز'],['مؤشر صحة','jh','الصحة'],['التوزيع مقابل الهدف','jg','الأهداف'],['حصيلة الثروة','ovs','الحصيلة والربح']];
-function add(){if(app.querySelector('.jump'))return;var hero=app.querySelector('.hero'),lg=app.querySelector('.bleg');if(!hero||!lg)return;
+function add(){if(app.querySelector('.jump'))return;var hero=app.querySelector('.hero'),lg=app.querySelector('.bar')||hero;if(!hero||!lg)return;
 var items=[],secs=app.querySelectorAll('section');MAP.forEach(function(m){for(var i=0;i<secs.length;i++){var h=secs[i].querySelector('h2');if(h&&h.textContent.indexOf(m[0])>=0){if(!secs[i].id)secs[i].id=m[1];items.push([secs[i].id,m[2]]);break}}});
 if(items.length<3)return;var d=document.createElement('div');d.className='jump';d.setAttribute('role','navigation');d.setAttribute('aria-label','الانتقال السريع بين أقسام نظرة عامة');
 items.forEach(function(x){var a=document.createElement('a');a.href='#'+x[0];a.textContent=x[1];a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(x[0]);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});d.appendChild(a)});
@@ -3147,14 +3174,13 @@ document.addEventListener('click',function(e){
       pulse.innerHTML=`
         <span class="mf-ov-pill"><i class="${isLiveSes?'mf-dot-live':''}" style="background:${ses.dot}"></i>${ses.txt}</span>
         <span class="mf-ov-pill"><b dir="ltr">USD ${usd} • Gold $${oz}</b></span>
-        ${totUsd!=null?`<span class="mf-ov-pill">بالدولار: <b dir="ltr">$${totUsd.toLocaleString('en-US')}</b></span>`:''}
         ${dayPct!=null?`<span class="mf-ov-pill">البورصة اليوم: <b dir="ltr" style="color:${egxDayChg>=0?'#6ee7b7':'#fda4af'}">${dayTxt}</b></span>`:`<span class="mf-ov-pill">أكبر سهم: <b dir="ltr">${topSym}</b> (${egxVal>0?(topW/egxVal*100).toFixed(1):'0'}%)</span>`}
         <span class="mf-ov-pill">صافي الأجانب: <span style="color:${latestFo==null?'inherit':latestFo>=0?'#6ee7b7':'#fda4af'}">${foTxt}</span></span>
       `;
       hero.appendChild(pulse);
     }
 
-    const barEl=document.querySelector('#app .bleg');
+    const barEl=document.querySelector('#app .bar')||document.querySelector('#app .hero');
     if(barEl&&!document.getElementById('mfOvQuick')){
       const qs=document.createElement('div');
       qs.id='mfOvQuick';
@@ -3178,7 +3204,7 @@ document.addEventListener('click',function(e){
       };
     }
 
-    const bleg=document.querySelector('#app .bleg');
+    const bleg=document.querySelector('#app .bar')||document.querySelector('#app .hero');
     if(bleg&&!document.getElementById('mfOvExec')){
       const st=typeof S!=='undefined'?S:null;
       let egxVal=0,egxCost=0,egxDay=0,egxPrev=0,topSym='—',topVal=0,bestSym='—',bestPct=-1e9,worstSym='—',worstPct=1e9,expDiv=0;
@@ -3358,7 +3384,7 @@ document.addEventListener('click',function(e){
 
   function renderOvCharts(){
     if(typeof Chart==='undefined'||typeof tab==='undefined'||tab!=='ov')return;
-    const exec=document.getElementById('mfOvIntel')||document.getElementById('mfOvExec')||document.querySelector('#app .bleg');
+    const exec=document.getElementById('mfOvIntel')||document.getElementById('mfOvExec')||document.querySelector('#app .bar')||document.querySelector('#app .hero');
     if(!exec)return;
     let wrap=document.getElementById('mfOvCharts');
     if(!wrap){
