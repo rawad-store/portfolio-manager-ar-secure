@@ -1,7 +1,7 @@
 {
   "name": "محفظتي الاحترافية",
   "short_name": "محفظتي",
-  "description": "لوحة تحكم مالية شخصية: ذهب، بورصة، كريبتو، شهادة، عقار، وزكاة",
+  "description": "لوحة تحكم مالية شخصية: البورصة الحية، ذهب، كريبتو، شهادة، عقار، وزكاة",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
@@ -9,8 +9,8 @@
   "id": "./index.html",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#EDF0F1",
-  "theme_color": "#1D5C63",
+  "background_color": "#F5F0E6",
+  "theme_color": "#1B5E4B",
   "categories": [
     "finance"
   ],
@@ -40,6 +40,19 @@
   ],
   "prefer_related_applications": false,
   "shortcuts": [
+    {
+      "name": "البورصة الحية",
+      "short_name": "البورصة",
+      "description": "الأسعار الحية، التدفقات، وتسجيل الصفقات",
+      "url": "./index.html?t=egx",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
     {
       "name": "تسجيل سريع",
       "short_name": "تسجيل",
@@ -78,19 +91,6 @@
         }
       ],
       "description": "الأساس والمتبقي وموعد الاستحقاق"
-    },
-    {
-      "name": "الصحة والنسخ الاحتياطي",
-      "short_name": "النسخ",
-      "url": "./index.html?t=hl",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ],
-      "description": "نسخة احتياطية وفحص سلامة البيانات"
     }
   ],
   "launch_handler": {
