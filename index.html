@@ -394,7 +394,7 @@ nav button.on{background:color-mix(in srgb,var(--ac2) 13%,transparent);box-shado
 .hero b{margin-block:2px 4px}
 @media(min-width:760px){.hero .hrow{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .hrow span:nth-child(3){grid-column:auto}.hero{padding:28px 30px 24px}}
 /* إشعار النسخة الاحتياطية: نص + زر في صف واحد */
-.notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;line-height:1.7}
+.notice{display:block;line-height:1.75}.notice:has(>button){display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 .notice button{flex:none;margin-inline-start:auto}
 /* حقول الإدخال: تباين أوضح وحلقة تركيز */
 input,select,textarea{background:var(--sf);border-color:color-mix(in srgb,var(--mu) 38%,var(--ln))}
@@ -785,7 +785,7 @@ ${row('tot','صافي الأرباح المحققة','توزيعات + إغلا�
 <div class="bmsg" id="bmsg" role="status" aria-live="polite"><span data-bv="sd">${BF.sd(b)}</span></div>
 <div class="qa"><button class="p" data-qs="Stocks:dep">+ إيداع</button><button data-qs="Stocks:div">+ توزيعات</button><button data-qs="Stocks:close">+ إغلاق صفقة</button><button data-qs="Stocks:th">+ تطهير</button><button data-qs="Stocks:fee">+ رسوم</button><button data-qs="Stocks:wd">+ سحب</button></div>
 <p class="mu" style="font-size:12px">كل الأرقام أعلاه إجمالية منذ البداية ولا تتأثر بفلتر التاريخ أسفل الصفحة. أي عملية تُسجَّلها (من زر + أو من تبويب العمليات) أو دخل شهري تُوجّهه للبورصة يُحدِّث الأرقام فورًا.</p>`}
-function bkNotice(){let t=null;try{t=+localStorage.getItem('lastBackup')||null}catch(e){}const d=t?Math.round((Date.now()-t)/864e5):null;if(d!==null&&d<=14)return'';return`<div class="notice" role="note">${d===null?'لم تُنزَّل نسخة احتياطية من هذا الجهاز بعد':'آخر نسخة احتياطية منذ '+N(d)+' يومًا'} — بياناتك محفوظة على هذا الجهاز فقط. <button data-t="hl">نزّل نسخة</button></div>`}
+function bkNotice(){let t=null;try{t=+localStorage.getItem('lastBackup')||null}catch(e){}const d=t?Math.round((Date.now()-t)/864e5):null;if(d!==null&&d<=14)return'';return`<div class="notice" role="note"><span>${d===null?'لم تُنزَّل نسخة احتياطية من هذا الجهاز بعد':'آخر نسخة احتياطية منذ '+N(d)+' يومًا'} — بياناتك محفوظة على هذا الجهاز فقط.</span> <button data-t="hl">نزّل نسخة</button></div>`}
 function spark(qs){const v=qs.map(x=>num(x[1])).filter(x=>x>0);if(v.length<2)return'';const mx=Math.max(...v),mn=Math.min(...v),pt=v.map((y,i)=>(i/(v.length-1)*120).toFixed(1)+','+(32-(y-mn)/(mx-mn||1)*28).toFixed(1));return`<svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,36 ${pt.join(' ')} 120,36"/><polyline points="${pt.join(' ')}"/></svg>`}
 function vOv(c){const Y0=+td().slice(0,4)-1,base=num((S.q.find(x=>x[0]==Y0+'-Q4')||['',0])[1]),net=c.total-base-c.i26,qs=[...S.q,['الآن',c.total]],mx=Math.max(0,...qs.map(x=>num(x[1])));
 const zk=Math.max(0,num(S.zk.base??c.total)*.025-num(S.zk.paid)),zc=c.days===null?'mu':c.days<=30?'dn':c.days<=60?'au':'up',gg=c.goldV-c.goldC,sg2=c.app-c.inv,need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3;
@@ -2298,7 +2298,7 @@ document.addEventListener('click',function(e){
         else if(q.chgPct!=null&&isFinite(q.chgPct)){dPct=q.chgPct;dChg=val*(q.chgPct/100);chg+=dChg;prevTot+=val/(1+q.chgPct/100);withChg++}
       }
       if(cVal>0){cost+=cVal;withCost++}
-      const upl=px>0&&cVal>0?val-cVal:null,uplPct=upl!=null&&cVal>0?upl/cVal*100:null;
+      const upl=px>0&&cVal>0?val-cVal:null,uplPct=upl!=null&&cVal>0?upl/cVal:null;
       return{sym,name,qty,sec,avg,q,px,val,cVal,upl,uplPct,dChg,dPct,w:0};
     });
     rows.forEach(r=>{r.w=tot>0&&r.val>0?r.val/tot*100:0});
@@ -3976,7 +3976,7 @@ document.addEventListener('click',function(e){
     const overHtml=over.length?over.map(x=>{
       const excessEgp=(x.w-lim)/100*tot;
       const excessSh=x.px>0?Math.ceil(excessEgp/x.px):0;
-      return`<div class="notice" style="margin-bottom:8px">⚖ <b>${E(x.sym)}</b> عند <b>${x.w.toFixed(1)}%</b> (يتجاوز حد ${lim}% بـ <b dir="ltr">${N(excessEgp,0)} ج.م</b> ≈ ${N(excessSh)} سهم).</div>`;
+      return`<div class="notice" style="margin-bottom:8px;display:block;line-height:1.7"><span>⚖ <b>${E(x.sym)}</b> عند <b>${x.w.toFixed(1)}%</b> (يتجاوز حد ${lim}% بـ <b dir="ltr">${N(excessEgp,0)} ج.م</b> ≈ ${N(excessSh)} سهم).</span></div>`;
     }).join(''):'<p class="mu" style="margin:0 0 8px;font-size:12.5px">✔ كل الأسهم ضمن حد التركّز الآمن ('+lim+'%).</p>';
 
     lab.innerHTML=`
