@@ -1,9 +1,9 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v85';
+const VERSION='v89';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
-const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js'];
 // ملفات القشرة الأساسية لا تُحذف أبدًا عند التقليم: المفاتيح مرتبة بترتيب الإضافة فكانت أقدمها (وهي ملفات CORE) أول ما يُحذف.
 const CORE_PATHS=new Set(CORE.map(u=>new URL(u,self.location).pathname));
 const trim=async c=>{try{const ks=await c.keys();if(ks.length<=MAX_ENTRIES)return;const ex=ks.filter(k=>{const u=new URL(k.url);return u.search||!CORE_PATHS.has(u.pathname)});for(let i=0;i<ex.length-MAX_ENTRIES;i++)await c.delete(ex[i])}catch(_){}};
