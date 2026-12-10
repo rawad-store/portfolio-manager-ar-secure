@@ -2766,7 +2766,7 @@ document.addEventListener('click',function(e){
       const divRow=expDiv>0?`<div class="mf-v86-box"><div style="font-size:11px;opacity:.72">توزيعات متوقعة (12م)</div><b class="pvn" dir="ltr" style="color:#059669">${Math.round(expDiv).toLocaleString('en-US')} ج.م</b><div style="font-size:10.5px;opacity:.65">${divSyms} أسهم موزعة</div></div>`:'';
       const holdings=(typeof S!=='undefined'&&S.egx&&Array.isArray(S.egx.h))?S.egx.h:[];
       const trades=(typeof S!=='undefined'&&S.egx&&Array.isArray(S.egx.trades))?S.egx.trades:[];
-      const symOpts=holdings.map(r=>`<option value="${String(r[0]).replace(/"/g,'&quot;')}">${r[0]} — ${r[1]}</option>`).join('')+'<option value="__NEW__">+ سهم جديد</option>';
+      const symOpts=holdings.map(r=>`<option value="${E(r[0])}">${E(r[0])} — ${E(r[1])}</option>`).join('')+'<option value="__NEW__">+ سهم جديد</option>';
 
       const w=document.createElement('div');
       w.id='mfV86Flows';
@@ -2774,8 +2774,8 @@ document.addEventListener('click',function(e){
       w.innerHTML=`
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <div>
-            <b style="font-size:13.5px">📊 حركة المستثمرين والصفقات (${latest.date||'—'})</b>
-            <div style="font-size:11.5px;opacity:.72">${latest.source||'البورصة المصرية'}</div>
+            <b style="font-size:13.5px">📊 حركة المستثمرين والصفقات (${E(latest.date||'—')})</b>
+            <div style="font-size:11.5px;opacity:.72">${E(latest.source||'البورصة المصرية')}</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button type="button" id="mfFetchFlowsBtn" class="ghost" style="min-height:32px;padding:4px 11px;font-size:11.5px">↻ تحديث التدفقات</button>
@@ -2821,7 +2821,7 @@ document.addEventListener('click',function(e){
             <button type="button" id="mfTrExec" class="p" style="min-height:34px;padding:4px 14px;font-size:12px">تنفيذ وحفظ الصفقة</button>
             <button type="button" id="mfTrClearLog" class="ghost" style="min-height:34px;padding:4px 10px;font-size:11.5px;display:${trades.length?'inline-flex':'none'}">مسح السجل (${trades.length})</button>
           </div>
-          ${trades.length?`<div class="mf-trade-log">${[...trades].reverse().slice(0,12).map(t=>`<div class="mf-trade-item"><span><b style="color:${t.side==='buy'?'#059669':'#dc2626'}">${t.side==='buy'?'شراء':'بيع'}</b> <b>${t.sym}</b> × <span class="pvn" dir="ltr">${Number(t.qty).toLocaleString('en-US')}</span> @ <span class="pvn" dir="ltr">${Number(t.price).toFixed(2)}</span></span><span class="pvn" dir="ltr" style="opacity:.8">${t.pnl!=null?(t.pnl>=0?'+':'')+Math.round(t.pnl).toLocaleString('en-US')+' ج.م · ':''}${String(t.time||'').slice(0,10)}</span></div>`).join('')}</div>`:''}
+          ${trades.length?`<div class="mf-trade-log">${[...trades].reverse().slice(0,12).map(t=>`<div class="mf-trade-item"><span><b style="color:${t.side==='buy'?'#059669':'#dc2626'}">${t.side==='buy'?'شراء':'بيع'}</b> <b>${E(t.sym)}</b> × <span class="pvn" dir="ltr">${Number(t.qty).toLocaleString('en-US')}</span> @ <span class="pvn" dir="ltr">${Number(t.price).toFixed(2)}</span></span><span class="pvn" dir="ltr" style="opacity:.8">${t.pnl!=null?(t.pnl>=0?'+':'')+Math.round(t.pnl).toLocaleString('en-US')+' ج.م · ':''}${String(t.time||'').slice(0,10)}</span></div>`).join('')}</div>`:''}
         </div>`;
       kpiBox.insertAdjacentElement('afterend',w);
 
@@ -3175,7 +3175,7 @@ document.addEventListener('click',function(e){
       pulse.innerHTML=`
         <span class="mf-ov-pill"><i class="${isLiveSes?'mf-dot-live':''}" style="background:${ses.dot}"></i>${ses.txt}</span>
         <span class="mf-ov-pill"><b dir="ltr">USD ${usd} • Gold $${oz}</b></span>
-        ${dayPct!=null?`<span class="mf-ov-pill">البورصة اليوم: <b dir="ltr" style="color:${egxDayChg>=0?'#6ee7b7':'#fda4af'}">${dayTxt}</b></span>`:`<span class="mf-ov-pill">أكبر سهم: <b dir="ltr">${topSym}</b> (${egxVal>0?(topW/egxVal*100).toFixed(1):'0'}%)</span>`}
+        ${dayPct!=null?`<span class="mf-ov-pill">البورصة اليوم: <b dir="ltr" style="color:${egxDayChg>=0?'#6ee7b7':'#fda4af'}">${dayTxt}</b></span>`:`<span class="mf-ov-pill">أكبر سهم: <b dir="ltr">${E(topSym)}</b> (${egxVal>0?(topW/egxVal*100).toFixed(1):'0'}%)</span>`}
         <span class="mf-ov-pill">صافي الأجانب: <span style="color:${latestFo==null?'inherit':latestFo>=0?'#6ee7b7':'#fda4af'}">${foTxt}</span></span>
       `;
       hero.appendChild(pulse);
@@ -3265,7 +3265,7 @@ document.addEventListener('click',function(e){
             <div class="mf-ov-m"><small>القيمة السوقية + الكاش</small><b dir="ltr">${Math.round(egxVal+cashInApp).toLocaleString('en-US')} ج.م</b></div>
             <div class="mf-ov-m"><small>التغير اليومي</small><b dir="ltr" style="color:${egxDayPct==null?'inherit':egxDay>=0?'#059669':'#dc2626'}">${egxDayPct==null?'—':(egxDay>=0?'+':'')+Math.round(egxDay).toLocaleString('en-US')+' ('+(egxDayPct>=0?'+':'')+egxDayPct.toFixed(2)+'%)'}</b></div>
             <div class="mf-ov-m"><small>الربح غير المحقق</small><b dir="ltr" style="color:${egxPnl>=0?'#059669':'#dc2626'}">${egxPnl>=0?'+':''}${Math.round(egxPnl).toLocaleString('en-US')} (${egxPct.toFixed(1)}%)</b></div>
-            <div class="mf-ov-m"><small>الأقوى / الأضعف</small><b dir="ltr" style="font-size:12.5px"><span style="color:#059669">${bestSym}</span> / <span style="color:#dc2626">${worstSym}</span></b></div>
+            <div class="mf-ov-m"><small>الأقوى / الأضعف</small><b dir="ltr" style="font-size:12.5px"><span style="color:#059669">${E(bestSym)}</span> / <span style="color:#dc2626">${E(worstSym)}</span></b></div>
           </div>
         </div>
         <div class="mf-ov-card">
@@ -3314,10 +3314,10 @@ document.addEventListener('click',function(e){
         const hLbl=health>=75?'صحة ممتازة':health>=55?'جيدة وتحتاج متابعة':'تتطلب إعادة توازن';
 
         const alerts=[];
-        if(topPct>lim)alerts.push({txt:`تركّز <b>${topSym}</b> عند <b dir="ltr">${topPct.toFixed(1)}%</b> يتجاوز سقف <b dir="ltr">${lim}%</b>`,btn:'مختبر القرار ‹',tab:'egx',scroll:'egx-lab'});
+        if(topPct>lim)alerts.push({txt:`تركّز <b>${E(topSym)}</b> عند <b dir="ltr">${topPct.toFixed(1)}%</b> يتجاوز سقف <b dir="ltr">${lim}%</b>`,btn:'مختبر القرار ‹',tab:'egx',scroll:'egx-lab'});
         if(cashInApp>=1000)alerts.push({txt:`كاش بورصة متاح <b dir="ltr">${Math.round(cashInApp).toLocaleString('en-US')}</b> ج.م جاهز للتوزيع الذكي`,btn:'التوزيع الذكي ‹',tab:'egx',scroll:'egx-smart'});
         if(zkRem>0)alerts.push({txt:`زكاة متبقية <b dir="ltr">${Math.round(zkRem).toLocaleString('en-US')}</b> ج.م${purif>0?` · تطهير مستحق <b dir="ltr">${Math.round(purif).toLocaleString('en-US')}</b> ج.م`:''}`,btn:'تبويب الزكاة ‹',tab:'zk',scroll:''});
-        if(oversold.length)alerts.push({txt:`إشارة تشبع بيعي (RSI&lt;35) على: <b>${oversold.join('، ')}</b>`,btn:'التحليل الفني ‹',tab:'egx',scroll:'egx-tech'});
+        if(oversold.length)alerts.push({txt:`إشارة تشبع بيعي (RSI&lt;35) على: <b>${oversold.map(E).join('، ')}</b>`,btn:'التحليل الفني ‹',tab:'egx',scroll:'egx-tech'});
         if(!alerts.length)alerts.push({txt:'كل مؤشرات المخاطر والتركّز ضمن النطاق الآمن حاليًا',btn:'مراجعة المحفظة ‹',tab:'egx',scroll:''});
 
         const intel=document.createElement('div');
@@ -4490,6 +4490,151 @@ addEventListener('load',()=>{
   ensure();
   const app=document.getElementById('app');
   if(app)new MutationObserver(ensure).observe(app,{childList:true,subtree:true});
+});
+})();
+</script>
+
+
+<script id="mahfazati-tv-fx-gold">
+(()=>{
+'use strict';
+const FX_TS_KEY='mf_fx_tv_ts_v1';
+const FX_SRC_KEY='mf_fx_tv_src_v1';
+let fxBusy=false;
+
+function cairoToday(){
+  try{
+    const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const g=t=>(p.find(x=>x.type===t)||{}).value||'';
+    return `${g('year')}-${g('month')}-${g('day')}`;
+  }catch(_){return new Date().toISOString().slice(0,10);}
+}
+const validUsd=v=>Number.isFinite(v)&&v>=10&&v<=200&&(typeof S==='undefined'||!(S.usd>0)||(v>=S.usd*0.4&&v<=S.usd*2.5));
+const validOz=v=>Number.isFinite(v)&&v>=500&&v<=15000&&(typeof S==='undefined'||!(S.oz>0)||(v>=S.oz*0.4&&v<=S.oz*2.5));
+
+async function fetchJsonTimeout(url,opts,ms){
+  const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),ms||9000);
+  try{
+    const r=await fetch(url,{...(opts||{}),signal:ctrl.signal,cache:'no-store'});
+    if(!r.ok)return null;
+    return await r.json();
+  }catch(_){return null;}
+  finally{clearTimeout(tm);}
+}
+
+async function fetchTvFxGold(manual){
+  if(fxBusy||typeof S==='undefined'||navigator.onLine===false)return false;
+  fxBusy=true;paintFxBtn();
+  let usd=null,oz=null,src='';
+  const px=((S.egx&&S.egx.px)?S.egx.px:'https://yahoo-proxy.tarek500500.workers.dev/').replace(/\/+$/,'');
+  try{
+    // 1) TradingView Global Scanner API (CORS text/plain POST -> FX_IDC:USDEGP & OANDA:XAUUSD / TVC:GOLD)
+    const tvPayload=JSON.stringify({
+      symbols:{tickers:['FX_IDC:USDEGP','OANDA:XAUUSD','TVC:GOLD','FX_IDC:XAUUSD']},
+      columns:['close']
+    });
+    const tvData=await fetchJsonTimeout('https://scanner.tradingview.com/global/scan',{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=UTF-8'},
+      body:tvPayload
+    },9000);
+    if(tvData&&Array.isArray(tvData.data)){
+      for(const row of tvData.data){
+        const val=row&&Array.isArray(row.d)?+row.d[0]:NaN;
+        if(row.s==='FX_IDC:USDEGP'&&validUsd(val))usd=+val.toFixed(2);
+        else if((row.s==='OANDA:XAUUSD'||row.s==='TVC:GOLD'||row.s==='FX_IDC:XAUUSD')&&oz==null&&validOz(val))oz=+val.toFixed(2);
+      }
+      if(usd!=null||oz!=null)src='TradingView';
+    }
+
+    // 2) Fallback via Worker /tv?s=... if any pair missing
+    if((usd==null||oz==null)&&px){
+      if(usd==null){
+        const j=await fetchJsonTimeout(px+'/tv?s='+encodeURIComponent('FX_IDC:USDEGP'),null,8000);
+        const v=j&&j.data&&j.data[0]&&j.data[0].d?+j.data[0].d[0]:NaN;
+        if(validUsd(v)){usd=+v.toFixed(2);if(!src)src='TradingView (الوسيط)';}
+      }
+      if(oz==null){
+        for(const sym of ['OANDA:XAUUSD','TVC:GOLD']){
+          const j=await fetchJsonTimeout(px+'/tv?s='+encodeURIComponent(sym),null,8000);
+          const v=j&&j.data&&j.data[0]&&j.data[0].d?+j.data[0].d[0]:NaN;
+          if(validOz(v)){oz=+v.toFixed(2);if(!src)src='TradingView (الوسيط)';break;}
+        }
+      }
+    }
+
+    // 3) Fallback Yahoo via proxy if TradingView blocked by network
+    if(usd==null||oz==null){
+      const yh=async tk=>{
+        const u=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=1d&interval=1d`;
+        for(const pu of [px+'/?url='+encodeURIComponent(u),'https://api.allorigins.win/raw?url='+encodeURIComponent(u)]){
+          const j=await fetchJsonTimeout(pu,null,8000);
+          const p=j&&j.chart&&j.chart.result&&j.chart.result[0]&&j.chart.result[0].meta?+j.chart.result[0].meta.regularMarketPrice:NaN;
+          if(Number.isFinite(p)&&p>0)return p;
+        }
+        return null;
+      };
+      if(usd==null){const v=await yh('USDEGP=X');if(validUsd(v)){usd=+v.toFixed(2);if(!src)src='Yahoo (احتياطي)';}}
+      if(oz==null){const v=await yh('GC=F');if(validOz(v)){oz=+v.toFixed(2);if(!src)src='Yahoo (احتياطي)';}}
+    }
+
+    if(usd!=null||oz!=null){
+      let changed=false;
+      if(usd!=null&&usd!==S.usd){S.usd=usd;changed=true;}
+      if(oz!=null&&oz!==S.oz){S.oz=oz;changed=true;}
+      S.pd=cairoToday();
+      try{localStorage.setItem(FX_TS_KEY,String(Date.now()));localStorage.setItem(FX_SRC_KEY,src||'TradingView');}catch(_){}
+      if(typeof save==='function')save();
+      const ae=document.activeElement;
+      const typing=ae&&ae.closest&&ae.closest('#pf-pr')&&(ae.name==='usd'||ae.name==='oz');
+      if(!typing&&typeof render==='function')render();
+      if(manual&&typeof toast==='function')toast(`✔ تم تحديث الأسعار من ${src||'TradingView'}: دولار ${S.usd} · ذهب $${S.oz}`);
+      return true;
+    }
+    if(manual&&typeof toast==='function')toast('تعذّر جلب سعر الدولار والذهب حاليًا',true);
+    return false;
+  }finally{
+    fxBusy=false;paintFxBtn();
+  }
+}
+
+function paintFxBtn(){
+  const b=document.getElementById('mfTvFxBtn');
+  if(!b)return;
+  b.disabled=fxBusy;
+  b.textContent=fxBusy?'جاري التحديث من TradingView…':'📡 تحديث الدولار والذهب من TradingView';
+}
+
+function injectFxButton(){
+  const sec=document.getElementById('pf-pr');
+  if(!sec||document.getElementById('mfTvFxBtn'))return;
+  const pdBtn=sec.querySelector('button[data-a="pfpd"]');
+  if(!pdBtn||!pdBtn.parentElement)return;
+  const wrap=pdBtn.parentElement;
+  wrap.style.display='flex';wrap.style.flexWrap='wrap';wrap.style.gap='8px';wrap.style.alignItems='center';
+  const btn=document.createElement('button');
+  btn.type='button';btn.id='mfTvFxBtn';btn.className='p';
+  btn.style.cssText='min-height:34px;padding:4px 12px;font-size:12.5px';
+  btn.onclick=()=>fetchTvFxGold(true);
+  wrap.insertBefore(btn,pdBtn);
+  paintFxBtn();
+}
+
+window.__mfFetchTvFxGold=fetchTvFxGold;
+addEventListener('load',()=>{
+  injectFxButton();
+  const app=document.getElementById('app');
+  if(app)new MutationObserver(injectFxButton).observe(app,{childList:true,subtree:true});
+  setTimeout(()=>{
+    try{
+      const last=+localStorage.getItem(FX_TS_KEY)||0;
+      const stale=(Date.now()-last)>15*60*1000||typeof S!=='undefined'&&S.pd!==cairoToday();
+      if(stale&&navigator.onLine!==false)fetchTvFxGold(false);
+    }catch(_){}
+  },3000);
+  setInterval(()=>{
+    try{if(navigator.onLine!==false)fetchTvFxGold(false);}catch(_){}
+  },15*60*1000);
 });
 })();
 </script>
