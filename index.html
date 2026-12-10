@@ -543,6 +543,16 @@ button:active,.jump a:active,.chips button:active,#fab:active{transform:scale(.9
 .mf-v86-card{margin-top:12px;padding:14px;border-radius:16px;border:1px solid rgba(13,148,136,.22);background:rgba(13,148,136,.04)}
 .mf-v86-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
 .mf-v86-box{padding:9px 11px;border-radius:12px;border:1px solid rgba(148,163,184,.2);background:var(--sf)}
+.mf-v86-sub{font-size:10.5px;opacity:.72;margin-top:3px;direction:ltr;unicode-bidi:plaintext}
+.mf-sig-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(13,148,136,.1);border:1px solid rgba(13,148,136,.24)}
+.mf-trade-box{margin-top:10px;padding:12px;border-radius:14px;border:1px solid rgba(13,148,136,.26);background:var(--sf);display:grid;gap:8px}
+.mf-trade-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.mf-trade-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mf-trade-seg button{min-height:34px;border-radius:10px;font-weight:700;font-size:12px;border:1px solid rgba(148,163,184,.28);background:transparent;color:var(--ink);cursor:pointer}
+.mf-trade-seg button.on-buy{background:#059669;color:#fff;border-color:#059669}
+.mf-trade-seg button.on-sell{background:#dc2626;color:#fff;border-color:#dc2626}
+.mf-trade-log{margin-top:8px;max-height:170px;overflow:auto;display:grid;gap:5px}
+.mf-trade-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 9px;border-radius:10px;font-size:11.5px;border:1px solid rgba(148,163,184,.18)}
 body.pv #mfOvPulse b,body.pv #mfOvExec b,body.pv #mfV86Flows b,body.pv #egx-tech b,body.pv #egx-lab b,body.pv #mfOvCharts canvas,body.pv #mfInvChartWrap canvas,body.pv #mfZkChartWrap canvas,body.pv #mfChartFlowsBox canvas,body.pv #egx-tech canvas{filter:blur(8px);user-select:none}
 </style>
 <style id="mahfazati-ov-v87">
@@ -617,6 +627,30 @@ body.pv #mfOvPulse b,body.pv #mfOvExec b,body.pv #mfV86Flows b,body.pv #egx-tech
 }
 #ov-jump a{border-radius:10px !important;font-weight:700;font-size:12px !important}
 @media (prefers-reduced-motion:reduce){.mf-ov-card{transition:none}}
+</style>
+
+<style id="mahfazati-ux-v95">
+html{scroll-behavior:smooth}
+nav,.jump{-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+nav button,.jump a{scroll-snap-align:start}
+.mf-ov-pulse b,.mf-ov-m b,.mf-v86-box b,.mf-v86-sub{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mf-ov-pulse{gap:6px;margin-top:10px;padding-top:10px}
+.mf-ov-pill{padding:3px 9px;font-size:11px;backdrop-filter:blur(4px)}
+.mf-quick-strip{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin:4px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mf-quick-strip::-webkit-scrollbar{display:none}
+.mf-qbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--sf);color:var(--ink);border:1px solid rgba(148,163,184,.28);cursor:pointer;transition:transform .15s ease,border-color .15s ease}
+.mf-qbtn:active{transform:scale(.97)}
+.mf-qbtn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+@media(max-width:600px){
+  .hero{padding:14px 13px !important}
+  .hero>b{font-size:clamp(26px,7vw,34px) !important}
+  .hrow{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px !important;margin-top:10px !important}
+  .hrow>span{padding:7px 8px !important;min-width:0 !important}
+  .hrow>span i{font-size:10px !important;line-height:1.25}
+  .hrow>span b{font-size:12px !important;margin-top:2px;display:block;direction:ltr;unicode-bidi:isolate}
+  .hnote{font-size:10.5px !important;margin-top:4px !important}
+  .bleg{gap:5px 10px !important;font-size:11.5px !important}
+}
 </style>
 </head>
 <body>
@@ -2322,14 +2356,25 @@ document.addEventListener('click',function(e){
     const secBar=secList.length?`<div class="egx-sbar" aria-label="توزيع القطاعات">${secList.map(([k,v],i)=>`<i title="${E(k)}: ${N(v,1)}%" style="width:${Math.max(1,v)}%;background:${secCols[i%secCols.length]}"></i>`).join('')}</div><div class="egx-sec-tags">${secList.map(([k,v],i)=>`<span class="egx-sec-tag"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${secCols[i%secCols.length]};margin-inline-end:5px"></i>${E(k)}: <b>${N(v,1)}%</b> <small class="mu">(${N(d.secVal[k]||0,0)} ج.م)</small></span>`).join('')}</div>`:'<p class="mu">لا توجد بيانات قطاعات بعد.</p>';
     const totCash=d.tot+num(S.man.sc),cashW=totCash>0?num(S.man.sc)/totCash*100:0;
     const beNeed=d.worstUpl&&d.worstUpl.upl<0&&d.worstUpl.px>0&&d.worstUpl.avg>0?((d.worstUpl.avg/d.worstUpl.px-1)*100):null;
+    const tradesList=Array.isArray(S.egx.trades)?S.egx.trades:[];
+    const realizedPnl=tradesList.reduce((a,t)=>a+(t&&t.pnl!=null?num(t.pnl):0),0);
+    let expDiv12=0;d.rows.forEach(r=>{if(r.q&&r.q.div1Y>0&&r.qty>0)expDiv12+=r.q.div1Y*r.qty;});
+    const divYield=d.tot>0?(expDiv12/d.tot*100):0;
+    const hhi=d.rows.reduce((a,r)=>a+Math.pow((r.w||0)/100,2),0);
+    const effN=hhi>0?(1/hhi):0;
+    const overLim=d.rows.filter(r=>r.w>lim).map(r=>E(r.sym)+' ('+N(r.w,1)+'%)');
     const ana=`<section class="c" id="egx-ana"><h2>🧭 تحليل المحفظة والقطاعات</h2>
     ${secBar}
     <div class="ks" style="margin-top:12px">
-      ${kp('تركّز أكبر 3 أسهم',N(d.top3W,1)+'%',d.top?'الأكبر: '+E(d.top.sym)+' ('+N(d.top.w,1)+'%)':'—',d.top3W>70?'dn':'up')}
+      ${kp('تركّز أكبر 3 أسهم',N(d.top3W,1)+'%',(d.top?'الأكبر: '+E(d.top.sym)+' ('+N(d.top.w,1)+'%)':'—')+' · تنوّع فعّال '+N(effN,1)+' أسهم',d.top3W>70?'dn':'up')}
       ${kp('أكبر رابح (عن التكلفة)',d.bestUpl?E(d.bestUpl.sym):'—',d.bestUpl?sg(d.bestUpl.upl)+' ج.م ('+P(d.bestUpl.uplPct)+')':'—',d.bestUpl?cl(d.bestUpl.upl):'mu')}
       ${kp('الأكثر تراجعاً (عن التكلفة)',d.worstUpl?E(d.worstUpl.sym):'—',d.worstUpl?sg(d.worstUpl.upl)+' ج.م'+(beNeed!=null?' · للتعادل '+LT('+'+N(beNeed,1)+'%'):''):'—',d.worstUpl?cl(d.worstUpl.upl):'mu')}
       ${kp('السيولة بالوساطة',N(num(S.man.sc),2)+' ج.م',N(cashW,2)+'% من رصيد البورصة')}
-    </div></section>`;
+      ${kp('الربح المحقق (صفقات)',sg(realizedPnl)+' ج.م',tradesList.length?N(tradesList.length)+' صفقة مسجلة':'لا توجد صفقات بيع بعد',realizedPnl===0?'mu':cl(realizedPnl))}
+      ${kp('توزيعات متوقعة (12م)',expDiv12>0?N(expDiv12,0)+' ج.م':'—',expDiv12>0?'عائد متوقع '+N(divYield,2)+'% سنوياً':'تُحسب تلقائياً عند جلب الأسعار',expDiv12>0?'up':'mu')}
+    </div>
+    ${overLim.length||cashW<3||cashW>35?`<div class="notice" style="margin-top:10px;font-size:12px"><b>💡 إشارات ذكية:</b> ${overLim.length?'تركّز مرتفع في '+overLim.join('، ')+' · ':''}${cashW<3?'السيولة النقدية منخفضة ('+N(cashW,1)+'%) لاقتناص التراجعات':cashW>35?'كاش مرتفع ('+N(cashW,1)+'%) — راجع فرص الضخ في مختبر القرار':'توازن السيولة والأسهم ضمن النطاق المرن'}</div>`:''}
+    </section>`;
 
     const sortOpts=[['w','الوزن'],['val','القيمة'],['upl','الربح/الخسارة'],['uplPct','نسبة الربح'],['dPct','التغير اليومي'],['sym','الرمز'],['orig','الترتيب الأصلي']];
     const fltOpts=[['all','كل الأسهم'],['dup','صاعد اليوم'],['ddn','هابط اليوم'],['uup','رابح عن التكلفة'],['udn','خاسر عن التكلفة']];
@@ -2366,6 +2411,7 @@ document.addEventListener('click',function(e){
       <label>اسم الشركة (للجديد)<input id="egxNm" placeholder="اختياري"></label>
       <label>القطاع (للجديد)<input id="egxSec" placeholder="اختياري"></label>
     </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;cursor:pointer"><input id="egxSyncCash" type="checkbox" checked style="width:16px;height:16px;min-height:16px"> خصم/إضافة قيمة الصفقة تلقائياً على كاش الوساطة وتسجيلها في سجل الصفقات</label>
     <div id="egxPrev" class="egx-prev" hidden></div>
     <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="p" data-a="egxexec">تنفيذ وتحديث البورصة</button><button type="button" class="ghost" data-a="egxdel">حذف السهم المحدد</button></p>
     <p class="mu" style="font-size:12px;margin:6px 0 0">عند الشراء يُحسب متوسط التكلفة المرجّح تلقائياً، وتُحدّث خانات القيمة السوقية وCost Basis في تبويب البورصة فوراً.</p></section>`;
@@ -2457,6 +2503,19 @@ document.addEventListener('click',function(e){
       let newA=oldA;
       if(act==='buy')newA=oldQ>0&&!(oldA>0)?0:(oldQ*oldA+qty*prc)/newQ;
       else if(act==='set'&&prc>0)newA=prc;
+      const syncCash=document.getElementById('egxSyncCash')?.checked;
+      const tradePrc=prc>0?prc:(S.egx.q[sym]?.price||oldA||0);
+      let realPnl=null;
+      if(syncCash&&(act==='buy'||act==='sell')&&tradePrc>0){
+        if(act==='buy')S.man.sc=Math.max(0,r2(num(S.man.sc)-qty*tradePrc));
+        else{
+          realPnl=r2((tradePrc-oldA)*qty);
+          S.man.sc=r2(num(S.man.sc)+qty*tradePrc);
+        }
+        S.egx.trades=Array.isArray(S.egx.trades)?S.egx.trades:[];
+        S.egx.trades.push({side:act,sym,qty,price:tradePrc,pnl:realPnl,time:new Date().toISOString()});
+        if(S.egx.trades.length>100)S.egx.trades=S.egx.trades.slice(-100);
+      }
       if(newQ===0){if(idx>=0)S.egx.h.splice(idx,1);delete S.egx.q[sym]}
       else if(ex){ex[2]=newQ;ex[4]=newA;if(nm)ex[1]=nm;if(sec)ex[3]=sec}
       else{const hit=EGX_LIST.find(x=>x[0]===sym);S.egx.h.push([sym,nm||(hit&&hit[1])||sym,newQ,sec||'غير محدد',newA])}
@@ -2564,27 +2623,97 @@ document.addEventListener('click',function(e){
 (()=>{
   const FLOW_KEY='mf_egx_flows_v1';
   const SEED_FLOWS=[
-    {date:'2026-12-08',eg:-16.136,ar:20.483,fo:-4.347,inst:29.392,ind:-29.392,egx30:51230,turn:6.717,source:'جريدة حابي / البورصة'},
-    {date:'2026-12-09',eg:-189.481,ar:-12.350,fo:201.832,inst:-17.886,ind:17.886,egx30:50947,turn:5.528,source:'جريدة حابي / البورصة'}
+    {date:'2026-12-08',eg:-16.136,ar:20.483,fo:-4.347,inst:29.392,ind:-29.392,egI:-41.074,egO:24.938,arI:21.051,arO:-0.568,foI:-9.369,foO:5.022,egx30:51230,turn:6.717,source:'جريدة حابي / البورصة'},
+    {date:'2026-12-09',eg:-189.481,ar:-12.350,fo:201.832,inst:-17.886,ind:17.886,egI:23.284,egO:-212.766,arI:-7.408,arO:-4.941,foI:2.010,foO:199.821,egx30:50947,turn:5.528,source:'جريدة حابي / البورصة'}
   ];
+
   function loadFlows(){
     let arr=[];
     try{const r=JSON.parse(localStorage.getItem(FLOW_KEY)||'[]');if(Array.isArray(r))arr=r;}catch(_){}
-    SEED_FLOWS.forEach(sf=>{if(!arr.some(x=>x.date===sf.date))arr.push(sf)});
-    arr.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
-    return arr.slice(-30);
+    const byDate=new Map();
+    arr.forEach(f=>{if(f&&f.date)byDate.set(f.date,{...f})});
+    SEED_FLOWS.forEach(sf=>{
+      const prev=byDate.get(sf.date)||{};
+      byDate.set(sf.date,{...sf,...prev,egI:prev.egI??sf.egI,egO:prev.egO??sf.egO,arI:prev.arI??sf.arI,arO:prev.arO??sf.arO,foI:prev.foI??sf.foI,foO:prev.foO??sf.foO});
+    });
+    // Silent one-way migration from u_flows_v1 or basira_egx_state_v1 if present on same origin
+    try{
+      const bRaw=localStorage.getItem('basira_egx_state_v1');
+      if(bRaw){
+        const b=JSON.parse(bRaw);
+        if(b&&Array.isArray(b.flows)){
+          b.flows.forEach(f=>{
+            if(!f||!f.date)return;
+            const prev=byDate.get(f.date)||{};
+            const m={...f,...prev};
+            if(m.turn==null&&f.turnoverB!=null)m.turn=f.turnoverB;
+            byDate.set(f.date,m);
+          });
+        }
+      }
+    }catch(_){}
+    try{
+      const nw=JSON.parse(localStorage.getItem('u_flows_v1')||'{}');
+      if(nw&&Array.isArray(nw.rows)){
+        const netOf=l=>!l?null:(l.n!=null?l.n:(l.b!=null&&l.s!=null?l.b-l.s:null));
+        const natNet=(v,n)=>{const t=netOf(v[n+'T']);if(t!=null)return t;const i=netOf(v[n+'I']),o=netOf(v[n+'O']);return i==null&&o==null?null:(i||0)+(o||0);};
+        nw.rows.slice(-30).forEach(r=>{
+          if(!r||!r.d||byDate.has(r.d))return;
+          const v=r.v||{};
+          byDate.set(r.d,{
+            date:r.d,
+            eg:natNet(v,'eg'),ar:natNet(v,'ar'),fo:natNet(v,'fo'),
+            egI:netOf(v.egI),egO:netOf(v.egO),arI:netOf(v.arI),arO:netOf(v.arO),foI:netOf(v.foI),foO:netOf(v.foO),
+            inst:['egO','arO','foO'].map(k=>netOf(v[k])).reduce((a,b)=>a+(b||0),0),
+            ind:['egI','arI','foI'].map(k=>netOf(v[k])).reduce((a,b)=>a+(b||0),0),
+            egx30:r.egx30??null,turn:r.turn??null,source:r.src||'مستورد تلقائيًا'
+          });
+        });
+      }
+    }catch(_){}
+    const out=[...byDate.values()].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).slice(-30);
+    return out;
   }
-  function saveFlows(arr){try{localStorage.setItem(FLOW_KEY,JSON.stringify(arr))}catch(_){}}
+  function saveFlows(arr){try{localStorage.setItem(FLOW_KEY,JSON.stringify(arr.slice(-30)))}catch(_){}}
+
+  // Keep optional background mirror for Basira if same-origin
+  function mirrorToBasiraQuiet(){
+    try{
+      if(typeof S==='undefined'||!S.egx||!Array.isArray(S.egx.h))return;
+      const bRaw=localStorage.getItem('basira_egx_state_v1');
+      if(!bRaw)return;
+      const bState=JSON.parse(bRaw);
+      if(!bState||typeof bState!=='object')return;
+      bState.holdings=S.egx.h.map(r=>{
+        const q=(S.egx.q&&S.egx.q[r[0]])||{};
+        return{sym:r[0],name:r[1],qty:+r[2]||0,sector:r[3]||'أخرى',cost:+r[4]||0,price:+q.price||+r[4]||0,prev:+q.prev||+q.price||+r[4]||0};
+      });
+      if(S.man){
+        bState.capital=Object.assign(bState.capital||{},{cash:+S.man.sc||0,divs:+S.man.dv||0});
+      }
+      localStorage.setItem('basira_egx_state_v1',JSON.stringify(bState));
+    }catch(_){}
+  }
+
+  let tradeOpen=false;
+  let tradeSide='buy';
 
   function injectV86Widgets(){
     const kpiBox=document.getElementById('egx-kpi');
     if(kpiBox&&!document.getElementById('mfV86Flows')){
       const flows=loadFlows();
-      const latest=flows[flows.length-1];
+      const latest=flows[flows.length-1]||{};
       const sg=v=>v==null?'—':(v>=0?'+':'')+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' م';
+      const sg1=v=>v==null?'—':(v>=0?'+':'')+Number(v).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
       const cls=v=>v>=0?'color:#059669':'color:#dc2626';
+      const subRow=(iVal,oVal)=>(iVal!=null||oVal!=null)?`<div class="mf-v86-sub pvn">أفراد: ${sg1(iVal)} • مؤسسات: ${sg1(oVal)}</div>`:'';
 
-      // Calculate expected annual dividends from live quotes if fetched
+      const cumFo=flows.reduce((a,b)=>a+(+b.fo||0),0);
+      const cumInst=flows.reduce((a,b)=>a+(+b.inst||0),0);
+      const smartScore=(latest.fo||0)+(latest.inst||0);
+      const signal=smartScore>40?'تجميع أجنبي / مؤسسي إيجابي':smartScore<-40?'ضغط بيعي مؤسسي':'تدوير متوازن وترقب';
+      const sigColor=smartScore>40?'#059669':smartScore<-40?'#dc2626':'#d97706';
+
       let expDiv=0,divSyms=0;
       try{
         const st=typeof S!=='undefined'?S:null;
@@ -2596,108 +2725,187 @@ document.addEventListener('click',function(e){
         }
       }catch(_){}
 
-      const divRow=expDiv>0?`<div class="mf-v86-box"><div style="font-size:11px;opacity:.72">توزيعات متوقعة (12م)</div><b dir="ltr" style="color:#059669">${Math.round(expDiv).toLocaleString('en-US')} ج.م</b><div style="font-size:10.5px;opacity:.65">${divSyms} أسهم موزعة</div></div>`:'';
+      const divRow=expDiv>0?`<div class="mf-v86-box"><div style="font-size:11px;opacity:.72">توزيعات متوقعة (12م)</div><b class="pvn" dir="ltr" style="color:#059669">${Math.round(expDiv).toLocaleString('en-US')} ج.م</b><div style="font-size:10.5px;opacity:.65">${divSyms} أسهم موزعة</div></div>`:'';
+      const holdings=(typeof S!=='undefined'&&S.egx&&Array.isArray(S.egx.h))?S.egx.h:[];
+      const trades=(typeof S!=='undefined'&&S.egx&&Array.isArray(S.egx.trades))?S.egx.trades:[];
+      const symOpts=holdings.map(r=>`<option value="${String(r[0]).replace(/"/g,'&quot;')}">${r[0]} — ${r[1]}</option>`).join('')+'<option value="__NEW__">+ سهم جديد</option>';
+
       const w=document.createElement('div');
       w.id='mfV86Flows';
       w.className='mf-v86-card';
       w.innerHTML=`
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <div>
-            <b style="font-size:13.5px">📊 حركة المستثمرين بالبورصة (${latest?latest.date:'—'})</b>
-            <div style="font-size:11.5px;opacity:.72">${latest?(latest.source||'البورصة المصرية'):''}</div>
+            <b style="font-size:13.5px">📊 حركة المستثمرين والصفقات (${latest.date||'—'})</b>
+            <div style="font-size:11.5px;opacity:.72">${latest.source||'البورصة المصرية'}</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" id="mfFetchFlowsBtn" class="ghost" style="min-height:30px;padding:3px 10px;font-size:11.5px">↻ تحديث التدفقات</button>
-            <button type="button" id="mfSyncToBasira" class="ghost" style="min-height:30px;padding:3px 10px;font-size:11.5px">⇄ مزامنة مع بصيرة</button>
-            <button type="button" id="mfImportBasira" class="ghost" style="min-height:30px;padding:3px 10px;font-size:11.5px">⬇ استيراد من بصيرة</button>
+            <button type="button" id="mfFetchFlowsBtn" class="ghost" style="min-height:32px;padding:4px 11px;font-size:11.5px">↻ تحديث التدفقات</button>
+            <button type="button" id="mfToggleTradeBtn" class="p" style="min-height:32px;padding:4px 12px;font-size:11.5px">⚡ تسجيل صفقة</button>
           </div>
         </div>
+        <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <span class="mf-sig-pill" style="color:${sigColor}">● ${signal}</span>
+          <span class="pvn" style="font-size:11px;opacity:.75" dir="ltr">تراكمي (${flows.length} جلسات): أجانب ${sg1(cumFo)} م • مؤسسات ${sg1(cumInst)} م</span>
+        </div>
         <div class="mf-v86-grid">
-          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي المصريين</div><b dir="ltr" style="${cls(latest.eg)}">${sg(latest.eg)}</b></div>
-          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي العرب</div><b dir="ltr" style="${cls(latest.ar)}">${sg(latest.ar)}</b></div>
-          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي الأجانب</div><b dir="ltr" style="${cls(latest.fo)}">${sg(latest.fo)}</b></div>
-          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي المؤسسات</div><b dir="ltr" style="${cls(latest.inst)}">${sg(latest.inst)}</b></div>
+          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي المصريين</div><b class="pvn" dir="ltr" style="${cls(latest.eg)}">${sg(latest.eg)}</b>${subRow(latest.egI,latest.egO)}</div>
+          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي العرب</div><b class="pvn" dir="ltr" style="${cls(latest.ar)}">${sg(latest.ar)}</b>${subRow(latest.arI,latest.arO)}</div>
+          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي الأجانب</div><b class="pvn" dir="ltr" style="${cls(latest.fo)}">${sg(latest.fo)}</b>${subRow(latest.foI,latest.foO)}</div>
+          <div class="mf-v86-box"><div style="font-size:11px;opacity:.72">صافي المؤسسات</div><b class="pvn" dir="ltr" style="${cls(latest.inst)}">${sg(latest.inst)}</b>${subRow(latest.ind,latest.inst)}</div>
           ${divRow}
+        </div>
+        <div id="mfTradeBox" class="mf-trade-box" style="display:${tradeOpen?'grid':'none'}">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <b style="font-size:13px">⚡ تسجيل صفقة سريعة وتحديث الكاش</b>
+            <span class="pvn" style="font-size:11.5px;opacity:.75">الكاش المتاح: <b dir="ltr">${Number((typeof S!=='undefined'&&S.man?S.man.sc:0)||0).toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م</span>
+          </div>
+          <div class="mf-trade-seg">
+            <button type="button" id="mfSideBuy" class="${tradeSide==='buy'?'on-buy':''}">شراء (+)</button>
+            <button type="button" id="mfSideSell" class="${tradeSide==='sell'?'on-sell':''}">بيع (−)</button>
+          </div>
+          <div class="mf-trade-row">
+            <label style="font-size:11.5px">السهم
+              <select id="mfTrSym" style="width:100%;min-height:34px;margin-top:3px">${symOpts}</select>
+            </label>
+            <label id="mfTrNewWrap" style="font-size:11.5px;display:none">رمز السهم الجديد
+              <input id="mfTrNewSym" type="text" dir="ltr" placeholder="مثال: COMI" style="width:100%;min-height:34px;margin-top:3px">
+            </label>
+            <label style="font-size:11.5px">الكمية
+              <input id="mfTrQty" type="text" inputmode="decimal" dir="ltr" placeholder="100" style="width:100%;min-height:34px;margin-top:3px">
+            </label>
+            <label style="font-size:11.5px">السعر (ج.م)
+              <input id="mfTrPx" type="text" inputmode="decimal" dir="ltr" placeholder="0.00" style="width:100%;min-height:34px;margin-top:3px">
+            </label>
+          </div>
+          <div id="mfTrPrev" class="pvn" style="font-size:11.5px;opacity:.82">أدخل الكمية والسعر لمعاينة أثر الصفقة على المتوسط والكاش</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" id="mfTrExec" class="p" style="min-height:34px;padding:4px 14px;font-size:12px">تنفيذ وحفظ الصفقة</button>
+            <button type="button" id="mfTrClearLog" class="ghost" style="min-height:34px;padding:4px 10px;font-size:11.5px;display:${trades.length?'inline-flex':'none'}">مسح السجل (${trades.length})</button>
+          </div>
+          ${trades.length?`<div class="mf-trade-log">${[...trades].reverse().slice(0,12).map(t=>`<div class="mf-trade-item"><span><b style="color:${t.side==='buy'?'#059669':'#dc2626'}">${t.side==='buy'?'شراء':'بيع'}</b> <b>${t.sym}</b> × <span class="pvn" dir="ltr">${Number(t.qty).toLocaleString('en-US')}</span> @ <span class="pvn" dir="ltr">${Number(t.price).toFixed(2)}</span></span><span class="pvn" dir="ltr" style="opacity:.8">${t.pnl!=null?(t.pnl>=0?'+':'')+Math.round(t.pnl).toLocaleString('en-US')+' ج.م · ':''}${String(t.time||'').slice(0,10)}</span></div>`).join('')}</div>`:''}
         </div>`;
       kpiBox.insertAdjacentElement('afterend',w);
 
       document.getElementById('mfFetchFlowsBtn').onclick=()=>fetchMfFlows(false);
 
-      document.getElementById('mfSyncToBasira').onclick=()=>{
-        try{
-          if(typeof S==='undefined'||!S.egx||!Array.isArray(S.egx.h)){if(typeof toast==='function')toast('لا توجد أسهم مصرية مهيأة للمزامنة',true);return;}
-          const bRaw=localStorage.getItem('basira_egx_state_v1');
-          const bState=bRaw?JSON.parse(bRaw):{theme:'dark',privacy:false,allocMode:'stocks',autoRefresh:true,proxy:S.egx.px,limitPct:S.egx.lim||30,capital:{},tradeLog:[],flows:[],holdings:[]};
-          bState.holdings=S.egx.h.map(r=>{
-            const q=(S.egx.q&&S.egx.q[r[0]])||{};
-            return{sym:r[0],name:r[1],qty:+r[2]||0,sector:r[3]||'أخرى',cost:+r[4]||0,price:+q.price||+r[4]||0,prev:+q.prev||+q.price||+r[4]||0};
-          });
-          const cSync=typeof C==='function'?C():null;
-          const bSync=typeof B==='function'?B():null;
-          if(S.man){
-            bState.capital=Object.assign(bState.capital||{},{
-              cash:+S.man.sc||0,
-              divs:bSync?Number(bSync.dv||0):(+S.man.dv||0),
-              purif:bSync?Number(bSync.th||0):(cSync?Number(cSync.th||0):(bState.capital?.purif||0)),
-              fees:bSync?Number(bSync.fee||0):(cSync?Number(cSync.fee||0):(bState.capital?.fees||0))
-            });
-          }
-          const byDate=new Map();
-          (Array.isArray(bState.flows)?bState.flows:[]).forEach(f=>{if(f&&f.date)byDate.set(f.date,{...f})});
-          loadFlows().forEach(f=>{
-            if(!f||!f.date)return;
-            const prev=byDate.get(f.date)||{};
-            const merged={...prev,...f};
-            if(merged.turnoverB==null&&f.turn!=null)merged.turnoverB=f.turn;
-            byDate.set(f.date,merged);
-          });
-          bState.flows=[...byDate.values()].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).slice(-30);
-          localStorage.setItem('basira_egx_state_v1',JSON.stringify(bState));
-          if(typeof toast==='function')toast('✔ تمت مزامنة الأسهم والكاش والتدفقات مع بصيرة');
-        }catch(_){if(typeof toast==='function')toast('⚠ تعذّرت المزامنة مع بصيرة',true);}
+      const box=document.getElementById('mfTradeBox');
+      document.getElementById('mfToggleTradeBtn').onclick=()=>{
+        tradeOpen=!tradeOpen;
+        box.style.display=tradeOpen?'grid':'none';
       };
 
-      document.getElementById('mfImportBasira').onclick=()=>{
-        try{
-          const bRaw=localStorage.getItem('basira_egx_state_v1');
-          if(!bRaw){if(typeof toast==='function')toast('لا توجد بيانات بصيرة محفوظة على هذا النطاق بعد',true);return}
-          const bState=JSON.parse(bRaw);
-          if(!bState||!Array.isArray(bState.holdings)||!bState.holdings.length){if(typeof toast==='function')toast('بيانات بصيرة لا تحتوي على أسهم للاستيراد',true);return}
-          if(typeof S!=='undefined'){
-            S.egx=S.egx||{};
-            S.egx.q=S.egx.q||{};
-            S.egx.h=bState.holdings.map(h=>[h.sym,h.name,h.qty,h.sector||'أخرى',h.cost]);
-            let impVal=0,impCost=0;
-            bState.holdings.forEach(h=>{
-              if(h.price>0)S.egx.q[h.sym]=Object.assign(S.egx.q[h.sym]||{},{price:h.price,prev:h.prev||h.price,cachedAt:Date.now()});
-              const qn=+h.qty||0,px=+h.price||+h.cost||0,cn=+h.cost||0;
-              if(qn>0&&px>0)impVal+=qn*px;
-              if(qn>0&&cn>0)impCost+=qn*cn;
-            });
-            if(typeof S.man==='object'){
-              if(bState.capital&&bState.capital.cash!=null)S.man.sc=bState.capital.cash;
-              if(bState.capital&&bState.capital.divs!=null)S.man.dv=bState.capital.divs;
-              if(!S.egx.ovSm&&impVal>0)S.man.sm=Math.round(impVal*100)/100;
-              if(!S.egx.ovCb&&impCost>0)S.man.cb=Math.round(impCost*100)/100;
-            }
-            if(Array.isArray(bState.flows)&&bState.flows.length){
-              const cur=loadFlows();
-              const byDate=new Map(cur.map(x=>[x.date,x]));
-              bState.flows.forEach(f=>{
-                if(!f||!f.date)return;
-                const prev=byDate.get(f.date)||{};
-                const m={...prev,...f};
-                if(m.turn==null&&f.turnoverB!=null)m.turn=f.turnoverB;
-                byDate.set(f.date,m);
-              });
-              saveFlows([...byDate.values()].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).slice(-30));
-            }
+      const selSym=document.getElementById('mfTrSym');
+      const newWrap=document.getElementById('mfTrNewWrap');
+      const qtyEl=document.getElementById('mfTrQty');
+      const pxEl=document.getElementById('mfTrPx');
+      const prevEl=document.getElementById('mfTrPrev');
+
+      const fillDefaultPx=()=>{
+        const sym=selSym.value;
+        newWrap.style.display=sym==='__NEW__'?'block':'none';
+        if(sym!=='__NEW__'&&typeof S!=='undefined'&&S.egx&&S.egx.q&&S.egx.q[sym]&&S.egx.q[sym].price>0){
+          pxEl.value=Number(S.egx.q[sym].price).toFixed(2);
+        }
+        updateTrPrev();
+      };
+
+      const updateTrPrev=()=>{
+        const q=parseFloat(String(qtyEl.value).replace(/,/g,''))||0;
+        const p=parseFloat(String(pxEl.value).replace(/,/g,''))||0;
+        if(q<=0||p<=0){prevEl.textContent='أدخل الكمية والسعر لمعاينة أثر الصفقة على المتوسط والكاش';return;}
+        const val=q*p;
+        const sym=selSym.value==='__NEW__'?String(document.getElementById('mfTrNewSym').value||'').trim().toUpperCase():selSym.value;
+        const row=holdings.find(r=>r[0]===sym);
+        const curCash=Number((typeof S!=='undefined'&&S.man?S.man.sc:0)||0);
+        if(tradeSide==='buy'){
+          const oldQ=row?+row[2]||0:0, oldC=row?+row[4]||0:0;
+          const newAvg=(oldQ+q)>0?((oldQ*oldC)+val)/(oldQ+q):p;
+          const afterCash=curCash-val;
+          prevEl.innerHTML=`إجمالي الشراء: <b dir="ltr">${val.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م · المتوسط الجديد: <b dir="ltr">${newAvg.toFixed(2)}</b> · الكاش المتبقي: <b dir="ltr" style="color:${afterCash<0?'#dc2626':'#059669'}">${afterCash.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م`;
+        }else{
+          const oldC=row?+row[4]||0:0;
+          const pnl=row?(p-oldC)*q:0;
+          prevEl.innerHTML=`حصيلة البيع: <b dir="ltr">${val.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م · ${row?`الربح/الخسارة المحققة: <b dir="ltr" style="color:${pnl>=0?'#059669':'#dc2626'}">${pnl>=0?'+':''}${pnl.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م · `:''}الكاش الجديد: <b dir="ltr">${(curCash+val).toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م`;
+        }
+      };
+
+      document.getElementById('mfSideBuy').onclick=()=>{
+        tradeSide='buy';
+        document.getElementById('mfSideBuy').className='on-buy';
+        document.getElementById('mfSideSell').className='';
+        updateTrPrev();
+      };
+      document.getElementById('mfSideSell').onclick=()=>{
+        tradeSide='sell';
+        document.getElementById('mfSideBuy').className='';
+        document.getElementById('mfSideSell').className='on-sell';
+        updateTrPrev();
+      };
+      selSym.onchange=fillDefaultPx;
+      qtyEl.oninput=updateTrPrev;
+      pxEl.oninput=updateTrPrev;
+      document.getElementById('mfTrNewSym').oninput=updateTrPrev;
+      fillDefaultPx();
+
+      document.getElementById('mfTrExec').onclick=()=>{
+        if(typeof S==='undefined')return;
+        S.egx=S.egx||{};S.egx.h=S.egx.h||[];S.egx.q=S.egx.q||{};S.egx.trades=S.egx.trades||[];
+        const isNew=selSym.value==='__NEW__';
+        const sym=(isNew?document.getElementById('mfTrNewSym').value:selSym.value).trim().toUpperCase().replace(/\.CA$/,'');
+        const q=parseFloat(String(qtyEl.value).replace(/,/g,''))||0;
+        const p=parseFloat(String(pxEl.value).replace(/,/g,''))||0;
+        if(!sym||q<=0||p<=0){if(typeof toast==='function')toast('أدخل رمز السهم والكمية والسعر بشكل صحيح',true);return;}
+        const idx=S.egx.h.findIndex(r=>r[0]===sym);
+        let pnl=null;
+        if(tradeSide==='buy'){
+          if(idx>=0){
+            const r=S.egx.h[idx],oq=+r[2]||0,oc=+r[4]||0;
+            r[4]=+(((oq*oc)+(q*p))/(oq+q)).toFixed(4);
+            r[2]=+(oq+q).toFixed(4);
+          }else{
+            S.egx.h.push([sym,sym,q,'أخرى',p]);
+          }
+          if(S.man)S.man.sc=Math.max(0,Math.round(((+S.man.sc||0)-q*p)*100)/100);
+        }else{
+          if(idx<0){if(typeof toast==='function')toast('السهم غير موجود بالمحفظة للبيع',true);return;}
+          const r=S.egx.h[idx],oq=+r[2]||0,oc=+r[4]||0;
+          if(q>oq){if(typeof toast==='function')toast('الكمية المباعة أكبر من الرصيد الحالي',true);return;}
+          pnl=Math.round((p-oc)*q*100)/100;
+          if(oq-q<=0.0001)S.egx.h.splice(idx,1);
+          else r[2]=+(oq-q).toFixed(4);
+          if(S.man)S.man.sc=Math.round(((+S.man.sc||0)+q*p)*100)/100;
+        }
+        S.egx.q[sym]=Object.assign(S.egx.q[sym]||{},{price:p,prev:(S.egx.q[sym]?.prev||p),cachedAt:Date.now()});
+        S.egx.trades.push({side:tradeSide,sym,qty:q,price:p,pnl,time:new Date().toISOString()});
+        if(S.egx.trades.length>100)S.egx.trades=S.egx.trades.slice(-100);
+        let sm=0,cb=0;
+        S.egx.h.forEach(r=>{
+          const pq=(S.egx.q[r[0]]&&S.egx.q[r[0]].price)||+r[4]||0;
+          sm+=(+r[2]||0)*pq;cb+=(+r[2]||0)*(+r[4]||0);
+        });
+        if(S.man){
+          if(!S.egx.ovSm)S.man.sm=Math.round(sm*100)/100;
+          if(!S.egx.ovCb)S.man.cb=Math.round(cb*100)/100;
+        }
+        mirrorToBasiraQuiet();
+        if(typeof save==='function')save();
+        if(typeof render==='function')render();
+        if(typeof toast==='function')toast(`✔ تم تسجيل صفقة ${tradeSide==='buy'?'شراء':'بيع'} ${sym}`);
+      };
+
+      const clrBtn=document.getElementById('mfTrClearLog');
+      if(clrBtn){
+        clrBtn.onclick=()=>{
+          if(typeof S!=='undefined'&&S.egx){
+            S.egx.trades=[];
             if(typeof save==='function')save();
             if(typeof render==='function')render();
-            if(typeof toast==='function')toast('✔ تم استيراد تحديثات بصيرة إلى محفظتي');
+            if(typeof toast==='function')toast('تم مسح سجل الصفقات');
           }
-        }catch(_){if(typeof toast==='function')toast('⚠ تعذّر استيراد بيانات بصيرة',true);}
-      };
+        };
+      }
+
       if(typeof window.__mfRenderFlowsChart==='function')window.__mfRenderFlowsChart();
     }
   }
@@ -2716,19 +2924,21 @@ document.addEventListener('click',function(e){
           if(!r.ok)continue;
           const raw=await r.text();
           let s=raw.replace(/<[^>]+>/g,' ').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
-          let eg=null,ar=null,fo=null;
+          let eg=null,ar=null,fo=null,inst=null,ind=null;
           s.split(/\n|[؛;،]|\.(?!\d)|\bبينما\b|\bفيما\b/).forEach(c=>{
-            const m=c.match(/صافي\s*(شراء|مشتريات|بيع|مبيعات)\s*(?:قدره|بنحو|بقيمة)?\s*(-?\d+(?:\.\d+)?)\s*(مليار|مليون)?/);
+            const m=c.match(/صافي\s*(شراء|مشتريات|بيع|مبيعات)?\s*(?:قدره|بنحو|بقيمة)?\s*(-?\d+(?:\.\d+)?)\s*(مليار|مليون)?/);
             if(!m)return;
-            const v=parseFloat(m[2])*(m[3]==='مليار'?1000:1)*(/بيع|مبيعات/.test(m[1])?-1:1);
+            const v=parseFloat(m[2])*(m[3]==='مليار'?1000:1)*(/بيع|مبيعات/.test(m[1]||'')?-1:1);
             if(/مصري/.test(c)&&!/عرب|اجنب/.test(c))eg=v;
             else if(/عرب/.test(c)&&!/مصري|اجنب/.test(c))ar=v;
             else if(/اجنب/.test(c)&&!/مصري|عرب/.test(c))fo=v;
+            else if(/مؤسس/.test(c)&&!/افراد/.test(c))inst=v;
+            else if(/افراد/.test(c)&&!/مؤسس/.test(c))ind=v;
           });
           if([eg,ar,fo].filter(x=>x!=null).length>=2){
             const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
             const arr=loadFlows().filter(x=>x.date!==d);
-            arr.push({date:d,eg:eg||0,ar:ar||0,fo:fo||0,inst:null,ind:null,source:u.includes('mubasher')?'مباشر':'البورصة المصرية'});
+            arr.push({date:d,eg:eg||0,ar:ar||0,fo:fo||0,inst,ind,source:u.includes('mubasher')?'مباشر':'البورصة المصرية'});
             saveFlows(arr);
             const old=document.getElementById('mfV86Flows');if(old)old.remove();
             injectV86Widgets();
@@ -2750,7 +2960,7 @@ document.addEventListener('click',function(e){
     }
   }catch(_){}
 
-  // Re-inject smoothly whenever render() rebuilds #egx-kpi
+  try{if(!localStorage.getItem(FLOW_KEY))saveFlows(loadFlows());}catch(_){}
   const obs=new MutationObserver(()=>injectV86Widgets());
   addEventListener('load',()=>{
     injectV86Widgets();
@@ -2791,40 +3001,88 @@ document.addEventListener('click',function(e){
           if(mv>topW){topW=mv;topSym=r[0];}
         });
       }
-      let latestFo=null;
+      let latestFo=null,latestInst=null;
       try{
         const fl=JSON.parse(localStorage.getItem('mf_egx_flows_v1')||'[]');
-        if(Array.isArray(fl)&&fl.length)latestFo=fl[fl.length-1].fo;
+        if(Array.isArray(fl)&&fl.length){
+          const last=fl[fl.length-1];
+          latestFo=last.fo;latestInst=last.inst;
+        }
       }catch(_){}
-      if(latestFo==null)latestFo=201.832;
+      let egxDayChg=0,egxPrevTot=0;
+      if(st&&st.egx&&Array.isArray(st.egx.h)){
+        st.egx.h.forEach(r=>{
+          const q=(st.egx.q&&st.egx.q[r[0]])||{};
+          if(q.price>0&&q.prev>0){egxDayChg+=(+r[2]||0)*(q.price-q.prev);egxPrevTot+=(+r[2]||0)*q.prev;}
+        });
+      }
+      const dayPct=egxPrevTot>0?(egxDayChg/egxPrevTot*100):null;
+
+      const daySign=egxDayChg>=0?'+':'-';
+      const dayPctSign=(dayPct||0)>=0?'+':'-';
+      const dayTxt=dayPct!=null?`${daySign}${Math.abs(Math.round(egxDayChg)).toLocaleString('en-US')} (${dayPctSign}${Math.abs(dayPct).toFixed(2)}%)`:'';
+      const foSign=(latestFo||0)>=0?'+':'-';
+      const foTxt=latestFo==null?'—':`${foSign}${Math.abs(Number(latestFo)).toFixed(1)} م`;
 
       const pulse=document.createElement('div');
       pulse.id='mfOvPulse';
       pulse.className='mf-ov-pulse';
       pulse.innerHTML=`
         <span class="mf-ov-pill"><i style="background:${ses.dot}"></i>${ses.txt}</span>
-        <span class="mf-ov-pill" dir="ltr">USD ${usd} • Gold $${oz}</span>
-        <span class="mf-ov-pill">أكبر سهم: <b dir="ltr">${topSym}</b> (${egxVal>0?(topW/egxVal*100).toFixed(1):'0'}%)</span>
-        <span class="mf-ov-pill">صافي الأجانب: <b dir="ltr" style="color:${latestFo>=0?'#6ee7b7':'#fda4af'}">${latestFo>=0?'+':''}${Number(latestFo).toFixed(1)}</b> م</span>
+        <span class="mf-ov-pill"><b dir="ltr">USD ${usd} • Gold $${oz}</b></span>
+        ${dayPct!=null?`<span class="mf-ov-pill">البورصة اليوم: <b dir="ltr" style="color:${egxDayChg>=0?'#6ee7b7':'#fda4af'}">${dayTxt}</b></span>`:`<span class="mf-ov-pill">أكبر سهم: <b dir="ltr">${topSym}</b> (${egxVal>0?(topW/egxVal*100).toFixed(1):'0'}%)</span>`}
+        <span class="mf-ov-pill">صافي الأجانب: <b dir="ltr" style="color:${latestFo==null?'inherit':latestFo>=0?'#6ee7b7':'#fda4af'}">${foTxt}</b></span>
       `;
       hero.appendChild(pulse);
+    }
+
+    const barEl=document.querySelector('#app .bleg');
+    if(barEl&&!document.getElementById('mfOvQuick')){
+      const qs=document.createElement('div');
+      qs.id='mfOvQuick';
+      qs.className='mf-quick-strip';
+      qs.innerHTML=`
+        <button type="button" class="mf-qbtn pri" id="mfQRefresh">⟳ تحديث البورصة</button>
+        <button type="button" class="mf-qbtn" id="mfQAddTx">+ حركة مالية</button>
+        <button type="button" class="mf-qbtn" data-t="egx">⚡ البورصة والصفقات</button>
+        <button type="button" class="mf-qbtn" data-t="an">📊 التحليل والمقارنة</button>
+        <button type="button" class="mf-qbtn" data-t="hl">💾 النسخ الاحتياطي</button>
+      `;
+      barEl.insertAdjacentElement('afterend',qs);
+      document.getElementById('mfQRefresh').onclick=()=>{
+        const btn=document.querySelector('[data-a="egxref"]');
+        if(btn)btn.click();
+        else if(typeof go==='function'){go('egx');setTimeout(()=>document.querySelector('[data-a="egxref"]')?.click(),120);}
+      };
+      document.getElementById('mfQAddTx').onclick=()=>{
+        const fab=document.getElementById('fab');
+        if(fab)fab.click();
+      };
     }
 
     const bleg=document.querySelector('#app .bleg');
     if(bleg&&!document.getElementById('mfOvExec')){
       const st=typeof S!=='undefined'?S:null;
-      let egxVal=0,egxCost=0,topSym='—',topVal=0;
+      let egxVal=0,egxCost=0,egxDay=0,egxPrev=0,topSym='—',topVal=0,bestSym='—',bestPct=-1e9,worstSym='—',worstPct=1e9,expDiv=0;
       if(st&&st.egx&&Array.isArray(st.egx.h)){
         st.egx.h.forEach(r=>{
           const q=(st.egx.q&&st.egx.q[r[0]])||{};
-          const px=+q.price||+r[4]||0;
-          const mv=(+r[2]||0)*px;
-          egxVal+=mv;egxCost+=(+r[2]||0)*(+r[4]||0);
+          const qty=+r[2]||0,cost=+r[4]||0,px=+q.price||cost;
+          const mv=qty*px,cv=qty*cost;
+          egxVal+=mv;egxCost+=cv;
+          if(q.price>0&&q.prev>0){egxDay+=qty*(q.price-q.prev);egxPrev+=qty*q.prev;}
+          if(q.div1Y>0&&qty>0)expDiv+=q.div1Y*qty;
           if(mv>topVal){topVal=mv;topSym=r[0];}
+          if(cv>0&&px>0){
+            const up=(mv-cv)/cv*100;
+            if(up>bestPct){bestPct=up;bestSym=r[0];}
+            if(up<worstPct){worstPct=up;worstSym=r[0];}
+          }
         });
       }
       const egxPnl=egxVal-egxCost;
       const egxPct=egxCost>0?(egxPnl/egxCost*100):0;
+      const egxDayPct=egxPrev>0?(egxDay/egxPrev*100):null;
       const cashInApp=st&&st.man?Number(st.man.sc||0):0;
       const cObj=typeof C==='function'?C():null;
       const bObj=typeof B==='function'?B():null;
@@ -2833,6 +3091,21 @@ document.addEventListener('click',function(e){
       const zkBase=st&&st.zk?Number(st.zk.base||0):0;
       const zkPaid=st&&st.zk?Number(st.zk.paid||0):0;
       const zkRem=Math.max(0,zkBase*0.025-zkPaid);
+      const tradesN=st&&st.egx&&Array.isArray(st.egx.trades)?st.egx.trades.length:0;
+
+      // Hard-currency & liquidity shield from C()
+      let hardPct=0,liqMonths=null;
+      if(cObj&&cObj.total>0){
+        const u=cObj.u||50;
+        const usdCash=(st?.cash||[]).filter(i=>i[1]==='USD').reduce((a,i)=>a+(+i[2]||0)*u,0);
+        const qarCash=(st?.cash||[]).filter(i=>i[1]==='QAR').reduce((a,i)=>a+(+i[2]||0)*(u/3.64),0);
+        const hard=(cObj.goldV||0)+(cObj.rows?.[3]?.[1]||0)+usdCash+qarCash;
+        hardPct=hard/cObj.total*100;
+        const liqNow=(cObj.cash||0)+cashInApp+(cObj.rows?.[3]?.[1]||0);
+        const ims=Array.isArray(st?.im)?st.im.slice(-6):[];
+        const avgBurn=ims.length?ims.reduce((a,m)=>a+(+m.te||0)+(+m.tq||0)*(u/3.64),0)/ims.length:0;
+        if(avgBurn>0)liqMonths=liqNow/avgBurn;
+      }
 
       const exec=document.createElement('div');
       exec.id='mfOvExec';
@@ -2840,26 +3113,26 @@ document.addEventListener('click',function(e){
       exec.innerHTML=`
         <div class="mf-ov-card">
           <div class="mf-ov-hd">
-            <b style="font-size:14px">📈 نبض محفظة البورصة (${st&&st.egx&&st.egx.h?st.egx.h.length:8} أسهم)</b>
+            <b style="font-size:14px">📈 نبض محفظة البورصة (${st&&st.egx&&st.egx.h?st.egx.h.length:0} أسهم${tradesN?' · '+tradesN+' صفقات':''})</b>
             <button type="button" class="ghost" data-t="egx" style="min-height:28px;padding:2px 10px;font-size:11.5px">البورصة الحية ‹</button>
           </div>
           <div class="mf-ov-metrics">
-            <div class="mf-ov-m"><small>القيمة السوقية للأسهم</small><b dir="ltr">${Math.round(egxVal).toLocaleString('en-US')} ج.م</b></div>
+            <div class="mf-ov-m"><small>القيمة السوقية + الكاش</small><b dir="ltr">${Math.round(egxVal+cashInApp).toLocaleString('en-US')} ج.م</b></div>
+            <div class="mf-ov-m"><small>التغير اليومي</small><b dir="ltr" style="color:${egxDayPct==null?'inherit':egxDay>=0?'#059669':'#dc2626'}">${egxDayPct==null?'—':(egxDay>=0?'+':'')+Math.round(egxDay).toLocaleString('en-US')+' ('+(egxDayPct>=0?'+':'')+egxDayPct.toFixed(2)+'%)'}</b></div>
             <div class="mf-ov-m"><small>الربح غير المحقق</small><b dir="ltr" style="color:${egxPnl>=0?'#059669':'#dc2626'}">${egxPnl>=0?'+':''}${Math.round(egxPnl).toLocaleString('en-US')} (${egxPct.toFixed(1)}%)</b></div>
-            <div class="mf-ov-m"><small>الكاش بالوساطة</small><b dir="ltr">${cashInApp.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} ج.م</b></div>
-            <div class="mf-ov-m"><small>توزيعات محققة</small><b dir="ltr" style="color:#d97706">${Math.round(divs).toLocaleString('en-US')} ج.م</b></div>
+            <div class="mf-ov-m"><small>الأقوى / الأضعف</small><b dir="ltr" style="font-size:12.5px"><span style="color:#059669">${bestSym}</span> / <span style="color:#dc2626">${worstSym}</span></b></div>
           </div>
         </div>
         <div class="mf-ov-card">
           <div class="mf-ov-hd">
-            <b style="font-size:14px">🛡️ كفاءة الزكاة والتطهير</b>
+            <b style="font-size:14px">🛡️ درع السيولة والزكاة</b>
             <button type="button" class="ghost" data-t="zk" style="min-height:28px;padding:2px 10px;font-size:11.5px">تفاصيل الزكاة ‹</button>
           </div>
           <div class="mf-ov-metrics">
+            <div class="mf-ov-m"><small>تحوط العملة والذهب</small><b dir="ltr" style="color:${hardPct>=40?'#059669':'#d97706'}">${hardPct.toFixed(1)}% صلب</b></div>
+            <div class="mf-ov-m"><small>توزيعات محققة / متوقعة</small><b dir="ltr" style="color:#059669">${Math.round(divs).toLocaleString('en-US')} / ${expDiv>0?Math.round(expDiv).toLocaleString('en-US'):'—'}</b></div>
             <div class="mf-ov-m"><small>الزكاة المتبقية</small><b dir="ltr" style="color:${zkRem>0?'#d97706':'#059669'}">${Math.round(zkRem).toLocaleString('en-US')} ج.م</b></div>
-            <div class="mf-ov-m"><small>الزكاة المسددة</small><b dir="ltr">${Math.round(zkPaid).toLocaleString('en-US')} ج.م</b></div>
-            <div class="mf-ov-m"><small>التطهير المدفوع</small><b dir="ltr">${Math.round(purif).toLocaleString('en-US')} ج.م</b></div>
-            <div class="mf-ov-m"><small>تركّز ${topSym}</small><b dir="ltr" style="color:${egxVal>0&&(topVal/egxVal*100)>30?'#d97706':'#059669'}">${egxVal>0?(topVal/egxVal*100).toFixed(1):'0'}%</b></div>
+            <div class="mf-ov-m"><small>${liqMonths!=null?'غطاء الطوارئ':'تركّز '+topSym}</small><b dir="ltr" style="color:${liqMonths!=null?(liqMonths>=6?'#059669':'#d97706'):(egxVal>0&&(topVal/egxVal*100)>30?'#d97706':'#059669')}">${liqMonths!=null?liqMonths.toFixed(1)+' شهر':(egxVal>0?(topVal/egxVal*100).toFixed(1)+'%':'0%')}</b></div>
           </div>
         </div>
       `;
