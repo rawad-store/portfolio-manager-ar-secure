@@ -2168,6 +2168,7 @@ document.addEventListener('click',function(e){
     if(!Array.isArray(x.h))x.h=[];
     x.h=x.h.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&r[0].trim()).map(r=>[nzSym(r[0]),String(r[1]||r[0]),Math.max(0,num(r[2])),String(r[3]||'غير محدد'),Math.max(0,num(r[4]))]);
     if(!x.q||typeof x.q!=='object'||Array.isArray(x.q))x.q={};
+    if(!Array.isArray(x.trades))x.trades=[];
     x.ovSm=!!x.ovSm;x.ovCb=!!x.ovCb;
   }
 
@@ -3384,6 +3385,27 @@ document.addEventListener('click',function(e){
       return cached;
     }
     techErr[sym]='';
+    if(sym==='VLMRA'){
+      const paths=['./data/vlmra-egp-history.json','../data/vlmra-egp-history.json','/data/vlmra-egp-history.json'];
+      for(const p of paths){
+        try{
+          const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),8000);
+          const r=await fetch(p,{signal:ctrl.signal,cache:'no-store'});clearTimeout(tm);
+          if(!r.ok)continue;
+          const j=await r.json();
+          if(j&&j.symbol==='VLMRA'&&j.currency==='EGP'&&Array.isArray(j.bars)&&j.bars.length>=15){
+            const bars=j.bars.map(b=>({d:new Date(+b.t).toISOString().slice(0,10),o:+b.o,h:+b.h,l:+b.l,c:+b.c,v:+b.v||0}));
+            const q=(typeof S!=='undefined'&&S.egx&&S.egx.q&&S.egx.q.VLMRA)||null;
+            if(q&&q.price>0&&q.sess&&bars.length&&q.sess>bars[bars.length-1].d){
+              bars.push({d:q.sess,o:+(q.prev||q.price),h:+(q.high||q.price),l:+(q.low||q.price),c:+q.price,v:+(q.vol||0)});
+            }
+            const entry={bars:bars.slice(-130),div1Y:(S.egx?.q?.VLMRA?.div1Y||0),ts:Date.now()};
+            hist[sym]=entry;saveHist(hist);
+            return entry;
+          }
+        }catch(_){}
+      }
+    }
     const px=((typeof S!=='undefined'&&S.egx&&S.egx.px)?S.egx.px:'https://yahoo-proxy.tarek500500.workers.dev/').replace(/\/+$/,'');
     const ALIAS={VLMRA:['VLMRA.CA','EKHOA.CA','VLMR.CA','EKHO.CA'],VLMR:['VLMR.CA','EKHO.CA','VLMRA.CA']};
     const syms=ALIAS[sym]||[sym.endsWith('.CA')?sym:sym+'.CA'];
@@ -3442,27 +3464,7 @@ document.addEventListener('click',function(e){
         return entry;
       }catch(_){}
     }
-    if(sym==='VLMRA'){
-      const paths=['./data/vlmra-egp-history.json','../data/vlmra-egp-history.json','/data/vlmra-egp-history.json'];
-      for(const p of paths){
-        try{
-          const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),8000);
-          const r=await fetch(p,{signal:ctrl.signal,cache:'no-store'});clearTimeout(tm);
-          if(!r.ok)continue;
-          const j=await r.json();
-          if(j&&j.symbol==='VLMRA'&&j.currency==='EGP'&&Array.isArray(j.bars)&&j.bars.length>=15){
-            const bars=j.bars.map(b=>({d:new Date(+b.t).toISOString().slice(0,10),o:+b.o,h:+b.h,l:+b.l,c:+b.c,v:+b.v||0}));
-            const q=(typeof S!=='undefined'&&S.egx&&S.egx.q&&S.egx.q.VLMRA)||null;
-            if(q&&q.price>0&&q.sess&&bars.length&&q.sess>bars[bars.length-1].d){
-              bars.push({d:q.sess,o:+(q.prev||q.price),h:+(q.high||q.price),l:+(q.low||q.price),c:+q.price,v:+(q.vol||0)});
-            }
-            const entry={bars:bars.slice(-130),div1Y:(S.egx?.q?.VLMRA?.div1Y||0),ts:Date.now()};
-            hist[sym]=entry;saveHist(hist);
-            return entry;
-          }
-        }catch(_){}
-      }
-    }
+
     techErr[sym]='تعذر جلب البيانات التاريخية لـ '+sym+' (تأكد من وجود ملف data/vlmra-egp-history.json أو اتصال الإنترنت)';
     return cached||null;
   }
