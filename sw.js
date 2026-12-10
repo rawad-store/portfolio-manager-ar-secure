@@ -1,6 +1,6 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v105';
+const VERSION='v106';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./chart.umd.min.js'];
@@ -11,6 +11,8 @@ const trim=async c=>{try{const ks=await c.keys();if(ks.length<=MAX_ENTRIES)retur
 // allSettled: غياب ملف واحد (مثل أيقونة) لا يُفشل التثبيت كله.
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mahfazati-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>{const np=self.registration.navigationPreload;return np?np.enable().catch(()=>{}):null}).then(()=>self.clients.claim()))});
+// صفحة التطبيق وحدها تُحفظ كنسخة دون اتصال؛ أي صفحة أخرى في المجلد نفسه لا تحلّ محلها.
+const APP_PATHS=new Set(['./','./index.html'].map(u=>new URL(u,self.location).pathname));
 const offline=()=>new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:system-ui;padding:2rem"><h1>لا يوجد اتصال</h1><p>افتح التطبيق مرة واحدة متصلًا بالإنترنت ليُحفظ للعمل دون اتصال.</p></body></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
 const cachedPage=async()=>{try{const c=await caches.open(CACHE);return(await c.match('./index.html',{ignoreSearch:true}))||(await c.match('./',{ignoreSearch:true}))||(await caches.match('./index.html',{ignoreSearch:true}))||(await caches.match('./'))}catch(_){return null}};
 self.addEventListener('fetch',e=>{
@@ -25,7 +27,7 @@ self.addEventListener('fetch',e=>{
     // Navigation Preload: الرد الذي بدأه المتصفح بالتوازي مع إقلاع العامل يُستخدم أولًا فتقصر مدة الفتح.
     // Promise.resolve().then: أي استثناء متزامن يتحول إلى رفض فيسقط الكود إلى النسخة المخزنة.
     // الطلب يُكمل في الخلفية ويحدّث المخزن حتى لو تأخر، والرد الخاطئ (404/500) لا يحلّ محل النسخة المخزنة.
-    const net=Promise.resolve().then(async()=>{let p=null;try{p=await e.preloadResponse}catch(_){}return p||fetch(req,{cache:'no-cache'})}).then(r=>{if(r&&r.ok&&!r.redirected){const cp=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp)).catch(()=>{})}return r});
+    const net=Promise.resolve().then(async()=>{let p=null;try{p=await e.preloadResponse}catch(_){}return p||fetch(req,{cache:'no-cache'})}).then(r=>{if(r&&r.ok&&!r.redirected&&APP_PATHS.has(url.pathname)){const cp=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp)).catch(()=>{})}return r});
     e.waitUntil(net.catch(()=>{}));
     e.respondWith((async()=>{
       try{
