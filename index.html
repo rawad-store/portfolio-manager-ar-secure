@@ -2611,7 +2611,7 @@ document.addEventListener('click',function(e){
     if(document.body.classList.contains('lk'))return;
     normEgx();
     if(!S.egx.auto||!S.egx.h.length)return;
-    if(Date.now()-(S.egx.lastFetch||0)>(minAgeMs||180000))refreshEgx({silent:true});
+    const age=minAgeMs==null?180000:minAgeMs;if(Date.now()-(S.egx.lastFetch||0)>age)refreshEgx({silent:true});
   }
   function updateEgxPrev(){
     const box=document.getElementById('egxPrev');if(!box)return;
@@ -2651,11 +2651,16 @@ document.addEventListener('click',function(e){
     if(id==='egxFltSel'){egxFlt=e.target.value||'all';render();return}
     if(id==='egxAct'||id==='egxSym'||id==='egxQty'||id==='egxAvg')updateEgxPrev();
   });
-  addEventListener('load',()=>setTimeout(()=>{if(!egxAutoTried){egxAutoTried=true;maybeAutoRefresh(180000)}},900));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeAutoRefresh(300000)});
+  window.__mfMaybeRefreshEgx=maybeAutoRefresh;
+  const egxMarketLive=()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>(p.find(x=>x.type===t)||{}).value||'';const d=g('weekday'),m=(+g('hour')||0)*60+(+g('minute')||0);return ['Sun','Mon','Tue','Wed','Thu'].includes(d)&&m>=595&&m<=875}catch(_){return false}};
+  addEventListener('load',()=>setTimeout(()=>{if(!egxAutoTried){egxAutoTried=true;maybeAutoRefresh(0)}},400));
+  addEventListener('pageshow',e=>{if(e&&e.persisted)maybeAutoRefresh(0)});
+  addEventListener('online',()=>maybeAutoRefresh(0));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeAutoRefresh(60000)});
+  setInterval(()=>{if(!document.hidden)maybeAutoRefresh(egxMarketLive()?55000:295000)},60000);
   document.addEventListener('click',e=>{
     const b=e.target.closest&&e.target.closest('[data-t="egx"],[data-st="Stocks"],[data-t="inv"]');
-    if(b)setTimeout(()=>maybeAutoRefresh(180000),120);
+    if(b)setTimeout(()=>maybeAutoRefresh(60000),120);
   });
 })();
 </script>
@@ -3092,14 +3097,19 @@ document.addEventListener('click',function(e){
     const cur=loadFlows();
     const latestD=cur.length?cur[cur.length-1].date:'';
     if((latestD<meta.lastCompleted||(meta.isDay&&meta.m>=880&&latestD!==meta.today))&&navigator.onLine!==false){
-      setTimeout(()=>fetchMfFlows(true),1500);
+      setTimeout(()=>fetchMfFlows(true),500);
     }
-    setInterval(()=>{
+    window.__mfFetchFlows=fetchMfFlows;
+    const maybeSyncFlows=()=>{
       try{
+        if(document.hidden||navigator.onLine===false||document.body.classList.contains('lk'))return;
         const mt=mfCairoMeta(),fl=loadFlows(),ld=fl.length?fl[fl.length-1].date:'';
-        if(mt.isDay&&mt.m>=880&&ld<mt.today&&navigator.onLine!==false)fetchMfFlows(true);
+        if(ld<mt.today&&(!mt.isDay||mt.m>=880||ld<mt.today))fetchMfFlows(true);
       }catch(_){}
-    },1800000);
+    };
+    addEventListener('online',maybeSyncFlows);
+    document.addEventListener('visibilitychange',maybeSyncFlows);
+    setInterval(maybeSyncFlows,600000);
   }catch(_){}
   window.__mfLoadFlows=loadFlows;
   try{saveFlows(loadFlows());}catch(_){}
@@ -4523,7 +4533,7 @@ async function fetchJsonTimeout(url,opts,ms){
 }
 
 async function fetchTvFxGold(manual){
-  if(fxBusy||typeof S==='undefined'||navigator.onLine===false)return false;
+  if(fxBusy||typeof S==='undefined'||navigator.onLine===false||document.body.classList.contains('lk'))return false;
   fxBusy=true;paintFxBtn();
   let usd=null,oz=null,src='';
   const px=((S.egx&&S.egx.px)?S.egx.px:'https://yahoo-proxy.tarek500500.workers.dev/').replace(/\/+$/,'');
@@ -4611,30 +4621,47 @@ function injectFxButton(){
   const pdBtn=sec.querySelector('button[data-a="pfpd"]');
   if(!pdBtn||!pdBtn.parentElement)return;
   const wrap=pdBtn.parentElement;
-  wrap.style.display='flex';wrap.style.flexWrap='wrap';wrap.style.gap='8px';wrap.style.alignItems='center';
+  wrap.style.cssText='margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start';
+  pdBtn.style.marginInlineStart='0';
+  pdBtn.style.flex='1 1 170px';
   const btn=document.createElement('button');
   btn.type='button';btn.id='mfTvFxBtn';btn.className='p';
-  btn.style.cssText='min-height:34px;padding:4px 12px;font-size:12.5px';
+  btn.style.cssText='min-height:38px;padding:6px 14px;font-size:12.5px;flex:1 1 210px';
   btn.onclick=()=>fetchTvFxGold(true);
   wrap.insertBefore(btn,pdBtn);
   paintFxBtn();
 }
 
 window.__mfFetchTvFxGold=fetchTvFxGold;
+const maybeFetchFx=(maxAgeMs)=>{
+  try{
+    if(navigator.onLine===false||document.body.classList.contains('lk'))return;
+    const last=+localStorage.getItem(FX_TS_KEY)||0;
+    const stale=(Date.now()-last)>(maxAgeMs==null?0:maxAgeMs)||(typeof S!=='undefined'&&S.pd!==cairoToday());
+    if(stale)fetchTvFxGold(false);
+  }catch(_){}
+};
 addEventListener('load',()=>{
   injectFxButton();
   const app=document.getElementById('app');
   if(app)new MutationObserver(injectFxButton).observe(app,{childList:true,subtree:true});
-  setTimeout(()=>{
-    try{
-      const last=+localStorage.getItem(FX_TS_KEY)||0;
-      const stale=(Date.now()-last)>15*60*1000||typeof S!=='undefined'&&S.pd!==cairoToday();
-      if(stale&&navigator.onLine!==false)fetchTvFxGold(false);
-    }catch(_){}
-  },3000);
-  setInterval(()=>{
-    try{if(navigator.onLine!==false)fetchTvFxGold(false);}catch(_){}
-  },15*60*1000);
+  let wasLocked=document.body.classList.contains('lk');
+  new MutationObserver(()=>{
+    const isLocked=document.body.classList.contains('lk');
+    if(wasLocked&&!isLocked){
+      setTimeout(()=>{
+        try{if(typeof window.__mfMaybeRefreshEgx==='function')window.__mfMaybeRefreshEgx(0);}catch(_){}
+        try{fetchTvFxGold(false);}catch(_){}
+        try{if(typeof window.__mfFetchFlows==='function')window.__mfFetchFlows(true);}catch(_){}
+      },250);
+    }
+    wasLocked=isLocked;
+  }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  setTimeout(()=>maybeFetchFx(0),350);
+  addEventListener('pageshow',e=>{if(e&&e.persisted)maybeFetchFx(0);});
+  addEventListener('online',()=>maybeFetchFx(0));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeFetchFx(60000);});
+  setInterval(()=>{if(!document.hidden)maybeFetchFx(115000);},120000);
 });
 })();
 </script>
