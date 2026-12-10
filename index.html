@@ -245,7 +245,7 @@ button:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* Income form v2 */
-#inf{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.fsx{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:14px}
+#inf{display:grid;gap:14px}.fsx{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:14px}
 .fh{display:flex;align-items:center;gap:10px;font-size:14px;margin:0 0 12px}.fh b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ac);color:var(--bg);font-size:12px}
 .fh .ghost{margin-inline-start:auto;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--glow);border-color:transparent;color:var(--ac)}
 .fsx .g{margin-bottom:0}.fsx .hms{margin:0;background:none;border:0;padding:0}.fsx .cxs{margin:0;border:0;padding:0}.fsx .cxs h3{display:none}.fsx .cxs:before{content:'حوّلت جزءًا لحساب آخر (مثل بنك فيصل)؟ اكتب المبلغ أمام ذلك الحساب فقط';display:block;font-size:12px;color:var(--mu);margin-bottom:6px}
@@ -2135,7 +2135,7 @@ document.addEventListener('click',function(e){
 <script>
 /* v81: محفظة الأسهم الحية (مرتبطة تلقائياً بتبويب البورصة) */
 (function(){
-  const SEED_EGX = {"px":"https://yahoo-proxy.tarek500500.workers.dev/","auto":true,"lim":30,"lastFetch":0,"h":[],"q":{}};
+  const SEED_EGX = {"px":"https://yahoo-proxy.tarek500500.workers.dev/","auto":true,"lim":30,"lastFetch":0,"h":[["AMOC","الإسكندرية للزيوت المعدنية – أموك",23962,"بتروكيماويات / طاقة",7.955549620232034],["SWDY","السويدي إليكتريك",1296,"صناعات كهربائية",81.67093364197531],["MICH","مصر لصناعة الكيماويات",2155,"كيماويات",30.066529002320188],["POUL","القاهرة للدواجن",3457,"أغذية",10.39592999710732],["OLFI","عبور لاند",1426,"أغذية",22.67420056100982],["ETEL","المصرية للاتصالات",586,"اتصالات",129.73375272580205],["ORWE","النساجون الشرقيون",2778,"غزل ونسيج",22.355561555075592],["VLMRA","فالمور القابضة",851,"قابضة (أسمدة وطاقة)",29.961997649823736]],"q":{"VLMRA":{"price":24.03,"prev":24.5,"chgPct":-1.9183673469387708,"time":1796836517286,"cachedAt":1796836520689,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":24.5,"low":23.94,"vol":2732825},"ORWE":{"price":23.35,"prev":23.31,"chgPct":0.1716001716001832,"time":1796836517101,"cachedAt":1796836520554,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":23.5,"low":23.01,"vol":597164},"ETEL":{"price":137.99,"prev":134.75,"chgPct":2.4044526901669827,"time":1796836516642,"cachedAt":1796836518956,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":137.99,"low":134,"vol":2554717},"OLFI":{"price":19.7,"prev":19.79,"chgPct":-0.45477513895906957,"time":1796836517148,"cachedAt":1796836518667,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":19.96,"low":19.44,"vol":127620},"POUL":{"price":6.53,"prev":6.68,"chgPct":-2.24550898203592,"time":1796836516850,"cachedAt":1796836518576,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":6.7,"low":6.51,"vol":6058273},"AMOC":{"price":11.37,"prev":11.5,"chgPct":-1.1304347826087024,"time":1796836516155,"cachedAt":1796836516156,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":11.54,"low":11.22,"vol":2820214},"MICH":{"price":43.21,"prev":44.72,"chgPct":-3.376565295169942,"time":1796836516146,"cachedAt":1796836516147,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":44.74,"low":43.1,"vol":147247},"SWDY":{"price":114.59,"prev":115.87,"chgPct":-1.1046862863553992,"time":1796836516079,"cachedAt":1796836516081,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":116.25,"low":113.4,"vol":202035}}};
   const DEF_PX = 'https://yahoo-proxy.tarek500500.workers.dev/';
   const EGX_LIST = [
     ['ABUK','أبوقير للأسمدة'],['AMOC','الإسكندرية للزيوت المعدنية – أموك'],['VLMRA','فالمور القابضة'],
@@ -2170,7 +2170,7 @@ document.addEventListener('click',function(e){
     x.lim=Math.min(100,Math.max(5,num(x.lim)||30));
     x.lastFetch=Number.isFinite(+x.lastFetch)?+x.lastFetch:0;
     if(!Array.isArray(x.h))x.h=[];
-    const cl=v=>String(v).replace(/[<>"'&`]/g,'');x.h=x.h.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&cl(r[0]).trim()).map(r=>[cl(nzSym(r[0])),cl(r[1]||r[0]),Math.max(0,num(r[2])),cl(r[3]||'غير محدد'),Math.max(0,num(r[4]))]);if(Array.isArray(x.trades))x.trades=x.trades.filter(t=>t&&typeof t==='object').map(t=>({...t,sym:cl(t.sym||''),time:cl(t.time||''),qty:num(t.qty),price:num(t.price),pnl:t.pnl==null?null:Number(t.pnl)||0}));
+    x.h=x.h.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&r[0].trim()).map(r=>[nzSym(r[0]),String(r[1]||r[0]),Math.max(0,num(r[2])),String(r[3]||'غير محدد'),Math.max(0,num(r[4]))]);
     if(!x.q||typeof x.q!=='object'||Array.isArray(x.q))x.q={};
     if(!Array.isArray(x.trades))x.trades=[];
     x.ovSm=!!x.ovSm;x.ovCb=!!x.ovCb;
@@ -2401,7 +2401,7 @@ document.addEventListener('click',function(e){
       });
     }
     const tbl=`<section class="c" id="egx-list"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h2 style="margin:0">📊 الأسهم المملوكة (${filtered.length}${filtered.length!==d.n?' من '+d.n:''})</h2><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select data-f="egxSort" aria-label="ترتيب الأسهم" style="min-height:36px">${sortOpts.map(([k,l])=>`<option value="${k}"${egxSort===k?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="ghost" data-a="egxdir" style="min-height:36px;padding:4px 10px">${egxDir>0?'⬆':'⬇'}</button><button type="button" class="ghost" data-a="egxcsv" style="min-height:36px;padding:4px 10px;font-size:12px">⬇ CSV</button></div></div>
-    <div class="egx-flt"><input id="egxSearch" aria-label="بحث في الأسهم" type="search" placeholder="ابحث بالرمز أو الاسم أو القطاع..." value="${E(egxQ)}"><select id="egxFltSel" aria-label="فلتر الأسهم">${fltOpts.map(([k,l])=>`<option value="${k}"${egxFlt===k?' selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="egx-flt"><input id="egxSearch" type="search" placeholder="ابحث بالرمز أو الاسم أو القطاع..." value="${E(egxQ)}"><select id="egxFltSel" aria-label="فلتر الأسهم">${fltOpts.map(([k,l])=>`<option value="${k}"${egxFlt===k?' selected':''}>${l}</option>`).join('')}</select></div>
     <div class="tb"><table><tr><th scope="col">السهم</th><th scope="col">الكمية</th><th scope="col">متوسط التكلفة</th><th scope="col">السعر</th><th scope="col">التغير اليومي</th><th scope="col">القيمة</th><th scope="col">الربح/الخسارة</th><th scope="col">الوزن</th><th scope="col">تعديل</th></tr>
     ${sorted.length?sorted.map(r=>{const rngTxt=(r.q&&r.q.low>0&&r.q.high>0)?`<br><small class="mu" dir="ltr">${N(r.q.low,2)}–${N(r.q.high,2)}</small>`:'';return`<tr><td><b>${E(r.sym)}</b><br><small class="mu">${E(r.name)}</small></td><td class="pvn">${N(r.qty)}</td><td class="pvn">${r.avg>0?N(r.avg,2):'—'}</td><td class="pvn"><b>${r.px>0?N(r.px,2):'—'}</b>${r.q&&r.q.source==='ذاكرة محلية'?' <small class="au">◷</small>':''}${rngTxt}</td><td class="${r.dPct==null?'mu':cl(r.dPct)} pvn">${r.dPct==null?'—':LT((r.dPct>0?'+':'')+N(r.dPct,2)+'%')}${r.dChg!=null?'<br><small>'+sg(r.dChg)+' ج.م</small>':''}</td><td class="pvn">${r.px>0?N(r.val,2):'—'}</td><td class="${r.upl==null?'mu':cl(r.upl)} pvn">${r.upl==null?'—':sg(r.upl)+'<br><small>'+P(r.uplPct)+'</small>'}</td><td class="pvn">${N(r.w,1)}%<div class="egx-wbar"><i style="width:${Math.min(100,r.w)}%"></i></div></td><td style="white-space:nowrap"><button type="button" class="ghost" data-a="egxtech" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px;margin-inline-end:4px">تحليل</button><button type="button" class="ghost" data-a="egxfill" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px">تعديل</button></td></tr>`}).join(''):'<tr><td colspan="9" class="mu">لا توجد أسهم مطابقة للبحث أو الفلتر الحالي.</td></tr>'}
     </table></div><p class="mu" style="font-size:12px;margin:8px 0 0">مصدر الأسعار: TradingView عبر الوسيط السحابي ثم Yahoo احتياطياً · <button type="button" class="ghost" data-st="Stocks" style="min-height:28px;padding:2px 8px;font-size:12px">عرض ملخص البورصة في الاستثمارات ›</button></p></section>`;
@@ -2627,10 +2627,7 @@ document.addEventListener('click',function(e){
 <script id="mahfazati-v86-bridge">
 (()=>{
   const FLOW_KEY='mf_egx_flows_v1';
-  const SEED_FLOWS=[
-    {date:'2026-12-08',eg:-16.136,ar:20.483,fo:-4.347,inst:29.392,ind:-29.392,egI:-41.074,egO:24.938,arI:21.051,arO:-0.568,foI:-9.369,foO:5.022,egx30:51230,turn:6.717,source:'جريدة حابي / البورصة'},
-    {date:'2026-12-09',eg:-189.481,ar:-12.350,fo:201.832,inst:-17.886,ind:17.886,egI:23.284,egO:-212.766,arI:-7.408,arO:-4.941,foI:2.010,foO:199.821,egx30:50947,turn:5.528,source:'جريدة حابي / البورصة'}
-  ];
+  const SEED_FLOWS=[{"date": "2026-11-26", "eg": -147.987, "ar": -76.958, "fo": 224.945, "inst": 264.404, "ind": -264.402, "egI": -208.315, "egO": 60.328, "arI": -30.464, "arO": -46.493, "foI": -25.623, "foO": 250.569, "egx30": 50311, "turn": 6.581, "source": "جريدة حابي"}, {"date": "2026-11-29", "eg": -64.923, "ar": 25.263, "fo": 39.659, "inst": -2.075, "ind": 2.074, "egI": -35.02, "egO": -29.902, "arI": 11.091, "arO": 14.172, "foI": 26.003, "foO": 13.655, "egx30": 50747, "turn": 5.833, "source": "جريدة حابي"}, {"date": "2026-11-30", "eg": -207.278, "ar": 60.833, "fo": 146.445, "inst": -45.095, "ind": 45.095, "egI": 44.068, "egO": -251.346, "arI": -16.919, "arO": 77.753, "foI": 17.946, "foO": 128.498, "egx30": 51151, "turn": 17.942, "source": "جريدة حابي"}, {"date": "2026-12-01", "eg": -1431.623, "ar": 468.205, "fo": 963.418, "inst": -1517.6, "ind": 1517.6, "egI": 1400.0, "egO": -2831.623, "arI": 107.6, "arO": 360.605, "foI": 10.0, "foO": 953.418, "egx30": 51439, "turn": 19.35, "source": "جريدة البورصة / آراب فاينانس"}, {"date": "2026-12-02", "eg": 54.192, "ar": 45.833, "fo": -100.025, "inst": -565.271, "ind": 565.272, "egI": 515.754, "egO": -461.562, "arI": 48.912, "arO": -3.078, "foI": 0.606, "foO": -100.631, "egx30": 51108, "turn": 9.441, "source": "جريدة حابي"}, {"date": "2026-12-03", "eg": 268.078, "ar": -118.615, "fo": -149.463, "inst": -21.611, "ind": 21.612, "egI": 47.082, "egO": 220.996, "arI": -25.111, "arO": -93.503, "foI": -0.359, "foO": -149.104, "egx30": 50909, "turn": 9.055, "source": "جريدة حابي"}, {"date": "2026-12-06", "eg": 35.636, "ar": -49.131, "fo": 13.494, "inst": 6.097, "ind": -6.097, "egI": 1.139, "egO": 34.497, "arI": -7.334, "arO": -41.796, "foI": 0.098, "foO": 13.396, "egx30": 50810, "turn": 6.068, "source": "جريدة حابي"}, {"date": "2026-12-07", "eg": -108.08, "ar": 13.665, "fo": 94.415, "inst": 86.054, "ind": -86.054, "egI": -81.032, "egO": -27.047, "arI": -0.96, "arO": 14.624, "foI": -4.062, "foO": 98.477, "egx30": 51325, "turn": 7.794, "source": "جريدة حابي"}, {"date": "2026-12-08", "eg": -16.136, "ar": 20.483, "fo": -4.347, "inst": 29.392, "ind": -29.392, "egI": -41.074, "egO": 24.938, "arI": 21.051, "arO": -0.568, "foI": -9.369, "foO": 5.022, "egx30": 51230, "turn": 6.717, "source": "جريدة حابي / البورصة"}, {"date": "2026-12-09", "eg": -189.481, "ar": -12.35, "fo": 201.832, "inst": -17.886, "ind": 17.886, "egI": 23.284, "egO": -212.766, "arI": -7.408, "arO": -4.941, "foI": 2.01, "foO": 199.821, "egx30": 50947, "turn": 5.528, "source": "جريدة حابي / البورصة"}];
 
   function loadFlows(){
     let arr=[];
@@ -2639,7 +2636,7 @@ document.addEventListener('click',function(e){
     arr.forEach(f=>{if(f&&f.date)byDate.set(f.date,{...f})});
     SEED_FLOWS.forEach(sf=>{
       const prev=byDate.get(sf.date)||{};
-      byDate.set(sf.date,{...sf,...prev,egI:prev.egI??sf.egI,egO:prev.egO??sf.egO,arI:prev.arI??sf.arI,arO:prev.arO??sf.arO,foI:prev.foI??sf.foI,foO:prev.foO??sf.foO});
+      byDate.set(sf.date,{...sf,...prev,egI:prev.egI??sf.egI,egO:prev.egO??sf.egO,arI:prev.arI??sf.arI,arO:prev.arO??sf.arO,foI:prev.foI??sf.foI,foO:prev.foO??sf.foO,egx30:prev.egx30??sf.egx30,turn:prev.turn??sf.turn});
     });
     // Silent one-way migration from u_flows_v1 or basira_egx_state_v1 if present on same origin
     try{
@@ -2915,10 +2912,108 @@ document.addEventListener('click',function(e){
     }
   }
 
+  function mfCairoDate(d=new Date()){
+    try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);const g=t=>(p.find(x=>x.type===t)||{}).value||'';return`${g('year')}-${g('month')}-${g('day')}`;}
+    catch(_){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);}
+  }
+  function mfCairoMeta(){
+    const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    const g=t=>(p.find(x=>x.type===t)||{}).value||'';
+    const wd=g('weekday'),m=(+g('hour'))*60+(+g('minute')),today=mfCairoDate();
+    const isDay=['Sun','Mon','Tue','Wed','Thu'].includes(wd);
+    let lastCompleted=today;
+    if(!isDay||m<880){
+      const dt=new Date();
+      for(let k=1;k<=4;k++){
+        const pr=new Date(dt.getTime()-k*86400000);
+        const pwd=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'short'}).format(pr);
+        if(['Sun','Mon','Tue','Wed','Thu'].includes(pwd)){lastCompleted=mfCairoDate(pr);break;}
+      }
+    }
+    return{wd,m,today,isDay,lastCompleted};
+  }
+  function mfParseHapiPost(post){
+    const title=(post.title&&post.title.rendered?post.title.rendered:'').replace(/<[^>]+>/g,' ');
+    const plain=(post.content&&post.content.rendered?post.content.rendered:'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ');
+    const full=title+'\n'+plain;
+    if(!/(اختتم|اختتمت|ختام تعاملات|أغلقت)/.test(full))return null;
+    if(/(السوق الثانوية|أذون الخزانة|سندات الخزانة|منتصف تعاملات|بمستهل|التعاملات الصباحية)/.test(full))return null;
+    const AR='٠١٢٣٤٥٦٧٨٩';
+    const norm=full.replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
+    const mul=u=>u==='مليار'?1000:u==='الف'?0.001:1;
+    const grp=rx=>{
+      for(const seg of norm.split(/\n|(?<=\d)\.(?!\d)/)){
+        if(!rx.test(seg))continue;
+        const mm=seg.match(/صافي\s*(?:شراء|مشتريات|بيع|مبيعات)?\s*(?:بقيمة|قدره|بنحو)?\s*(?:اجمالية)?\s*(\d+(?:\.\d+)?)\s*(مليار|مليون|الف)?/);
+        if(!mm)continue;
+        const isSell=/اتجاه البيعي|صافي بيع|صافي مبيعات|نحو البيع/.test(seg);
+        const total=+(parseFloat(mm[1])*mul(mm[2])*(isSell?-1:1)).toFixed(3);
+        let ind=null,inst=null;
+        const mi=seg.match(/(\d+(?:\.\d+)?)\s*(مليار|مليون|الف)?\s*(?:جنيه\s*)?(?:للافراد|صافي\s*(?:شراء|بيع)\s*من\s*الافراد)/);
+        const mo=seg.match(/(\d+(?:\.\d+)?)\s*(مليار|مليون|الف)?\s*(?:جنيه\s*)?(?:للمؤسسات|صافي\s*(?:شراء|بيع)\s*من\s*المؤسسات)/);
+        if(mi){const ss=new RegExp('صافي\\s*بيع\\s*من\\s*الافراد|بضغط\\s*من\\s*الافراد|صافي\\s*بيع\\s*بقيمة\\s*'+mi[1].replace(/\./g,'\\.')).test(seg)||(isSell&&!/صافي\s*شراء\s*من\s*الافراد/.test(seg));ind=+(parseFloat(mi[1])*mul(mi[2])*(ss?-1:1)).toFixed(3);}
+        if(mo){const ss=new RegExp('صافي\\s*بيع\\s*من\\s*المؤسسات|بضغط\\s*من\\s*المؤسسات|صافي\\s*بيع\\s*بقيمة\\s*'+mo[1].replace(/\./g,'\\.')).test(seg)||(isSell&&!/صافي\s*شراء\s*من\s*المؤسسات/.test(seg));inst=+(parseFloat(mo[1])*mul(mo[2])*(ss?-1:1)).toFixed(3);}
+        return{total,ind,inst};
+      }
+      return null;
+    };
+    const egG=grp(/المستثمرين المصريين/),arG=grp(/المستثمرين العرب/),foG=grp(/المستثمرين الاجانب/);
+    if([egG,arG,foG].filter(Boolean).length<2)return null;
+    const mIdx=norm.match(/EGX30[^\d]{0,40}(\d{4,6}(?:\.\d+)?)/i);
+    const mTurn=norm.match(/تداولات البورصة المصرية\s*(\d+(?:\.\d+)?)\s*(مليار|مليون)/);
+    return{
+      date:(post.date||'').slice(0,10)||mfCairoDate(),
+      eg:egG?egG.total:+(-((arG?.total||0)+(foG?.total||0))).toFixed(3),
+      ar:arG?arG.total:+(-((egG?.total||0)+(foG?.total||0))).toFixed(3),
+      fo:foG?foG.total:+(-((egG?.total||0)+(arG?.total||0))).toFixed(3),
+      inst:(egG?.inst!=null||arG?.inst!=null||foG?.inst!=null)?+((egG?.inst||0)+(arG?.inst||0)+(foG?.inst||0)).toFixed(3):null,
+      ind:(egG?.ind!=null||arG?.ind!=null||foG?.ind!=null)?+((egG?.ind||0)+(arG?.ind||0)+(foG?.ind||0)).toFixed(3):null,
+      egI:egG?.ind??null,egO:egG?.inst??null,arI:arG?.ind??null,arO:arG?.inst??null,foI:foG?.ind??null,foO:foG?.inst??null,
+      egx30:mIdx?Math.round(parseFloat(mIdx[1])):null,
+      turn:mTurn?+(parseFloat(mTurn[1])*(mTurn[2]==='مليون'?0.001:1)).toFixed(3):null,
+      source:'جريدة حابي (تلقائي)'
+    };
+  }
+  let flowsBusy=false;
   async function fetchMfFlows(silent){
+    if(flowsBusy)return;
+    flowsBusy=true;
+    try{
     const px=(typeof S!=='undefined'&&S.egx&&S.egx.px?S.egx.px:'https://yahoo-proxy.tarek500500.workers.dev/').replace(/\/+$/,'');
+    if(!silent&&typeof toast==='function')toast('جارٍ جلب وتحديث جلسات حركة المستثمرين...');
+    // 1) Hapi WP-JSON multi-session backfill
+    try{
+      const hapi='https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&search=EGX30';
+      for(const t of [px+'/?url='+encodeURIComponent(hapi),'https://api.allorigins.win/raw?url='+encodeURIComponent(hapi)]){
+        const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),10000);
+        try{
+          const r=await fetch(t,{signal:ctrl.signal,cache:'no-store'});
+          if(!r.ok)continue;
+          const posts=await r.json();
+          if(Array.isArray(posts)){
+            let arr=loadFlows(),cnt=0;
+            posts.forEach(p=>{
+              const parsed=mfParseHapiPost(p);
+              if(parsed){
+                const prev=arr.find(x=>x.date===parsed.date)||{};
+                const merged={...prev,...parsed,egI:parsed.egI??prev.egI??null,egO:parsed.egO??prev.egO??null,arI:parsed.arI??prev.arI??null,arO:parsed.arO??prev.arO??null,foI:parsed.foI??prev.foI??null,foO:parsed.foO??prev.foO??null,egx30:parsed.egx30??prev.egx30??null,turn:parsed.turn??prev.turn??null};
+                arr=arr.filter(x=>x.date!==parsed.date);arr.push(merged);cnt++;
+              }
+            });
+            if(cnt>0){
+              arr.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+              saveFlows(arr);
+              const old=document.getElementById('mfV86Flows');if(old)old.remove();
+              injectV86Widgets();
+              if(!silent&&typeof toast==='function')toast('✔ تم تحديث '+cnt+' جلسات بنجاح');
+              return;
+            }
+          }
+        }catch(_){}finally{clearTimeout(tm);}
+      }
+    }catch(_){}
+    // 2) Fallback HTML scraping
     const urls=['https://www.egx.com.eg/ar/InvestorsTypePieChart.aspx','https://www.mubasher.info/markets/EGX'];
-    if(!silent&&typeof toast==='function')toast('جارٍ جلب حركة المستثمرين...');
     const AR='٠١٢٣٤٥٦٧٨٩';
     for(const u of urls){
       const tries=[px+'/?url='+encodeURIComponent(u),'https://api.allorigins.win/raw?url='+encodeURIComponent(u)];
@@ -2931,9 +3026,9 @@ document.addEventListener('click',function(e){
           let s=raw.replace(/<[^>]+>/g,' ').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
           let eg=null,ar=null,fo=null,inst=null,ind=null;
           s.split(/\n|[؛;،]|\.(?!\d)|\bبينما\b|\bفيما\b/).forEach(c=>{
-            const m=c.match(/صافي\s*(شراء|مشتريات|بيع|مبيعات)?\s*(?:قدره|بنحو|بقيمة)?\s*(-?\d+(?:\.\d+)?)\s*(مليار|مليون)?/);
-            if(!m)return;
-            const v=parseFloat(m[2])*(m[3]==='مليار'?1000:1)*(/بيع|مبيعات/.test(m[1]||'')?-1:1);
+            const mm=c.match(/صافي\s*(شراء|مشتريات|بيع|مبيعات)?\s*(?:قدره|بنحو|بقيمة)?\s*(-?\d+(?:\.\d+)?)\s*(مليار|مليون)?/);
+            if(!mm)return;
+            const v=parseFloat(mm[2])*(mm[3]==='مليار'?1000:1)*(/بيع|مبيعات/.test(mm[1]||'')?-1:1);
             if(/مصري/.test(c)&&!/عرب|اجنب/.test(c))eg=v;
             else if(/عرب/.test(c)&&!/مصري|اجنب/.test(c))ar=v;
             else if(/اجنب/.test(c)&&!/مصري|عرب/.test(c))fo=v;
@@ -2941,7 +3036,7 @@ document.addEventListener('click',function(e){
             else if(/افراد/.test(c)&&!/مؤسس/.test(c))ind=v;
           });
           if([eg,ar,fo].filter(x=>x!=null).length>=2){
-            const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+            const d=mfCairoDate();
             const arr=loadFlows().filter(x=>x.date!==d);
             arr.push({date:d,eg:eg||0,ar:ar||0,fo:fo||0,inst,ind,source:u.includes('mubasher')?'مباشر':'البورصة المصرية'});
             saveFlows(arr);
@@ -2953,18 +3048,23 @@ document.addEventListener('click',function(e){
         }catch(_){}
       }
     }
-    if(!silent&&typeof toast==='function')toast('تعذر الجلب الآن — أحدث جلسة موثقة معروضة',true);
+    if(!silent&&typeof toast==='function')toast('أحدث الجلسات الموثقة معروضة — التحديث التلقائي بعد 2:40 م بتوقيت القاهرة');
+    }finally{flowsBusy=false;}
   }
   try{
-    const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
-    const g=t=>(p.find(x=>x.type===t)||{}).value||'';
-    const m=(+g('hour'))*60+(+g('minute'));
-    const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-    if(['Sun','Mon','Tue','Wed','Thu'].includes(g('weekday'))&&m>=875&&!loadFlows().some(x=>x.date===d)&&navigator.onLine!==false){
+    const meta=mfCairoMeta();
+    const cur=loadFlows();
+    const latestD=cur.length?cur[cur.length-1].date:'';
+    if((latestD<meta.lastCompleted||(meta.isDay&&meta.m>=880&&latestD!==meta.today))&&navigator.onLine!==false){
       setTimeout(()=>fetchMfFlows(true),1500);
     }
+    setInterval(()=>{
+      try{
+        const mt=mfCairoMeta(),fl=loadFlows(),ld=fl.length?fl[fl.length-1].date:'';
+        if(mt.isDay&&mt.m>=880&&ld<mt.today&&navigator.onLine!==false)fetchMfFlows(true);
+      }catch(_){}
+    },1800000);
   }catch(_){}
-
   try{if(!localStorage.getItem(FLOW_KEY))saveFlows(loadFlows());}catch(_){}
   const obs=new MutationObserver(()=>injectV86Widgets());
   addEventListener('load',()=>{
@@ -3285,7 +3385,7 @@ document.addEventListener('click',function(e){
     const vals=[latest.eg||0,latest.ar||0,latest.fo||0,latest.inst||0,latest.ind||0];
     const el=document.getElementById('mfChartFlows');
     if(el){
-      {const old=Chart.getChart(el);if(old)old.destroy()}
+      if(CH.egxFlows)CH.egxFlows.destroy();
       CH.egxFlows=new Chart(el,{
         type:'bar',
         data:{labels:['مصريون','عرب','أجانب','مؤسسات','أفراد'],datasets:[{data:vals,backgroundColor:vals.map(v=>v>=0?'rgba(16,185,129,0.82)':'rgba(244,63,94,0.82)'),borderRadius:6}]},
@@ -3747,12 +3847,34 @@ document.addEventListener('click',function(e){
     let flows=[];
     try{flows=JSON.parse(localStorage.getItem(FLOW_KEY)||'[]')}catch(_){}
     if(firstRun&&flows.length>=2){
-      const prev=flows[flows.length-2],cur=flows[flows.length-1];
-      const strip=document.createElement('div');
-      strip.style.cssText='margin-top:8px;font-size:11.5px;opacity:.82;display:flex;gap:10px;flex-wrap:wrap';
-      strip.innerHTML=`<span>الجلسة السابقة (${prev.date}): أجانب <b dir="ltr">${prev.fo>=0?'+':''}${prev.fo.toFixed(1)} م</b> · مؤسسات <b dir="ltr">${prev.inst!=null?(prev.inst>=0?'+':'')+prev.inst.toFixed(1)+' م':'—'}</b></span>`+(cur.egx30?`<span>EGX30: <b dir="ltr">${Number(cur.egx30).toLocaleString('en-US')}</b> · السيولة <b dir="ltr">${cur.turn||'—'} مليار</b></span>`:'');
+      const last10=flows.slice(-10),n=last10.length;
+      const sum=(a,k)=>a.reduce((x,y)=>x+(+y[k]||0),0);
+      const cFo=sum(last10,'fo'),cEg=sum(last10,'eg'),cInst=sum(last10,'inst'),cInd=sum(last10,'ind'),egOCum=sum(last10,'egO');
+      const l3Fo=sum(last10.slice(-3),'fo'),l3Inst=sum(last10.slice(-3),'inst');
+      const foBuyD=last10.filter(r=>(+r.fo||0)>0).length;
+      const idxR=last10.filter(r=>+r.egx30>0);
+      const exS=idxR.length?+idxR[0].egx30:null,exE=idxR.length?+idxR[idxR.length-1].egx30:null;
+      const turns=last10.map(r=>+r.turn||0).filter(v=>v>0);
+      const avgT=turns.length?turns.reduce((a,b)=>a+b,0)/turns.length:null;
+      const lastT=turns.length?turns[turns.length-1]:null;
+      const sg=v=>(v>=0?'+':'')+v.toFixed(1)+' م';
+      const cash=typeof S!=='undefined'&&S.man?(+S.man.sc||0):0;
+      const m1=cFo>250&&egOCum<-250?`تبادل أدوار: الأجانب صافي شراء (${sg(cFo)}) في ${foBuyD}/${n} جلسات مقابل بيع مؤسسات محلية (${sg(egOCum)}).`:`تراكمي الأجانب (${sg(cFo)}) والمؤسسات (${sg(cInst)}) خلال ${n} جلسات.`;
+      const m2=exS&&exE?`المؤشر EGX30 يتحرك عرضياً (${exS.toLocaleString('en-US')} ← ${exE.toLocaleString('en-US')}) بمتوسط سيولة ${avgT?avgT.toFixed(2)+' مليار':'—'}، وأحدث جلسة سيولة ${lastT?lastT.toFixed(2)+' مليار':'—'} بدون بيع هستيري.`:`زخم آخر 3 جلسات: أجانب ${sg(l3Fo)} · مؤسسات ${sg(l3Inst)}.`;
+      const r1=cFo>300&&(lastT==null||lastT<8.5)?`تجميع تدريجي على دفعات قرب الدعوم وتجنب مطاردة الارتفاعات حتى تعود السيولة فوق 9 مليار ج.م.`:`الالتزام بالشراء عند الدعوم الفنية وتفعيل وقف الخسارة.`;
+      const r2=cash<5000?`الكاش الحالي محدود (${Math.round(cash).toLocaleString('en-US')} ج.م): ركّز على جني جزء من الأرباح عند المقاومات لتوفير هامش كاش 15–20%.`:`احتفظ بهامش كاش 15–25% ووجّه السيولة للقياديات المفضلة للمؤسسات الأجنبية.`;
+      const intel=document.createElement('div');
+      intel.style.cssText='margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,.04);border:1px solid rgba(148,163,184,.22);font-size:11.5px;display:grid;gap:6px';
+      intel.innerHTML=`
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <b>🧠 خلاصة آخر ${n} جلسات والتوصيات</b>
+          <span class="pvn" dir="ltr" style="opacity:.8">زخم 3 جلسات: أجانب ${sg(l3Fo)} · مؤسسات ${sg(l3Inst)}</span>
+        </div>
+        <div style="opacity:.88">• <b>المعنى:</b> ${m1} ${m2}</div>
+        <div style="opacity:.92;color:#059669">• <b>التوصية:</b> ${r1} ${r2}</div>
+        <div style="font-size:10.5px;opacity:.68">🔄 التحديث التلقائي اليومي مفعّل بعد إغلاق البورصة (14:40 بتوقيت القاهرة) مع استكمال الجلسات الفائتة.</div>`;
       const grid=flowsBox.querySelector('.mf-v86-grid');
-      if(grid)grid.insertAdjacentElement('afterend',strip);
+      if(grid)grid.insertAdjacentElement('afterend',intel);
     }
 
     if(firstRun){const det=document.createElement('details');
@@ -3760,7 +3882,7 @@ document.addEventListener('click',function(e){
     det.innerHTML=`
       <summary style="cursor:pointer;font-size:12px;font-weight:700">📋 لصق ذكي لتقرير التدفقات (مباشر / حابي)</summary>
       <div style="margin-top:8px;display:grid;gap:8px">
-        <input id="mfFlowDateInp" aria-label="تاريخ الجلسة" type="date" value="${new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}" style="min-height:34px">
+        <input id="mfFlowDateInp" type="date" value="${(()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const g=t=>(p.find(x=>x.type===t)||{}).value||'';return`${g('year')}-${g('month')}-${g('day')}`;}catch(_){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);}})()}" style="min-height:34px">
         <textarea id="mfFlowPasteTxt" rows="3" placeholder="الصق نص ملخص تعاملات المصريين والعرب والأجانب والمؤسسات هنا..."></textarea>
         <button type="button" class="p" id="mfFlowParseBtn" style="min-height:34px;font-size:12px">تحليل وحفظ الجلسة</button>
       </div>`;
@@ -3798,30 +3920,28 @@ document.addEventListener('click',function(e){
     };
     }
 
-    // Upgrade mfChartFlows to multi-session grouped bar chart when 2+ sessions exist
-    if(flows.length>=2&&typeof Chart!=='undefined'){
+    // Upgrade mfChartFlows to multi-session grouped bar chart when 2+ sessions exist (only once per render)
+    if(firstRun&&flows.length>=2&&typeof Chart!=='undefined'){
       const cv=document.getElementById('mfChartFlows');
       if(cv){
         const ex=Chart.getChart(cv);if(ex)ex.destroy();
-        const recent=flows.slice(-3);
+        const recent=flows.slice(-10);
         const attr=document.documentElement.getAttribute('data-theme');const dark=attr==='dark'||(!attr&&matchMedia('(prefers-color-scheme:dark)').matches);
         const txt=dark?'#cbd5e1':'#475569',grid=dark?'rgba(148,163,184,0.12)':'rgba(15,23,42,0.08)';
-        const pals=['rgba(148,163,184,0.65)','rgba(59,130,246,0.75)','rgba(16,185,129,0.85)'];
         new Chart(cv,{
           type:'bar',
           data:{
-            labels:['مصريون','عرب','أجانب','مؤسسات','أفراد'],
-            datasets:recent.map((f,idx)=>({
-              label:f.date.slice(5),
-              data:[f.eg||0,f.ar||0,f.fo||0,f.inst||0,f.ind||0],
-              backgroundColor:recent.length===1?([f.eg,f.ar,f.fo,f.inst,f.ind].map(v=>v>=0?'rgba(16,185,129,0.82)':'rgba(244,63,94,0.82)')):pals[idx%pals.length],
-              borderRadius:5
-            }))
+            labels:recent.map(f=>f.date.slice(5)),
+            datasets:[
+              {label:'أجانب',data:recent.map(f=>f.fo||0),backgroundColor:'rgba(16,185,129,0.85)',borderRadius:4},
+              {label:'مؤسسات',data:recent.map(f=>f.inst||0),backgroundColor:'rgba(59,130,246,0.82)',borderRadius:4},
+              {label:'مصريون',data:recent.map(f=>f.eg||0),backgroundColor:'rgba(244,63,94,0.72)',borderRadius:4}
+            ]
           },
           options:{
             responsive:true,maintainAspectRatio:false,
             plugins:{legend:{display:true,position:'bottom',labels:{color:txt,font:{family:'system-ui, "Noto Sans Arabic", sans-serif',size:11},boxWidth:10}}},
-            scales:{x:{ticks:{color:txt,font:{family:'system-ui, "Noto Sans Arabic", sans-serif',size:11}},grid:{display:false}},y:{ticks:{color:txt,callback:v=>'\u200E'+(v<0?'-':'')+Math.abs(v).toLocaleString('en-US')},grid:{color:grid}}}
+            scales:{x:{ticks:{color:txt,font:{family:'system-ui, "Noto Sans Arabic", sans-serif',size:10}},grid:{display:false}},y:{ticks:{color:txt,callback:v=>'\u200E'+(v<0?'-':'')+Math.abs(v).toLocaleString('en-US')},grid:{color:grid}}}
           }
         });
       }
