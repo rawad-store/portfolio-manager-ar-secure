@@ -624,6 +624,7 @@ body.pv #mfOvPulse b,body.pv #mfOvExec b,body.pv #mfOvIntel b,body.pv #mfV86Flow
 .hero .mf-ov-pill b,.hero .mf-ov-pill strong,.hero .mf-hero-chip b,.hero .mf-hero-net b{font-size:11.5px !important;line-height:1.25 !important;display:inline !important;font-weight:800 !important;text-shadow:none !important;margin:0 !important;letter-spacing:normal !important;background:none !important;-webkit-background-clip:border-box !important}
 .mf-chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin:14px 0 16px}
 .mf-chart-card{border-radius:18px;padding:15px 16px;border:1px solid rgba(148,163,184,.22);background:var(--sf);box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.mf-chart-card .mf-ov-hd{flex-wrap:wrap}
 .mf-chart-box{position:relative;height:265px;width:100%}
 .mf-seg{display:inline-flex;gap:3px;padding:3px;border-radius:10px;background:rgba(148,163,184,.14)}
 .mf-seg button{min-height:26px !important;padding:2px 9px !important;font-size:11px !important;border-radius:8px !important;border:0;background:transparent;color:inherit;cursor:pointer;font-weight:700}
@@ -3406,7 +3407,7 @@ document.addEventListener('click',function(e){
         </div>
         <div class="mf-chart-card">
           <div class="mf-ov-hd">
-            <b style="font-size:13.5px">📊 صافي الربح / الخسارة لكل سهم</b>
+            <b id="mfOvPnlTitle" style="font-size:13.5px">📊 صافي الربح / الخسارة لكل سهم</b>
             <span style="font-size:11px;opacity:.7">جنيه مصري</span>
           </div>
           <div class="mf-chart-box"><canvas id="mfChartOvPnl"></canvas></div>
@@ -3469,15 +3470,38 @@ document.addEventListener('click',function(e){
     const cPnl=document.getElementById('mfChartOvPnl');
     if(cPnl){
       if(CH.ovPnl)CH.ovPnl.destroy();
-      const pnls=list.map(x=>+x.pnl.toFixed(2));
+      const ttl=document.getElementById('mfOvPnlTitle');
+      let barLabels=[],barVals=[],barCols=[],barName='القيمة';
+      if(ovAllocMode==='sectors'){
+        if(ttl)ttl.textContent='📊 صافي الربح / الخسارة حسب القطاع';
+        const sm={};list.forEach(x=>{sm[x.sec]=(sm[x.sec]||0)+x.pnl});
+        barLabels=Object.keys(sm);barVals=barLabels.map(k=>+sm[k].toFixed(2));
+        barCols=barVals.map(v=>v>=0?'rgba(34,197,94,0.8)':'rgba(244,63,94,0.8)');
+        barName='الربح / الخسارة';
+      }else if(ovAllocMode==='assets'){
+        if(ttl)ttl.textContent='📊 قيمة كل أصل (ج.م)';
+        barLabels=labels;barVals=vals;
+        barCols=labels.map((_,i)=>pal[i%pal.length]);
+        barName='القيمة';
+      }else if(ovAllocMode==='currencies'){
+        if(ttl)ttl.textContent='📊 توزيع القيمة حسب العملة (ج.م)';
+        barLabels=labels;barVals=vals;
+        barCols=labels.map((_,i)=>pal[i%pal.length]);
+        barName='القيمة';
+      }else{
+        if(ttl)ttl.textContent='📊 صافي الربح / الخسارة لكل سهم';
+        barLabels=list.map(x=>x.sym);barVals=list.map(x=>+x.pnl.toFixed(2));
+        barCols=barVals.map(v=>v>=0?'rgba(34,197,94,0.8)':'rgba(244,63,94,0.8)');
+        barName='الربح / الخسارة';
+      }
       CH.ovPnl=new Chart(cPnl,{
         type:'bar',
-        data:{labels:list.map(x=>x.sym),datasets:[{label:'الربح / الخسارة',data:pnls,backgroundColor:pnls.map(v=>v>=0?'rgba(34,197,94,0.8)':'rgba(244,63,94,0.8)'),borderRadius:7}]},
+        data:{labels:barLabels,datasets:[{label:barName,data:barVals,backgroundColor:barCols,borderRadius:7}]},
         options:{
           responsive:true,maintainAspectRatio:false,
           plugins:{legend:{display:false}},
           scales:{
-            x:{ticks:{color:tc.txt},grid:{display:false}},
+            x:{ticks:{color:tc.txt,font:{family:'system-ui, "Noto Sans Arabic", sans-serif',size:11}},grid:{display:false}},
             y:{ticks:{color:tc.txt,callback:v=>'\u200E'+(v<0?'-':'')+Math.abs(v).toLocaleString('en-US')},grid:{color:tc.grid}}
           }
         }
