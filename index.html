@@ -836,7 +836,7 @@ const ageOf=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')?Math.round((Date.parse(td())-Da
 const fmtExactDate=ts=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ts));const g=t=>(p.find(x=>x.type===t)||{}).value||'';return `${g('year')}-${g('month')}-${g('day')}`}catch(_){return new Date(ts).toISOString().slice(0,10)}};
 const fmtExactTime=ts=>{if(!ts)return'';try{const d=new Date(ts);const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).formatToParts(d);const g=t=>(p.find(x=>x.type===t)||{}).value||'';const ap=g('dayPeriod')==='AM'?'ص':'م';return `${g('hour')}:${g('minute')}:${g('second')} ${ap}`}catch(_){return new Date(ts).toTimeString().slice(0,8)}};
 const fmtExactTs=ts=>ts?(fmtExactDate(ts)+' · '+fmtExactTime(ts)):'';
-const priceTs=()=>{let t=num(S&&S.pdt);if(t>0)return t;try{t=+localStorage.getItem('mf_fx_tv_ts_v1')||0}catch(_){t=0}return t};
+const priceTs=()=>{let t1=num(S&&S.pdt),t2=0;try{t2=+localStorage.getItem('mf_fx_tv_ts_v1')||0}catch(_){t2=0}return Math.max(t1,t2)};
 const priceSrc=()=>{let s=(S&&S.pds)?String(S.pds):'';if(s)return s;try{s=localStorage.getItem('mf_fx_tv_src_v1')||''}catch(_){s=''}return s};
 function vPf(c){const m=S.man,gg=c.goldV-c.goldC;const jpf=`<nav class="jump" aria-label="أقسام الأرصدة"><a href="#pf-pr">الأسعار</a><a href="#pf-sens">الحساسية</a><a href="#pf-conv">المحوّل</a><a href="#pf-g">الذهب</a><a href="#pf-s">البورصة</a><a href="#pf-c">كريبتو</a><a href="#pf-m">مكتبة وعقار</a><a href="#pf-al">الأهداف</a><a href="#pf-ca">النقدية</a><a href="#pf-ox">الميزانيات</a><a href="#pf-f">الحداثة</a></nav>`;return jpf+`<section class="c" id="pf-pr"><h2>الأسعار</h2><div class="g">${fl('دولار / جنيه','usd',S.usd)}${fl('أونصة الذهب ($)','oz',S.oz)}</div><span class="${(ageOf(S.pd)??99)>7?'dn':'mu'}">سعر جرام 24: ${N(c.gp)} ج.م · آخر تحديث للأسعار: ${ageTx(S.pd,7)}${(()=>{const ts=priceTs(),sr=priceSrc();if(!ts)return'';const same=S.pd&&fmtExactDate(ts)===S.pd;return ' · '+(same?'الساعة '+fmtExactTime(ts):fmtExactTs(ts))+(sr?' ('+E(sr)+')':'')})()}</span><p class="mu" style="font-size:12px;margin:6px 0 0">قيمة الذهب تقديرية = الأونصة العالمية ÷ 31.1035 × سعر الدولار (عيار 24)، دون مصنعية أو فرق بيع وشراء، فقد تختلف عن سعر السوق المحلي عند البيع.</p><div class="ks" style="margin-top:10px">${kp("عيار 21 / 18",N(c.gp*21/24)+" / "+N(c.gp*18/24),"ج.م/جم · جنيه ذهب "+N(c.gp*21/24*8))}${kp("سبيكة 10 جم (24)",N(c.gp*10)+" ج.م","الأونصة "+N(S.oz*c.u)+" ج.م")}${kp("الريال القطري",N(c.u/3.64,2)+" ج.م","مربوط بالدولار ÷ 3.64")}</div><p style="margin:8px 0 0"><button type="button" class="ghost" data-a="pfpd" style="min-height:34px;padding:4px 12px;font-size:12.5px">📅 تثبيت تاريخ الأسعار لليوم</button></p></section>${(()=>{const fx=FX(c.u),usdH=(S.cash||[]).filter(x=>x[1]==="USD").reduce((a,x)=>a+num(x[2]),0),qarH=(S.cash||[]).filter(x=>x[1]==="QAR").reduce((a,x)=>a+num(x[2]),0);const per1Usd=c.g*(S.oz/31.1035)+num(S.man.cr)+usdH+qarH/3.64;const per100Oz=c.g*(100/31.1035)*c.u;return`<section class="c" id="pf-sens"><h2>🎛️ حساسية الثروة لتغيّر الأسعار</h2><div class="ks">${kp("كل ±1 ج.م في الدولار",sg(per1Usd),"±"+N(per1Usd*5)+" ج.م عند تغيّر 5 ج.م","au")}${kp("كل ±100 $ في الأونصة",sg(per100Oz),"تأثير مباشر على "+N(c.g,1)+" جم ذهب","up")}${kp("صدمة −10% دولار وذهب",sg(-(c.goldV+c.crV+usdH*c.u+qarH*(c.u/3.64))*.1),"من إجمالي الأصول المقومة بالدولار/الذهب","dn")}</div></section>`;})()}
 <section class="c" id="pf-conv"><h2>🔄 محوّل سريع (عملات وذهب)</h2><div class="g"><label>المبلغ / الوزن<input id="mfConvVal" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="1000"></label><label>من<select id="mfConvUnit"><option value="EGP">جنيه مصري (EGP)</option><option value="USD">دولار أمريكي (USD)</option><option value="QAR">ريال قطري (QAR)</option><option value="SAR">ريال سعودي (SAR)</option><option value="G24">جرام ذهب عيار 24</option><option value="G21">جرام ذهب عيار 21</option></select></label></div><div id="mfConvOut" class="ks" style="margin-top:8px"></div></section><section class="c" id="pf-g"><h2>الذهب</h2><div class="ks">${kp('الوزن (24)',N(c.g,3)+' جم')}${kp('القيمة',N(c.goldV))}${kp('التكلفة',N(c.goldC))}${kp('الربح',sg(gg),P(c.goldC?gg/c.goldC:0),cl(gg))}</div><p style="margin:6px 0 0"><button type="button" class="ghost" data-st="Gold">تفاصيل سبائك الذهب ›</button></p></section>
@@ -4839,6 +4839,26 @@ async function fetchTvFxGold(manual){
       if(oz==null){const v=await yh('GC=F');if(validOz(v)){oz=+v.toFixed(2);if(!src)src='Yahoo (احتياطي)';}}
     }
 
+    // 4) Direct CORS-native public APIs (works everywhere without proxy)
+    if(usd==null||oz==null){
+      const jCur=await fetchJsonTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json',null,7000);
+      if(jCur&&jCur.usd){
+        if(usd==null&&validUsd(+jCur.usd.egp)){usd=+(+jCur.usd.egp).toFixed(2);if(!src)src='Currency-API';}
+        const xauRate=+jCur.usd.xau;
+        if(oz==null&&xauRate>0&&validOz(1/xauRate)){oz=+(1/xauRate).toFixed(2);if(!src)src='Currency-API';}
+      }
+    }
+    if(usd==null){
+      const jEr=await fetchJsonTimeout('https://open.er-api.com/v6/latest/USD',null,7000);
+      const v=jEr&&jEr.rates?+jEr.rates.EGP:NaN;
+      if(validUsd(v)){usd=+v.toFixed(2);if(!src)src='ExchangeRate-API';}
+    }
+    if(oz==null){
+      const jG=await fetchJsonTimeout('https://api.gold-api.com/price/XAU',null,7000);
+      const v=jG?+jG.price:NaN;
+      if(validOz(v)){oz=+v.toFixed(2);if(!src)src='Gold-API';}
+    }
+
     if(usd!=null||oz!=null){
       let changed=false;
       if(usd!=null&&usd!==S.usd){S.usd=usd;changed=true;}
@@ -4889,7 +4909,7 @@ window.__mfFetchTvFxGold=fetchTvFxGold;
 const maybeFetchFx=(maxAgeMs)=>{
   try{
     if(navigator.onLine===false||document.body.classList.contains('lk'))return;
-    const last=+localStorage.getItem(FX_TS_KEY)||0;
+    const last=Math.max(+localStorage.getItem(FX_TS_KEY)||0,(typeof S!=='undefined'&&Number(S.pdt))||0);
     const stale=(Date.now()-last)>(maxAgeMs==null?0:maxAgeMs)||(typeof S!=='undefined'&&S.pd!==cairoToday());
     if(stale)fetchTvFxGold(false);
   }catch(_){}
@@ -5319,10 +5339,16 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
 .mf-cmd-pill{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 @media(min-width:640px){.mf-cmd-pill,.mf-lab-pill{display:inline-block}}
 @media(max-width:520px){
-  header{padding:10px 12px !important}
-  header .brand small{font-size:11px}
-  .hdr-actions{gap:5px}
-  .hdr-actions .ib,.mf-cmd-trigger,.mf-lab-trigger{width:34px !important;min-width:34px !important;height:34px !important;padding:0 !important;font-size:14px !important}
+  header{padding:10px 12px !important;gap:6px !important}
+  header .brand{gap:7px;overflow:hidden}
+  header .brandmark{width:34px !important;height:34px !important;font-size:14px !important}
+  header .brand h1{font-size:15.5px !important}
+  header .brand small{font-size:10.5px}
+  .hdr-actions{gap:4px !important}
+  .hdr-actions .ib,.mf-cmd-trigger,.mf-lab-trigger{width:32px !important;min-width:32px !important;height:32px !important;padding:0 !important;font-size:13.5px !important}
+}
+@media(max-width:430px){
+  header .brand h1 span{display:none}
 }
 [dir="ltr"],bdi{unicode-bidi:isolate}
 .mf-ov-pill b[dir="ltr"]{display:inline-block;direction:ltr;unicode-bidi:isolate}
@@ -5798,7 +5824,7 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
   }
   if(labClose) labClose.addEventListener('click', closeLab);
   if(labAutoBtn){
-    labAutoBtn.addEventListener('click', ()=>{
+    labAutoBtn.addEventListener('click', async ()=>{
       labAutoMode = true;
       labTopSymShock = 0;
       labAutoBtn.classList.add('on');
@@ -5806,6 +5832,19 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
       document.getElementById('mfSGold').value = '0';
       document.getElementById('mfSEgx').value = '0';
       refreshLabLive(true);
+      const tel = document.getElementById('mfLabTelemetry');
+      if(tel) tel.textContent = 'جاري مزامنة الأسعار والبورصة...';
+      try{
+        const jobs = [];
+        if(typeof window.__mfFetchTvFxGold === 'function') jobs.push(window.__mfFetchTvFxGold(false));
+        if(typeof window.__mfMaybeRefreshEgx === 'function') jobs.push(window.__mfMaybeRefreshEgx(0));
+        if(jobs.length) await Promise.allSettled(jobs);
+      }catch(_){}
+      refreshLabLive(true);
+      if(tel){
+        const nowStr = new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+        tel.textContent = `✔ تمت المزامنة (${nowStr}) · ${fmtN(getAutoBaseline().baseTotal)} ج.م`;
+      }
     });
   }
   if(labBack){
