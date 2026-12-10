@@ -1,12 +1,12 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v91';
+const VERSION='v92';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js'];
 // ملفات القشرة الأساسية لا تُحذف أبدًا عند التقليم: المفاتيح مرتبة بترتيب الإضافة فكانت أقدمها (وهي ملفات CORE) أول ما يُحذف.
 const CORE_PATHS=new Set(CORE.map(u=>new URL(u,self.location).pathname));
-const trim=async c=>{try{const ks=await c.keys();if(ks.length<=MAX_ENTRIES)return;const ex=ks.filter(k=>{const u=new URL(k.url);return u.search||!CORE_PATHS.has(u.pathname)});for(let i=0;i<ex.length-MAX_ENTRIES;i++)await c.delete(ex[i])}catch(_){}};
+const trim=async c=>{try{const ks=await c.keys();if(ks.length<=MAX_ENTRIES)return;const ex=ks.filter(k=>{const u=new URL(k.url);return u.search||!CORE_PATHS.has(u.pathname)});const excess=ks.length-MAX_ENTRIES;for(let i=0;i<Math.min(excess,ex.length);i++)await c.delete(ex[i])}catch(_){}};
 // cache:'reload' يتجاوز ذاكرة HTTP فلا يُخزَّن إصدار قديم من الصفحة عند التثبيت.
 // allSettled: غياب ملف واحد (مثل أيقونة) لا يُفشل التثبيت كله.
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()))});
@@ -38,6 +38,15 @@ self.addEventListener('fetch',e=>{
     return}
   // الملفات المحلية فقط (لا خطوط خارجية): من الذاكرة فورًا مع تحديثها بالخلفية.
   // نخزّن الردود الناجحة (ok) من نفس الأصل فقط — الردود المعتمة (opaque) ليست ok فلا تُخزَّن، وهي تُحسب كحصة تخزين كبيرة.
+  if(url.href==='https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js'){
+    e.respondWith((async()=>{
+      const c=await caches.open(CACHE),hit=await c.match(req);
+      if(hit)return hit;
+      const net=await fetch(req).catch(()=>null);
+      if(net&&net.ok)c.put(req,net.clone()).catch(()=>{});
+      return net||Response.error();
+    })());
+    return}
   if(url.origin===location.origin&&!req.headers.has('range')){
     e.respondWith((async()=>{
       const c=await caches.open(CACHE),hit=await c.match(req);
