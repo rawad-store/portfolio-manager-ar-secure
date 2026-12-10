@@ -553,7 +553,7 @@ button:active,.jump a:active,.chips button:active,#fab:active{transform:scale(.9
 .mf-trade-seg button.on-sell{background:#dc2626;color:#fff;border-color:#dc2626}
 .mf-trade-log{margin-top:8px;max-height:170px;overflow:auto;display:grid;gap:5px}
 .mf-trade-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 9px;border-radius:10px;font-size:11.5px;border:1px solid rgba(148,163,184,.18)}
-body.pv #mfOvPulse b,body.pv #mfOvExec b,body.pv #mfV86Flows b,body.pv #egx-tech b,body.pv #egx-lab b,body.pv #mfOvCharts canvas,body.pv #mfInvChartWrap canvas,body.pv #mfZkChartWrap canvas,body.pv #mfChartFlowsBox canvas,body.pv #egx-tech canvas{filter:blur(8px);user-select:none}
+body.pv #mfOvPulse b,body.pv #mfOvExec b,body.pv #mfOvIntel b,body.pv #mfV86Flows b,body.pv #egx-tech b,body.pv #egx-lab b,body.pv #mfOvCharts canvas,body.pv #mfInvChartWrap canvas,body.pv #mfZkChartWrap canvas,body.pv #mfChartFlowsBox canvas,body.pv #egx-tech canvas{filter:blur(8px);user-select:none}
 </style>
 <style id="mahfazati-ov-v87">
 /* Mahfazati v87 Executive Overview Design */
@@ -626,7 +626,15 @@ body.pv #mfOvPulse b,body.pv #mfOvExec b,body.pv #mfV86Flows b,body.pv #egx-tech
   background:var(--sf);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:6px 8px;margin-bottom:12px
 }
 #ov-jump a{border-radius:10px !important;font-weight:700;font-size:12px !important}
-@media (prefers-reduced-motion:reduce){.mf-ov-card{transition:none}}
+.mf-ov-intel{border-radius:18px;padding:15px 16px;border:1px solid rgba(13,148,136,.26);background:linear-gradient(135deg,rgba(13,148,136,.06),rgba(59,130,246,.04)),var(--sf);box-shadow:0 8px 24px rgba(15,23,42,.05);margin:0 0 16px}
+.mf-health-bar{height:8px;border-radius:999px;background:rgba(148,163,184,.2);overflow:hidden;margin:8px 0 10px}
+.mf-health-bar i{display:block;height:100%;border-radius:999px;transition:width .35s ease}
+.mf-ov-alerts{display:grid;gap:7px}
+.mf-ov-alert{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 11px;border-radius:12px;background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.16);font-size:12px}
+.mf-ov-alert button{min-height:26px !important;padding:2px 10px !important;font-size:11px !important;border-radius:999px !important}
+@keyframes mfPulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.28)}}
+.mf-dot-live{animation:mfPulseDot 1.6s infinite}
+@media (prefers-reduced-motion:reduce){.mf-ov-card,.mf-health-bar i,.mf-dot-live{transition:none;animation:none}}
 </style>
 
 <style id="mahfazati-ux-v95">
@@ -3130,12 +3138,16 @@ document.addEventListener('click',function(e){
       const foSign=(latestFo||0)>=0?'+':'-';
       const foTxt=latestFo==null?'—':`<b dir="ltr">${foSign}${Math.abs(Number(latestFo)).toFixed(1)}</b> م`;
 
+      const cHero=typeof C==='function'?C():null;
+      const totUsd=(cHero&&cHero.total>0&&st&&st.usd>0)?Math.round(cHero.total/st.usd):null;
+      const isLiveSes=ses.dot==='#34d399';
       const pulse=document.createElement('div');
       pulse.id='mfOvPulse';
       pulse.className='mf-ov-pulse';
       pulse.innerHTML=`
-        <span class="mf-ov-pill"><i style="background:${ses.dot}"></i>${ses.txt}</span>
+        <span class="mf-ov-pill"><i class="${isLiveSes?'mf-dot-live':''}" style="background:${ses.dot}"></i>${ses.txt}</span>
         <span class="mf-ov-pill"><b dir="ltr">USD ${usd} • Gold $${oz}</b></span>
+        ${totUsd!=null?`<span class="mf-ov-pill">بالدولار: <b dir="ltr">$${totUsd.toLocaleString('en-US')}</b></span>`:''}
         ${dayPct!=null?`<span class="mf-ov-pill">البورصة اليوم: <b dir="ltr" style="color:${egxDayChg>=0?'#6ee7b7':'#fda4af'}">${dayTxt}</b></span>`:`<span class="mf-ov-pill">أكبر سهم: <b dir="ltr">${topSym}</b> (${egxVal>0?(topW/egxVal*100).toFixed(1):'0'}%)</span>`}
         <span class="mf-ov-pill">صافي الأجانب: <span style="color:${latestFo==null?'inherit':latestFo>=0?'#6ee7b7':'#fda4af'}">${foTxt}</span></span>
       `;
@@ -3243,6 +3255,68 @@ document.addEventListener('click',function(e){
         </div>
       `;
       bleg.insertAdjacentElement('afterend',exec);
+
+      // Executive Intelligence & Portfolio Health Score Card (#mfOvIntel)
+      if(!document.getElementById('mfOvIntel')){
+        const lim=(st&&st.egx&&st.egx.lim)||30;
+        const topPct=egxVal>0?(topVal/egxVal*100):0;
+        let abv50=0,hN=0,oversold=[];
+        try{
+          const hAll=JSON.parse(localStorage.getItem('mf_egx_hist_v1')||'{}');
+          (st?.egx?.h||[]).forEach(r=>{
+            const bars=hAll[r[0]]&&Array.isArray(hAll[r[0]].bars)?hAll[r[0]].bars:[];
+            if(bars.length>=20){
+              hN++;
+              const cl=bars.map(b=>b.c),k=2/51;let e50=cl[0];for(let i=1;i<cl.length;i++)e50=cl[i]*k+e50*(1-k);
+              const q=(st.egx.q&&st.egx.q[r[0]])||{};const px=+q.price||cl[cl.length-1];
+              if(px>e50)abv50++;
+              let g=0,l=0;const p0=Math.max(1,cl.length-14);
+              for(let i=p0;i<cl.length;i++){const d=cl[i]-cl[i-1];if(d>=0)g+=d;else l-=d;}
+              const rs=l===0?100:100-(100/(1+g/l));
+              if(rs<35)oversold.push(r[0]);
+            }
+          });
+        }catch(_){}
+        const brRatio=hN>0?(abv50/hN):0.5;
+        const divSc=topPct<=lim?25:Math.max(5,25-(topPct-lim)*1.2);
+        const techSc=Math.round(brRatio*25);
+        const liqSc=liqMonths!=null?Math.min(25,Math.round((liqMonths/6)*25)):(cashInApp>5000?20:14);
+        const hardSc=Math.min(25,Math.round((hardPct/40)*25));
+        const health=Math.max(10,Math.min(100,Math.round(divSc+techSc+liqSc+hardSc)));
+        const hCol=health>=75?'#059669':health>=55?'#d97706':'#dc2626';
+        const hLbl=health>=75?'صحة ممتازة':health>=55?'جيدة وتحتاج متابعة':'تتطلب إعادة توازن';
+
+        const alerts=[];
+        if(topPct>lim)alerts.push({txt:`تركّز <b>${topSym}</b> عند <b dir="ltr">${topPct.toFixed(1)}%</b> يتجاوز سقف <b dir="ltr">${lim}%</b>`,btn:'مختبر القرار ‹',act:"if(typeof go==='function'){go('egx');setTimeout(()=>document.getElementById('egx-lab')?.scrollIntoView({behavior:'smooth'}),180);}"});
+        if(cashInApp>=1000)alerts.push({txt:`كاش بورصة متاح <b dir="ltr">${Math.round(cashInApp).toLocaleString('en-US')}</b> ج.م جاهز للتوزيع الذكي`,btn:'التوزيع الذكي ‹',act:"if(typeof go==='function'){go('egx');setTimeout(()=>document.getElementById('egx-smart')?.scrollIntoView({behavior:'smooth'}),180);}"});
+        if(zkRem>0)alerts.push({txt:`زكاة متبقية <b dir="ltr">${Math.round(zkRem).toLocaleString('en-US')}</b> ج.م${purif>0?` · تطهير مستحق <b dir="ltr">${Math.round(purif).toLocaleString('en-US')}</b> ج.م`:''}`,btn:'تبويب الزكاة ‹',act:"if(typeof go==='function')go('zk');"});
+        if(oversold.length)alerts.push({txt:`إشارة تشبع بيعي (RSI&lt;35) على: <b>${oversold.join('، ')}</b>`,btn:'التحليل الفني ‹',act:"if(typeof go==='function'){go('egx');setTimeout(()=>document.getElementById('egx-tech')?.scrollIntoView({behavior:'smooth'}),180);}"});
+        if(!alerts.length)alerts.push({txt:'كل مؤشرات المخاطر والتركّز ضمن النطاق الآمن حاليًا',btn:'مراجعة المحفظة ‹',act:"if(typeof go==='function')go('egx');"});
+
+        const intel=document.createElement('div');
+        intel.id='mfOvIntel';
+        intel.className='mf-ov-intel';
+        intel.innerHTML=`
+          <div class="mf-ov-hd" style="margin-bottom:4px">
+            <b style="font-size:14px">🧠 الموجز التنفيذي وصحة المحفظة</b>
+            <span style="font-size:12px;font-weight:800;color:${hCol}"><b dir="ltr">${health}/100</b> · ${hLbl}</span>
+          </div>
+          <div class="mf-health-bar"><i style="width:${health}%;background:${hCol}"></i></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11px;opacity:.78;margin-bottom:10px">
+            <span>تنويع: <b dir="ltr">${Math.round(divSc)}/25</b></span>
+            <span>اتساع فني: <b dir="ltr">${techSc}/25</b></span>
+            <span>سيولة: <b dir="ltr">${liqSc}/25</b></span>
+            <span>تحوط صلب: <b dir="ltr">${hardSc}/25</b></span>
+          </div>
+          <div class="mf-ov-alerts">
+            ${alerts.slice(0,3).map((a,idx)=>`<div class="mf-ov-alert"><span>• ${a.txt}</span><button type="button" class="ghost" data-ov-act="${idx}">${a.btn}</button></div>`).join('')}
+          </div>`;
+        exec.insertAdjacentElement('afterend',intel);
+        intel.querySelectorAll('[data-ov-act]').forEach(btn=>{
+          const item=alerts[+btn.dataset.ovAct];
+          if(item)btn.onclick=()=>{try{new Function(item.act)()}catch(_){}};
+        });
+      }
     }
   }
 
@@ -3280,7 +3354,7 @@ document.addEventListener('click',function(e){
 
   function renderOvCharts(){
     if(typeof Chart==='undefined'||typeof tab==='undefined'||tab!=='ov')return;
-    const exec=document.getElementById('mfOvExec')||document.querySelector('#app .bleg');
+    const exec=document.getElementById('mfOvIntel')||document.getElementById('mfOvExec')||document.querySelector('#app .bleg');
     if(!exec)return;
     let wrap=document.getElementById('mfOvCharts');
     if(!wrap){
@@ -3295,6 +3369,7 @@ document.addEventListener('click',function(e){
               <button type="button" data-mode="stocks" class="${ovAllocMode==='stocks'?'active':''}">الأسهم</button>
               <button type="button" data-mode="sectors" class="${ovAllocMode==='sectors'?'active':''}">القطاعات</button>
               <button type="button" data-mode="assets" class="${ovAllocMode==='assets'?'active':''}">الأصول</button>
+              <button type="button" data-mode="currencies" class="${ovAllocMode==='currencies'?'active':''}">العملات</button>
             </div>
           </div>
           <div class="mf-chart-box"><canvas id="mfChartOvAlloc"></canvas></div>
@@ -3325,6 +3400,20 @@ document.addEventListener('click',function(e){
       const m={};
       list.forEach(x=>{m[x.sec]=(m[x.sec]||0)+x.mv});
       labels=Object.keys(m);vals=labels.map(k=>+m[k].toFixed(2));
+    }else if(ovAllocMode==='currencies'){
+      try{
+        const c=typeof C==='function'?C():null,st=typeof S!=='undefined'?S:null;
+        if(c&&st){
+          const u=c.u||50,fx={USD:u,QAR:u/3.64,SAR:u/3.75,EGP:1};
+          const usdC=(st.cash||[]).filter(i=>i[1]==='USD').reduce((a,i)=>a+(+i[2]||0)*u,0)+(c.rows?.[3]?.[1]||0);
+          const qarC=(st.cash||[]).filter(i=>i[1]==='QAR').reduce((a,i)=>a+(+i[2]||0)*(u/3.64),0);
+          const sarC=(st.cash||[]).filter(i=>i[1]==='SAR').reduce((a,i)=>a+(+i[2]||0)*(u/3.75),0);
+          const gldC=c.goldV||0;
+          const egpC=Math.max(0,(c.total||0)-usdC-qarC-sarC-gldC);
+          [['جنيه مصري',egpC],['ذهب',gldC],['دولار أمريكي',usdC],['ريال قطري',qarC],['ريال سعودي',sarC]].filter(x=>x[1]>0).forEach(x=>{labels.push(x[0]);vals.push(+x[1].toFixed(2))});
+        }
+      }catch(_){}
+      if(!labels.length){labels=list.map(x=>x.sym);vals=list.map(x=>+x.mv.toFixed(2));}
     }else if(ovAllocMode==='assets'){
       try{
         const c=typeof C==='function'?C():null;
@@ -3343,7 +3432,7 @@ document.addEventListener('click',function(e){
       CH.ovAlloc=new Chart(cAlloc,{
         type:'doughnut',
         data:{labels,datasets:[{data:vals,backgroundColor:pal,borderWidth:0}]},
-        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:tc.txt,font:{family:'system-ui, "Noto Sans Arabic", sans-serif',size:11}}}}}
+        options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{color:tc.txt,font:{family:'system-ui, "Noto Sans Arabic", sans-serif',size:11}}},tooltip:{callbacks:{label:ctx=>{const tot=(ctx.dataset.data||[]).reduce((a,b)=>a+b,0)||1;const pct=(ctx.parsed/tot*100).toFixed(1);return `${ctx.label}: ${Math.round(ctx.parsed).toLocaleString('en-US')} ج.م (${pct}%)`;}}}}}
       });
     }
 
@@ -3650,6 +3739,28 @@ document.addEventListener('click',function(e){
       if(v20>0&&lastV>0)volRatio=lastV/v20;
     }
 
+    const allHist=loadHist();
+    let adv=0,dec=0,hTot=0,abv50=0,rsiSum=0,rsiN=0;
+    S.egx.h.forEach(r=>{
+      const qq=(S.egx.q&&S.egx.q[r[0]])||{};
+      if(qq.price>0&&qq.prev>0){if(qq.price>qq.prev)adv++;else if(qq.price<qq.prev)dec++;}
+      const hb=allHist[r[0]]&&Array.isArray(allHist[r[0]].bars)?allHist[r[0]].bars:[];
+      if(hb.length>=20){
+        hTot++;
+        const cl=hb.map(b=>b.c),e5=calcEMA(cl,50),rs=calcRSI(cl,14),lp=qq.price>0?+qq.price:cl[cl.length-1];
+        if(lp>e5[e5.length-1])abv50++;
+        if(rs!=null){rsiSum+=rs;rsiN++;}
+      }
+    });
+    const dayChg=(q.price>0&&q.prev>0)?((q.price-q.prev)/q.prev*100):null;
+    const dayPos=(q.high>q.low&&pxNow>0)?Math.max(0,Math.min(100,(pxNow-q.low)/(q.high-q.low)*100)):null;
+    const ret20=bars.length>=21?(bars[bars.length-1].c/bars[bars.length-21].c-1)*100:null;
+    const ret60=bars.length>=61?(bars[bars.length-1].c/bars[bars.length-61].c-1)*100:(bars.length>=15?(bars[bars.length-1].c/bars[0].c-1)*100:null);
+    const dd60=(hi60>0&&pxNow>0)?((pxNow/hi60-1)*100):null;
+    const stopPx=(atr!=null&&pxNow>0)?Math.max(0,pxNow-2*atr):null;
+    const t1Px=(atr!=null&&pxNow>0)?pxNow+2*atr:null;
+    const t2Px=(atr!=null&&pxNow>0)?pxNow+3.5*atr:null;
+
     const rsiTxt=rsi==null?'—':rsi.toFixed(1)+(rsi<30?' (تشبع بيعي)':rsi>70?' (تشبع شرائي)':' (متوازن)');
     const rsiCls=rsi==null?'nu':rsi<35?'up':rsi>70?'dn':'nu';
     const trendTxt=(ema20&&ema50&&pxNow>0)?(pxNow>ema20&&ema20>ema50?'اتجاه صاعد قوي':pxNow>ema50?'فوق متوسط 50':'تحت الضغط'):'بانتظار البيانات';
@@ -3662,12 +3773,16 @@ document.addEventListener('click',function(e){
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <div>
           <h2 style="margin:0">📈 التحليل الفني ومؤشرات السهم (60 جلسة)</h2>
-          <p class="mu" style="margin:3px 0 0;font-size:12px"><b>${E(selSym)}</b> · ${E(row[1])} · السعر الحالي <b dir="ltr">${pxNow?pxNow.toFixed(2):'—'} ج.م</b></p>
+          <p class="mu" style="margin:3px 0 0;font-size:12px"><b>${E(selSym)}</b> · ${E(row[1])} · السعر الحالي <b dir="ltr">${pxNow?pxNow.toFixed(2):'—'}</b> ج.م${dayChg!=null?` (<b dir="ltr" style="color:${dayChg>=0?'#059669':'#dc2626'}">${dayChg>=0?'+':''}${dayChg.toFixed(2)}%</b> اليوم)`:''}</p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="ghost" id="mfTechFetchOne" style="min-height:32px;padding:4px 10px;font-size:12px"${techBusy?' disabled':''}>${techBusy?'جاري الجلب...':'↻ تحديث '+E(selSym)}</button>
-          <button type="button" class="ghost" id="mfTechFetchAll" style="min-height:32px;padding:4px 10px;font-size:12px"${techBusy?' disabled':''}>↻ جلب الكل (8 أسهم)</button>
+          <button type="button" class="ghost" id="mfTechFetchAll" style="min-height:32px;padding:4px 10px;font-size:12px"${techBusy?' disabled':''}>↻ جلب الكل (${S.egx.h.length} أسهم)</button>
         </div>
+      </div>
+      <div style="margin:8px 0 2px;padding:7px 10px;border-radius:10px;background:rgba(15,23,42,.04);border:1px solid rgba(148,163,184,.2);font-size:11.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <span>📡 <b>نبض البورصة الحية:</b> <span style="color:#059669">صاعد ${adv}</span> · <span style="color:#dc2626">هابط ${dec}</span></span>
+        <span>📊 <b>اتساع المحفظة:</b> ${hTot?`${abv50}/${hTot} فوق EMA50`:'بانتظار التاريخ'}${rsiN?` · متوسط RSI <b dir="ltr">${(rsiSum/rsiN).toFixed(0)}</b>`:''}</span>
       </div>
       <div class="mf-tech-pills">
         ${S.egx.h.map(r=>`<button type="button" class="mf-tech-pill${r[0]===selSym?' active':''}" data-techsym="${E(r[0])}">${E(r[0])}</button>`).join('')}
@@ -3675,13 +3790,14 @@ document.addEventListener('click',function(e){
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
         <span class="mf-tech-badge ${trendCls}">الاتجاه: ${trendTxt}</span>
         <span class="mf-tech-badge ${rsiCls}">RSI(14): <span dir="ltr">${rsiTxt}</span></span>
+        ${ret60!=null?`<span class="mf-tech-badge ${ret60>=0?'up':'dn'}">زخم 60ج: <span dir="ltr">${ret60>=0?'+':''}${ret60.toFixed(1)}%</span>${ret20!=null?` · 20ج: <span dir="ltr">${ret20>=0?'+':''}${ret20.toFixed(1)}%</span>`:''}</span>`:''}
         ${div1Y>0?`<span class="mf-tech-badge up">توزيعات 12م: <span dir="ltr">${div1Y.toFixed(2)} ج.م (${divYield.toFixed(1)}%)</span></span>`:''}
       </div>
       <div class="ks">
         ${kp('EMA 20 / EMA 50',(ema20?ema20.toFixed(2):'—')+' / '+(ema50?ema50.toFixed(2):'—'),pxNow>0&&ema20?(pxNow>=ema20?'السعر أعلى EMA20':'السعر أدنى EMA20'):'—')}
-        ${kp('التذبذب ATR(14)',atr!=null?atr.toFixed(2)+' ج.م':'—',atr!=null&&pxNow>0?'±'+((atr/pxNow)*100).toFixed(1)+'% يومياً':'—')}
-        ${kp('نطاق 60 جلسة',lo60!=null?LT(lo60.toFixed(2)+' – '+hi60.toFixed(2)):'—','الموقع '+Math.round(posPct)+'% من القمة')}
-        ${kp('توزيعاتك التقديرية',estDivTot>0?N(estDivTot,0)+' ج.م':'—',volRatio!=null?'السيولة '+volRatio.toFixed(1)+'× المتوسط':'اضغط تحديث لجلب التاريخ')}
+        ${kp('التذبذب ATR(14)',atr!=null?atr.toFixed(2)+' ج.م':'—',atr!=null&&pxNow>0?'±'+((atr/pxNow)*100).toFixed(1)+'% يومياً'+(dayPos!=null?' · موقع اليوم '+Math.round(dayPos)+'%':''):'—')}
+        ${kp('نطاق 60 جلسة',lo60!=null?LT(lo60.toFixed(2)+' – '+hi60.toFixed(2)):'—','الموقع '+Math.round(posPct)+'%'+(dd60!=null?' · من القمة '+dd60.toFixed(1)+'%':''))}
+        ${kp(stopPx!=null?'وقف / هدف (ATR)':'توزيعاتك التقديرية',stopPx!=null?LT(stopPx.toFixed(2)+' / '+t1Px.toFixed(2)):(estDivTot>0?N(estDivTot,0)+' ج.م':'—'),stopPx!=null?'هدف 2: '+t2Px.toFixed(2)+(volRatio!=null?' · سيولة '+volRatio.toFixed(1)+'×':''):(volRatio!=null?'السيولة '+volRatio.toFixed(1)+'× المتوسط':'اضغط تحديث لجلب التاريخ'))}
       </div>
       ${lo60!=null?`<div style="margin:10px 0 4px;font-size:11.5px;display:flex;justify-content:space-between" class="mu"><span>قاع 60 جلسة: <b dir="ltr">${lo60.toFixed(2)}</b></span><span>قمة 60 جلسة: <b dir="ltr">${hi60.toFixed(2)}</b></span></div><div class="mf-range-bar"><i style="right:${posPct}%"></i></div>`:''}
       <div style="position:relative;height:220px;margin-top:12px">
@@ -3803,6 +3919,7 @@ document.addEventListener('click',function(e){
             <option value="below_lim">توزيع على الأسهم دون حد ${lim}%</option>
             <option value="equal">توزيع متساوي على كل الأسهم</option>
             <option value="winners">تعزيز الأسهم الرابحة (الزخم)</option>
+            <option value="smart_live">🧠 الاستراتيجية الشاملة (فني + مخاطر + تدفقات + لحظي)</option>
           </select>
         </label>
       </div>
@@ -3811,6 +3928,72 @@ document.addEventListener('click',function(e){
     const calcLab=()=>{
       const amt=Math.max(0,parseFloat(document.getElementById('mfLabAmt')?.value)||0);
       const strat=document.getElementById('mfLabStrat')?.value||'underweight';
+      const out=document.getElementById('mfLabOut');
+      if(!out)return;
+
+      if(strat==='smart_live'){
+        const hist=loadHist();
+        const flows=typeof window.__mfLoadFlows==='function'?window.__mfLoadFlows():[];
+        const l3=flows.slice(-3);
+        const l3Fo=l3.reduce((a,b)=>a+(+b.fo||0),0),l3Inst=l3.reduce((a,b)=>a+(+b.inst||0),0);
+        const regime=l3Fo>150&&l3Inst>=-50?'تجميع أجنبي/مؤسسي — أولوية للقياديات والسيولة':(l3Fo<-150||l3Inst<-250)?'ضغط بيعي — تشديد جودة الدخول وحماية الكاش':'توازن وترقب — تجميع تدريجي قرب الدعوم';
+        const regColor=l3Fo>150&&l3Inst>=-50?'#059669':(l3Fo<-150||l3Inst<-250)?'#dc2626':'#d97706';
+        const smartApi=window.__mfSmart;
+        const p=smartApi&&typeof smartApi.plan==='function'?smartApi.plan({holdings:S.egx.h,quotes:qs,hist,amount:amt,fee:0.35,prof:'bal',reserve:'auto',lim,now:Date.now(),seed:new Date().toISOString().slice(0,10)}):null;
+
+        const liveRows=items.filter(x=>x.px>0).map(x=>{
+          const q=qs[x.sym]||{};
+          const dayPct=(q.price>0&&q.prev>0)?((q.price-q.prev)/q.prev*100):0;
+          const sr=p?p.rows.find(r=>r.sym===x.sym):null;
+          let sc=sr&&sr.sc?sr.sc.total:null;
+          let note='';
+          if(sc!=null){
+            if(dayPct>3.5&&sr.m&&sr.m.rsi>68){sc=Math.max(0,sc-8);note='تشبع لحظي — لا تطارد';}
+            else if(dayPct<=-0.5&&sc>=55){sc=Math.min(100,sc+4);note='تراجع لحظي صحي للدخول';}
+            else if(sr.reason&&!sr.sh){note=sr.reason;}
+            else{note=sc>=65?'قوة فنية وتدفقات':'مؤهل متوازن';}
+          }else{
+            const head=Math.max(0,lim-x.w),divY=(q.div1Y>0&&x.px>0)?(q.div1Y/x.px*100):0;
+            const liveSc=Math.round(Math.max(10,Math.min(85,35+head*1.1+Math.min(15,divY*3)+(dayPct<0?4:dayPct>3?-5:1)+(x.pnlPct>0?5:0))));
+            sc=liveSc;
+            note=x.w>=lim?'تجاوز حد التركّز':'تقدير لحظي (بدون تاريخ 30ج)';
+          }
+          const headroomEgp=Math.max(0,(lim/100*(tot+amt))-x.val);
+          const flowAdj=(l3Fo>150&&((q.div1Y>0)||x.w<lim))?1.08:(l3Fo<-150?0.85:1);
+          const eligible=x.w<lim&&sc>=45&&headroomEgp>=x.px&&!(dayPct>4.5&&sr&&sr.m&&sr.m.rsi>72);
+          const rawW=eligible?Math.pow(Math.max(1,sc-35),1.2)*flowAdj*(sr&&sr.m&&sr.m.volD>0?(1/Math.max(sr.m.volD,0.01)):1):0;
+          return{...x,dayPct,sc,note,sr,headroomEgp,eligible,rawW};
+        });
+
+        const resPct=(p&&p.resPct)||((l3Fo<-150||l3Inst<-250)?20:0);
+        const budget=amt*(1-resPct/100);
+        const sumRaw=liveRows.reduce((a,r)=>a+r.rawW,0);
+        let rem=budget;
+        const sorted=[...liveRows].sort((a,b)=>b.rawW-a.rawW||b.sc-a.sc);
+        sorted.forEach(r=>{
+          if(sumRaw>0&&r.rawW>0){
+            const target=Math.min(r.headroomEgp,budget*(r.rawW/sumRaw));
+            r.sh=r.px>0?Math.floor(Math.min(target,rem)/r.px):0;
+            r.alloc=r.sh*r.px;
+            rem=Math.max(0,rem-r.alloc);
+          }else{r.sh=0;r.alloc=0;}
+          r.newW=(tot+amt)>0?((r.val+r.alloc)/(tot+amt)*100):0;
+        });
+        const totalBought=sorted.reduce((a,r)=>a+r.alloc,0);
+        const brTxt=(p&&p.breadth!=null)?`${Math.round(p.breadth*100)}% فوق EMA50`:'بيانات لحظية';
+        const ban=`<div style="margin:8px 0;padding:9px 12px;border-radius:10px;background:rgba(15,23,42,.04);border:1px solid rgba(148,163,184,.22);font-size:12px;display:grid;gap:4px">
+          <div><b style="color:${regColor}">● نظام السوق: ${regime}</b></div>
+          <div class="mu">اتساع فني: <b>${brTxt}</b> · زخم 3 جلسات: أجانب <b dir="ltr">${l3Fo>=0?'+':'-'}${Math.abs(l3Fo).toFixed(1)}</b> م · مؤسسات <b dir="ltr">${l3Inst>=0?'+':'-'}${Math.abs(l3Inst).toFixed(1)}</b> م${resPct>0?` · احتياطي نقدي مقترح: <b>${resPct}%</b>`:''}</div>
+          <div>الموزَّع: <b dir="ltr">${N(totalBought,0)}</b> ج.م من <b dir="ltr">${N(amt,0)}</b> ج.م · كاش متبقٍ: <b dir="ltr">${N(Math.max(0,amt-totalBought),0)}</b> ج.م</div>
+        </div>`;
+        const rowsHtml=sorted.map(r=>{
+          const lv=(r.sr&&r.sr.stop)?`<small style="display:block;opacity:.75" dir="ltr">وقف ${r.sr.stop.toFixed(2)} · هدف ${r.sr.t1.toFixed(2)}</small>`:'';
+          return`<tr style="${r.sh>0?'':'opacity:.6'}"><td><b>${E(r.sym)}</b><small style="display:block;opacity:.75" dir="ltr">${r.px.toFixed(2)} (${r.dayPct>=0?'+':''}${r.dayPct.toFixed(1)}%)</small></td><td class="pvn">${r.w.toFixed(1)}%</td><td><b>${r.sc}</b>/100<small style="display:block;opacity:.78">${E(r.note)}</small></td><td class="pvn">${r.sh>0?'<b>'+N(r.alloc,0)+'</b> ج.م':'—'}</td><td class="pvn">${r.sh>0?'<b>'+N(r.sh)+'</b> سهم':'—'}${lv}</td><td class="pvn">${r.newW.toFixed(1)}%</td></tr>`;
+        }).join('');
+        out.innerHTML=`${ban}<table><tr><th>السهم</th><th>الوزن</th><th>التقييم والإشارة</th><th>المبلغ</th><th>الكمية</th><th>بعد الضخ</th></tr>${rowsHtml}</table>`;
+        return;
+      }
+
       let cands=[...items].filter(x=>x.px>0);
       if(strat==='below_lim')cands=cands.filter(x=>x.w<lim);
       else if(strat==='winners')cands=cands.filter(x=>x.pnl>0);
@@ -3832,8 +4015,7 @@ document.addEventListener('click',function(e){
         const newW=(tot+amt)>0?((x.val+sh*x.px)/(tot+amt)*100):0;
         return`<tr><td><b>${E(x.sym)}</b></td><td class="pvn">${x.w.toFixed(1)}%</td><td class="pvn">${N(alloc,0)} ج.م</td><td class="pvn"><b>${N(sh)}</b> سهم</td><td class="pvn">${newW.toFixed(1)}%</td></tr>`;
       }).join('');
-      const out=document.getElementById('mfLabOut');
-      if(out)out.innerHTML=`<table><tr><th>السهم</th><th>الوزن الحالي</th><th>المبلغ المقترح</th><th>الكمية</th><th>الوزن بعد الضخ</th></tr>${rowsHtml}</table>`;
+      out.innerHTML=`<table><tr><th>السهم</th><th>الوزن الحالي</th><th>المبلغ المقترح</th><th>الكمية</th><th>الوزن بعد الضخ</th></tr>${rowsHtml}</table>`;
     };
     document.getElementById('mfLabAmt').oninput=calcLab;
     document.getElementById('mfLabStrat').onchange=calcLab;
