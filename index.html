@@ -1604,7 +1604,7 @@ addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.c
 addEventListener('touchmove',function(e){if(!ptrOk)return;var t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(dy<8||Math.abs(dx)>dy*.7){if(ptrDy>0){ptrDy=0;if(ptrEl)ptrEl.classList.remove('show','armed')}return}ptrDy=Math.min(110,dy);var p=ensurePtr();p.classList.add('show');p.style.transform='translate(-50%,'+Math.round(Math.min(70,ptrDy*.65))+'px)';var ic=p.querySelector('.ptr-ic');if(ic)ic.style.transform='rotate('+Math.round(ptrDy*2.4)+'deg)';var armed=ptrDy>=72;if(armed!==ptrArmed){ptrArmed=armed;p.classList.toggle('armed',armed);var tx=p.querySelector('.ptr-tx');if(tx)tx.textContent=armed?'أفلت للتحديث':'اسحب للتحديث';if(armed&&navigator.vibrate)navigator.vibrate(10)}},{passive:true});
 function resetPtr(){ptrOk=false;ptrDy=0;ptrArmed=false;if(ptrEl){ptrEl.classList.remove('show','armed');ptrEl.style.transform=''}}
 addEventListener('touchcancel',resetPtr,{passive:true});
-addEventListener('touchend',function(e){if(ptrOk&&ptrArmed){resetPtr();if(navigator.vibrate)navigator.vibrate([10,30,14]);var app=document.getElementById('app');if(app){app.classList.remove('ptr-spin');void app.offsetWidth;app.classList.add('ptr-spin');setTimeout(function(){app.classList.remove('ptr-spin')},360)}try{if(typeof render==='function')render();if(typeof toast==='function')toast('تم تحديث العرض ✓');if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.update)r.update()}).catch(function(){})}catch(_){}}else{resetPtr()}if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0>600||Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.55)return;var b=[].slice.call(document.querySelectorAll('nav button[data-t]')),i=b.findIndex(function(x){return x.classList.contains('on')});if(i<0)return;var n=dx<0?i+1:i-1;if(b[n]){if(navigator.vibrate)navigator.vibrate(14);var app2=document.getElementById('app');if(app2){app2.dataset.dir=dx<0?'l':'r';setTimeout(function(){delete app2.dataset.dir},260)}b[n].click()}},{passive:true});
+addEventListener('touchend',function(e){if(ptrOk&&ptrArmed){resetPtr();if(navigator.vibrate)navigator.vibrate([10,30,14]);var app=document.getElementById('app');if(app){app.classList.remove('ptr-spin');void app.offsetWidth;app.classList.add('ptr-spin');setTimeout(function(){app.classList.remove('ptr-spin')},360)}try{if(typeof render==='function')render();if(typeof window.__mfMaybeRefreshEgx==='function')window.__mfMaybeRefreshEgx(0);if(typeof window.__mfFetchTvFxGold==='function')window.__mfFetchTvFxGold(false);if(typeof window.__mfFetchFlows==='function')window.__mfFetchFlows(true);if(typeof toast==='function')toast('جارٍ تحديث الأسعار والبيانات الحية ✓');if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.update)r.update()}).catch(function(){})}catch(_){}}else{resetPtr()}if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0>600||Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.55)return;var b=[].slice.call(document.querySelectorAll('nav button[data-t]')),i=b.findIndex(function(x){return x.classList.contains('on')});if(i<0)return;var n=dx<0?i+1:i-1;if(b[n]){if(navigator.vibrate)navigator.vibrate(14);var app2=document.getElementById('app');if(app2){app2.dataset.dir=dx<0?'l':'r';setTimeout(function(){delete app2.dataset.dir},260)}b[n].click()}},{passive:true});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.jump a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1),tg=document.getElementById(id);if(tg){tg.classList.remove('sec-pulse');void tg.offsetWidth;tg.classList.add('sec-pulse');setTimeout(function(){tg.classList.remove('sec-pulse')},700)}},true)})();
 </script>
 <script>
@@ -2365,7 +2365,7 @@ document.addEventListener('click',function(e){
       if(!silent&&typeof st==='function')st('⚠ تعذّر تحديث الأسعار');
     }finally{
       egxBusy=false;
-      if(tab==='egx'||(tab==='st'&&cur==='Stocks')||tab==='pf'||tab==='ov'||tab==='inv')render();
+      const ae=document.activeElement;const typing=ae&&ae.closest&&ae.closest('#app input,#app textarea,#app select');if(!typing&&typeof render==='function')render();
     }
   }
 
@@ -3030,7 +3030,9 @@ document.addEventListener('click',function(e){
     // 1) Hapi WP-JSON multi-session backfill
     try{
       const hapi='https://hapijournal.com/wp-json/wp/v2/posts?per_page=15&_fields=date,date_gmt,title,content';
-      for(const t of [px+'/?url='+encodeURIComponent(hapi),'https://api.allorigins.win/raw?url='+encodeURIComponent(hapi)]){
+      const hapiSearch='https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&search=EGX30&_fields=date,date_gmt,title,content';
+      const encH=encodeURIComponent(hapi),encS=encodeURIComponent(hapiSearch);
+      for(const t of [hapi,px+'/?url='+encH,'https://api.allorigins.win/raw?url='+encH,'https://corsproxy.io/?'+encH,'https://api.codetabs.com/v1/proxy?quest='+encH,px+'/?url='+encS,'https://api.allorigins.win/raw?url='+encS]){
         const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),10000);
         try{
           const r=await fetch(t,{signal:ctrl.signal,cache:'no-store'});
@@ -3112,7 +3114,7 @@ document.addEventListener('click',function(e){
         if(ld<mt.today&&(!mt.isDay||mt.m>=880||ld<mt.today))fetchMfFlows(true);
       }catch(_){}
     };
-    addEventListener('online',maybeSyncFlows);
+    addEventListener('pageshow',e=>{if(e&&e.persisted)maybeSyncFlows()});addEventListener('online',maybeSyncFlows);
     document.addEventListener('visibilitychange',maybeSyncFlows);
     setInterval(maybeSyncFlows,600000);
   }catch(_){}
