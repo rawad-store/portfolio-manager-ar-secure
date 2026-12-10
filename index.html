@@ -3384,8 +3384,14 @@ document.addEventListener('click',function(e){
       return cached;
     }
     const px=((typeof S!=='undefined'&&S.egx&&S.egx.px)?S.egx.px:'https://yahoo-proxy.tarek500500.workers.dev/').replace(/\/+$/,'');
-    const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym+'.CA')}?range=1y&interval=1d&includePrePost=false&events=div`;
-    const tries=[px+'/?url='+encodeURIComponent(url),'https://api.allorigins.win/raw?url='+encodeURIComponent(url)];
+    const ALIAS={VLMRA:['VLMRA.CA','EKHOA.CA','VLMR.CA'],VLMR:['VLMR.CA','EKHO.CA']};
+    const syms=ALIAS[sym]||[sym.endsWith('.CA')?sym:sym+'.CA'];
+    const tries=[];
+    for(const tk of syms){
+      const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=1y&interval=1d&includePrePost=false&events=div`;
+      const enc=encodeURIComponent(url);
+      tries.push(px+'/?url='+enc,'https://api.allorigins.win/raw?url='+enc,'https://corsproxy.io/?'+enc,'https://api.codetabs.com/v1/proxy?quest='+enc);
+    }
     for(const t of tries){
       try{
         const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),11000);
@@ -3395,7 +3401,7 @@ document.addEventListener('click',function(e){
         const res=j&&j.chart&&j.chart.result&&j.chart.result[0];
         if(!res)continue;
         const m=res.meta||{};
-        if(m.currency&&m.currency!=='EGP')continue;
+        if(m.currency&&String(m.currency).trim()!=='EGP')continue;
         const qq=(res.indicators&&res.indicators.quote&&res.indicators.quote[0])||{};
         const ts=res.timestamp||[],bars=[];
         ts.forEach((t0,i)=>{
