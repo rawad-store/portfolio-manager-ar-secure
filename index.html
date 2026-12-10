@@ -782,7 +782,7 @@ ${reviewCard(c)}${(()=>{
   const hp=c.total?hard/c.total*100:0,ep=c.total?egpW/c.total*100:0;
   return`<section class="c" id="ov-cur"><h2>📐 هيكل العملة والسيولة الفورية</h2><div class="bar" style="height:10px;margin:6px 0 10px"><i style="width:${hp.toFixed(1)}%;background:var(--au)" data-tip="تحوّط دولار/ذهب: ${N(hard)} ج.م"></i><i style="width:${ep.toFixed(1)}%;background:var(--ac2,var(--ac))" data-tip="مقوّم بالجنيه: ${N(egpW)} ج.م"></i></div><div class="ks">${kp('تحوّط دولار / ذهب',N(hp,1)+'%',N(hard)+' ج.م (ذهب + كريبتو + عملات)','au')}${kp('مقوّم بالجنيه',N(ep,1)+'%',N(egpW)+' ج.م (بورصة + شهادة + عقار + مكتبة)')}${kp('سيولة فورية (24 ساعة)',N(liqNow)+' ج.م',P(c.total?liqNow/c.total:0)+' · نقدية + كاش بورصة + كريبتو','up')}${kp('شبه سائل مقابل مقيد',N(semi)+' ج.م','أصول ثابتة/مقيدة: '+N(fixed)+' ج.م')}</div></section>`;
 })()}<div class="ks">${kp('ربح الذهب غير المحقق',sg(gg),P(c.goldC?gg/c.goldC:0)+' على التكلفة',cl(gg))}${kp('ربح البورصة (كلي)',sg(sg2),P(c.inv?sg2/c.inv:0)+' من المستثمر · غير محقق '+sg(S.man.sm-S.man.cb)+' والباقي محقَّق',cl(sg2))}${kp('أرباح محققة صافية',N(c.prof),P(c.inv?c.prof/c.inv:0)+' من المستثمر · بعد التطهير والرسوم · ضمن ربح البورصة',cl(c.prof))}${kp('كريبتو',P(c.cap?S.man.cr/c.cap-1:0),N(S.man.cr)+' من '+N(c.cap)+' USDT'+(ageOf(S.man.cd)!==null?' · '+(ageOf(S.man.cd)>30?'⚠ ':'')+'محدَّث منذ '+N(ageOf(S.man.cd))+' يوم':''),cl(S.man.cr-c.cap))}${kp('الزكاة المتبقية',N(zk),(S.zk.base>0?P(zk/(S.zk.base*.025))+' من المستحقة · ':'')+(c.days===null?'موعد غير محدد':'باقٍ '+c.days+' يوم')+(zkArr().length?' · ⚠ متأخرات '+N(zkArr().reduce((a,x)=>a+x[1],0)):''),zkArr().length?'dn':zc)}${kp('التزام العقار',N(c.liab),(S.re.n>0?P((S.re.n-c.rn)/S.re.n)+' مسدَّد · ':'')+c.rn+' قسط متبقٍ','au')}</div>
-${flowCard()}<section class="c"><h2>خريطة الثروة</h2>${donut(c)}</section>
+${flowCard()}
 <section class="c"><h2>السيولة مقابل الالتزامات القريبة</h2><div class="ks">${kp('النقدية',N(c.cash),P(c.total?c.cash/c.total:0)+' من الثروة')}${kp('زكاة + 3 أقساط',N(need),c.days===null?'':(c.days<=90?'الزكاة بعد '+c.days+' يوم':'الزكاة خارج 90 يومًا'))}${kp('التغطية',need?P(c.cash/need):'—',c.cash>=need?'السيولة كافية':'عجز '+N(need-c.cash),c.cash>=need?'up':'dn')}${hmAvg()>0?kp('تغطية مصاريف البيت',N(c.cash/hmAvg(),1)+' شهر','متوسط آخر 6 أشهر مسجَّلة: '+N(hmAvg())+' ج.م / شهر',c.cash/hmAvg()>=6?'up':'dn'):''}</div></section>
 ${vScore(c)}
 <section class="c"><h2>التوزيع مقابل الهدف</h2>${cmpBars(c)}<p class="mu gr">الخط الأسود = الهدف · المس أي صف للتفاصيل · في العمود الأخير: الموجب = تحتاج إضافة للوصول للهدف، والسالب = زيادة عن الهدف</p><div class="tb"><table><tr><th scope="col">الأصل</th><th scope="col">القيمة</th><th scope="col">الحالي</th><th scope="col">الهدف</th><th scope="col">الفرق (نقطة)</th><th scope="col">لإعادة التوازن (ج.م)</th></tr>${c.rows.map(r=>{const p=r[1]/c.total,d=p-r[2];return`<tr data-st="${KS[c.rows.indexOf(r)]}" tabindex="0" role="button" style="cursor:pointer"><td><s aria-hidden="true" style="background:${r[3]}"></s>${E(r[0])} ›</td><td>${N(r[1])}</td><td>${P(p)}</td><td>${r[2]?P(r[2]):'—'}</td><td class="${Math.abs(d)>.02?'au':'mu'}">${LT((d>0?'+':'')+N(d*100,1))}</td><td class="mu">${r[2]?sg(-d*c.total):'—'}</td></tr>`}).join('')}</table></div></section>
@@ -3287,11 +3287,11 @@ document.addEventListener('click',function(e){
         const hLbl=health>=75?'صحة ممتازة':health>=55?'جيدة وتحتاج متابعة':'تتطلب إعادة توازن';
 
         const alerts=[];
-        if(topPct>lim)alerts.push({txt:`تركّز <b>${topSym}</b> عند <b dir="ltr">${topPct.toFixed(1)}%</b> يتجاوز سقف <b dir="ltr">${lim}%</b>`,btn:'مختبر القرار ‹',act:"if(typeof go==='function'){go('egx');setTimeout(()=>document.getElementById('egx-lab')?.scrollIntoView({behavior:'smooth'}),180);}"});
-        if(cashInApp>=1000)alerts.push({txt:`كاش بورصة متاح <b dir="ltr">${Math.round(cashInApp).toLocaleString('en-US')}</b> ج.م جاهز للتوزيع الذكي`,btn:'التوزيع الذكي ‹',act:"if(typeof go==='function'){go('egx');setTimeout(()=>document.getElementById('egx-smart')?.scrollIntoView({behavior:'smooth'}),180);}"});
-        if(zkRem>0)alerts.push({txt:`زكاة متبقية <b dir="ltr">${Math.round(zkRem).toLocaleString('en-US')}</b> ج.م${purif>0?` · تطهير مستحق <b dir="ltr">${Math.round(purif).toLocaleString('en-US')}</b> ج.م`:''}`,btn:'تبويب الزكاة ‹',act:"if(typeof go==='function')go('zk');"});
-        if(oversold.length)alerts.push({txt:`إشارة تشبع بيعي (RSI&lt;35) على: <b>${oversold.join('، ')}</b>`,btn:'التحليل الفني ‹',act:"if(typeof go==='function'){go('egx');setTimeout(()=>document.getElementById('egx-tech')?.scrollIntoView({behavior:'smooth'}),180);}"});
-        if(!alerts.length)alerts.push({txt:'كل مؤشرات المخاطر والتركّز ضمن النطاق الآمن حاليًا',btn:'مراجعة المحفظة ‹',act:"if(typeof go==='function')go('egx');"});
+        if(topPct>lim)alerts.push({txt:`تركّز <b>${topSym}</b> عند <b dir="ltr">${topPct.toFixed(1)}%</b> يتجاوز سقف <b dir="ltr">${lim}%</b>`,btn:'مختبر القرار ‹',tab:'egx',scroll:'egx-lab'});
+        if(cashInApp>=1000)alerts.push({txt:`كاش بورصة متاح <b dir="ltr">${Math.round(cashInApp).toLocaleString('en-US')}</b> ج.م جاهز للتوزيع الذكي`,btn:'التوزيع الذكي ‹',tab:'egx',scroll:'egx-smart'});
+        if(zkRem>0)alerts.push({txt:`زكاة متبقية <b dir="ltr">${Math.round(zkRem).toLocaleString('en-US')}</b> ج.م${purif>0?` · تطهير مستحق <b dir="ltr">${Math.round(purif).toLocaleString('en-US')}</b> ج.م`:''}`,btn:'تبويب الزكاة ‹',tab:'zk',scroll:''});
+        if(oversold.length)alerts.push({txt:`إشارة تشبع بيعي (RSI&lt;35) على: <b>${oversold.join('، ')}</b>`,btn:'التحليل الفني ‹',tab:'egx',scroll:'egx-tech'});
+        if(!alerts.length)alerts.push({txt:'كل مؤشرات المخاطر والتركّز ضمن النطاق الآمن حاليًا',btn:'مراجعة المحفظة ‹',tab:'egx',scroll:''});
 
         const intel=document.createElement('div');
         intel.id='mfOvIntel';
@@ -3314,7 +3314,11 @@ document.addEventListener('click',function(e){
         exec.insertAdjacentElement('afterend',intel);
         intel.querySelectorAll('[data-ov-act]').forEach(btn=>{
           const item=alerts[+btn.dataset.ovAct];
-          if(item)btn.onclick=()=>{try{new Function(item.act)()}catch(_){}};
+          if(item)btn.onclick=()=>{
+            const navBtn=document.querySelector(`nav button[data-t="${item.tab}"]`)||document.querySelector(`button[data-t="${item.tab}"]`);
+            if(navBtn)navBtn.click();
+            if(item.scroll)setTimeout(()=>{document.getElementById(item.scroll)?.scrollIntoView({behavior:'smooth',block:'start'});},240);
+          };
         });
       }
     }
