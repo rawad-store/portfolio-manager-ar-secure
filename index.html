@@ -856,9 +856,33 @@ ${S.zk.h.length>1?`<section class="c"><h2>تطور أساس الزكاة</h2>${l
 <section class="c" id="zk-add"><h2>إضافة سنة أو دورة سابقة يدويًا</h2><div class="g"><label>اسم الدورة/السنة<input id="zkLabel" placeholder="مثال: 1446 هـ — 1447 هـ"></label><label>أساس الزكاة (ج.م)<input id="zkBase" type="text" inputmode="decimal" dir="ltr"></label><label>المدفوع (ج.م)<input id="zkPaid" type="text" inputmode="decimal" dir="ltr"></label></div><button class="p" data-a="addZkYear">حفظ الدورة</button><span class="mu">يمكنك إضافة أي سنة سابقة، وستظهر مباشرة في سجل جميع الدورات.</span></section>`}
 
 function vHl(c){const d={};S.tx.forEach(x=>{if(/توزيع/.test(x[2])&&x[5]>1000){const key=co(x[2])+'\0'+x[5];(d[key]=d[key]||[]).push(x[1])}});const du=Object.entries(d).filter(e=>e[1].length>1&&e[1].slice().sort().some((v,i,a)=>i&&(new Date(v)-new Date(a[i-1]))/864e5<=45)),age=ageD(S.man.cd),sa=ageD(S.man.sd),zd=S.zk.h.some(h=>Math.abs(h[1]*.025-h[2])>=.05),go=c.total>0?c.rows[0][1]/c.total-num((S.alloc||{}).Gold)/100:0,gq=gaps(),z0=S.im.filter(m=>m.tq>0&&!m.te).map(m=>m.d.slice(0,7)),pa=/^\d{4}-\d{2}-\d{2}$/.test(S.pd||'')?Math.round((new Date(td())-new Date(S.pd))/864e5):null,gw=S.im.filter(m=>num(m.a.Gold)>0&&!S.tx.some(x=>x[0]=='Gold'&&x[4]>0&&x[1].slice(0,7)==m.d.slice(0,7))).map(m=>m.d.slice(0,7)),lbd=(()=>{try{const t=+localStorage.getItem('lastBackup');return t?Math.round((Date.now()-t)/864e5):null}catch(e){return null}})();
-const rc=recon(B());const ck=[[!du.length,'توزيعات بنفس المبلغ',du.length?du.map(e=>{const [name,amount]=e[0].split('\0');return E(name)+' — '+N(amount,2)+' ('+e[1].join('، ')+')'}).join(' | ')+' — راجع كشف السمسرة':'لا يوجد'],[age===null||age<=14,'عمر رصيد كريبتو',age===null?'لا يوجد تاريخ تحديث':('منذ '+age+' يوم (الحد 14)')],[!zd,'زكاة الأعوام السابقة','مطابقة 2.5%'],[!gq.length,'أشهر دخل ناقصة',gq.length?gq.join('، ')+' — تجاهل التنبيه إن لم يكن لديك دخل في هذه الأشهر':'لا يوجد'],[!z0.length,'تحويل ريال بلا مبلغ جنيه',z0.length?z0.join('، ')+' — أكمل المبلغ بالجنيه من تبويب الدخل إن كان مستلمًا':'لا يوجد'],[Math.abs(go)<=.1,'انحراف الذهب عن الهدف',(go>=0?'أعلى':'أقل')+' من الهدف بـ '+N(Math.abs(go)*100,1)+' نقطة (الحد 10)'],[Math.abs(Object.values(S.plan).reduce((a,v)=>a+num(v),0)-100)<.01,'مجموع نسب التوزيع التلقائي','المطلوب أن يساوي 100%'],[!S.zk.manual,'أساس زكاة الدورة',S.zk.manual?'يدوي ولن يتحدّث تلقائيًا':'تلقائي ويتبع إجمالي ثروتك حتى 3 شعبان'],[!certMissing().length,'نسب الشهادة المعلنة',certMissing().length?'ينقص: '+certMissing().join('، '):'مكتملة'],[pa!==null&&pa<=7,'عمر أسعار الدولار والذهب',pa===null?'لم يُسجَّل تاريخ — حدّث الأسعار من «الأرصدة والأسعار»':'منذ '+pa+' يوم (الحد 7)'],[!gw.length,'ذهب مموَّل من الدخل بلا وزن',gw.length?gw.join('، ')+' — سجّل عملية ذهب في نفس الشهر ليُحتسب الوزن':'لا يوجد'],[sa!==null&&sa<=14,'عمر بيانات البورصة (الخانات الصفراء)',sa===null?'لم تُحدَّث بعد — أدخل القيمة السوقية من صفحة البورصة':'منذ '+sa+' يوم (الحد 14)'],[lbd!==null&&lbd<=30,'آخر نسخة احتياطية',lbd===null?'لم تُنزَّل نسخة من هذا الجهاز بعد':'منذ '+lbd+' يوم (الحد 30)'],[!(c.cap>0&&c.crV<c.cap*c.u*.5)||!!(S.ack&&S.ack.crypto),'رصيد الكريبتو مقابل رأس المال',(S.ack&&S.ack.crypto)?'خسارة مؤكدة: الرصيد '+N(S.man.cr,2)+' من '+N(c.cap,2)+' USDT <button data-ackcr="0">إلغاء التأكيد</button>':'الرصيد '+N(S.man.cr,2)+' USDT مقابل رأس مال '+N(c.cap,2)+' USDT — إن كان الفرق خسارة فعلية فأكّده، وإن كانت سحوبات فسجّلها كعملية سحب في «كريبتو» <button data-ackcr="1">أؤكد أنها خسارة</button>'],[rc.ok,'مطابقة حساب البورصة',rc.msg],[true,'نقد الدخل المضاف (للعلم)',c.inc.cash>0?N(c.inc.cash,0)+' ج.م من دخل الأشهر تُضاف تلقائيًا فوق أرصدة الحسابات النقدية — الأرصدة في «الأرصدة والأسعار» يجب أن تكون ما كان عندك قبل تسجيل هذا الدخل':'لا يوجد']];
-return`<nav class="jump" aria-label="أقسام الصحة والنسخ"><a href="#hl-chk">الفحوصات</a><a href="#hls">الحصيلة</a><a href="#hl-q">تثبيت ربع</a><a href="#hl-bk">النسخ الاحتياطي</a>${(typeof isSecureContext!=='undefined'&&isSecureContext)?'<a href="#lkSec">القفل</a>':''}</nav><section class="c" id="hl-chk"><h2>فحوصات البيانات <small class="${ck.some(k=>!k[0])?'dn':'up'}">${ck.some(k=>!k[0])?N(ck.filter(k=>!k[0]).length)+' من '+N(ck.length)+' تحتاج انتباهًا':'كلها سليمة'}</small></h2>${(()=>{const okN=ck.filter(k=>k[0]).length,pct=ck.length?okN/ck.length*100:100;return`<div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>مؤشر سلامة البيانات: <b>${N(okN)} / ${N(ck.length)}</b></span><span class="${pct>=90?"up":pct>=70?"au":"dn"}"><b>${N(pct,0)}%</b></span></div><div class="pb"><i style="width:${pct.toFixed(0)}%;background:${pct>=90?"var(--up)":pct>=70?"var(--au)":"var(--dn)"}"></i></div></div>`})()}${ck.map(k=>`<p><b class="${k[0]?'up':'dn'}">${k[0]?'✓':'✗'}</b> ${k[1]}: <span class="mu${/\d[\d,.]{2,}/.test(k[2].replace(/\d{4}-\d{2}(-\d{2})?/g,''))?' pvb':''}">${k[2]}</span></p>`).join('')}</section>
-<section class="c" id="hl-q"><h2>تثبيت رصيد ربع</h2><div class="g"><label>الوسم<input id="ql" value="${new Date().getFullYear()+'-Q'+Math.ceil((new Date().getMonth()+1)/3)}"></label></div><p><button data-a="qsnap">ثبّت الرصيد الحالي <span class="pvb">(${N(c.total)})</span></button></p>${S.q.length?`<div class="tb"><table><tr><th scope="col">الوسم</th><th scope="col">الرصيد</th><th scope="col"><span class="sr">إجراءات</span></th></tr>${S.q.map((x,i)=>`<tr><td>${E(x[0])}</td><td>${N(x[1])}</td><td><button data-a="ed" data-k="q" data-i="${i}">تعديل</button></td></tr>`).join('')}</table></div>`:''}</section><section class="c" id="hl-bk"><h2>نسخة احتياطية</h2><p><button class="p" data-a="bk">تنزيل نسخة JSON</button> <button data-a="rz" data-s="0">مسح كل البيانات (يمكن التراجع)</button> ${(()=>{try{return localStorage.getItem(K+'_prev')?'<button data-a="undo">تراجع عن آخر استعادة</button>':''}catch(e){return''}})()}</p><div class="notice"><b>🔐 نسخة مشفّرة (AES-GCM)</b><div class="g"><label>كلمة السر<input id="bkPw" type="password" autocomplete="off" dir="ltr"></label><label>تأكيد (إن لم يكن القفل مفعّلًا)<input id="bkPw2" type="password" autocomplete="off" dir="ltr"></label></div><button class="p" data-a="bke">تنزيل نسخة مشفّرة</button><p class="mu" style="font-size:12px;margin:6px 0 0">استخدم كلمة سر القفل نفسها؛ لا يمكن فك النسخة بدونها ولا استرجاعها إن نُسيت. تُستعاد النسخة المشفّرة بالطريقة المعتادة بعد كتابة كلمة سرها في الخانة نفسها.</p></div><div id="bkOut"></div>${autoList()}<div class="backupUpload"><label>إرفاق ملف النسخة الاحتياطية<input id="backupFile" type="file" accept=".json,application/json"></label><p id="fileMeta" class="mu">اختر ملف JSON من الهاتف أو الكمبيوتر</p><button data-a="rf">استعادة الملف المرفق</button></div><label>بديل: الصق محتوى النسخة<textarea id="rs" rows="3"></textarea></label><p><button data-a="rs">استعادة النص</button> <span id="ms" class="mu" role="status" aria-live="polite"></span></p><p class="mu">الاستعادة تستبدل البيانات الحالية بعد التحقق والتأكيد. لا تحذف ملف النسخة الأصلية.</p></section>`}
+const allocSum=Object.values(S.alloc||{}).reduce((a,v)=>a+num(v),0);
+const txSeen={},txDup=[];S.tx.forEach(x=>{const amt=num(x[5])||num(x[3])||num(x[4]);if(!amt)return;const k=x[0]+'|'+x[1]+'|'+amt;if(txSeen[k])txDup.push(x[0]+' ('+x[1]+')');else txSeen[k]=1;});
+const futTx=S.tx.filter(x=>DRE.test(x[1])&&x[1]>td());
+const expGoals=(S.goals||[]).filter(g=>DRE.test(g[2])&&g[2]<td());
+const rc=recon(B());const ck=[[!du.length,'توزيعات بنفس المبلغ',du.length?du.map(e=>{const [name,amount]=e[0].split('\0');return E(name)+' — '+N(amount,2)+' ('+e[1].join('، ')+')'}).join(' | ')+' — راجع كشف السمسرة':'لا يوجد'],[age===null||age<=14,'عمر رصيد كريبتو',age===null?'لا يوجد تاريخ تحديث':('منذ '+age+' يوم (الحد 14)')],[!zd,'زكاة الأعوام السابقة','مطابقة 2.5%'],[!gq.length,'أشهر دخل ناقصة',gq.length?gq.join('، ')+' — تجاهل التنبيه إن لم يكن لديك دخل في هذه الأشهر':'لا يوجد'],[!z0.length,'تحويل ريال بلا مبلغ جنيه',z0.length?z0.join('، ')+' — أكمل المبلغ بالجنيه من تبويب الدخل إن كان مستلمًا':'لا يوجد'],[Math.abs(go)<=.1,'انحراف الذهب عن الهدف',(go>=0?'أعلى':'أقل')+' من الهدف بـ '+N(Math.abs(go)*100,1)+' نقطة (الحد 10)'],[Math.abs(Object.values(S.plan).reduce((a,v)=>a+num(v),0)-100)<.01,'مجموع نسب التوزيع التلقائي','المطلوب أن يساوي 100%'],[!S.zk.manual,'أساس زكاة الدورة',S.zk.manual?'يدوي ولن يتحدّث تلقائيًا':'تلقائي ويتبع إجمالي ثروتك حتى 3 شعبان'],[!certMissing().length,'نسب الشهادة المعلنة',certMissing().length?'ينقص: '+certMissing().join('، '):'مكتملة'],[pa!==null&&pa<=7,'عمر أسعار الدولار والذهب',pa===null?'لم يُسجَّل تاريخ — حدّث الأسعار من «الأرصدة والأسعار»':'منذ '+pa+' يوم (الحد 7)'],[!gw.length,'ذهب مموَّل من الدخل بلا وزن',gw.length?gw.join('، ')+' — سجّل عملية ذهب في نفس الشهر ليُحتسب الوزن':'لا يوجد'],[sa!==null&&sa<=14,'عمر بيانات البورصة (الخانات الصفراء)',sa===null?'لم تُحدَّث بعد — أدخل القيمة السوقية من صفحة البورصة':'منذ '+sa+' يوم (الحد 14)'],[lbd!==null&&lbd<=30,'آخر نسخة احتياطية',lbd===null?'لم تُنزَّل نسخة من هذا الجهاز بعد':'منذ '+lbd+' يوم (الحد 30)'],[!(c.cap>0&&c.crV<c.cap*c.u*.5)||!!(S.ack&&S.ack.crypto),'رصيد الكريبتو مقابل رأس المال',(S.ack&&S.ack.crypto)?'خسارة مؤكدة: الرصيد '+N(S.man.cr,2)+' من '+N(c.cap,2)+' USDT <button data-ackcr="0">إلغاء التأكيد</button>':'الرصيد '+N(S.man.cr,2)+' USDT مقابل رأس مال '+N(c.cap,2)+' USDT — إن كان الفرق خسارة فعلية فأكّده، وإن كانت سحوبات فسجّلها كعملية سحب في «كريبتو» <button data-ackcr="1">أؤكد أنها خسارة</button>'],[rc.ok,'مطابقة حساب البورصة',rc.msg],[Math.abs(allocSum-100)<.05,'مجموع أوزان أهداف الاستثمار (S.alloc)',Math.abs(allocSum-100)<.05?'100% مضبوط':'المجموع الحالي '+N(allocSum,1)+'% (يفضّل 100%)'],[!txDup.length,'عمليات مكررة محتملة (نفس النوع والتاريخ والمبلغ)',txDup.length?E(txDup.slice(0,4).join('، '))+(txDup.length>4?' (+'+(txDup.length-4)+')':''):'لا يوجد'],[!futTx.length,'عمليات بتاريخ مستقبلي',futTx.length?N(futTx.length)+' عملية بعد تاريخ اليوم':'لا يوجد'],[!expGoals.length,'أهداف مالية منتهية الموعد',expGoals.length?expGoals.map(g=>E(g[0])).join('، '):'لا يوجد'],[true,'نقد الدخل المضاف (للعلم)',c.inc.cash>0?N(c.inc.cash,0)+' ج.م من دخل الأشهر تُضاف تلقائيًا فوق أرصدة الحسابات النقدية — الأرصدة في «الأرصدة والأسعار» يجب أن تكون ما كان عندك قبل تسجيل هذا الدخل':'لا يوجد']];
+return`<nav class="jump" aria-label="أقسام الصحة والنسخ"><a href="#hl-chk">الفحوصات</a><a href="#hl-sys">التخزين والمزامنة</a><a href="#hls">الحصيلة</a><a href="#hl-q">تثبيت ربع</a><a href="#hl-bk">النسخ الاحتياطي</a>${(typeof isSecureContext!=='undefined'&&isSecureContext)?'<a href="#lkSec">القفل</a>':''}</nav><section class="c" id="hl-chk"><h2>فحوصات البيانات <small class="${ck.some(k=>!k[0])?'dn':'up'}">${ck.some(k=>!k[0])?N(ck.filter(k=>!k[0]).length)+' من '+N(ck.length)+' تحتاج انتباهًا':'كلها سليمة'}</small></h2>${(()=>{const okN=ck.filter(k=>k[0]).length,pct=ck.length?okN/ck.length*100:100;return`<div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>مؤشر سلامة البيانات: <b>${N(okN)} / ${N(ck.length)}</b></span><span class="${pct>=90?"up":pct>=70?"au":"dn"}"><b>${N(pct,0)}%</b></span></div><div class="pb"><i style="width:${pct.toFixed(0)}%;background:${pct>=90?"var(--up)":pct>=70?"var(--au)":"var(--dn)"}"></i></div></div>`})()}${ck.map(k=>`<p><b class="${k[0]?'up':'dn'}">${k[0]?'✓':'✗'}</b> ${k[1]}: <span class="mu${/\d[\d,.]{2,}/.test(k[2].replace(/\d{4}-\d{2}(-\d{2})?/g,''))?' pvb':''}">${k[2]}</span></p>`).join('')}</section>
+${(()=>{
+  let mainKb=0,autoKb=0,cacheKb=0,totKb=0;
+  let infObj=null,flowLast='—',fxTs=0;
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i),v=localStorage.getItem(k)||'';
+      const kb=(k.length+v.length)*2/1024;
+      totKb+=kb;
+      if(k===K)mainKb+=kb;
+      else if(k===K+'_auto')autoKb+=kb;
+      else cacheKb+=kb;
+    }
+    infObj=JSON.parse(localStorage.getItem('mf_inf_auto_v1')||'null');
+    const fl=JSON.parse(localStorage.getItem('mf_egx_flows_v1')||'[]');
+    if(Array.isArray(fl)&&fl.length)flowLast=fl[fl.length-1].date||'—';
+    fxTs=+localStorage.getItem('mf_fx_tv_ts_v1')||0;
+  }catch(_){}
+  const qPct=Math.min(100,totKb/5120*100);
+  const fxAge=fxTs?Math.round((Date.now()-fxTs)/60000):null;
+  return`<section class="c" id="hl-sys"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">🛰️ صحة التخزين والمزامنة التلقائية</h2><button type="button" id="mfHlSyncAllBtn" class="p" style="font-size:12.5px;padding:5px 12px">🔄 فحص ومزامنة جميع المصادر</button></div><div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>استهلاك التخزين المحلي: <b>${N(totKb,1)} KB</b> من ≈ 5,120 KB</span><span class="${qPct<60?'up':qPct<85?'au':'dn'}"><b>${N(qPct,1)}%</b></span></div><div class="pb"><i style="width:${qPct.toFixed(1)}%;background:${qPct<60?'var(--up)':qPct<85?'var(--au)':'var(--dn)'}"></i></div></div><div class="ks">${kp('البيانات الأساسية',N(mainKb,1)+' KB','سجلاتك وإعداداتك')}${kp('النسخ التلقائية',N(autoKb,1)+' KB','لقطات الاسترداد المحلي')}${kp('الأسعار (دولار وذهب)',S.pd?E(S.pd):'—',fxAge!==null?'مزامنة منذ '+N(fxAge)+' د':'')}${kp('البورصة والتدفقات',S.man.sd?E(S.man.sd):'—','آخر تدفق: '+E(flowLast))}${kp('التضخم التلقائي',infObj&&Number.isFinite(+infObj.rate)?N(+infObj.rate,1)+'%':'—',infObj?E(infObj.src||'—')+' ('+E(infObj.year||'—')+')':'لم يُجلب بعد')}</div></section>`;
+})()}<section class="c" id="hl-q"><h2>تثبيت رصيد ربع</h2><div class="g"><label>الوسم<input id="ql" value="${new Date().getFullYear()+'-Q'+Math.ceil((new Date().getMonth()+1)/3)}"></label></div><p><button data-a="qsnap">ثبّت الرصيد الحالي <span class="pvb">(${N(c.total)})</span></button></p>${S.q.length?`<div class="tb"><table><tr><th scope="col">الوسم</th><th scope="col">الرصيد</th><th scope="col">التغيّر عن السابق</th><th scope="col"><span class="sr">إجراءات</span></th></tr>${S.q.map((x,i)=>{const prev=i>0?num(S.q[i-1][1]):0,chg=prev>0?(num(x[1])-prev)/prev:NaN;return`<tr><td>${E(x[0])}</td><td>${N(x[1])}</td><td class="${Number.isFinite(chg)?cl(chg):'mu'}">${Number.isFinite(chg)?PR(chg):'—'}</td><td><button data-a="ed" data-k="q" data-i="${i}">تعديل</button></td></tr>`}).join('')}</table></div>`:''}</section><section class="c" id="hl-bk"><h2>نسخة احتياطية</h2><p><button class="p" data-a="bk">تنزيل نسخة JSON</button> <button data-a="rz" data-s="0">مسح كل البيانات (يمكن التراجع)</button> ${(()=>{try{return localStorage.getItem(K+'_prev')?'<button data-a="undo">تراجع عن آخر استعادة</button>':''}catch(e){return''}})()}</p><div class="notice"><b>🔐 نسخة مشفّرة (AES-GCM)</b><div class="g"><label>كلمة السر<input id="bkPw" type="password" autocomplete="off" dir="ltr"></label><label>تأكيد (إن لم يكن القفل مفعّلًا)<input id="bkPw2" type="password" autocomplete="off" dir="ltr"></label></div><button class="p" data-a="bke">تنزيل نسخة مشفّرة</button><p class="mu" style="font-size:12px;margin:6px 0 0">استخدم كلمة سر القفل نفسها؛ لا يمكن فك النسخة بدونها ولا استرجاعها إن نُسيت. تُستعاد النسخة المشفّرة بالطريقة المعتادة بعد كتابة كلمة سرها في الخانة نفسها.</p></div><div id="bkOut"></div>${autoList()}<div class="backupUpload"><label>إرفاق ملف النسخة الاحتياطية<input id="backupFile" type="file" accept=".json,application/json"></label><p id="fileMeta" class="mu">اختر ملف JSON من الهاتف أو الكمبيوتر</p><button data-a="rf">استعادة الملف المرفق</button></div><label>بديل: الصق محتوى النسخة<textarea id="rs" rows="3"></textarea></label><p><button data-a="rs">استعادة النص</button> <span id="ms" class="mu" role="status" aria-live="polite"></span></p><p class="mu">الاستعادة تستبدل البيانات الحالية بعد التحقق والتأكيد. لا تحذف ملف النسخة الأصلية.</p></section>`}
 const _hf=(()=>{try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});return /islamic-umalqura/.test(f.resolvedOptions().calendar||'')?f:null}catch(e){return null}})();
 function hijriParts(date){if(!_hf)return null;try{const o={};_hf.formatToParts(date).forEach(x=>{if(x.type==='year'||x.type==='month'||x.type==='day')o[x.type]=+x.value});if(o.year>=1300&&o.year<=1700&&o.month>=1&&o.month<=12&&o.day>=1)return o}catch(e){}return null}
 const _gc={};function gregForHijri(y,m,d){const k=y+'-'+m+'-'+d;if(k in _gc)return _gc[k];const ap=Date.UTC(2025+Math.floor((y-1446)*.9702),0,1);let r='';for(let i=-430;i<=430;i++){const x=new Date(ap+i*864e5),h=hijriParts(x);if(h&&h.year===y&&h.month===m&&h.day===d){r=x.toISOString().slice(0,10);break}}return _gc[k]=r}
@@ -1259,6 +1283,7 @@ function anHealth(A,c){
 function vAn(c){const cv=x=>Number.isFinite(x)?(x>=2?LT(N(x,1)+'×'):P(x)):'—';const A=AN(c);ALAST=A;const b=A.b,t=A.t,rows=c.rows,cp=certCalc().principal,
  costs=[c.goldC,c.inv,cp,c.cap*c.u,null,null,c.libC],tier=['أيام','1–3 أيام','حسب الشروط','فوري–يوم','فوري','غير سائل','غير سائل'];
  if(PJ.r==='')PJ.r=String(Number.isFinite(A.certAnn)?Math.round(A.certAnn*100):15);if(PJ.c==='')PJ.c=String(Math.round(A.flowPerMonth/500)*500);
+ try{if(!localStorage.getItem('mf_inf_manual_v1')){const inf=JSON.parse(localStorage.getItem('mf_inf_auto_v1')||'null');if(inf&&Number.isFinite(+inf.rate)&&+inf.rate>0)PJ.pi=String(+inf.rate.toFixed(1));}}catch(_){}
  const H=anHealth(A,c),netReal=c.total-A.zk-c.liab,piRate=Math.max(-.5,Math.min(2,num(pz(PJ.pi))/100));
  const realTwr=(Number.isFinite(A.twrYtdAnn)&&piRate>0)?((1+A.twrYtdAnn)/(1+piRate)-1):NaN;
  // الخلاصة التنفيذية: ملاحظات وصفية مبنية على الأرقام لا توصيات استثمارية
@@ -1360,12 +1385,12 @@ ${A.profM.some(p=>p[1])?miniBars(A.profM.map(p=>[p[0],Math.max(0,p[1])]),'var(--
 <div class="tb"><table><tr><th scope="col">السهم</th><th scope="col">توزيعات</th><th scope="col">إغلاق</th><th scope="col">الإجمالي</th><th scope="col">الحصة</th></tr>${A.byCo.slice(0,10).map(r=>`<tr><td>${E(r[0])}</td><td>${N(r[1])}</td><td>${N(r[2])}</td><td><b>${N(r[3])}</b></td><td>${P(b.gross?r[3]/b.gross:NaN)}</td></tr>`).join('')||'<tr><td colspan="5" class="mu">لا توجد أرباح مسجَّلة</td></tr>'}</table></div>
 <div class="notice" role="note" style="margin-top:10px"><b>مطابقة الحساب:</b> <span class="pvb">${A.rec.msg}</span>${A.rec.has?`<br><span class="mu pvb">إيداعات ${N(b.dep,2)} + أرباح محققة ${N(b.gross,2)} + غير محقق (مباشر) ${N(b.direct,2)} − رصيد التطبيق ${N(b.bal,2)}.</span>`:''}</div><p class="mu gr">سجل الأرباح يحوي ما سُجّل فقط؛ غياب خسائر لا يعني أن الأداء بلا خسائر (قد لا تُسجَّل). الأرقام الإجمالية كما أدخلتها (قبل/بعد الضريبة حسب ما سجّلت).</p></section>
 <section class="c" id="an-zk"><h2>الزكاة حسب الأصل</h2><div class="tb"><table><tr><th scope="col">الأصل</th><th scope="col">القيمة</th><th scope="col">2.5%</th></tr>${rows.map((r,i)=>KS[i]==='RE'?`<tr><td>${KN[KS[i]]}</td><td>${N(r[1])}</td><td class="mu">مستبعد</td></tr>`:`<tr><td>${KN[KS[i]]}</td><td>${N(r[1])}</td><td>${N(r[1]*.025,2)}</td></tr>`).join('')}<tr><td><b>الأساس الحالي</b></td><td><b>${N(S.zk.base)}</b></td><td><b>${N(num(S.zk.base)*.025,2)}</b></td></tr></table></div><div class="ks">${kp('المتبقي',N(A.zk),c.days===null?'موعد غير محدد':'خلال '+N(c.days)+' يومًا',A.zk>0?'au':'up')}${kp('زكاة العقار المستبعد من الأساس',N(c.re*.025,2),'مجموع الأصول '+N(c.total)+' − الأساس المعتمد '+N(num(S.zk.base))+' = '+N(c.total-num(S.zk.base))+' خارج الأساس · معلومة حسابية، راجع الحكم الشرعي لحالتك','mu')}</div></section>
-<section class="c" id="an-pj"><h2>إسقاط الثروة (افتراضات قابلة للتعديل)</h2><div class="g">${[['r','عائد سنوي متوقع %'],['pi','التضخم السنوي %'],['c','مساهمة شهرية (ج.م)'],['y','المدة (سنوات)']].map(a=>`<label>${a[1]}<input data-pj="${a[0]}" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${E(PJ[a[0]])}"></label>`).join('')}</div><div id="pjOut">${pjHtml(c.total,PJ)}</div><div class="an-chart-box" style="height:230px"><canvas id="mfChartAnPj"></canvas></div><p class="mu gr">الافتراض الأولي للعائد = عائد الشهادة المركّب، وللمساهمة = متوسط الضخّ الشهري هذه السنة. هذا حساب رياضي مبسّط وليس تنبؤًا.</p></section>
+<section class="c" id="an-pj"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">إسقاط الثروة (افتراضات قابلة للتعديل)</h2><button type="button" id="mfInfSyncBtn" class="ghost" style="font-size:12px;padding:4px 10px">🔄 جلب التضخم تلقائيًا</button></div><p id="mfInfNote" class="mu" style="font-size:12px;margin:0 0 8px">${(()=>{try{const inf=JSON.parse(localStorage.getItem('mf_inf_auto_v1')||'null');const man=localStorage.getItem('mf_inf_manual_v1');if(man)return'التضخم مضبوط يدويًا ('+E(PJ.pi)+'%) — اضغط «جلب التضخم تلقائيًا» للعودة للمصدر الحي.';if(inf&&Number.isFinite(+inf.rate))return'التضخم المجلوب تلقائيًا: <b>'+N(+inf.rate,1)+'%</b> ('+E(inf.src||'—')+' · سنة '+E(inf.year||'—')+')';}catch(_){}return'جاري تهيئة الجلب التلقائي لمعدل التضخم لمصر...';})()}</p><div class="g">${[['r','عائد سنوي متوقع %'],['pi','التضخم السنوي %'],['c','مساهمة شهرية (ج.م)'],['y','المدة (سنوات)']].map(a=>`<label>${a[1]}<input data-pj="${a[0]}" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${E(PJ[a[0]])}"></label>`).join('')}</div><div id="pjOut">${pjHtml(c.total,PJ)}</div><div class="an-chart-box" style="height:230px"><canvas id="mfChartAnPj"></canvas></div><p class="mu gr">الافتراض الأولي للعائد = عائد الشهادة المركّب، وللمساهمة = متوسط الضخّ الشهري هذه السنة. هذا حساب رياضي مبسّط وليس تنبؤًا.</p></section>
 ${carCard(c)}<section class="c" id="an-goal"><h2>الأهداف المالية</h2><div id="goalOut">${goalHtml(A,num(pz(PJ.r))/100)}</div><p><button class="p" data-a="ed" data-k="goal" data-i="-1">+ هدف</button></p><p class="mu gr">الحالة تقارن المطلوب شهريًا (بالعائد المفترض في قسم الإسقاط) بمتوسط ضخّك الشهري هذه السنة. الهدف يُقاس على إجمالي الثروة الحالية.</p></section>
 `}
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset||{};
  if(d.sx!==undefined){SX[d.sx]=t.value;const o=$('#sxOut');if(o&&ALAST)o.innerHTML=sxHtml(ALAST,SX)}
- else if(d.pj!==undefined){PJ[d.pj]=t.value;const o=$('#pjOut');if(o)o.innerHTML=pjHtml(C().total,PJ);const go=$('#goalOut');if(go&&ALAST&&d.pj==='r')go.innerHTML=goalHtml(ALAST,num(pz(PJ.r))/100);if(typeof window.__mfRenderAnPjChart==='function')window.__mfRenderAnPjChart()}});
+ else if(d.pj!==undefined){if(d.pj==='pi'){try{localStorage.setItem('mf_inf_manual_v1','1')}catch(_){}}PJ[d.pj]=t.value;const o=$('#pjOut');if(o)o.innerHTML=pjHtml(C().total,PJ);const go=$('#goalOut');if(go&&ALAST&&d.pj==='r')go.innerHTML=goalHtml(ALAST,num(pz(PJ.r))/100);if(typeof window.__mfRenderAnPjChart==='function')window.__mfRenderAnPjChart()}});
 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-print],[data-ics]');if(!t)return;if(t.dataset.ics){icsOut();return}document._t0=document.title;document.title='تقرير-المحفظة-'+td();window.print()});
@@ -4844,7 +4869,7 @@ addEventListener('load',()=>{
     }
     wasLocked=isLocked;
   }).observe(document.body,{attributes:true,attributeFilter:['class']});
-  setTimeout(()=>maybeFetchFx(0),350);
+  window.__mfFetchTvFxGold=fetchTvFxGold;setTimeout(()=>maybeFetchFx(0),350);
   addEventListener('pageshow',e=>{if(e&&e.persisted)maybeFetchFx(0);});
   addEventListener('online',()=>maybeFetchFx(0));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeFetchFx(60000);});
@@ -4853,5 +4878,121 @@ addEventListener('load',()=>{
 })();
 </script>
 
+<script id="mahfazati-auto-inflation">
+(()=>{
+'use strict';
+const INF_KEY='mf_inf_auto_v1';
+const INF_MAN='mf_inf_manual_v1';
+let infBusy=false;
+
+async function fetchJsonT(url,ms){
+  const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),ms||9000);
+  try{
+    const r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});
+    if(!r.ok)return null;
+    return await r.json();
+  }catch(_){return null;}
+  finally{clearTimeout(tm);}
+}
+
+function applyInfToApp(obj,forceOverride){
+  if(!obj||!Number.isFinite(+obj.rate))return;
+  if(forceOverride){try{localStorage.removeItem(INF_MAN);}catch(_){}}
+  let isMan=false;
+  try{isMan=!!localStorage.getItem(INF_MAN);}catch(_){}
+  if(!isMan&&typeof PJ!=='undefined'){
+    PJ.pi=String(+obj.rate.toFixed(1));
+    if(typeof tab!=='undefined'&&tab==='an'){
+      const inp=document.querySelector('[data-pj="pi"]');
+      if(inp&&document.activeElement!==inp)inp.value=PJ.pi;
+      const o=document.getElementById('pjOut');
+      if(o&&typeof C==='function'&&typeof pjHtml==='function')o.innerHTML=pjHtml(C().total,PJ);
+      if(typeof window.__mfRenderAnPjChart==='function')window.__mfRenderAnPjChart();
+      const note=document.getElementById('mfInfNote');
+      if(note)note.innerHTML='التضخم المجلوب تلقائيًا: <b>'+Number(obj.rate).toFixed(1)+'%</b> ('+String(obj.src||'—').replace(/</g,'&lt;')+' · سنة '+String(obj.year||'—').replace(/</g,'&lt;')+')';
+    }
+  }
+}
+
+async function fetchAutoInflation(manual){
+  if(infBusy||navigator.onLine===false||(document.body&&document.body.classList.contains('lk')))return false;
+  infBusy=true;
+  const btn=document.getElementById('mfInfSyncBtn');
+  if(btn){btn.disabled=true;btn.textContent='⏳ جاري جلب التضخم...';}
+  let rate=null,year='',src='';
+  const px=(typeof S!=='undefined'&&S.egx&&S.egx.px)?String(S.egx.px).replace(/\/+$/,''):'https://yahoo-proxy.tarek500500.workers.dev';
+  const curYr=String(new Date().getFullYear());
+  try{
+    const imfUrl='https://www.imf.org/external/datamapper/api/v1/PCPIPCH/EGY';
+    let imf=await fetchJsonT(imfUrl,7000);
+    if(!imf)imf=await fetchJsonT(px+'/?url='+encodeURIComponent(imfUrl),8000);
+    if(!imf)imf=await fetchJsonT('https://api.allorigins.win/raw?url='+encodeURIComponent(imfUrl),8000);
+    const egy=imf&&imf.values&&imf.values.PCPIPCH&&imf.values.PCPIPCH.EGY;
+    if(egy&&typeof egy==='object'){
+      const yrs=Object.keys(egy).filter(y=>/^\d{4}$/.test(y)&&Number.isFinite(+egy[y])&&+egy[y]>=0.5&&+egy[y]<=80).sort();
+      const pick=egy[curYr]!=null&&+egy[curYr]>=0.5?curYr:(yrs.filter(y=>y<=curYr).pop()||yrs.pop());
+      if(pick){rate=+egy[pick];year=pick;src='IMF DataMapper';}
+    }
+    if(!Number.isFinite(rate)){
+      const wb=await fetchJsonT('https://api.worldbank.org/v2/country/EGY/indicator/FP.CPI.TOTL.ZG?format=json&mrv=6',8000);
+      const arr=Array.isArray(wb)&&Array.isArray(wb[1])?wb[1]:[];
+      const hit=arr.find(x=>x&&x.value!=null&&Number.isFinite(+x.value)&&+x.value>=0.5&&+x.value<=80);
+      if(hit){rate=+hit.value;year=String(hit.date||'');src='World Bank CPI';}
+    }
+    if(Number.isFinite(rate)&&rate>=0.5&&rate<=80){
+      const obj={rate:+rate.toFixed(1),year,src,ts:Date.now()};
+      try{localStorage.setItem(INF_KEY,JSON.stringify(obj));}catch(_){}
+      applyInfToApp(obj,!!manual);
+      if(manual&&typeof st==='function')st('تم تحديث التضخم: '+obj.rate+'% ('+src+' '+year+')');
+      if(typeof tab!=='undefined'&&tab==='hl'&&typeof render==='function')render();
+      return true;
+    }
+    if(manual&&typeof st==='function')st('تعذّر جلب معدل التضخم الآن — تحقق من الاتصال');
+    return false;
+  }finally{
+    infBusy=false;
+    const b2=document.getElementById('mfInfSyncBtn');
+    if(b2){b2.disabled=false;b2.textContent='🔄 جلب التضخم تلقائيًا';}
+  }
+}
+
+function maybeFetchInf(maxAgeMs){
+  try{
+    const obj=JSON.parse(localStorage.getItem(INF_KEY)||'null');
+    if(obj&&Number.isFinite(+obj.rate)){
+      applyInfToApp(obj,false);
+      if(Date.now()-(+obj.ts||0)<(maxAgeMs??86400000))return;
+    }
+  }catch(_){}
+  fetchAutoInflation(false);
+}
+
+document.addEventListener('click',e=>{
+  if(e.target&&e.target.closest&&e.target.closest('#mfInfSyncBtn')){
+    fetchAutoInflation(true);
+  }else if(e.target&&e.target.closest&&e.target.closest('#mfHlSyncAllBtn')){
+    const b=e.target.closest('#mfHlSyncAllBtn');
+    b.disabled=true;b.textContent='⏳ جاري المزامنة...';
+    Promise.allSettled([
+      fetchAutoInflation(false),
+      typeof window.__mfFetchTvFxGold==='function'?window.__mfFetchTvFxGold(false):Promise.resolve(),
+      typeof window.__mfFetchFlows==='function'?window.__mfFetchFlows(true):Promise.resolve(),
+      typeof window.refreshEgx==='function'?window.refreshEgx(true):Promise.resolve()
+    ]).finally(()=>{
+      if(typeof st==='function')st('تمت مزامنة جميع المصادر التلقائية');
+      if(typeof render==='function')render();
+    });
+  }
+});
+
+window.__mfFetchInf=fetchAutoInflation;
+addEventListener('load',()=>{
+  setTimeout(()=>maybeFetchInf(86400000),600);
+  addEventListener('online',()=>maybeFetchInf(86400000));
+  addEventListener('pageshow',e=>{if(e&&e.persisted)maybeFetchInf(86400000);});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeFetchInf(86400000);});
+});
+})();
+</script>
 </body>
 </html>
