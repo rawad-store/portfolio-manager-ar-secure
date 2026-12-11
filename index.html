@@ -727,7 +727,7 @@ const SEED={"usd":56,"oz":3880,"cut":"","due":"","tx":[],"man":{"cr":0,"cd":"","
 let S=JSON.parse(JSON.stringify(SEED)),tab='ov',flt='',CORRUPT=false,DROP=0;const K='wlt1';
 const fin=v=>Number.isFinite(v)&&Math.abs(v)<=1e13,safeNum=x=>{const n=(typeof x==='number'||(typeof x==='string'&&x.trim()!==''))?Number(x):NaN;return fin(n)?n:0},SS=(v,d='')=>typeof v==='string'?v:(typeof v==='number'&&Number.isFinite(v)?String(v):d);
 const pv=v=>{const x=pn(v);return Number.isFinite(x)?x:0};
-const r2=x=>Math.round((Number(x||0)+Number.EPSILON)*100)/100,DRE=/^\d{4}-\d{2}-\d{2}$/,RD=v=>{v=String(v==null?'':v);if(!DRE.test(v))return false;const p=v.split('-').map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]));return d.getUTCFullYear()===p[0]&&d.getUTCMonth()===p[1]-1&&d.getUTCDate()===p[2]};
+const OZ_G=31.1034768,r2=x=>Math.round((Number(x||0)+Number.EPSILON)*100)/100,zkAutoBase=c=>r2(Math.max(0,num(c&&c.total)-num(c&&c.re)-(typeof zkDed==='function'?zkDed():0))),zkEffBase=c=>{const z=S&&S.zk;return(z&&z.base!==undefined&&z.base!==null&&z.base!=='')?Math.max(0,num(z.base)):zkAutoBase(c)},zkRemNow=c=>r2(Math.max(0,zkEffBase(c)*.025-num(S&&S.zk&&S.zk.paid))),DRE=/^\d{4}-\d{2}-\d{2}$/,RD=v=>{v=String(v==null?'':v);if(!DRE.test(v))return false;const p=v.split('-').map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]));return d.getUTCFullYear()===p[0]&&d.getUTCMonth()===p[1]-1&&d.getUTCDate()===p[2]};
 function pn(v){let t=String(v==null?'':v).trim();if(!t)return 0;
 t=t.replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/[\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-0x6F0)).replace(/\u066B/g,'.').replace(/[\u066C\s\u00A0\u202F]/g,'').replace(/\u060C/g,',');
 if(t.indexOf(',')>=0){if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))t=t.replace(/,/g,'');else if(/^\d+,\d{1,2}$/.test(t))t=t.replace(',','.');else return NaN}
@@ -754,7 +754,7 @@ const inp=(p,v,t='number')=>t=='number'?`<input data-p="${E(p)}" data-num="1" ty
 const fl=(l,p,v,t)=>`<label>${l}${inp(p,v,t)}</label>`,kp=(l,v,s,c='')=>`<div class="k${c?' k-'+c:''}"><span>${l}</span><b class="${c}">${v}</b><i>${s||''}</i></div>`;
 function donut(c){const R=40,L=2*Math.PI*R,rs=c.rows.filter(r=>r[1]>0);let a=0;const sg_=rs.map(r=>{const l=c.total>0?r[1]/c.total*L:0,e=`<circle class="ds" r="${R}" cx="50" cy="50" fill="none" stroke="${r[3]}" stroke-width="15.5" stroke-dasharray="${Math.max(0,l-.4).toFixed(2)} ${(L-Math.max(0,l-.4)).toFixed(2)}" stroke-dashoffset="${(-a).toFixed(2)}" data-tip="${E(r[0])}
 ${N(r[1])} ج.م · ${P(c.total?r[1]/c.total:0)}"/>`;a+=l;return e}).join('');return`<div class="dv"><svg viewBox="0 0 100 100" role="img" aria-label="توزيع الثروة"><g transform="rotate(-90 50 50)">${sg_}</g><text x="50" y="42" text-anchor="middle" class="dc-lbl">إجمالي الثروة</text><text x="50" y="55" text-anchor="middle" class="dc-val pvn">${K2(c.total)}</text><text x="50" y="65" text-anchor="middle" class="dc-sub">${rs.length} أصول</text></svg><ul>${rs.map(r=>`<li><s aria-hidden="true" style="background:${r[3]}"></s>${E(r[0])} <b>${P(r[1]/c.total)}</b></li>`).join('')}</ul></div>`}
-function vScore(c){const D=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?Math.round((new Date(td())-new Date(v))/864e5):null,need=(c.days!==null&&c.days<=90?Math.max(0,num(S.zk.base??c.total)*.025-num(S.zk.paid)):0)+num(S.re.mo)*3,drift=c.rows.reduce((a,r)=>a+Math.abs((c.total>0?r[1]/c.total:0)-r[2]),0)/2,mxs=c.total>0?Math.max(...c.rows.map(r=>r[1]/c.total)):0,pa=D(S.pd),ca=D(S.man.cd),g6=gaps().filter(m=>m>=MN(td(),-6).slice(0,7)).length,q=v=>Math.round(Math.max(0,Math.min(100,v))),
+function vScore(c){const D=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?Math.round((new Date(td())-new Date(v))/864e5):null,need=(c.days!==null&&c.days<=90?zkRemNow(c):0)+num(S.re.mo)*3,drift=c.rows.reduce((a,r)=>a+Math.abs((c.total>0?r[1]/c.total:0)-r[2]),0)/2,mxs=c.total>0?Math.max(...c.rows.map(r=>r[1]/c.total)):0,pa=D(S.pd),ca=D(S.man.cd),g6=gaps().filter(m=>m>=MN(td(),-6).slice(0,7)).length,q=v=>Math.round(Math.max(0,Math.min(100,v))),
 d=[['التوازن مع الأهداف',q(100-drift/.5*100),'انحراف '+P(drift)],['السيولة',need?q(c.cash/need/1.5*100):100,need?'تغطية '+P(c.cash/need):'لا التزامات'],['التركّز',q(100-Math.max(0,mxs-.3)/.5*100),'أكبر أصل '+P(mxs)],['حداثة البيانات',q(((pa!==null&&pa<=7)+(ca!==null&&ca<=14))*50),'الأسعار '+(pa===null?'؟':pa+' يوم')+' · الكريبتو '+(ca===null?'؟':ca+' يوم')],['اكتمال سجل الدخل',q(100-g6*25),g6?g6+' أشهر ناقصة في آخر 6':'مكتمل']],
 t=Math.round(d.reduce((a,x)=>a+x[1],0)/d.length),w=d.slice().sort((a,b)=>a[1]-b[1])[0],k=v=>v>=70?'up':v>=45?'au':'dn';
 return`<section class="c"><h2>مؤشر صحة المحفظة</h2><div class="dv"><b class="${k(t)}" style="font-size:44px;line-height:1">${N(t)}<small class="mu" style="font-size:14px"> / 100</small></b><ul>${d.map(x=>`<li>${x[0]}: <b class="${k(x[1])}">${N(x[1])}</b> <span class="mu">${x[2]}</span></li>`).join('')}</ul></div><p class="mu">أضعف بُعد: ${w[0]}. المؤشر متوسط خمسة أبعاد بوزن متساوٍ، ويقيس انضباط المحفظة لا جودة الاستثمار.</p></section>`}
@@ -806,8 +806,8 @@ ${row('tot','صافي الأرباح المحققة','توزيعات + إغلا�
 function bkNotice(){let t=null;try{t=+localStorage.getItem('lastBackup')||null}catch(e){}const d=t?Math.round((Date.now()-t)/864e5):null;if(d!==null&&d<=14)return'';return`<div class="notice" role="note"><span>${d===null?'لم تُنزَّل نسخة احتياطية من هذا الجهاز بعد':'آخر نسخة احتياطية منذ '+N(d)+' يومًا'} — بياناتك محفوظة على هذا الجهاز فقط.</span> <button type="button" data-a="bk">⬇ تنزيل نسخة الآن</button> <button type="button" class="ghost" data-t="hl">إدارة النسخ</button></div>`}
 function spark(qs){const v=qs.map(x=>num(x[1])).filter(x=>x>0);if(v.length<2)return'';const mx=Math.max(...v),mn=Math.min(...v),pt=v.map((y,i)=>(i/(v.length-1)*120).toFixed(1)+','+(32-(y-mn)/(mx-mn||1)*28).toFixed(1));return`<svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,36 ${pt.join(' ')} 120,36"/><polyline points="${pt.join(' ')}"/></svg>`}
 function vOv(c){const Y0=+td().slice(0,4)-1,base=num((S.q.find(x=>x[0]==Y0+'-Q4')||['',0])[1]),net=c.total-base-c.i26,qs=[...S.q,['الآن',c.total]],mx=Math.max(0,...qs.map(x=>num(x[1])));
-const zk=Math.max(0,num(S.zk.base??c.total)*.025-num(S.zk.paid)),zc=c.days===null?'mu':c.days<=30?'dn':c.days<=60?'au':'up',gg=c.goldV-c.goldC,sg2=c.app-c.inv,need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3;
-return`${bkNotice()}<div class="hero"><small style="letter-spacing:.01em;opacity:.88">إجمالي الثروة (ج.م)</small><b>${N(c.total)}</b>${(()=>{const zb=num(S.zk&&S.zk.base!=null?S.zk.base:c.total),z=zb*.025,rem=Math.max(0,z-num(S.zk&&S.zk.paid)),dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||'')?Math.round((D0(S.zk.due)-D0(td()))/864e5):null;const zkChip=rem>0?`<span class="mf-hero-chip gold">🕌 زكاة متبقية: <b dir="ltr">${N(rem)}</b> ج.م${dy!==null?` (${dy>=0?dy+' يوم':'متأخر '+Math.abs(dy)+' يوم'})`:''}</span>`:`<span class="mf-hero-chip">✓ الزكاة مسددة</span>`;return`<div class="mf-hero-chips"><span class="mf-hero-chip">≈ <b dir="ltr">$${N(c.total/c.u)}</b></span><span class="mf-hero-chip">≈ <b dir="ltr">${N(c.total/c.u*3.64,0)}</b> ر.ق</span>${zkChip}${rem>0?`<span class="mf-hero-chip${c.cash-rem<0?' gold':''}" title="النقدية المتاحة مطروحًا منها الزكاة المتبقية">💧 سيولة حرة: <b dir="ltr">${N(c.cash-rem)}</b> ج.م</span>`:''}</div>`})()}<div class="mf-hero-net pvn"><span>🛡️ الصافي بعد الزكاة والأقساط المتبقية:</span><b dir="ltr">≈ ${N(c.total-zk-c.liab)} ج.م</b></div>${base>0?`<div class="hrow"><span title="إجمالي التغيّر في الثروة منذ رصيد نهاية ${Y0}"><i>التغيّر منذ نهاية ${Y0}</i><b class="${cl(c.total-base)}" dir="ltr">${sg(c.total-base)}</b><em class="mf-hpct ${c.total-base>=0?'up':'dn'}">${c.total-base>=0?'▲':'▼'} ${P(Math.abs(c.total-base)/base)}</em></span><span title="ما أضفتَه من مال جديد (عمليات + دخل موزَّع) منذ نهاية ${Y0}"><i>ضخّ هذه السنة</i><b dir="ltr">${N(c.i26)}</b><em class="mf-hpct au">${P(c.i26/base)}</em></span><span title="التغيّر في الثروة بعد خصم المال الجديد الذي ضخَخته"><i>نمو الأصول (بلا الضخّ)</i><b class="${cl(net)}" dir="ltr">${sg(net)}</b><em class="mf-hpct ${net>=0?'up':'dn'}">${net>=0?'▲':'▼'} ${P(Math.abs(net)/base)}</em></span><small class="hnote">النسب من رصيد نهاية ${Y0} · نمو الأصول = التغيّر − الضخّ · العقار محسوب بالمدفوع فقط</small></div>`:'<small style="display:block;margin-top:6px">ثبّت رصيد الربع الرابع للسنة الماضية من «الصحة» لتظهر مقارنة السنة</small>'}${spark(qs)}</div>
+const zk=zkRemNow(c),zc=c.days===null?'mu':c.days<=30?'dn':c.days<=60?'au':'up',gg=c.goldV-c.goldC,sg2=c.app-c.inv,need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3;
+return`${bkNotice()}<div class="hero"><small style="letter-spacing:.01em;opacity:.88">إجمالي الثروة (ج.م)</small><b>${N(c.total)}</b>${(()=>{const zb=zkEffBase(c),z=zb*.025,rem=zkRemNow(c),dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||'')?Math.round((D0(S.zk.due)-D0(td()))/864e5):null;const zkChip=rem>0?`<span class="mf-hero-chip gold">🕌 زكاة متبقية: <b dir="ltr">${N(rem)}</b> ج.م${dy!==null?` (${dy>=0?dy+' يوم':'متأخر '+Math.abs(dy)+' يوم'})`:''}</span>`:`<span class="mf-hero-chip">✓ الزكاة مسددة</span>`;return`<div class="mf-hero-chips"><span class="mf-hero-chip">≈ <b dir="ltr">$${N(c.total/c.u)}</b></span><span class="mf-hero-chip">≈ <b dir="ltr">${N(c.total/c.u*3.64,0)}</b> ر.ق</span>${zkChip}${rem>0?`<span class="mf-hero-chip${c.cash-rem<0?' gold':''}" title="النقدية المتاحة مطروحًا منها الزكاة المتبقية">💧 سيولة حرة: <b dir="ltr">${N(c.cash-rem)}</b> ج.م</span>`:''}</div>`})()}<div class="mf-hero-net pvn"><span>🛡️ الصافي بعد الزكاة والأقساط المتبقية:</span><b dir="ltr">≈ ${N(c.total-zk-c.liab)} ج.م</b></div>${base>0?`<div class="hrow"><span title="إجمالي التغيّر في الثروة منذ رصيد نهاية ${Y0}"><i>التغيّر منذ نهاية ${Y0}</i><b class="${cl(c.total-base)}" dir="ltr">${sg(c.total-base)}</b><em class="mf-hpct ${c.total-base>=0?'up':'dn'}">${c.total-base>=0?'▲':'▼'} ${P(Math.abs(c.total-base)/base)}</em></span><span title="ما أضفتَه من مال جديد (عمليات + دخل موزَّع) منذ نهاية ${Y0}"><i>ضخّ هذه السنة</i><b dir="ltr">${N(c.i26)}</b><em class="mf-hpct au">${P(c.i26/base)}</em></span><span title="التغيّر في الثروة بعد خصم المال الجديد الذي ضخَخته"><i>نمو الأصول (بلا الضخّ)</i><b class="${cl(net)}" dir="ltr">${sg(net)}</b><em class="mf-hpct ${net>=0?'up':'dn'}">${net>=0?'▲':'▼'} ${P(Math.abs(net)/base)}</em></span><small class="hnote">النسب من رصيد نهاية ${Y0} · نمو الأصول = التغيّر − الضخّ · العقار محسوب بالمدفوع فقط</small></div>`:'<small style="display:block;margin-top:6px">ثبّت رصيد الربع الرابع للسنة الماضية من «الصحة» لتظهر مقارنة السنة</small>'}${spark(qs)}</div>
 <div class="bar">${c.rows.map(r=>`<i data-tip="${E(r[0])}
 ${N(r[1])} ج.م · ${P(c.total?r[1]/c.total:0)}" style="width:${c.total>0?Math.max(0,r[1]/c.total*100):0}%;background:${r[3]}"></i>`).join('')}</div>
 ${reviewCard(c)}${(()=>{
@@ -823,7 +823,8 @@ ${reviewCard(c)}${(()=>{
 })()}${(()=>{
   const usdCash=(S.cash||[]).filter(i=>i[1]==='USD').reduce((a,i)=>a+num(i[2])*c.u,0);
   const qarCash=(S.cash||[]).filter(i=>i[1]==='QAR').reduce((a,i)=>a+num(i[2])*(c.u/3.64),0);
-  const hard=c.goldV+c.rows[3][1]+usdCash+qarCash,egpW=Math.max(0,c.total-hard);
+  const sarCash=(S.cash||[]).filter(i=>i[1]==='SAR').reduce((a,i)=>a+num(i[2])*(c.u/3.75),0);
+  const hard=c.goldV+c.rows[3][1]+usdCash+qarCash+sarCash,egpW=Math.max(0,c.total-hard);
   const liqNow=c.cash+num(S.man.sc)+c.rows[3][1],semi=c.goldV+num(S.man.sm)+c.rows[2][1],fixed=c.re+c.rows[6][1];
   const hp=c.total?hard/c.total*100:0,ep=c.total?egpW/c.total*100:0;
   return`<section class="c" id="ov-cur"><h2>📐 هيكل العملة والسيولة الفورية</h2><div class="bar" style="height:10px;margin:6px 0 10px"><i style="width:${hp.toFixed(1)}%;background:var(--au)" data-tip="تحوّط دولار/ذهب: ${N(hard)} ج.م"></i><i style="width:${ep.toFixed(1)}%;background:var(--ac2,var(--ac))" data-tip="مقوّم بالجنيه: ${N(egpW)} ج.م"></i></div><div class="ks">${kp('تحوّط دولار / ذهب',N(hp,1)+'%',N(hard)+' ج.م (ذهب + كريبتو + عملات)','au')}${kp('مقوّم بالجنيه',N(ep,1)+'%',N(egpW)+' ج.م (بورصة + شهادة + عقار + مكتبة)')}${kp('سيولة فورية (24 ساعة)',N(liqNow)+' ج.م',P(c.total?liqNow/c.total:0)+' · نقدية + كاش بورصة + كريبتو','up')}${kp('شبه سائل مقابل مقيد',N(semi)+' ج.م','أصول ثابتة/مقيدة: '+N(fixed)+' ج.م')}</div></section>`;
@@ -831,7 +832,7 @@ ${reviewCard(c)}${(()=>{
 ${flowCard()}
 <section class="c"><h2>السيولة مقابل الالتزامات القريبة</h2><div class="ks">${kp('النقدية',N(c.cash),P(c.total?c.cash/c.total:0)+' من الثروة')}${kp('زكاة + 3 أقساط',N(need),c.days===null?'':(c.days<=90?'الزكاة بعد '+c.days+' يوم':'الزكاة خارج 90 يومًا'))}${kp('التغطية',need?P(c.cash/need):'—',c.cash>=need?'السيولة كافية':'عجز '+N(need-c.cash),c.cash>=need?'up':'dn')}${hmAvg()>0?kp('تغطية مصاريف البيت',N(c.cash/hmAvg(),1)+' شهر','متوسط آخر 6 أشهر مسجَّلة: '+N(hmAvg())+' ج.م / شهر',c.cash/hmAvg()>=6?'up':'dn'):''}</div></section>
 ${vScore(c)}
-<section class="c"><h2>التوزيع مقابل الهدف</h2>${cmpBars(c)}<p class="mu gr">الخط الأسود = الهدف · المس أي صف للتفاصيل · في العمود الأخير: الموجب = تحتاج إضافة للوصول للهدف، والسالب = زيادة عن الهدف</p><div class="tb"><table><tr><th scope="col">الأصل</th><th scope="col">القيمة</th><th scope="col">الحالي</th><th scope="col">الهدف</th><th scope="col">الفرق (نقطة)</th><th scope="col">لإعادة التوازن (ج.م)</th></tr>${c.rows.map(r=>{const p=r[1]/c.total,d=p-r[2];return`<tr data-st="${KS[c.rows.indexOf(r)]}" tabindex="0" role="button" style="cursor:pointer"><td><s aria-hidden="true" style="background:${r[3]}"></s>${E(r[0])} ›</td><td>${N(r[1])}</td><td>${P(p)}</td><td>${r[2]?P(r[2]):'—'}</td><td class="${Math.abs(d)>.02?'au':'mu'}">${LT((d>0?'+':'')+N(d*100,1))}</td><td class="mu">${r[2]?sg(-d*c.total):'—'}</td></tr>`}).join('')}</table></div></section>
+<section class="c"><h2>التوزيع مقابل الهدف</h2>${cmpBars(c)}<p class="mu gr">الخط الأسود = الهدف · المس أي صف للتفاصيل · في العمود الأخير: الموجب = تحتاج إضافة للوصول للهدف، والسالب = زيادة عن الهدف</p><div class="tb"><table><tr><th scope="col">الأصل</th><th scope="col">القيمة</th><th scope="col">الحالي</th><th scope="col">الهدف</th><th scope="col">الفرق (نقطة)</th><th scope="col">لإعادة التوازن (ج.م)</th></tr>${c.rows.map(r=>{const p=c.total>0?r[1]/c.total:0,d=p-r[2];return`<tr data-st="${KS[c.rows.indexOf(r)]}" tabindex="0" role="button" style="cursor:pointer"><td><s aria-hidden="true" style="background:${r[3]}"></s>${E(r[0])} ›</td><td>${N(r[1])}</td><td>${P(p)}</td><td>${r[2]?P(r[2]):'—'}</td><td class="${Math.abs(d)>.02?'au':'mu'}">${LT((d>0?'+':'')+N(d*100,1))}</td><td class="mu">${r[2]?sg(-d*c.total):'—'}</td></tr>`}).join('')}</table></div></section>
 ${S.q.filter(x=>num(x[1])>0).length>=2?'':`<section class="c"><h2>تطور الثروة (الأرصدة الربعية)</h2>${lineChart(qs.map(x=>[x[0],num(x[1]),qx(x[0])]),{label:"تطور الثروة",f:v=>N(v)+" ج.م"})}<p class="mu gr">مرّر المؤشر أو المس نقطة لعرض الرصيد ونسبة التغيّر عن الفترة السابقة.</p></section>`}`}
 const ageOf=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')?Math.round((Date.parse(td())-Date.parse(d))/864e5):null,ageTx=(d,lim)=>{const a=ageOf(d);return a===null?'غير مسجَّل':`<bdi dir="ltr">${E(d)}</bdi>`+' ('+(a<=0?'اليوم':'منذ '+N(a)+' يوم')+')'+(a>lim?' ⚠ قديم':'')};
 const fmtExactDate=ts=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ts));const g=t=>(p.find(x=>x.type===t)||{}).value||'';return `${g('year')}-${g('month')}-${g('day')}`}catch(_){return new Date(ts).toISOString().slice(0,10)}};
@@ -839,7 +840,7 @@ const fmtExactTime=ts=>{if(!ts)return'';try{const d=new Date(ts);const p=new Int
 const fmtExactTs=ts=>ts?(fmtExactDate(ts)+' · '+fmtExactTime(ts)):'';
 const priceTs=()=>{let t1=num(S&&S.pdt),t2=0;try{t2=+localStorage.getItem('mf_fx_tv_ts_v1')||0}catch(_){t2=0}return Math.max(t1,t2)};
 const priceSrc=()=>{let s=(S&&S.pds)?String(S.pds):'';if(s)return s;try{s=localStorage.getItem('mf_fx_tv_src_v1')||''}catch(_){s=''}return s};
-function vPf(c){const m=S.man,gg=c.goldV-c.goldC;const jpf=`<nav class="jump" aria-label="أقسام الأرصدة"><a href="#pf-pr">الأسعار</a><a href="#pf-sens">الحساسية</a><a href="#pf-conv">المحوّل</a><a href="#pf-g">الذهب</a><a href="#pf-s">البورصة</a><a href="#pf-c">كريبتو</a><a href="#pf-m">مكتبة وعقار</a><a href="#pf-al">الأهداف</a><a href="#pf-ca">النقدية</a><a href="#pf-ox">الميزانيات</a><a href="#pf-f">الحداثة</a></nav>`;return jpf+`<section class="c" id="pf-pr"><h2>الأسعار</h2><div class="g">${fl('دولار / جنيه','usd',S.usd)}${fl('أونصة الذهب ($)','oz',S.oz)}</div><span class="${(ageOf(S.pd)??99)>7?'dn':'mu'}">سعر جرام 24: ${N(c.gp)} ج.م · آخر تحديث للأسعار: ${ageTx(S.pd,7)}${(()=>{const ts=priceTs(),sr=priceSrc();if(!ts)return'';const same=S.pd&&fmtExactDate(ts)===S.pd;return ' · '+(same?'الساعة '+fmtExactTime(ts):fmtExactTs(ts))+(sr?' ('+E(sr)+')':'')})()}</span><p class="mu" style="font-size:12px;margin:6px 0 0">قيمة الذهب تقديرية = الأونصة العالمية ÷ 31.1035 × سعر الدولار (عيار 24)، دون مصنعية أو فرق بيع وشراء، فقد تختلف عن سعر السوق المحلي عند البيع.</p><div class="ks" style="margin-top:10px">${kp("عيار 21 / 18",N(c.gp*21/24)+" / "+N(c.gp*18/24),"ج.م/جم · جنيه ذهب "+N(c.gp*21/24*8))}${kp("سبيكة 10 جم (24)",N(c.gp*10)+" ج.م","الأونصة "+N(S.oz*c.u)+" ج.م")}${kp("الريال القطري",N(c.u/3.64,2)+" ج.م","مربوط بالدولار ÷ 3.64")}</div><p style="margin:8px 0 0"><button type="button" class="ghost" data-a="pfpd" style="min-height:34px;padding:4px 12px;font-size:12.5px">📅 تثبيت تاريخ الأسعار لليوم</button></p></section>${(()=>{const fx=FX(c.u),usdH=(S.cash||[]).filter(x=>x[1]==="USD").reduce((a,x)=>a+num(x[2]),0),qarH=(S.cash||[]).filter(x=>x[1]==="QAR").reduce((a,x)=>a+num(x[2]),0);const per1Usd=c.g*(S.oz/31.1035)+num(S.man.cr)+usdH+qarH/3.64;const per100Oz=c.g*(100/31.1035)*c.u;return`<section class="c" id="pf-sens"><h2>🎛️ حساسية الثروة لتغيّر الأسعار</h2><div class="ks">${kp("كل ±1 ج.م في الدولار",sg(per1Usd),"±"+N(per1Usd*5)+" ج.م عند تغيّر 5 ج.م","au")}${kp("كل ±100 $ في الأونصة",sg(per100Oz),"تأثير مباشر على "+N(c.g,1)+" جم ذهب","up")}${kp("صدمة −10% دولار وذهب",sg(-(c.goldV+c.crV+usdH*c.u+qarH*(c.u/3.64))*.1),"من إجمالي الأصول المقومة بالدولار/الذهب","dn")}</div></section>`;})()}
+function vPf(c){const m=S.man,gg=c.goldV-c.goldC;const jpf=`<nav class="jump" aria-label="أقسام الأرصدة"><a href="#pf-pr">الأسعار</a><a href="#pf-sens">الحساسية</a><a href="#pf-conv">المحوّل</a><a href="#pf-g">الذهب</a><a href="#pf-s">البورصة</a><a href="#pf-c">كريبتو</a><a href="#pf-m">مكتبة وعقار</a><a href="#pf-al">الأهداف</a><a href="#pf-ca">النقدية</a><a href="#pf-ox">الميزانيات</a><a href="#pf-f">الحداثة</a></nav>`;return jpf+`<section class="c" id="pf-pr"><h2>الأسعار</h2><div class="g">${fl('دولار / جنيه','usd',S.usd)}${fl('أونصة الذهب ($)','oz',S.oz)}</div><span class="${(ageOf(S.pd)??99)>7?'dn':'mu'}">سعر جرام 24: ${N(c.gp)} ج.م · آخر تحديث للأسعار: ${ageTx(S.pd,7)}${(()=>{const ts=priceTs(),sr=priceSrc();if(!ts)return'';const same=S.pd&&fmtExactDate(ts)===S.pd;return ' · '+(same?'الساعة '+fmtExactTime(ts):fmtExactTs(ts))+(sr?' ('+E(sr)+')':'')})()}</span><p class="mu" style="font-size:12px;margin:6px 0 0">قيمة الذهب تقديرية = الأونصة العالمية ÷ 31.1034768 × سعر الدولار (عيار 24)، دون مصنعية أو فرق بيع وشراء، فقد تختلف عن سعر السوق المحلي عند البيع.</p><div class="ks" style="margin-top:10px">${kp("عيار 21 / 18",N(c.gp*21/24)+" / "+N(c.gp*18/24),"ج.م/جم · جنيه ذهب "+N(c.gp*21/24*8))}${kp("سبيكة 10 جم (24)",N(c.gp*10)+" ج.م","الأونصة "+N(S.oz*c.u)+" ج.م")}${kp("الريال القطري",N(c.u/3.64,2)+" ج.م","مربوط بالدولار ÷ 3.64")}</div><p style="margin:8px 0 0"><button type="button" class="ghost" data-a="pfpd" style="min-height:34px;padding:4px 12px;font-size:12.5px">📅 تثبيت تاريخ الأسعار لليوم</button></p></section>${(()=>{const fx=FX(c.u),usdH=(S.cash||[]).filter(x=>x[1]==="USD").reduce((a,x)=>a+num(x[2]),0),qarH=(S.cash||[]).filter(x=>x[1]==="QAR").reduce((a,x)=>a+num(x[2]),0),sarH=(S.cash||[]).filter(x=>x[1]==="SAR").reduce((a,x)=>a+num(x[2]),0);const per1Usd=c.g*(S.oz/OZ_G)+num(S.man.cr)+usdH+qarH/3.64+sarH/3.75;const per100Oz=c.g*(100/OZ_G)*c.u;return`<section class="c" id="pf-sens"><h2>🎛️ حساسية الثروة لتغيّر الأسعار</h2><div class="ks">${kp("كل ±1 ج.م في الدولار",sg(per1Usd),"±"+N(per1Usd*5)+" ج.م عند تغيّر 5 ج.م","au")}${kp("كل ±100 $ في الأونصة",sg(per100Oz),"تأثير مباشر على "+N(c.g,1)+" جم ذهب","up")}${kp("صدمة −10% دولار وذهب",sg(-(c.goldV+c.crV+usdH*c.u+qarH*(c.u/3.64)+sarH*(c.u/3.75))*.1),"من إجمالي الأصول المقومة بالدولار/الذهب","dn")}</div></section>`;})()}
 <section class="c" id="pf-conv"><h2>🔄 محوّل سريع (عملات وذهب)</h2><div class="g"><label>المبلغ / الوزن<input id="mfConvVal" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="1000"></label><label>من<select id="mfConvUnit"><option value="EGP">جنيه مصري (EGP)</option><option value="USD">دولار أمريكي (USD)</option><option value="QAR">ريال قطري (QAR)</option><option value="SAR">ريال سعودي (SAR)</option><option value="G24">جرام ذهب عيار 24</option><option value="G21">جرام ذهب عيار 21</option></select></label></div><div id="mfConvOut" class="ks" style="margin-top:8px"></div></section><section class="c" id="pf-g"><h2>الذهب</h2><div class="ks">${kp('الوزن (24)',N(c.g,3)+' جم')}${kp('القيمة',N(c.goldV))}${kp('التكلفة',N(c.goldC))}${kp('الربح',sg(gg),P(c.goldC?gg/c.goldC:0),cl(gg))}</div><p style="margin:6px 0 0"><button type="button" class="ghost" data-st="Gold">تفاصيل سبائك الذهب ›</button></p></section>
 <section class="c" id="pf-s"><h2>البورصة</h2><div class="ks">${kp('رصيد التطبيق',N(c.app,2),P(c.total?c.app/c.total:0)+' من الثروة · أسهم '+N(m.sm,2)+' + كاش '+N(m.sc,2))}${kp('رأس المال المستثمر',N(c.inv,2),'إيداع '+N(c.dep)+' + رسوم '+N(c.fee)+' + تطهير '+N(c.th))}${kp('الربح الكلي (محقق وغير محقق)',sg(c.app-c.inv),P(c.inv?(c.app-c.inv)/c.inv:NaN),cl(c.app-c.inv))}</div><p style="display:flex;gap:8px;flex-wrap:wrap"><button class="p" data-t="egx">📡 البورصة الحية (تحديث تلقائي) ›</button><button class="ghost" data-st="Stocks">تفاصيل البورصة ›</button></p><p class="mu" style="margin-top:4px"> <span class="mu">تُدخل القيمة السوقية والكاش وCost Basis من صفحة البورصة · آخر تحديث: ${ageTx(m.sd,14)}</span></p></section>
 <section class="c" id="pf-c"><h2>كريبتو</h2><div class="g">${fl('الرصيد (USDT)','man.cr',m.cr)}${fl('تاريخ التحديث','man.cd',m.cd,'date')}</div><span class="mu">رأس المال ${N(c.cap,2)} USDT · القيمة ${N(c.crV)} ج.م · آخر تحديث ${ageTx(S.man.cd,14)}</span><p style="margin:8px 0 0"><button type="button" class="ghost" data-st="Crypto">تفاصيل محفظة الكريبتو ›</button></p></section>
@@ -879,11 +880,11 @@ ${S.zk.h.length>1?`<section class="c"><h2>تطور أساس الزكاة</h2>${l
 <section class="c" id="zk-add"><h2>إضافة سنة أو دورة سابقة يدويًا</h2><div class="g"><label>اسم الدورة/السنة<input id="zkLabel" placeholder="مثال: 1446 هـ — 1447 هـ"></label><label>أساس الزكاة (ج.م)<input id="zkBase" type="text" inputmode="decimal" dir="ltr"></label><label>المدفوع (ج.م)<input id="zkPaid" type="text" inputmode="decimal" dir="ltr"></label></div><button class="p" data-a="addZkYear">حفظ الدورة</button><span class="mu">يمكنك إضافة أي سنة سابقة، وستظهر مباشرة في سجل جميع الدورات.</span></section>`}
 
 function vHl(c){const d={};S.tx.forEach(x=>{if(/توزيع/.test(x[2])&&x[5]>1000){const key=co(x[2])+'\0'+x[5];(d[key]=d[key]||[]).push(x[1])}});const du=Object.entries(d).filter(e=>e[1].length>1&&e[1].slice().sort().some((v,i,a)=>i&&(new Date(v)-new Date(a[i-1]))/864e5<=45)),age=ageD(S.man.cd),sa=ageD(S.man.sd),zd=S.zk.h.some(h=>Math.abs(h[1]*.025-h[2])>=.05),go=c.total>0?c.rows[0][1]/c.total-num((S.alloc||{}).Gold)/100:0,gq=gaps(),z0=S.im.filter(m=>m.tq>0&&!m.te).map(m=>m.d.slice(0,7)),pa=/^\d{4}-\d{2}-\d{2}$/.test(S.pd||'')?Math.round((new Date(td())-new Date(S.pd))/864e5):null,gw=S.im.filter(m=>num(m.a.Gold)>0&&!S.tx.some(x=>x[0]=='Gold'&&x[4]>0&&x[1].slice(0,7)==m.d.slice(0,7))).map(m=>m.d.slice(0,7)),lbd=(()=>{try{const t=+localStorage.getItem('lastBackup');return t?Math.round((Date.now()-t)/864e5):null}catch(e){return null}})();
-const allocSum=Object.values(S.alloc||{}).reduce((a,v)=>a+num(v),0);
+const allocSum=KS.reduce((a,k)=>a+num((S.alloc||{})[k]),0);
 const txSeen={},txDup=[];S.tx.forEach(x=>{const amt=num(x[5])||num(x[3])||num(x[4]);if(!amt)return;const k=x[0]+'|'+x[1]+'|'+amt;if(txSeen[k])txDup.push(x[0]+' ('+x[1]+')');else txSeen[k]=1;});
 const futTx=S.tx.filter(x=>DRE.test(x[1])&&x[1]>td());
 const expGoals=(S.goals||[]).filter(g=>DRE.test(g[2])&&g[2]<td());
-const rc=recon(B());const ck=[[!du.length,'توزيعات بنفس المبلغ',du.length?du.map(e=>{const [name,amount]=e[0].split('\0');return E(name)+' — '+N(amount,2)+' ('+e[1].join('، ')+')'}).join(' | ')+' — راجع كشف السمسرة':'لا يوجد'],[age===null||age<=14,'عمر رصيد كريبتو',age===null?'لا يوجد تاريخ تحديث':('منذ '+age+' يوم (الحد 14)')],[!zd,'زكاة الأعوام السابقة','مطابقة 2.5%'],[!gq.length,'أشهر دخل ناقصة',gq.length?gq.join('، ')+' — تجاهل التنبيه إن لم يكن لديك دخل في هذه الأشهر':'لا يوجد'],[!z0.length,'تحويل ريال بلا مبلغ جنيه',z0.length?z0.join('، ')+' — أكمل المبلغ بالجنيه من تبويب الدخل إن كان مستلمًا':'لا يوجد'],[Math.abs(go)<=.1,'انحراف الذهب عن الهدف',(go>=0?'أعلى':'أقل')+' من الهدف بـ '+N(Math.abs(go)*100,1)+' نقطة (الحد 10)'],[Math.abs(Object.values(S.plan).reduce((a,v)=>a+num(v),0)-100)<.01,'مجموع نسب التوزيع التلقائي','المطلوب أن يساوي 100%'],[!S.zk.manual,'أساس زكاة الدورة',S.zk.manual?'يدوي ولن يتحدّث تلقائيًا':'تلقائي ويتبع إجمالي ثروتك حتى 3 شعبان'],[!certMissing().length,'نسب الشهادة المعلنة',certMissing().length?'ينقص: '+certMissing().join('، '):'مكتملة'],[pa!==null&&pa<=7,'عمر أسعار الدولار والذهب',pa===null?'لم يُسجَّل تاريخ — حدّث الأسعار من «الأرصدة والأسعار»':'منذ '+pa+' يوم (الحد 7)'],[!gw.length,'ذهب مموَّل من الدخل بلا وزن',gw.length?gw.join('، ')+' — سجّل عملية ذهب في نفس الشهر ليُحتسب الوزن':'لا يوجد'],[sa!==null&&sa<=14,'عمر بيانات البورصة (الخانات الصفراء)',sa===null?'لم تُحدَّث بعد — أدخل القيمة السوقية من صفحة البورصة':'منذ '+sa+' يوم (الحد 14)'],[lbd!==null&&lbd<=30,'آخر نسخة احتياطية',lbd===null?'لم تُنزَّل نسخة من هذا الجهاز بعد':'منذ '+lbd+' يوم (الحد 30)'],[!(c.cap>0&&c.crV<c.cap*c.u*.5)||!!(S.ack&&S.ack.crypto),'رصيد الكريبتو مقابل رأس المال',(S.ack&&S.ack.crypto)?'خسارة مؤكدة: الرصيد '+N(S.man.cr,2)+' من '+N(c.cap,2)+' USDT <button data-ackcr="0">إلغاء التأكيد</button>':'الرصيد '+N(S.man.cr,2)+' USDT مقابل رأس مال '+N(c.cap,2)+' USDT — إن كان الفرق خسارة فعلية فأكّده، وإن كانت سحوبات فسجّلها كعملية سحب في «كريبتو» <button data-ackcr="1">أؤكد أنها خسارة</button>'],[rc.ok,'مطابقة حساب البورصة',rc.msg],[Math.abs(allocSum-100)<.05,'مجموع أوزان أهداف الاستثمار (S.alloc)',Math.abs(allocSum-100)<.05?'100% مضبوط':'المجموع الحالي '+N(allocSum,1)+'% (يفضّل 100%)'],[!txDup.length,'عمليات مكررة محتملة (نفس النوع والتاريخ والمبلغ)',txDup.length?E(txDup.slice(0,4).join('، '))+(txDup.length>4?' (+'+(txDup.length-4)+')':''):'لا يوجد'],[!futTx.length,'عمليات بتاريخ مستقبلي',futTx.length?N(futTx.length)+' عملية بعد تاريخ اليوم':'لا يوجد'],[!expGoals.length,'أهداف مالية منتهية الموعد',expGoals.length?expGoals.map(g=>E(g[0])).join('، '):'لا يوجد'],[true,'نقد الدخل المضاف (للعلم)',c.inc.cash>0?N(c.inc.cash,0)+' ج.م من دخل الأشهر تُضاف تلقائيًا فوق أرصدة الحسابات النقدية — الأرصدة في «الأرصدة والأسعار» يجب أن تكون ما كان عندك قبل تسجيل هذا الدخل':'لا يوجد']];
+const rc=recon(B());const ck=[[!du.length,'توزيعات بنفس المبلغ',du.length?du.map(e=>{const [name,amount]=e[0].split('\0');return E(name)+' — '+N(amount,2)+' ('+e[1].join('، ')+')'}).join(' | ')+' — راجع كشف السمسرة':'لا يوجد'],[age===null||age<=14,'عمر رصيد كريبتو',age===null?'لا يوجد تاريخ تحديث':('منذ '+age+' يوم (الحد 14)')],[!zd,'زكاة الأعوام السابقة',zd?'يوجد فرق في دورة سابقة (متبقٍ أو زيادة سداد) — راجع سجل الدورات':'مطابقة 2.5%'],[!gq.length,'أشهر دخل ناقصة',gq.length?gq.join('، ')+' — تجاهل التنبيه إن لم يكن لديك دخل في هذه الأشهر':'لا يوجد'],[!z0.length,'تحويل ريال بلا مبلغ جنيه',z0.length?z0.join('، ')+' — أكمل المبلغ بالجنيه من تبويب الدخل إن كان مستلمًا':'لا يوجد'],[Math.abs(go)<=.1,'انحراف الذهب عن الهدف',(go>=0?'أعلى':'أقل')+' من الهدف بـ '+N(Math.abs(go)*100,1)+' نقطة (الحد 10)'],[Math.abs(Object.values(S.plan).reduce((a,v)=>a+num(v),0)-100)<.01,'مجموع نسب التوزيع التلقائي','المطلوب أن يساوي 100%'],[!S.zk.manual,'أساس زكاة الدورة',S.zk.manual?'يدوي ولن يتحدّث تلقائيًا':'تلقائي ويتبع إجمالي ثروتك حتى 3 شعبان'],[!certMissing().length,'نسب الشهادة المعلنة',certMissing().length?'ينقص: '+certMissing().join('، '):'مكتملة'],[pa!==null&&pa<=7,'عمر أسعار الدولار والذهب',pa===null?'لم يُسجَّل تاريخ — حدّث الأسعار من «الأرصدة والأسعار»':'منذ '+pa+' يوم (الحد 7)'],[!gw.length,'ذهب مموَّل من الدخل بلا وزن',gw.length?gw.join('، ')+' — سجّل عملية ذهب في نفس الشهر ليُحتسب الوزن':'لا يوجد'],[sa!==null&&sa<=14,'عمر بيانات البورصة (الخانات الصفراء)',sa===null?'لم تُحدَّث بعد — أدخل القيمة السوقية من صفحة البورصة':'منذ '+sa+' يوم (الحد 14)'],[lbd!==null&&lbd<=30,'آخر نسخة احتياطية',lbd===null?'لم تُنزَّل نسخة من هذا الجهاز بعد':'منذ '+lbd+' يوم (الحد 30)'],[!(c.cap>0&&c.crV<c.cap*c.u*.5)||!!(S.ack&&S.ack.crypto),'رصيد الكريبتو مقابل رأس المال',(S.ack&&S.ack.crypto)?'خسارة مؤكدة: الرصيد '+N(S.man.cr,2)+' من '+N(c.cap,2)+' USDT <button data-ackcr="0">إلغاء التأكيد</button>':'الرصيد '+N(S.man.cr,2)+' USDT مقابل رأس مال '+N(c.cap,2)+' USDT — إن كان الفرق خسارة فعلية فأكّده، وإن كانت سحوبات فسجّلها كعملية سحب في «كريبتو» <button data-ackcr="1">أؤكد أنها خسارة</button>'],[rc.ok,'مطابقة حساب البورصة',rc.msg],[Math.abs(allocSum-100)<.05,'مجموع أوزان أهداف الاستثمار (S.alloc)',Math.abs(allocSum-100)<.05?'100% مضبوط':'المجموع الحالي '+N(allocSum,1)+'% (يفضّل 100%)'],[!txDup.length,'عمليات مكررة محتملة (نفس النوع والتاريخ والمبلغ)',txDup.length?E(txDup.slice(0,4).join('، '))+(txDup.length>4?' (+'+(txDup.length-4)+')':''):'لا يوجد'],[!futTx.length,'عمليات بتاريخ مستقبلي',futTx.length?N(futTx.length)+' عملية بعد تاريخ اليوم':'لا يوجد'],[!expGoals.length,'أهداف مالية منتهية الموعد',expGoals.length?expGoals.map(g=>E(g[0])).join('، '):'لا يوجد'],[true,'نقد الدخل المضاف (للعلم)',c.inc.cash>0?N(c.inc.cash,0)+' ج.م من دخل الأشهر تُضاف تلقائيًا فوق أرصدة الحسابات النقدية — الأرصدة في «الأرصدة والأسعار» يجب أن تكون ما كان عندك قبل تسجيل هذا الدخل':'لا يوجد']];
 return`<nav class="jump" aria-label="أقسام الصحة والنسخ"><a href="#hl-chk">الفحوصات</a><a href="#hl-sys">التخزين والمزامنة</a><a href="#hls">الحصيلة</a><a href="#hl-q">تثبيت ربع</a><a href="#hl-bk">النسخ الاحتياطي</a>${(typeof isSecureContext!=='undefined'&&isSecureContext)?'<a href="#lkSec">القفل</a>':''}</nav><section class="c" id="hl-chk"><h2>فحوصات البيانات <small class="${ck.some(k=>!k[0])?'dn':'up'}">${ck.some(k=>!k[0])?N(ck.filter(k=>!k[0]).length)+' من '+N(ck.length)+' تحتاج انتباهًا':'كلها سليمة'}</small></h2>${(()=>{const okN=ck.filter(k=>k[0]).length,pct=ck.length?okN/ck.length*100:100;return`<div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>مؤشر سلامة البيانات: <b>${N(okN)} / ${N(ck.length)}</b></span><span class="${pct>=90?"up":pct>=70?"au":"dn"}"><b>${N(pct,0)}%</b></span></div><div class="pb"><i style="width:${pct.toFixed(0)}%;background:${pct>=90?"var(--up)":pct>=70?"var(--au)":"var(--dn)"}"></i></div></div>`})()}${ck.map(k=>`<p><b class="${k[0]?'up':'dn'}">${k[0]?'✓':'✗'}</b> ${k[1]}: <span class="mu${/\d[\d,.]{2,}/.test(k[2].replace(/\d{4}-\d{2}(-\d{2})?/g,''))?' pvb':''}">${k[2]}</span></p>`).join('')}</section>
 ${(()=>{
   let mainKb=0,autoKb=0,cacheKb=0,totKb=0;
@@ -1240,7 +1241,7 @@ function xirr(fl){const f=fl.filter(x=>DRE.test(String(x[0]))&&Number.isFinite(x
  for(let i=0;i<200;i++){const m=(lo+hi)/2,fm=npv(m);if(fo*fm<=0)hi=m;else{lo=m;fo=fm}}return(lo+hi)/2}
 // مطابقة حساب البورصة: الرصيد = الإيداعات + الأرباح المحققة + (السوقية − Cost Basis) − تكاليف غير مسجَّلة
 function recon(b){const has=b.cb>0&&b.mk>0,gap=r2(b.dep+b.dv+b.cls+b.direct-b.bal),pct=b.bal>0?Math.abs(gap)/b.bal:NaN,ok=!has||pct<=.005;
- return{has,gap,pct,ok,msg:has?('فرق '+N(gap,2)+' ج.م ('+PR(pct)+' من الرصيد) — '+(ok?(gap>=0?'ضمن هامش العمولات والرسوم غير المسجَّلة':'رصيد أعلى قليلًا مما تفسّره العمليات'):'أكبر من 0.5%؛ راجع الإيداعات والتوزيعات وCost Basis')):'أدخل القيمة السوقية وCost Basis أولًا'}}
+ return{has,gap,pct,ok,msg:has?('فرق '+N(gap,2)+' ج.م ('+PR(pct)+' من الرصيد) — '+(ok?(gap>=0?'ضمن هامش العمولات والرسوم غير المسجَّلة':'رصيد أعلى قليلًا مما تفسّره العمليات'):(Math.abs(gap-(b.fee+b.th))<=Math.max(5,b.bal*0.002)?'يطابق تقريبًا الرسوم والتطهير ('+N(b.fee+b.th,2)+' ج.م) إن سُدِّدت من داخل حساب الوساطة':'أكبر من 0.5%؛ راجع الإيداعات والتوزيعات وCost Basis'))):'أدخل القيمة السوقية وCost Basis أولًا'}}
 function sxCalc(A,sh){const c=A.c,g=num(pz(sh.g))/100,s=num(pz(sh.s))/100,cr=num(pz(sh.c))/100,uu=num(pz(sh.u))/100,
  dG=c.goldV*((1+g)*(1+uu)-1),dS=c.app*s,dC=c.crV*((1+cr)*(1+uu)-1),dF=A.fxCash*uu,tot=dG+dS+dC+dF;return{dG,dS,dC,dF,tot,pct:c.total>0?tot/c.total:NaN}}
 function sxHtml(A,sh){const r=sxCalc(A,sh);return`<div class="ks">${kp('الذهب',sg(r.dG),'',cl(r.dG))}${kp('الأسهم',sg(r.dS),'',cl(r.dS))}${kp('كريبتو',sg(r.dC),'',cl(r.dC))}${kp('نقد أجنبي',sg(r.dF),'',cl(r.dF))}${kp('الأثر الكلي',sg(r.tot),P(r.pct)+' من الثروة',cl(r.tot))}</div>`}
@@ -1268,7 +1269,7 @@ function AN(c){c=c||C();const t=td(),u=c.u,b=B(),A={t,c,b};
  const fx=FX(u);A.fxCash=S.cash.reduce((a,x)=>a+(x[1]==='EGP'?0:num(x[2])*(fx[x[1]]||0)),0);A.usdL=c.goldV+c.crV+A.fxCash;A.egpL=Math.max(0,c.total-A.usdL);
  // 4) السيولة والالتزامات
  A.tiers=[['فوري (نقدية)',c.cash,'#7FA35C'],['1–3 أيام (بورصة + كريبتو)',c.app+c.crV,'#2F7F86'],['أيام (ذهب)',c.goldV,'#C99A2E'],['حسب شروط الاسترداد (شهادة)',c.cv,'#6C7FA0'],['غير سائل (عقار + مكتبة)',c.re+c.lib,'#B5694A']];
- const zk=Math.max(0,num(S.zk.base??c.total)*.025-num(S.zk.paid));A.zk=zk;A.zkIn=c.days!==null&&c.days<=365?zk:0;A.inst12=num(S.re.mo)>0?Math.min(c.rn,12)*num(S.re.mo):0;A.xl=S.re.x.reduce((s,x)=>s+num(x[1])-num(x[2]),0);
+ const zk=zkRemNow(c);A.zk=zk;A.zkIn=c.days!==null&&c.days<=365?zk:0;A.inst12=num(S.re.mo)>0?Math.min(c.rn,12)*num(S.re.mo):0;A.xl=S.re.x.reduce((s,x)=>s+num(x[1])-num(x[2]),0);
  A.ob12=A.zkIn+A.inst12;A.cov0=A.ob12>0?c.cash/A.ob12:NaN;A.cov1=A.ob12>0?(c.cash+c.app+c.crV)/A.ob12:NaN;A.gross=c.total+c.liab;A.lev=A.gross>0?c.liab/A.gross:NaN;
  // 5) التدفق النقدي الشهري
  const yr=t.slice(0,4),ims=S.im.filter(m=>m.d.startsWith(yr+'-')),monthsNow=+t.slice(5,7);A.teYtd=ims.reduce((s,m)=>s+num(m.te),0);A.imN=new Set(ims.map(m=>m.d.slice(0,7))).size;A.monthsNow=monthsNow;A.saveRate=A.teYtd>0?A.flowYtd/A.teYtd:NaN;
@@ -1279,7 +1280,7 @@ function AN(c){c=c||C();const t=td(),u=c.u,b=B(),A={t,c,b};
  A.pf=A.gL>0?A.gW/A.gL:NaN;A.avgCl=A.nCl?cl_.reduce((s,x)=>s+num(x[5]),0)/A.nCl:NaN;A.purR=(b.dv+Math.max(0,b.cls))>0?b.th/(b.dv+Math.max(0,b.cls)):NaN;A.profM=mseries(pr,x=>x[1],x=>x[5]);A.rec=recon(b);
  A.cap=c.cap;A.cryGap=Math.max(0,c.cap-num(S.man.cr));
  const mkm=t.slice(0,7),pdm=S.tx.filter(x=>x[0]=='RealEstate'&&x[1].slice(0,7)==mkm).reduce((s,x)=>s+num(x[5]),0)+S.im.filter(m=>m.d.slice(0,7)==mkm).reduce((s,m)=>s+num(m.a.RealEstate),0),off=num(S.re.mo)>0&&pdm>=num(S.re.mo)?1:0,dayR=(S.re.start||'').slice(8,10)||'01',zm=DRE.test(S.zk.due||'')?S.zk.due.slice(0,7):'';
- let cum=0,minC=c.cash,short='';A.cf=[];for(let i=0;i<12;i++){const mo=MN(mkm+'-01',i+off).slice(0,7),inst=i<c.rn?num(S.re.mo):0,z=(zm&&mo===zm&&A.zk>0)?A.zk:0;cum+=inst+z;const bal=c.cash-cum;if(bal<minC)minC=bal;if(!short&&bal<0)short=mo;A.cf.push({mo,inst,z,cum,bal,date:MN(mo+'-'+dayR,0)})}A.cfMin=minC;A.cfShort=short;A.zkOut=A.zk>0&&!A.cf.some(r=>r.z>0);
+ let cum=0,minC=c.cash,short='';A.cf=[];if(off===1&&zm===mkm&&A.zk>0){cum+=A.zk;const bal0=c.cash-cum;if(bal0<minC)minC=bal0;if(!short&&bal0<0)short=mkm;A.cf.push({mo:mkm,inst:0,z:A.zk,cum,bal:bal0,date:S.zk.due})}for(let i=0;i<12;i++){const mo=MN(mkm+'-01',i+off).slice(0,7),inst=i<c.rn?num(S.re.mo):0,z=(zm&&mo===zm&&A.zk>0)?A.zk:0;cum+=inst+z;const bal=c.cash-cum;if(bal<minC)minC=bal;if(!short&&bal<0)short=mo;A.cf.push({mo,inst,z,cum,bal,date:MN(mo+'-'+dayR,0)})}A.cfMin=minC;A.cfShort=short;A.zkOut=A.zk>0&&!A.cf.some(r=>r.z>0);
  return A}
 function pmtG(W,T,rAnn,n){const rem=Math.max(0,T-W);if(rem<=0)return 0;if(n<=0)return rem;const m=Math.pow(1+Math.max(-.5,Math.min(2,rAnn)),1/12)-1,need=T-W*Math.pow(1+m,n);if(need<=0)return 0;return Math.abs(m)<1e-12?need/n:need*m/(Math.pow(1+m,n)-1)}
 function goalHtml(A,r){const W=A.c.total;if(!S.goals.length)return'<p class="empty">لا أهداف بعد — أضف هدفًا لتعرف المطلوب ادخاره شهريًا.</p>';
@@ -1702,7 +1703,7 @@ for(let i=1;i<qs.length;i++){const a=dt(qs[i-1][0]),b=dt(qs[i][0]);if(!DRE.test(
 if(!ch.length)return'';const mx=Math.max(...ch.map(x=>Math.abs(x.v)),.01),best=ch.reduce((a,b)=>b.m>a.m?b:a),worst=ch.reduce((a,b)=>b.m<a.m?b:a),sub=x=>E(x.l)+' · '+N(x.mo)+' شهر';
 return`<section class="c"><h2>📈 الأداء عبر الزمن</h2>${lineChart(qs.map(x=>[x[0],x[1],qx(x[0])]),{label:'إجمالي الثروة'})}<div class="ks">${kp('العائد السنوي المرجّح (XIRR)',P(xr,'—'),'يراعي توقيت كل إيداع',cl(xr))}${kp('إجمالي ما ضخّيته',N(put),'منذ أول عملية')}${kp('الربح التقديري',sg(gain),'الثروة − ما ضخّيته (يشمل أي نقد لم يُسجَّل ضخّه)',cl(gain))}${kp('أفضل فترة',P(best.v),sub(best)+' · '+P(best.m)+'/شهر','up')}${kp('أضعف فترة',P(worst.v),sub(worst)+' · '+P(worst.m)+'/شهر',cl(worst.v))}</div><h2 style="margin-top:14px">عائد كل فترة (بعد استبعاد الإيداعات)</h2>${ch.map(x=>`<div class="cr"><span>${E(x.l)}<small class="mu"> · ${N(x.mo)} شهر</small></span><div><i style="width:${Math.max(3,Math.abs(x.v)/mx*100)}%;background:var(--${x.v>=0?'up':'dn'})"></i></div><b class="${cl(x.v)}" data-tip="${E(x.l)}\n${N(x.mo)} شهر · ضخّ ${N(x.f)} ج.م">${LT((x.v>0?'+':'')+(x.v*100).toFixed(1)+'%')}</b></div>`).join('')}<p class="mu" style="font-size:12px">العائد = الربح ÷ (الرصيد الابتدائي + الضخّ مرجَّحًا بزمنه). بعض الفترات أطول من ربع — لذلك يُذكر عدد أشهرها ويُقارَن بينها بالمعدل الشهري.</p></section>`}
 vOv=function(c){const h=o1(c),k='<section class="c"><h2>السيولة مقابل',i=h.indexOf(k);return i<0?h:h.slice(0,i)+perf(c)+h.slice(i)};
-vZk=function(c){const h=o2(c),t=r2(c.total-c.re);if(!(t>0))return h;const b=num(S.zk.base)||t,r=b/t*.025,inc=c.rows.filter(x=>x[0]!=='عقار'&&x[1]>0),reR=c.rows.find(x=>x[0]==='عقار');
+vZk=function(c){const h=o2(c),t=r2(c.total-c.re);if(!(t>0))return h;const b=zkEffBase(c),r=b/t*.025,inc=c.rows.filter(x=>x[0]!=='عقار'&&x[1]>0),reR=c.rows.find(x=>x[0]==='عقار');
 const card=`<section class="c"><h2>مكوّنات وعاء الزكاة</h2>${inc.map(x=>`<div class="cr"><span>${E(x[0])}</span><div><i style="width:${x[1]/t*100}%;background:${x[3]}"></i></div><b>${N(x[1]*r)}</b></div>`).join('')}${reR&&reR[1]>0?`<div class="cr" style="opacity:.8"><span>عقار</span><div><i style="width:0"></i></div><b>مستبعد</b></div>`:''}<div class="notice"><b>طريقة الحساب:</b> الوعاء = كل أصولك (ذهب، بورصة، شهادة، كريبتو، نقدية، ومكتبة كعروض تجارة) = <b>${N(t)}</b> ج.م، ويُستبعد العقار (${N(c.re)} ج.م) لأنه غير معدّ للتجارة. ${zkDed()?'تُخصم الالتزامات ('+N(zkDed())+' ج.م). ':''}الزكاة 2.5% = <b>${N(Math.max(0,t-zkDed())*.025)}</b> ج.م.${(S.zk.manual?' <b>تنبيه:</b> الأساس الحالي يدوي ('+N(b)+') ولا يتبع هذا الوعاء.':'')+(num(S.zk.incZ)>0?' المدفوع يشمل <b>'+N(S.zk.incZ)+'</b> ج.م مسجَّلة من الدخل.':'')}</div></section>`;
 const j=h.indexOf('<section class="c"><h2>سجل جميع');return j<0?h+card:h.slice(0,j)+card+h.slice(j)};
 
@@ -1768,7 +1769,7 @@ lvl=(v,a,b)=>v>b?'dn':v>a?'au':'up',bar=(p,col)=>`<div class="bar" style="height
 return`<section class="c"><h2>🛡️ حدود التركّز والتحوّط</h2><div class="ks">${kp('العقار من الثروة',P(reS),'مع الأقساط المتبقية '+P(reC)+' · المفضّل حتى 17% والسقف 30%',lvl(Math.max(reS,reC),.17,.30))}${kp('أكبر أصل',P(ts),E(top[0])+' · تنبيه فوق 30% وخطر فوق 40%',lvl(ts,.30,.40))}${kp('ذهب وعملات أجنبية',P(hs),'والباقي '+P(1-hs)+' مرتبط بالجنيه (بورصة، شهادة، عقار، مكتبة)','')}${mi>0?kp('دخل الشهادة الشهري',N(mi),hm>0?'يغطي '+P(mi/hm)+' من مصاريف البيت':'بافتراض ثبات آخر معدل ربعي',hm>0?lvl(1-mi/hm,.5,.8):''):''}</div>${bar(hs,'#C99A2E')}<p class="mu" style="font-size:12px">الحدود مستمدة من ممارسة توزيع الأصول (العقار السكني لا يتجاوز ~30% ويُفضَّل نحو 17%)، وهي إرشاد لا قاعدة ثابتة. تقدير دخل الشهادة يفترض بقاء آخر معدل، وليس ضمانًا.</p></section>`}
 function vDec(c){return`<section class="c" id="dcCard"><h2>🏠 اختبر قرارًا عقاريًا قبل الشراء</h2><div class="g"><label>المبلغ الذي ستدفعه (ج.م)<input id="dcP" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></label><label>سعر وحدة بديلة في المنطقة نفسها (ج.م)<input id="dcA" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></label></div><div id="dcO"><p class="mu">أدخل المبلغ لترى أثره على تركّز الثروة والسيولة.</p></div></section>`}
 function dcRender(){const o=document.getElementById('dcO');if(!o)return;const c=C(),P0=Math.max(0,pq(document.getElementById('dcP').value)||0),A=Math.max(0,pq(document.getElementById('dcA').value)||0);if(!(P0>0)){o.innerHTML='<p class="mu">أدخل المبلغ لترى أثره على تركّز الثروة والسيولة.</p>';return}
-const T=c.total,s1=(c.re+P0)/T,s2=(c.re+c.liab+P0)/(T+c.liab),zk=Math.max(0,num(S.zk.base||T)*.025-num(S.zk.paid)),need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3,cashAfter=c.cash-P0,k=Math.max(s1,s2),v=k>.30?['dn','⚠ يتجاوز سقف 30% — الأفضل تقسيم الشراء أو تقليل المبلغ.']:k>.17?['au','ضمن السقف لكنه فوق النسبة المفضّلة (17%).']:['up','✓ ضمن النسبة المفضّلة.'];
+const T=c.total,s1=(c.re+P0)/T,s2=(c.re+c.liab+P0)/(T+c.liab),zk=zkRemNow(c),need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3,cashAfter=c.cash-P0,k=Math.max(s1,s2),v=k>.30?['dn','⚠ يتجاوز سقف 30% — الأفضل تقسيم الشراء أو تقليل المبلغ.']:k>.17?['au','ضمن السقف لكنه فوق النسبة المفضّلة (17%).']:['up','✓ ضمن النسبة المفضّلة.'];
 const ks=[kp('العقار بعد الشراء',P(s1),'مع الأقساط المتبقية '+P(s2),k>.30?'dn':k>.17?'au':'up'),kp('النقدية بعد الدفع منها',sg(cashAfter),cashAfter<0?'يلزم بيع أصول بـ '+N(-cashAfter):(cashAfter<need?'أقل من التزامات قريبة '+N(need):'تغطي التزامات قريبة '+N(need)),cashAfter<0||cashAfter<need?'dn':'up')];
 if(A>0){const m=P0/A;ks.push(kp('مقارنة بالبديل',LT(N(m,1)+' وحدة'),m>=1.5?'بنفس المبلغ تشتري ≈ '+N(m,1)+' وحدة بديلة — راجع هل تدفع مقابل السور/الاسم؟':'قريب من سعر وحدة بديلة',m>=1.5?'au':''))}
 o.innerHTML=`<div class="ks">${ks.join('')}</div><p class="${v[0]}" style="margin:8px 0 0"><b>${v[1]}</b></p><p class="mu" style="font-size:12px">يفترض أن الدفع من أصول موجودة (الثروة الإجمالية لا تتغير). أمثلة السعر للمقارنة من إعلانات حقيقية تتحقق منها أنت، والمحاكاة ليست توصية استثمارية.</p>`}
@@ -1835,7 +1836,7 @@ const costs=c=>({Gold:c.goldC,Stocks:c.inv,Cert:certCalc().principal,Crypto:c.ca
 function invSum(c){const cs=costs(c),it=Object.keys(cs).map(k=>{const v=c.rows[KS.indexOf(k)][1],b=cs[k];return{k,v,b,g:v-b,r:b>0?(v-b)/b:NaN}}).filter(x=>x.b>0);if(!it.length)return'';
 const V=it.reduce((a,x)=>a+x.v,0),B=it.reduce((a,x)=>a+x.b,0),G=V-B,bs=it.reduce((a,x)=>x.r>a.r?x:a),ws=it.reduce((a,x)=>x.r<a.r?x:a);
 return`<section class="c" id="isum"><h2>📊 ملخص الأصول ذات التكلفة</h2><div class="ks">${kp('القيمة الحالية',N(V),'ذهب + بورصة + شهادة + كريبتو + مكتبة')}${kp('التكلفة',N(B),'ما دفعته فيها')}${kp('الربح / الخسارة',sg(G),P(G/B)+' على التكلفة',cl(G))}${kp('الأفضل والأضعف',E(nm[bs.k])+' '+P(bs.r),'الأضعف: '+E(nm[ws.k])+' '+P(ws.r),'up')}</div><p class="mu" style="font-size:12px">يستثني النقد والعقار لأنهما بلا تكلفة سوقية قابلة للمقارنة. ربح البورصة هنا كلي (محقق + غير محقق).</p></section>`}
-function defs(){const d=[['القيمة والوزن','قيمة الأصل الآن، ووزنه = قيمته ÷ إجمالي الثروة.'],['التكلفة','ما دفعته فعلًا: الذهب والمكتبة من العمليات والدخل، والبورصة = إيداعات + رسوم + تطهير، والشهادة = رأس المال، والكريبتو = USDT المودَع × سعر الدولار الحالي.'],['الربح على التكلفة','(القيمة − التكلفة) ÷ التكلفة.'],['الذهب','القيمة = الجرامات × (سعر الأوقية ÷ 31.1035) × سعر الدولار. «سعر التعادل» = متوسط التكلفة للجرام.'],['البورصة','الربح الكلي = رصيد التطبيق − المستثمر. غير المحقق الفعلي = القيمة السوقية − Cost Basis. المحقق الصافي = توزيعات + إغلاق صفقات − تطهير − رسوم. الكلي ≈ فعلي + محقق.'],['الشهادة','النسبة المعلنة ربعية وتتراكم مركّبة. «العائد السنوي المكافئ» = (1 + النسبة)⁴ − 1. «دخل شهري تقديري» = الرصيد × النسبة ÷ 3.'],['الكريبتو','الخسارة بالدولار (USDT) لا تتأثر بالصرف. التكلفة والخسارة بالجنيه تقريبيتان لأنهما بسعر الدولار الحالي.'],['النقدية','مجموع الأرصدة بعد التحويل لجنيه بأسعار اليوم، وتشمل ما استقر من الدخل الشهري.'],['العقار','المدفوع فقط يدخل الثروة. الالتزام = المتبقي من الأقساط + الدفعات الإضافية.']];return`<section class="c" id="idg"><details><summary><b>📖 دليل أرقام الاستثمارات</b></summary><dl style="margin:10px 0 0">${d.map(x=>`<dt style="font-weight:700;margin-top:8px">${x[0]}</dt><dd style="margin:2px 0 0" class="mu">${x[1]}</dd>`).join('')}</dl></details></section>`}
+function defs(){const d=[['القيمة والوزن','قيمة الأصل الآن، ووزنه = قيمته ÷ إجمالي الثروة.'],['التكلفة','ما دفعته فعلًا: الذهب والمكتبة من العمليات والدخل، والبورصة = إيداعات + رسوم + تطهير، والشهادة = رأس المال، والكريبتو = USDT المودَع × سعر الدولار الحالي.'],['الربح على التكلفة','(القيمة − التكلفة) ÷ التكلفة.'],['الذهب','القيمة = الجرامات × (سعر الأوقية ÷ 31.1034768) × سعر الدولار. «سعر التعادل» = متوسط التكلفة للجرام.'],['البورصة','الربح الكلي = رصيد التطبيق − المستثمر. غير المحقق الفعلي = القيمة السوقية − Cost Basis. المحقق الصافي = توزيعات + إغلاق صفقات − تطهير − رسوم. الكلي ≈ فعلي + محقق.'],['الشهادة','النسبة المعلنة ربعية وتتراكم مركّبة. «العائد السنوي المكافئ» = (1 + النسبة)⁴ − 1. «دخل شهري تقديري» = الرصيد × النسبة ÷ 3.'],['الكريبتو','الخسارة بالدولار (USDT) لا تتأثر بالصرف. التكلفة والخسارة بالجنيه تقريبيتان لأنهما بسعر الدولار الحالي.'],['النقدية','مجموع الأرصدة بعد التحويل لجنيه بأسعار اليوم، وتشمل ما استقر من الدخل الشهري.'],['العقار','المدفوع فقط يدخل الثروة. الالتزام = المتبقي من الأقساط + الدفعات الإضافية.']];return`<section class="c" id="idg"><details><summary><b>📖 دليل أرقام الاستثمارات</b></summary><dl style="margin:10px 0 0">${d.map(x=>`<dt style="font-weight:700;margin-top:8px">${x[0]}</dt><dd style="margin:2px 0 0" class="mu">${x[1]}</dd>`).join('')}</dl></details></section>`}
 function extra(c,k){const T=(h,b)=>`<section class="c"><h2>${h}</h2>${b}</section>`;
 if(k==='Stocks'){const b=B(),sum=b.direct+b.net,df=b.unrl-sum;return T('🧮 تسوية ربح البورصة',`<div class="tb"><table><tr><td>ربح غير محقق (فعلي)</td><td>${sg(b.direct)}</td></tr><tr><td>+ ربح محقق صافٍ</td><td>${sg(b.net)}</td></tr><tr><td>+ فرق غير مسجَّل</td><td>${sg(df)}</td></tr><tr><td><b>= الربح الكلي</b></td><td><b>${sg(b.unrl)}</b></td></tr></table></div><p class="mu" style="font-size:12px">المحقق ${P(b.unrl?b.net/b.unrl:0)} من الربح الكلي. ${Math.abs(df)<1?'لا يوجد فرق يُذكر.':df>0?'الفرق موجب: رصيد التطبيق أعلى مما تفسّره العمليات المسجَّلة، وغالبًا ربح أو توزيع لم يُسجَّل أو تقريب.':'الفرق سالب: رصيد التطبيق أقل مما تفسّره العمليات، وغالبًا عمولات أو رسوم لم تُسجَّل.'}</p>`)}
 if(k==='Gold'){const g=S.tx.filter(x=>x[0]==='Gold').reduce((a,x)=>a+num(x[4]),0),gp=num(S.oz)/31.1034768*num(S.usd),av=g>0?c.goldC/g:0,dIn=S.im.reduce((a,m)=>a+num((m.a||{}).Gold),0);if(!(g>0))return'';return T('🪙 إحصاءات الذهب',`<div class="ks">${kp('الوزن',N(g,3)+' جم','24 قيراط')}${kp('متوسط التكلفة (التعادل)',N(av),'ج/جم')}${kp('سعر اليوم',N(gp),'ج/جم · ×'+N(av>0?gp/av:0,2)+' من التكلفة')}${kp('هامش الأمان',P(gp>0?1-av/gp:0),'نزول السعر الذي يوصلك للتعادل','up')}</div>${dIn>0?`<p class="mu" style="font-size:12px">تكلفة الذهب تشمل ${N(dIn)} ج.م خُصِّصت من الدخل الشهري، وقد لا تظهر كسطر في جدول المشتريات.</p>`:''}`)}
@@ -1852,7 +1853,7 @@ const _s=vSt;vSt=function(c){let h=_s(c);try{h+=extra(c,cur)}catch(e){console.er
 (function(){
 function why(c){const A=ALAST;if(!A)return'';const Y0=+td().slice(0,4)-1,base=num((S.q.find(x=>x[0]==Y0+'-Q4')||['',0])[1]),simp=base>0?(c.total-base-c.i26)/base:NaN,
 F=flowList('0000-00-00','9999-12-31'),put=F.reduce((a,x)=>a+x[1],0),fl=F.map(x=>[x[0],-x[1]]);fl.push([td(),c.total]);const xr=xirr(fl),cp=certCalc().principal,
-net=(c.goldV-c.goldC)+(c.app-c.inv)+(c.cv-cp)+(c.crV-c.cap*c.u)+(c.lib-c.libC),est=c.total-put,zk=Math.max(0,num(S.zk.base??c.total)*.025-num(S.zk.paid)),need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3,
+net=(c.goldV-c.goldC)+(c.app-c.inv)+(c.cv-cp)+(c.crV-c.cap*c.u)+(c.lib-c.libC),est=c.total-put,zk=zkRemNow(c),need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3,
 f=x=>Number.isFinite(x)?PR(x):'—',r=(q,a,b,w)=>`<tr><td>${q}</td><td>${a}</td><td>${b}</td><td class="mu" style="white-space:normal;min-width:150px">${w}</td></tr>`;
 return`<section class="c" id="an-why"><details><summary><b>🔎 لماذا تختلف الأرقام بين الأقسام؟</b></summary><div class="tb"><table><tr><th scope="col">السؤال</th><th scope="col">رقم</th><th scope="col">رقم آخر</th><th scope="col">السبب</th></tr>
 ${r('عائد هذه السنة','بسيط '+f(simp)+' (نظرة عامة)','مرجّح زمنيًا '+f(A.twrYtd),'الأول = الربح ÷ رصيد البداية. الثاني يربط عوائد الفترات هندسيًا فلا يتأثر بتوقيت الضخّ.')}
@@ -1884,7 +1885,7 @@ function ovSum(c){const T=c.total;if(!(T>0))return'';
  W=R.filter(x=>x.b>0),V=W.reduce((a,x)=>a+x.v,0),B=W.reduce((a,x)=>a+x.b,0),G=V-B,
  top=R.slice().sort((a,b)=>b.v-a.v)[0],
  bs=W.length?W.reduce((a,x)=>x.g>a.g?x:a):null,ng=W.filter(x=>x.g<0),
- zk=Math.max(0,num(S.zk.base||T)*.025-num(S.zk.paid)),net=T-zk-c.liab,sh=Math.abs(G)>1;
+ zk=zkRemNow(c),net=T-zk-c.liab,sh=Math.abs(G)>1;
  const rows=R.map(x=>[dot(x.col)+E(x.n),N(x.v),P(x.v/T),x.b>0?N(x.b):(x.n==='عقار'?'المدفوع':'—'),x.g===null?'—':`<span class="${cl(x.g)}">${sg(x.g)}</span>`,x.b>0?P(x.g/x.b):'—',x.g!==null&&sh?P(x.g/G):'—']);
  if(W.length)rows.push([`<b>الأصول ذات التكلفة</b>`,`<b>${N(V)}</b>`,P(V/T),`<b>${N(B)}</b>`,`<b class="${cl(G)}">${sg(G)}</b>`,P(G/B),sh?'100.0%':'—']);
  const out=[['',`أكبر مكوّن في ثروتك <b>${E(top.n)}</b> بنسبة ${P(top.v/T)} (${N(top.v)} ج.م).`]];
@@ -1946,7 +1947,7 @@ const _an=vAn;vAn=function(c){let h=_an(c);try{h+=anGuide()}catch(e){console.err
 function pfSum(c){const T=c.total;if(!(T>0))return'';
  const u=c.u,fx=FX(u),m=S.man,acc=S.cash.reduce((a,x)=>a+num(x[2])*(fx[x[1]]||0),0),fo=S.cash.reduce((a,x)=>a+(x[1]==='EGP'?0:num(x[2])*(fx[x[1]]||0)),0),
  manual=c.app+c.crV+acc+c.lib,dlk=c.goldV+c.crV+fo,dU=u>0?dlk/u:0,dOz=num(S.oz)>0?c.goldV/num(S.oz)*100:0,
- src=[['الذهب',c.goldV,'محسوب','جرامات العمليات × (الأونصة ÷ 31.1035) × الدولار — تُدخل هنا الأونصة والدولار'],
+ src=[['الذهب',c.goldV,'محسوب','جرامات العمليات × (الأونصة ÷ 31.1034768) × الدولار — تُدخل هنا الأونصة والدولار'],
  ['البورصة',c.app,'يدوي','أسهم '+N(m.sm,2)+' + كاش '+N(m.sc,2)+' من صفحة البورصة'],
  ['شهادة فيصل',c.cv,'محسوب','رأس المال والنسب الربعية من تبويب الاستثمارات'],
  ['كريبتو',c.crV,'يدوي','الرصيد '+N(m.cr,2)+' USDT × الدولار'],
@@ -1963,7 +1964,7 @@ function pfSum(c){const T=c.total;if(!(T>0))return'';
  return`<section class="c" id="pfs"><h2>🧮 حصيلة الأرصدة: من أين تأتي كل قيمة؟</h2><div class="ks">${kp('إجمالي الثروة',N(T),'مجموع القيم أدناه')}${kp('معتمد على إدخال يدوي',P(manual/T),N(manual)+' ج.م')}${kp('مرتبط بالدولار',P(dlk/T),'ذهب + كريبتو + نقد أجنبي')}${kp('جرام الذهب 24',N(c.gp),'ج.م · الدولار '+N(u,2),'')}</div>${tb(['الأصل','القيمة','%','النوع'],rows)}<h2 id="pf-f" style="margin-top:14px">⏱ حداثة البيانات</h2>${tb(['البيان','آخر تحديث','العمر','الحالة','الحد'],ages)}${rd(out)}${nt('الحساسية تقدير خطي: تغيّر الدولار أو الأونصة وحده مع ثبات الباقي. البورصة والشهادة والعقار والمكتبة تُسعَّر بالجنيه فلا تتأثر مباشرة.')}</section>`}
 function pfGuide(){return dl('pdg','دليل «الأرصدة والأسعار»: ماذا تُدخل وكيف يُحسب؟',[
 ['دولار / جنيه','يحوّل الذهب (عبر الأونصة) والكريبتو والنقد الأجنبي إلى جنيه. تعديله يغيّر إجمالي الثروة فورًا. الريال القطري = الدولار ÷ 3.64 والسعودي = الدولار ÷ 3.75.'],
-['أونصة الذهب ($)','سعر الأونصة العالمي بالدولار. جرام 24 = الأونصة ÷ 31.1035 × سعر الدولار، دون مصنعية ولا فرق بيع وشراء.'],
+['أونصة الذهب ($)','سعر الأونصة العالمي بالدولار. جرام 24 = الأونصة ÷ 31.1034768 × سعر الدولار، دون مصنعية ولا فرق بيع وشراء.'],
 ['البورصة','رصيد التطبيق = قيمة الأسهم السوقية + الكاش، وتُدخل من صفحة البورصة مع Cost Basis. غير المحقق = السوق − التكلفة.'],
 ['كريبتو','الرصيد بالـUSDT × سعر الدولار. رأس المال = إيداعات العمليات + ما خُصِّص من الدخل، دون تكرار الشهر الواحد.'],
 ['المكتبة','قيمة يدوية تكتبها؛ تكلفتها من العمليات والدخل.'],
@@ -1978,7 +1979,7 @@ const _pf=vPf;vPf=function(c){let h=_pf(c);try{h+=pfSum(c)+pfGuide()}catch(e){co
 function zkSum(c){const base=num(S.zk.base),T=c.total,z=base*.025,paid=num(S.zk.paid),rem=Math.max(0,z-paid),hs=S.zk.h||[],cy=zakatCycle(),ns=85*c.gp;
  if(!(base>0)&&!hs.length)return'';
  const dueH=hs.reduce((a,h)=>a+num(h[1])*.025,0),paidH=hs.reduce((a,h)=>a+num(h[2]),0),ar=zkArr(),arS=ar.reduce((a,x)=>a+x[1],0),last=hs[hs.length-1],
- live=T-c.re,gapB=base-live,days=c.days;
+ live=zkAutoBase(c),gapB=base-live,days=c.days;
  const rows=hs.map((h,i)=>{const b=num(h[1]),d=b*.025,p=num(h[2]),pv=i>0?num(hs[i-1][1]):0,r=d-p;return[E(h[0]),N(b),pv>0?`<span class="${cl(b/pv-1)}">${sp(b/pv-1)}</span>`:'—',N(d,2),N(p,2),d>0?P(p/d):'—',`<b class="${Math.abs(r)<.05?'up':'dn'}">${Math.abs(r)<.05?'مسدَّدة':N(r,2)}</b>`]});
  const lb=num(last&&last[1]);
  rows.push([`<b>${E(cy.label||'الدورة الحالية')}</b> (جارية)`,N(base),lb>0?`<span class="${cl(base/lb-1)}">${sp(base/lb-1)}</span>`:'—',N(z,2),N(paid,2),z>0?P(paid/z):'—',`<b class="${rem<.05?'up':'au'}">${rem<.05?'مسدَّدة':N(rem,2)}</b>`]);
@@ -1988,7 +1989,7 @@ function zkSum(c){const base=num(S.zk.base),T=c.total,z=base*.025,paid=num(S.zk.
  if(!S.zk.manual)out.push(['',`كل 100,000 ج.م تُضاف للثروة قبل 3 شعبان ترفع الزكاة <b>${N(2500)}</b> ج.م؛ والعقار مستبعد من الأساس (${N(c.re)} ج.م).`]);
  else if(Math.abs(gapB)>1)out.push(['au',`الأساس يدوي (${N(base)}) و${gapB>0?'أعلى':'أقل'} من ثروتك الحالية بعد استثناء العقار (${N(live)}) بمقدار ${N(Math.abs(gapB))} ج.م.`]);
  if(lb>0&&base>0)out.push([cl(base/lb-1),`الأساس ${base>=lb?'ارتفع':'انخفض'} ${P(Math.abs(base/lb-1))} عن آخر دورة محفوظة (${N(lb)}).`]);
- out.push([(T-c.re)>=ns?'':'au',(T-c.re)>=ns?`الوعاء (بعد استثناء العقار) يعادل ${LT(N((T-c.re)/ns,1)+'×')} النصاب (${N(ns)} ج.م = 85 جم × ${N(c.gp)}).`:'الوعاء دون النصاب الحالي.']);
+ out.push([live>=ns?'':'au',live>=ns?`الوعاء (بعد استثناء العقار والمخصومات) يعادل ${LT(N(ns>0?live/ns:0,1)+'×')} النصاب (${N(ns)} ج.م = 85 جم × ${N(c.gp)}).`:'الوعاء دون النصاب الحالي.']);
  if(ar.length)out.push(['dn',`متأخرات دورات سابقة: ${ar.map(x=>E(x[0])+' ('+N(x[1],2)+')').join('، ')}.`]);
  return`<section class="c" id="zks"><h2>🧮 حصيلة الزكاة وجاهزية السداد</h2><div class="ks">${kp('زكاة الدورة الجارية',N(z),'2.5% من '+N(base))}${kp('نسبة المسدَّد',z>0?P(paid/z):'—','مدفوع '+N(paid)+' من '+N(z),rem<.05?'up':'au')}${kp('الاستحقاق',days===null?'—':days>0?N(days)+' يوم':days===0?'اليوم':'تجاوز بـ '+N(-days)+' يوم',E(S.zk.due||cy.due||'موعد غير محدد'),days!==null&&days<=30&&rem>0?'dn':'')}${hs.length?kp('إجمالي دورات سابقة',N(paidH),'مدفوع من مستحق '+N(dueH),arS>0?'dn':'up'):''}${days!==null&&rem>0&&days>0?kp('المطلوب يوميًا',N(rem/days),'للمتبقي حتى الموعد'):''}</div>${rd(out)}${nt('الأرقام تقديرية للحساب؛ راجع الديون المستحقة شرعًا عند الإخراج.')}</section>`}
 function zkGuide(){return dl('zdf','دليل أرقام «الزكاة»: ماذا يعني كل رقم؟',[
@@ -2038,7 +2039,7 @@ const _hl=vHl;vHl=function(c){let h=_hl(c);try{h=inj(h,'<section class="c"><h2>�
 </script>
 <script>
 /* شريط التنقل السريع + بطاقة موقع الأصل في المحفظة */
-(function(){const _vst=vSt;vSt=function(c){const k=cur,j=KS.indexOf(k),val=j>=0?c.rows[j][1]:0,w=c.total?val/c.total*100:0,tg=num((S.alloc||{})[k]),diff=c.total*(tg/100)-val,zk=k==="RE"?null:val*.025;const nav=`<div class="chips" aria-label="التبديل بين الأصول" style="margin-bottom:10px">${KS.map(s=>`<button type="button" class="${s===k?"on":""}" data-st="${s}">${KN[s]}</button>`).join("")}</div>`;const ctxCard=`<section class="c" id="st-ctx"><h2>🧭 موقع ${KN[k]||k} في المحفظة</h2><div class="ks">${kp("الوزن الفعلي",N(w,1)+"%","الهدف "+N(tg,0)+"% ("+(w-tg>=0?"+":"")+N(w-tg,1)+"%)")}${kp("للوصول للهدف",Math.abs(diff)<500?"متوازن ✓":(diff>0?"+":"−")+N(Math.abs(diff))+" ج.م",diff>500?"يحتاج تعزيزًا":diff<-500?"أعلى من الهدف":"ضمن النطاق",Math.abs(diff)<500?"up":diff>0?"au":"mu")}${kp("الزكاة السنوية (2.5%)",zk===null?"معفى":"≈ "+N(zk)+" ج.م",zk===null?"أصل عقاري غير زكوي":"من إجمالي قيمة الأصل")}${k==="Gold"?kp("المعادل بالأونصة",N(c.g/31.1035,2)+" أونصة",c.g>0?"التعادل "+N(c.goldC/c.g)+" ج/جم":"—"):""}</div></section>`;return nav+ctxCard+_vst(c)}})();
+(function(){const _vst=vSt;vSt=function(c){const k=cur,j=KS.indexOf(k),val=j>=0?c.rows[j][1]:0,w=c.total?val/c.total*100:0,tg=num((S.alloc||{})[k]),diff=c.total*(tg/100)-val,zk=k==="RE"?null:val*.025;const nav=`<div class="chips" aria-label="التبديل بين الأصول" style="margin-bottom:10px">${KS.map(s=>`<button type="button" class="${s===k?"on":""}" data-st="${s}">${KN[s]}</button>`).join("")}</div>`;const ctxCard=`<section class="c" id="st-ctx"><h2>🧭 موقع ${KN[k]||k} في المحفظة</h2><div class="ks">${kp("الوزن الفعلي",N(w,1)+"%","الهدف "+N(tg,0)+"% ("+(w-tg>=0?"+":"")+N(w-tg,1)+"%)")}${kp("للوصول للهدف",Math.abs(diff)<500?"متوازن ✓":(diff>0?"+":"−")+N(Math.abs(diff))+" ج.م",diff>500?"يحتاج تعزيزًا":diff<-500?"أعلى من الهدف":"ضمن النطاق",Math.abs(diff)<500?"up":diff>0?"au":"mu")}${kp("الزكاة السنوية (2.5%)",zk===null?"معفى":"≈ "+N(zk)+" ج.م",zk===null?"أصل عقاري غير زكوي":"من إجمالي قيمة الأصل")}${k==="Gold"?kp("المعادل بالأونصة",N(c.g/31.1034768,2)+" أونصة",c.g>0?"التعادل "+N(c.goldC/c.g)+" ج/جم":"—"):""}</div></section>`;return nav+ctxCard+_vst(c)}})();
 /* العمليات: حصيلة بفئات واضحة، فحص جودة السجل، ودليل الأنواع */
 (function(){
 function cats(c){const A=txFiltered(c).map(z=>z[0]);if(!A.length)return'';const sum=(f,k)=>A.filter(f).reduce((a,x)=>a+num(x[k]),0),
@@ -2681,13 +2682,13 @@ document.addEventListener('click',function(e){
       if(newQ<0)return st('⚠ لا يمكن بيع كمية أكبر من المملوكة');
       if(act==='buy'&&!(prc>0))return st('⚠ أدخل سعر الشراء لحساب متوسط التكلفة');
       let newA=oldA;
-      if(act==='buy')newA=oldQ>0&&!(oldA>0)?0:(oldQ*oldA+qty*prc)/newQ;
+      if(act==='buy')newA=(oldQ*oldA+qty*prc)/newQ;
       else if(act==='set'&&prc>0)newA=prc;
       const syncCash=document.getElementById('egxSyncCash')?.checked;
       const tradePrc=prc>0?prc:(S.egx.q[sym]?.price||oldA||0);
       let realPnl=null;
       if(syncCash&&(act==='buy'||act==='sell')&&tradePrc>0){
-        if(act==='buy')S.man.sc=Math.max(0,r2(num(S.man.sc)-qty*tradePrc));
+        let cashShort=0;if(act==='buy'){const needCash=r2(qty*tradePrc),curCash=num(S.man.sc);if(needCash>curCash)cashShort=r2(needCash-curCash);S.man.sc=Math.max(0,r2(curCash-needCash));}
         else{
           realPnl=r2((tradePrc-oldA)*qty);
           S.man.sc=r2(num(S.man.sc)+qty*tradePrc);
@@ -2700,7 +2701,7 @@ document.addEventListener('click',function(e){
       else if(ex){ex[2]=newQ;ex[4]=newA;if(nm)ex[1]=nm;if(sec)ex[3]=sec}
       else{const hit=EGX_LIST.find(x=>x[0]===sym);S.egx.h.push([sym,nm||(hit&&hit[1])||sym,newQ,sec||'غير محدد',newA])}
       syncEgxToBourse(true);save();render();
-      st(newQ===0?'تم حذف '+sym:'✔ تم تحديث '+sym+' ومزامنة البورصة');
+      st(newQ===0?'تم حذف '+sym:('✔ تم تحديث '+sym+' ومزامنة البورصة'+(typeof cashShort==='number'&&cashShort>0?' · ⚠ عجز كاش بالوساطة: '+N(cashShort,2)+' ج.م':'')));
       if(newQ>0&&!S.egx.q[sym])refreshEgx({silent:true});
       return;
     }
@@ -3041,6 +3042,7 @@ document.addEventListener('click',function(e){
         if(!sym||q<=0||p<=0){if(typeof toast==='function')toast('أدخل رمز السهم والكمية والسعر بشكل صحيح',true);return;}
         const idx=S.egx.h.findIndex(r=>r[0]===sym);
         let pnl=null;
+        let shortAmt=0;
         if(tradeSide==='buy'){
           if(idx>=0){
             const r=S.egx.h[idx],oq=+r[2]||0,oc=+r[4]||0;
@@ -3049,7 +3051,7 @@ document.addEventListener('click',function(e){
           }else{
             S.egx.h.push([sym,sym,q,'أخرى',p]);
           }
-          if(S.man)S.man.sc=Math.max(0,Math.round(((+S.man.sc||0)-q*p)*100)/100);
+          if(S.man){const curSc=+S.man.sc||0,cost=q*p;if(cost>curSc)shortAmt=Math.round((cost-curSc)*100)/100;S.man.sc=Math.max(0,Math.round((curSc-cost)*100)/100);}
         }else{
           if(idx<0){if(typeof toast==='function')toast('السهم غير موجود بالمحفظة للبيع',true);return;}
           const r=S.egx.h[idx],oq=+r[2]||0,oc=+r[4]||0;
@@ -3059,7 +3061,7 @@ document.addEventListener('click',function(e){
           else r[2]=+(oq-q).toFixed(4);
           if(S.man)S.man.sc=Math.round(((+S.man.sc||0)+q*p)*100)/100;
         }
-        S.egx.q[sym]=Object.assign(S.egx.q[sym]||{},{price:p,prev:(S.egx.q[sym]?.prev||p),cachedAt:Date.now()});
+        if(!(S.egx.q[sym]&&S.egx.q[sym].price>0))S.egx.q[sym]=Object.assign(S.egx.q[sym]||{},{price:p,prev:p,cachedAt:Date.now()});
         S.egx.trades.push({side:tradeSide,sym,qty:q,price:p,pnl,time:new Date().toISOString()});
         if(S.egx.trades.length>100)S.egx.trades=S.egx.trades.slice(-100);
         let sm=0,cb=0;
@@ -3074,7 +3076,8 @@ document.addEventListener('click',function(e){
         mirrorToBasiraQuiet();
         if(typeof save==='function')save();
         if(typeof render==='function')render();
-        if(typeof toast==='function')toast(`✔ تم تسجيل صفقة ${tradeSide==='buy'?'شراء':'بيع'} ${sym}`);
+        if(S.man&&typeof td==='function')S.man.sd=td();
+        if(typeof toast==='function')toast(`✔ تم تسجيل صفقة ${tradeSide==='buy'?'شراء':'بيع'} ${sym}`+(shortAmt>0?` (⚠ عجز كاش بالوساطة ${shortAmt.toLocaleString('en-US')} ج.م)`:''));
       };
 
       const clrBtn=document.getElementById('mfTrClearLog');
@@ -3399,9 +3402,7 @@ document.addEventListener('click',function(e){
       const bObj=typeof B==='function'?B():null;
       const divs=bObj?Number(bObj.dv||0):(st&&st.man?Number(st.man.dv||0):0);
       const purif=bObj?Number(bObj.th||0):(cObj?Number(cObj.th||0):0);
-      const zkBase=st&&st.zk?Number(st.zk.base||0):0;
-      const zkPaid=st&&st.zk?Number(st.zk.paid||0):0;
-      const zkRem=Math.max(0,zkBase*0.025-zkPaid);
+      const zkRem=typeof zkRemNow==='function'&&cObj?zkRemNow(cObj):Math.max(0,Number(st&&st.zk?st.zk.base||0:0)*0.025-Number(st&&st.zk?st.zk.paid||0:0));
       const tradesN=st&&st.egx&&Array.isArray(st.egx.trades)?st.egx.trades.length:0;
 
       // Hard-currency & liquidity shield from C()
@@ -3410,11 +3411,13 @@ document.addEventListener('click',function(e){
         const u=cObj.u||50;
         const usdCash=(st?.cash||[]).filter(i=>i[1]==='USD').reduce((a,i)=>a+(+i[2]||0)*u,0);
         const qarCash=(st?.cash||[]).filter(i=>i[1]==='QAR').reduce((a,i)=>a+(+i[2]||0)*(u/3.64),0);
-        const hard=(cObj.goldV||0)+(cObj.rows?.[3]?.[1]||0)+usdCash+qarCash;
+        const sarCash=(st?.cash||[]).filter(i=>i[1]==='SAR').reduce((a,i)=>a+(+i[2]||0)*(u/3.75),0);
+        const hard=(cObj.goldV||0)+(cObj.rows?.[3]?.[1]||0)+usdCash+qarCash+sarCash;
         hardPct=hard/cObj.total*100;
         const liqNow=(cObj.cash||0)+cashInApp+(cObj.rows?.[3]?.[1]||0);
-        const ims=Array.isArray(st?.im)?st.im.slice(-6):[];
-        const avgBurn=ims.length?ims.reduce((a,m)=>a+(+m.te||0)+(+m.tq||0)*(u/3.64),0)/ims.length:0;
+        const ims=Array.isArray(st?.im)?st.im.slice().sort((a,b)=>String(a.d||'').localeCompare(String(b.d||''))).slice(-6):[];
+        const expMonths=ims.map(m=>(+m.hm||0)+(typeof oxS==='function'?oxS(m):0)).filter(v=>v>0);
+        const avgBurn=expMonths.length?expMonths.reduce((a,v)=>a+v,0)/expMonths.length:(typeof hmAvg==='function'?hmAvg():0);
         if(avgBurn>0)liqMonths=liqNow/avgBurn;
       }
 
@@ -4278,7 +4281,10 @@ document.addEventListener('click',function(e){
         const regime=l3Fo>150&&l3Inst>=-50?'تجميع أجنبي/مؤسسي — أولوية للقياديات والسيولة':(l3Fo<-150||l3Inst<-250)?'ضغط بيعي — تشديد جودة الدخول وحماية الكاش':'توازن وترقب — تجميع تدريجي قرب الدعوم';
         const regColor=l3Fo>150&&l3Inst>=-50?'#059669':(l3Fo<-150||l3Inst<-250)?'#dc2626':'#d97706';
         const smartApi=window.__mfSmart;
-        const p=smartApi&&typeof smartApi.plan==='function'?smartApi.plan({holdings:S.egx.h,quotes:qs,hist,amount:amt,fee:0.35,prof:'bal',reserve:'auto',lim,now:Date.now(),seed:new Date().toISOString().slice(0,10)}):null;
+        const p=smartApi&&typeof smartApi.plan==='function'?smartApi.plan({holdings:S.egx.h,quotes:qs,hist,amount:amt,fee:0.35,prof:'bal',reserve:'auto',lim,now:Date.now(),seed:typeof td==='function'?td():new Date().toISOString().slice(0,10)}):null;
+        const flowRes=(l3Fo<-150||l3Inst<-250)?20:0;
+        const resPct=Math.max((p&&p.resPct)||0,flowRes);
+        const budget=amt*(1-resPct/100);
 
         const liveRows=items.filter(x=>x.px>0).map(x=>{
           const q=qs[x.sym]||{};
@@ -4297,15 +4303,13 @@ document.addEventListener('click',function(e){
             sc=liveSc;
             note=x.w>=lim?'تجاوز حد التركّز':'تقدير لحظي (بدون تاريخ 30ج)';
           }
-          const headroomEgp=Math.max(0,(lim/100*(tot+amt))-x.val);
+          const headroomEgp=Math.max(0,(lim/100*(tot+budget))-x.val);
           const flowAdj=(l3Fo>150&&((q.div1Y>0)||x.w<lim))?1.08:(l3Fo<-150?0.85:1);
           const eligible=x.w<lim&&sc>=45&&headroomEgp>=x.px&&!(dayPct>4.5&&sr&&sr.m&&sr.m.rsi>72);
           const rawW=eligible?Math.pow(Math.max(1,sc-35),1.2)*flowAdj*(sr&&sr.m&&sr.m.volD>0?(1/Math.max(sr.m.volD,0.01)):1):0;
           return{...x,dayPct,sc,note,sr,headroomEgp,eligible,rawW};
         });
 
-        const resPct=(p&&p.resPct)||((l3Fo<-150||l3Inst<-250)?20:0);
-        const budget=amt*(1-resPct/100);
         const sumRaw=liveRows.reduce((a,r)=>a+r.rawW,0);
         let rem=budget;
         const sorted=[...liveRows].sort((a,b)=>b.rawW-a.rawW||b.sc-a.sc);
@@ -4418,9 +4422,9 @@ document.addEventListener('click',function(e){
       const s=raw.replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
       let eg=null,ar=null,fo=null,inst=null,ind=null;
       s.split(/\n|[؛;،]|\.(?!\d)|\bبينما\b|\bفيما\b/).forEach(c=>{
-        const m=c.match(/صافي\s*(شراء|مشتريات|بيع|مبيعات)?\s*(?:قدره|بنحو|بقيمة)?\s*(-?\d+(?:\.\d+)?)\s*(مليار|مليون)?/);
+        const m=c.match(/صافي\s*(شراء|مشتريات|بيع|مبيعات)?\s*(?:قدره|بنحو|بقيمة)?\s*(-?\d+(?:\.\d+)?)\s*(مليار|مليون|الف)?/);
         if(!m)return;
-        const v=parseFloat(m[2])*(m[3]==='مليار'?1000:1)*(/بيع|مبيعات/.test(m[1]||'')?-1:1);
+        const v=+(parseFloat(m[2])*(m[3]==='مليار'?1000:m[3]==='الف'?0.001:1)*(/بيع|مبيعات/.test(m[1]||'')?-1:1)).toFixed(3);
         if(/مصري/.test(c)&&!/عرب|اجنب/.test(c))eg=v;
         else if(/عرب/.test(c)&&!/مصري|اجنب/.test(c))ar=v;
         else if(/اجنب/.test(c)&&!/مصري|عرب/.test(c))fo=v;
@@ -4434,7 +4438,10 @@ document.addEventListener('click',function(e){
       let arr=[];
       try{arr=JSON.parse(localStorage.getItem(FLOW_KEY)||'[]')}catch(_){}
       arr=arr.filter(x=>x.date!==dt);
-      arr.push({date:dt,eg:eg||0,ar:ar||0,fo:fo||0,inst,ind,source:'إدخال يدوي ذكي'});
+      if(eg==null)eg=+(-((ar||0)+(fo||0))).toFixed(3);
+      else if(ar==null)ar=+(-((eg||0)+(fo||0))).toFixed(3);
+      else if(fo==null)fo=+(-((eg||0)+(ar||0))).toFixed(3);
+      arr.push({date:dt,eg,ar,fo,inst,ind,source:'إدخال يدوي ذكي'});
       arr.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
       localStorage.setItem(FLOW_KEY,JSON.stringify(arr.slice(-30)));
       try{localStorage.setItem('mf_egx_flows_ts_v1',String(Date.now()));}catch(_){}
@@ -4701,7 +4708,7 @@ function paintBtn(){const b=$q('#smRef');if(!b)return;b.disabled=st.busy;b.textC
 function calc(){
   const out=$q('#smOut');if(!out||!S||!S.egx)return;
   const hist=loadHist(),fl=loadFlows();
-  const p=plan({holdings:S.egx.h,quotes:S.egx.q||{},hist,amount:st.amt,fee:st.fee,prof:st.prof,reserve:st.res,lim:S.egx.lim||30,now:Date.now(),seed:new Date().toISOString().slice(0,10)});
+  const p=plan({holdings:S.egx.h,quotes:S.egx.q||{},hist,amount:st.amt,fee:st.fee,prof:st.prof,reserve:st.res,lim:S.egx.lim||30,now:Date.now(),seed:typeof td==='function'?td():new Date().toISOString().slice(0,10)});
   st.last=p;
   const rows=p.rows.slice().sort((a,b)=>(b.buy||0)-(a.buy||0)||((b.sc?b.sc.total:-1)-(a.sc?a.sc.total:-1)));
   const buyN=rows.filter(r=>r.sh>0).length;
@@ -5443,7 +5450,7 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
           <input id="mfSUsd" type="range" min="-20" max="45" step="1" value="0">
         </div>
         <div class="mf-lab-ctrl">
-          <label for="mfSGold"><span>تغيّر الذهب</span><bdi dir="ltr" id="mfSGoldV">0%</bdi></label>
+          <label for="mfSGold"><span>تغيّر الذهب العالمي (الأونصة)</span><bdi dir="ltr" id="mfSGoldV">0%</bdi></label>
           <input id="mfSGold" type="range" min="-25" max="45" step="1" value="0">
         </div>
         <div class="mf-lab-ctrl">
@@ -5763,7 +5770,7 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
     const topImpact = labTopSymShock
       ? (meta.topVal * (1 + e) * (labTopSymShock / 100))
       : 0;
-    const newGold = safeN(meta.c.goldV) * (1 + g);
+    const newGold = safeN(meta.c.goldV) * (1 + g) * (1 + u);
     // The EGX shock applies to shares, not the broker's idle cash balance.
     const brokerCash = Math.max(0, safeN(meta.b.cash));
     const newEgx = Math.max(0, safeN(meta.marketValue) * (1 + e) + topImpact) + brokerCash;
