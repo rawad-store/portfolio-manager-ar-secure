@@ -803,11 +803,11 @@ ${row('tot','صافي الأرباح المحققة','توزيعات + إغلا�
 <div class="bmsg" id="bmsg" role="status" aria-live="polite"><span data-bv="sd">${BF.sd(b)}</span></div>
 <div class="qa"><button class="p" data-qs="Stocks:dep">+ إيداع</button><button data-qs="Stocks:div">+ توزيعات</button><button data-qs="Stocks:close">+ إغلاق صفقة</button><button data-qs="Stocks:th">+ تطهير</button><button data-qs="Stocks:fee">+ رسوم</button><button data-qs="Stocks:wd">+ سحب</button></div>
 <p class="mu" style="font-size:12px">كل الأرقام أعلاه إجمالية منذ البداية ولا تتأثر بفلتر التاريخ أسفل الصفحة. أي عملية تُسجَّلها (من زر + أو من تبويب العمليات) أو دخل شهري تُوجّهه للبورصة يُحدِّث الأرقام فورًا.</p>`}
-function bkNotice(){let t=null;try{t=+localStorage.getItem('lastBackup')||null}catch(e){}const d=t?Math.round((Date.now()-t)/864e5):null;if(d!==null&&d<=14)return'';return`<div class="notice" role="note"><span>${d===null?'لم تُنزَّل نسخة احتياطية من هذا الجهاز بعد':'آخر نسخة احتياطية منذ '+N(d)+' يومًا'} — بياناتك محفوظة على هذا الجهاز فقط.</span> <button data-t="hl">نزّل نسخة</button></div>`}
+function bkNotice(){let t=null;try{t=+localStorage.getItem('lastBackup')||null}catch(e){}const d=t?Math.round((Date.now()-t)/864e5):null;if(d!==null&&d<=14)return'';return`<div class="notice" role="note"><span>${d===null?'لم تُنزَّل نسخة احتياطية من هذا الجهاز بعد':'آخر نسخة احتياطية منذ '+N(d)+' يومًا'} — بياناتك محفوظة على هذا الجهاز فقط.</span> <button type="button" data-a="bk">⬇ تنزيل نسخة الآن</button> <button type="button" class="ghost" data-t="hl">إدارة النسخ</button></div>`}
 function spark(qs){const v=qs.map(x=>num(x[1])).filter(x=>x>0);if(v.length<2)return'';const mx=Math.max(...v),mn=Math.min(...v),pt=v.map((y,i)=>(i/(v.length-1)*120).toFixed(1)+','+(32-(y-mn)/(mx-mn||1)*28).toFixed(1));return`<svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,36 ${pt.join(' ')} 120,36"/><polyline points="${pt.join(' ')}"/></svg>`}
 function vOv(c){const Y0=+td().slice(0,4)-1,base=num((S.q.find(x=>x[0]==Y0+'-Q4')||['',0])[1]),net=c.total-base-c.i26,qs=[...S.q,['الآن',c.total]],mx=Math.max(0,...qs.map(x=>num(x[1])));
 const zk=Math.max(0,num(S.zk.base??c.total)*.025-num(S.zk.paid)),zc=c.days===null?'mu':c.days<=30?'dn':c.days<=60?'au':'up',gg=c.goldV-c.goldC,sg2=c.app-c.inv,need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3;
-return`${bkNotice()}<div class="hero"><small style="letter-spacing:.01em;opacity:.88">إجمالي الثروة (ج.م)</small><b>${N(c.total)}</b>${(()=>{const zb=num(S.zk&&S.zk.base!=null?S.zk.base:c.total),z=zb*.025,rem=Math.max(0,z-num(S.zk&&S.zk.paid)),dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||'')?Math.round((D0(S.zk.due)-D0(td()))/864e5):null;const zkChip=rem>0?`<span class="mf-hero-chip gold">🕌 زكاة متبقية: <b dir="ltr">${N(rem)}</b> ج.م${dy!==null?` (${dy>=0?dy+' يوم':'متأخر '+Math.abs(dy)+' يوم'})`:''}</span>`:`<span class="mf-hero-chip">✓ الزكاة مسددة</span>`;return`<div class="mf-hero-chips"><span class="mf-hero-chip">≈ <b dir="ltr">$${N(c.total/c.u)}</b></span><span class="mf-hero-chip">≈ <b dir="ltr">${N(c.total/c.u*3.64,0)}</b> ر.ق</span>${zkChip}</div>`})()}<div class="mf-hero-net pvn"><span>🛡️ الصافي بعد الزكاة والأقساط المتبقية:</span><b dir="ltr">≈ ${N(c.total-zk-c.liab)} ج.م</b></div>${base>0?`<div class="hrow"><span title="إجمالي التغيّر في الثروة منذ رصيد نهاية ${Y0}"><i>التغيّر منذ نهاية ${Y0}</i><b class="${cl(c.total-base)}" dir="ltr">${sg(c.total-base)}</b><em class="mf-hpct ${c.total-base>=0?'up':'dn'}">${c.total-base>=0?'▲':'▼'} ${P(Math.abs(c.total-base)/base)}</em></span><span title="ما أضفتَه من مال جديد (عمليات + دخل موزَّع) منذ نهاية ${Y0}"><i>ضخّ هذه السنة</i><b dir="ltr">${N(c.i26)}</b><em class="mf-hpct au">${P(c.i26/base)}</em></span><span title="التغيّر في الثروة بعد خصم المال الجديد الذي ضخَخته"><i>نمو الأصول (بلا الضخّ)</i><b class="${cl(net)}" dir="ltr">${sg(net)}</b><em class="mf-hpct ${net>=0?'up':'dn'}">${net>=0?'▲':'▼'} ${P(Math.abs(net)/base)}</em></span><small class="hnote">النسب من رصيد نهاية ${Y0} · نمو الأصول = التغيّر − الضخّ · العقار محسوب بالمدفوع فقط</small></div>`:'<small style="display:block;margin-top:6px">ثبّت رصيد الربع الرابع للسنة الماضية من «الصحة» لتظهر مقارنة السنة</small>'}${spark(qs)}</div>
+return`${bkNotice()}<div class="hero"><small style="letter-spacing:.01em;opacity:.88">إجمالي الثروة (ج.م)</small><b>${N(c.total)}</b>${(()=>{const zb=num(S.zk&&S.zk.base!=null?S.zk.base:c.total),z=zb*.025,rem=Math.max(0,z-num(S.zk&&S.zk.paid)),dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||'')?Math.round((D0(S.zk.due)-D0(td()))/864e5):null;const zkChip=rem>0?`<span class="mf-hero-chip gold">🕌 زكاة متبقية: <b dir="ltr">${N(rem)}</b> ج.م${dy!==null?` (${dy>=0?dy+' يوم':'متأخر '+Math.abs(dy)+' يوم'})`:''}</span>`:`<span class="mf-hero-chip">✓ الزكاة مسددة</span>`;return`<div class="mf-hero-chips"><span class="mf-hero-chip">≈ <b dir="ltr">$${N(c.total/c.u)}</b></span><span class="mf-hero-chip">≈ <b dir="ltr">${N(c.total/c.u*3.64,0)}</b> ر.ق</span>${zkChip}${rem>0?`<span class="mf-hero-chip${c.cash-rem<0?' gold':''}" title="النقدية المتاحة مطروحًا منها الزكاة المتبقية">💧 سيولة حرة: <b dir="ltr">${N(c.cash-rem)}</b> ج.م</span>`:''}</div>`})()}<div class="mf-hero-net pvn"><span>🛡️ الصافي بعد الزكاة والأقساط المتبقية:</span><b dir="ltr">≈ ${N(c.total-zk-c.liab)} ج.م</b></div>${base>0?`<div class="hrow"><span title="إجمالي التغيّر في الثروة منذ رصيد نهاية ${Y0}"><i>التغيّر منذ نهاية ${Y0}</i><b class="${cl(c.total-base)}" dir="ltr">${sg(c.total-base)}</b><em class="mf-hpct ${c.total-base>=0?'up':'dn'}">${c.total-base>=0?'▲':'▼'} ${P(Math.abs(c.total-base)/base)}</em></span><span title="ما أضفتَه من مال جديد (عمليات + دخل موزَّع) منذ نهاية ${Y0}"><i>ضخّ هذه السنة</i><b dir="ltr">${N(c.i26)}</b><em class="mf-hpct au">${P(c.i26/base)}</em></span><span title="التغيّر في الثروة بعد خصم المال الجديد الذي ضخَخته"><i>نمو الأصول (بلا الضخّ)</i><b class="${cl(net)}" dir="ltr">${sg(net)}</b><em class="mf-hpct ${net>=0?'up':'dn'}">${net>=0?'▲':'▼'} ${P(Math.abs(net)/base)}</em></span><small class="hnote">النسب من رصيد نهاية ${Y0} · نمو الأصول = التغيّر − الضخّ · العقار محسوب بالمدفوع فقط</small></div>`:'<small style="display:block;margin-top:6px">ثبّت رصيد الربع الرابع للسنة الماضية من «الصحة» لتظهر مقارنة السنة</small>'}${spark(qs)}</div>
 <div class="bar">${c.rows.map(r=>`<i data-tip="${E(r[0])}
 ${N(r[1])} ج.م · ${P(c.total?r[1]/c.total:0)}" style="width:${c.total>0?Math.max(0,r[1]/c.total*100):0}%;background:${r[3]}"></i>`).join('')}</div>
 ${reviewCard(c)}${(()=>{
@@ -2323,7 +2323,7 @@ document.addEventListener('click',function(e){
     x.auto=x.auto!==false;
     x.lim=Math.min(100,Math.max(5,num(x.lim)||30));
     x.lastFetch=Number.isFinite(+x.lastFetch)?+x.lastFetch:0;
-    if(!Array.isArray(x.h))x.h=[];
+    if(!Array.isArray(x.h))x.h=[];if(!x.notes||typeof x.notes!=='object')x.notes={};
     x.h=x.h.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&r[0].trim()).map(r=>[nzSym(r[0]),String(r[1]||r[0]),Math.max(0,num(r[2])),String(r[3]||'غير محدد'),Math.max(0,num(r[4]))]);
     if(!x.q||typeof x.q!=='object'||Array.isArray(x.q))x.q={};
     if(!Array.isArray(x.trades))x.trades=[];
@@ -2558,7 +2558,7 @@ document.addEventListener('click',function(e){
     const tbl=`<section class="c" id="egx-list"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h2 style="margin:0">📊 الأسهم المملوكة (${filtered.length}${filtered.length!==d.n?' من '+d.n:''})</h2><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select data-f="egxSort" aria-label="ترتيب الأسهم" style="min-height:36px">${sortOpts.map(([k,l])=>`<option value="${k}"${egxSort===k?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="ghost" data-a="egxdir" style="min-height:36px;padding:4px 10px">${egxDir>0?'⬆':'⬇'}</button><button type="button" class="ghost" data-a="egxcsv" style="min-height:36px;padding:4px 10px;font-size:12px">⬇ CSV</button></div></div>
     <div class="egx-flt"><input id="egxSearch" aria-label="بحث في الأسهم" type="search" placeholder="ابحث بالرمز أو الاسم أو القطاع..." value="${E(egxQ)}"><select id="egxFltSel" aria-label="فلتر الأسهم">${fltOpts.map(([k,l])=>`<option value="${k}"${egxFlt===k?' selected':''}>${l}</option>`).join('')}</select></div>
     <div class="tb"><table><tr><th scope="col">السهم</th><th scope="col">الكمية</th><th scope="col">متوسط التكلفة</th><th scope="col">السعر</th><th scope="col">التغير اليومي</th><th scope="col">القيمة</th><th scope="col">الربح/الخسارة</th><th scope="col">الوزن</th><th scope="col">تعديل</th></tr>
-    ${sorted.length?sorted.map(r=>{const rngTxt=(r.q&&r.q.low>0&&r.q.high>0)?`<br><small class="mu" dir="ltr">${N(r.q.low,2)}–${N(r.q.high,2)}</small>`:'';return`<tr><td><b>${E(r.sym)}</b><br><small class="mu">${E(r.name)}</small></td><td class="pvn">${N(r.qty)}</td><td class="pvn">${r.avg>0?N(r.avg,2):'—'}</td><td class="pvn"><b>${r.px>0?N(r.px,2):'—'}</b>${r.q&&r.q.source==='ذاكرة محلية'?' <small class="au">◷</small>':''}${rngTxt}</td><td class="${r.dPct==null?'mu':cl(r.dPct)} pvn">${r.dPct==null?'—':LT((r.dPct>0?'+':'')+N(r.dPct,2)+'%')}${r.dChg!=null?'<br><small>'+sg(r.dChg)+' ج.م</small>':''}</td><td class="pvn">${r.px>0?N(r.val,2):'—'}</td><td class="${r.upl==null?'mu':cl(r.upl)} pvn">${r.upl==null?'—':sg(r.upl)+'<br><small>'+P(r.uplPct)+'</small>'}</td><td class="pvn">${N(r.w,1)}%<div class="egx-wbar"><i style="width:${Math.min(100,r.w)}%"></i></div></td><td style="white-space:nowrap"><button type="button" class="ghost" data-a="egxtech" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px;margin-inline-end:4px">تحليل</button><button type="button" class="ghost" data-a="egxfill" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px">تعديل</button></td></tr>`}).join(''):'<tr><td colspan="9" class="mu">لا توجد أسهم مطابقة للبحث أو الفلتر الحالي.</td></tr>'}
+    ${sorted.length?sorted.map(r=>{const rngTxt=(r.q&&r.q.low>0&&r.q.high>0)?`<br><small class="mu" dir="ltr">${N(r.q.low,2)}–${N(r.q.high,2)}</small>`:'';const _nt=(S.egx.notes&&S.egx.notes[r.sym])||null,_hit=_nt&&_nt.alert>0&&r.px>0&&r.px>=_nt.alert;return`<tr><td><b>${E(r.sym)}</b> <button type="button" class="ghost" style="padding:1px 6px;font-size:11px;min-height:22px" data-a="egxnote" data-sym="${E(r.sym)}" title="ملاحظة وسعر تنبيه">📝</button><br><small class="mu">${E(r.name)}</small>${_nt&&(_nt.note||_nt.alert>0)?`<br><small class="${_hit?'up':'mu'}" style="display:inline-block;margin-top:2px">${_nt.note?'📝 '+E(_nt.note):''}${_nt.alert>0?(_nt.note?' · ':'')+'🎯 '+N(_nt.alert,2)+(_hit?' ✓':''):''}</small>`:''}</td><td class="pvn">${N(r.qty)}</td><td class="pvn">${r.avg>0?N(r.avg,2):'—'}</td><td class="pvn"><b>${r.px>0?N(r.px,2):'—'}</b>${r.q&&r.q.source==='ذاكرة محلية'?' <small class="au">◷</small>':''}${rngTxt}</td><td class="${r.dPct==null?'mu':cl(r.dPct)} pvn">${r.dPct==null?'—':LT((r.dPct>0?'+':'')+N(r.dPct,2)+'%')}${r.dChg!=null?'<br><small>'+sg(r.dChg)+' ج.م</small>':''}</td><td class="pvn">${r.px>0?N(r.val,2):'—'}</td><td class="${r.upl==null?'mu':cl(r.upl)} pvn">${r.upl==null?'—':sg(r.upl)+'<br><small>'+P(r.uplPct)+'</small>'}</td><td class="pvn">${N(r.w,1)}%<div class="egx-wbar"><i style="width:${Math.min(100,r.w)}%"></i></div></td><td style="white-space:nowrap"><button type="button" class="ghost" data-a="egxtech" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px;margin-inline-end:4px">تحليل</button><button type="button" class="ghost" data-a="egxfill" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px">تعديل</button></td></tr>`}).join(''):'<tr><td colspan="9" class="mu">لا توجد أسهم مطابقة للبحث أو الفلتر الحالي.</td></tr>'}
     </table></div><p class="mu" style="font-size:12px;margin:8px 0 0">مصدر الأسعار: TradingView عبر الوسيط السحابي ثم Yahoo احتياطياً · <button type="button" class="ghost" data-st="Stocks" style="min-height:28px;padding:2px 8px;font-size:12px">عرض ملخص البورصة في الاستثمارات ›</button></p></section>`;
 
     const dl=`<datalist id="egxSyms">${EGX_LIST.map(([s,n])=>`<option value="${s}">${E(n)}</option>`).join('')}</datalist>`;
@@ -2608,6 +2608,26 @@ document.addEventListener('click',function(e){
     const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;
     const a=b.dataset.a;
     if(a==='egxref'){refreshEgx({silent:false});return}
+    if(a==='egxnote'){
+      normEgx();
+      const sym=String(b.dataset.sym||'').toUpperCase();if(!sym)return;
+      const cur=(S.egx.notes&&S.egx.notes[sym])||{};
+      const defVal=(cur.note||'')+(cur.alert>0?' | '+cur.alert:'');
+      mfModal.prompt('أدخل ملاحظة المتابعة (واختيارياً سعر التنبيه بعد علامة | مثل: متابعة الكابل | 145) — اتركه فارغاً للمسح:',{title:'مفكرة سهم '+sym,defaultValue:defVal,placeholder:'ملاحظة | سعر التنبيه'}).then(res=>{
+        if(res===null)return;
+        const txt=String(res).trim();
+        if(!txt){delete S.egx.notes[sym];}
+        else{
+          const parts=txt.split('|');
+          const note=parts[0].trim();
+          const al=parts[1]?parseFloat(parts[1].replace(/[^\d.]/g,'')):0;
+          S.egx.notes[sym]={note,alert:Number.isFinite(al)&&al>0?al:0};
+        }
+        save();render();
+        if(typeof st==='function')st('✓ تم حفظ ملاحظة '+sym);
+      });
+      return;
+    }
     if(a==='egxrst'||a==='egxtog'){
       normEgx();
       const k=b.dataset.k;
@@ -5445,7 +5465,7 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
         </div>
         <div class="mf-lab-ctrl">
           <label for="mfPInf"><span>افتراض التضخم السنوي</span><bdi dir="ltr" id="mfPInfV">0%</bdi></label>
-          <input id="mfPInf" type="range" min="0" max="45" step="1" value="15">
+          <input id="mfPInf" type="range" min="0" max="45" step="0.1" value="14.3">
         </div>
         <div class="mf-lab-ctrl">
           <label for="mfPYrs"><span>الأفق الزمني</span><bdi dir="ltr" id="mfPYrsV">5 سنوات</bdi></label>
@@ -5637,11 +5657,11 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
     // value when no explicit assumption has been entered.
     let autoInfPct = 15;
     if(typeof PJ !== 'undefined' && safeN(PJ.pi) > 0){
-      autoInfPct = Math.min(45, Math.max(1, Math.round(safeN(PJ.pi))));
+      autoInfPct = Math.min(45, Math.max(0.5, Number(safeN(PJ.pi).toFixed(1))));
     }
 
     // 4. Live EGX top holding & daily change
-    let topSym = '', topVal = 0, egxDayChg = 0, egxDayPct = 0;
+    let topSym = '', topVal = 0, secondSym = '', secondVal = 0, egxDayChg = 0, egxDayPct = 0;
     if(typeof S !== 'undefined' && S.egx && Array.isArray(S.egx.h)){
       const q = S.egx.q || {};
       let mktSum = 0;
@@ -5653,7 +5673,7 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
         const px = safeN(qt.price ?? qt.p ?? avg);
         const val = qty * px;
         mktSum += val;
-        if(val > topVal){ topVal = val; topSym = sym; }
+        if(val > topVal){ secondVal = topVal; secondSym = topSym; topVal = val; topSym = sym; } else if(val > secondVal){ secondVal = val; secondSym = sym; }
         const prev = safeN(qt.prev);
         const chgPct = safeN(qt.chgPct);
         const chg = (prev > 0 && px > 0) ? (px - prev) : (chgPct && px > 0 ? px - px / (1 + chgPct / 100) : safeN(qt.d));
@@ -5665,6 +5685,7 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
     // use the equity portion only; cash is not a listed-stock holding.
     const marketValue = Math.max(0, safeN(c.app) - safeN(b.cash));
     const topPct = marketValue > 0 ? (topVal / marketValue * 100) : 0;
+    const top2Pct = marketValue > 0 ? ((topVal + secondVal) / marketValue * 100) : 0;
 
     // 5. Foreign currency & hedge shield
     const usdRate = safeN(c.u || c.usd || (typeof S !== 'undefined' && S.usd) || 50);
@@ -5682,7 +5703,7 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
 
     return {
       c, b, baseTotal, autoMonthly, autoReturnPct, autoInfPct,
-      marketValue, topSym, topVal, topPct, egxDayChg, egxDayPct, fxCash, hedgeVal, hedgePct
+      marketValue, topSym, topVal, topPct, secondSym, secondVal, top2Pct, egxDayChg, egxDayPct, fxCash, hedgeVal, hedgePct
     };
   }
 
@@ -5696,6 +5717,9 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
     const insBox = document.getElementById('mfLabInsights');
     if(insBox){
       const items = [];
+      if(meta.topSym && meta.secondSym && meta.top2Pct >= 50){
+        items.push(`<div class="mf-lab-ins warn">⚠ <b>تركّز الثنائي القيادي:</b> <b dir="ltr">${typeof E==='function'?E(meta.topSym):meta.topSym} + ${typeof E==='function'?E(meta.secondSym):meta.secondSym}</b> يشكّلان معًا <b>${meta.top2Pct.toFixed(1)}%</b> من محفظة الأسهم.</div>`);
+      }
       if(meta.topSym && meta.topPct >= 25){
         items.push(`<div class="mf-lab-ins warn">⚠ <b>تنبيه تركز:</b> سهم <b dir="ltr">${typeof E==='function'?E(meta.topSym):meta.topSym}</b> يمثّل <b>${meta.topPct.toFixed(1)}%</b> من قيمة الأسهم المقدّرة (${fmtN(meta.topVal)} ج.م) — اختبر أثر هبوطه أدناه.</div>`);
       }
@@ -5775,7 +5799,7 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
     const yrs = Math.max(1, safeN(document.getElementById('mfPYrs')?.value || 5));
     document.getElementById('mfPMoV').textContent = fmtN(mo);
     document.getElementById('mfPRetV').textContent = Math.round(ret*100) + '%';
-    document.getElementById('mfPInfV').textContent = Math.round(inf*100) + '%';
+    document.getElementById('mfPInfV').textContent = (inf*100).toFixed(1).replace(/\.0$/,'') + '%';
     document.getElementById('mfPYrsV').textContent = yrs + (yrs===1?' سنة':yrs===2?' سنتان':' سنوات');
 
     const labels = ['الآن'], nom = [Math.round(base)], real = [Math.round(base)], contrib = [Math.round(base)];
