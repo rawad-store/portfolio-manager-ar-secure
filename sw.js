@@ -1,6 +1,6 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v129';
+const VERSION='v134';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
@@ -12,7 +12,7 @@ const trim=async c=>{try{const ks=await c.keys();if(ks.length<=MAX_ENTRIES)retur
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mahfazati-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>{const np=self.registration.navigationPreload;return np?np.enable().catch(()=>{}):null}).then(()=>self.clients.claim()))});
 const offline=()=>new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:system-ui;padding:2rem"><h1>لا يوجد اتصال</h1><p>افتح التطبيق مرة واحدة متصلًا بالإنترنت ليُحفظ للعمل دون اتصال.</p></body></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
-const cachedPage=async()=>{try{const c=await caches.open(CACHE);return(await c.match('./index.html',{ignoreSearch:true}))||(await c.match('./',{ignoreSearch:true}))||(await caches.match('./index.html',{ignoreSearch:true}))||(await caches.match('./'))}catch(_){return null}};
+const cachedPage=async()=>{try{const c=await caches.open(CACHE);return(await c.match('./index.html',{ignoreSearch:true}))||(await c.match('./',{ignoreSearch:true}))||(await caches.match('./index.html',{ignoreSearch:true}))||(await caches.match('./',{ignoreSearch:true}))}catch(_){return null}};
 self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
   // خلل معروف في أدوات المطور: only-if-cached يتطلب same-origin وإلا يفشل الطلب.
@@ -52,3 +52,4 @@ self.addEventListener('fetch',e=>{
       return (await net)||Response.error();
     })())}
 });
+self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});
