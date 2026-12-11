@@ -1,6 +1,6 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v134';
+const VERSION='v136';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
@@ -8,8 +8,16 @@ const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.p
 const CORE_PATHS=new Set(CORE.map(u=>new URL(u,self.location).pathname));
 const trim=async c=>{try{const ks=await c.keys();if(ks.length<=MAX_ENTRIES)return;const ex=ks.filter(k=>{const u=new URL(k.url);return u.search||!CORE_PATHS.has(u.pathname)});const excess=ks.length-MAX_ENTRIES;for(let i=0;i<Math.min(excess,ex.length);i++)await c.delete(ex[i])}catch(_){}};
 // cache:'reload' يتجاوز ذاكرة HTTP فلا يُخزَّن إصدار قديم من الصفحة عند التثبيت.
-// allSettled: غياب ملف واحد (مثل أيقونة) لا يُفشل التثبيت كله.
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()))});
+// index.html إلزامي؛ بقية الأصول اختيارية حتى لا يفشل التثبيت بسبب أيقونة مفقودة.
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
+  // The offline document is required. If it cannot be fetched, fail this install
+  // and keep the previous active worker/cache instead of deleting the working copy.
+  await c.add(new Request('./index.html',{cache:'reload'}));
+  // Icons/manifest are optional for installation; one missing decorative asset
+  // must not prevent an otherwise valid update.
+  await Promise.allSettled(CORE.filter(u=>u!=='./index.html').map(u=>c.add(new Request(u,{cache:'reload'}))));
+  await self.skipWaiting();
+}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mahfazati-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>{const np=self.registration.navigationPreload;return np?np.enable().catch(()=>{}):null}).then(()=>self.clients.claim()))});
 const offline=()=>new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:system-ui;padding:2rem"><h1>لا يوجد اتصال</h1><p>افتح التطبيق مرة واحدة متصلًا بالإنترنت ليُحفظ للعمل دون اتصال.</p></body></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
 const cachedPage=async()=>{try{const c=await caches.open(CACHE);return(await c.match('./index.html',{ignoreSearch:true}))||(await c.match('./',{ignoreSearch:true}))||(await caches.match('./index.html',{ignoreSearch:true}))||(await caches.match('./',{ignoreSearch:true}))}catch(_){return null}};

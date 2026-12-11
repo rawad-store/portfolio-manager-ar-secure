@@ -739,7 +739,7 @@ const TY={Crypto:'كريبتو',Gold:'ذهب',Stocks:'بورصة',Fee:'رسوم'
 function FX(u){return{USD:u,QAR:u/3.64,SAR:u/3.75,EGP:1}}
 let _stT;window._mfBootTs=window._mfBootTs||Date.now();function st(t,keep){if(t==='حُفظ على الجهاز'&&Date.now()-window._mfBootTs<1800)return;const e=$('#st');if(!e)return;e.textContent=t;e.classList.toggle('wn',/^⚠/.test(t));clearTimeout(_stT);if(t&&!keep&&!/^⚠/.test(t))_stT=setTimeout(()=>{if(e.textContent===t)e.textContent=''},2400)}
 window.toast=window.toast||((m,isErr)=>st((isErr&&!/^⚠/.test(m)?'⚠ ':'')+m));
-function save(){let ok=true;try{zkSync()}catch(e){}try{localStorage.setItem(K,JSON.stringify(S))}catch(e){ok=false}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن')}
+function save(){let ok=true;try{zkSync()}catch(e){}try{localStorage.setItem(K,JSON.stringify(S))}catch(e){ok=false}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
 function C(){const ia=(k,f='')=>S.im.reduce((a,m)=>m.d>=f?a+(m.a[k]||0):a,0),inc={bors:ia('Stocks'),gold:ia('Gold'),crypto:ia('Crypto'),lib:ia('Library'),re:ia('RealEstate'),cash:ia('Cash')},t=S.tx,sum=(ty,k,f)=>t.filter(x=>x[0]==ty&&(!f||f(x))).reduce((a,x)=>a+(x[k]||0),0);
 const u=S.usd,gp=S.oz/31.1034768*u,g=sum('Gold',4),goldV=g*gp,gB=sum('Gold',5,x=>x[5]>0)+inc.gold,gG=sum('Gold',4,x=>x[4]>0),gS=-sum('Gold',4,x=>x[4]<0),goldC=Math.max(0,gB-(gG>0?gB/gG*gS:0))+sum('Gold',5,x=>x[5]<=0&&x[4]>=0);
 const cm=new Set(t.filter(x=>x[0]=='Crypto'&&(x[3]||0)>0).map(x=>String(x[1]).slice(0,7))),crDup=S.im.reduce((a,m)=>cm.has(String(m.d).slice(0,7))?a+(m.a.Crypto||0):a,0),cap=sum('Crypto',3)+(inc.crypto-crDup)/u,crV=S.man.cr*u;
@@ -1132,7 +1132,7 @@ return`<p><button data-t="inv">‹ الاستثمارات</button></p>${k=='Stoc
 const ms=t=>{const e=$('#ms');if(e)e.textContent=t};
 function bkSum(j){const L=a=>Array.isArray(a)?a:[],ld=(a,f)=>L(a).reduce((m,x)=>{const d=String(x?f(x):'');return d>m?d:m},''),tx=L(j.tx).length,im=L(j.im).length,t='الملف: '+tx+' عملية (آخر '+(ld(j.tx,x=>x[1])||'—')+') و'+im+' شهر دخل (آخر '+(ld(j.im,x=>x.d)||'—')+').\nالحالي: '+S.tx.length+' عملية و'+S.im.length+' شهر دخل.';return t+((tx<S.tx.length||im<S.im.length)?'\n⚠ الملف يحتوي بيانات أقل من الحالية؛ قد تفقد سجلات أحدث.':'')+'\n\nسيتم استبدال البيانات الحالية (ويمكنك التراجع بعدها). متابعة؟'}
 function validBackup(j){return !!(j&&typeof j==='object'&&Array.isArray(j.tx)&&j.man&&typeof j.man==='object'&&Array.isArray(j.im)&&j.cert&&j.zk)}
-function restoreObject(j){if(!validBackup(j))throw Error('invalid');try{localStorage.setItem(K+'_prev',JSON.stringify(S))}catch(e){}const _old=S;try{S=j;mig();ensureZakatCycle()}catch(e){S=_old;throw e}save();tab='ov';render();st('تمت الاستعادة بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''),1)}
+function restoreObject(j){if(!validBackup(j))throw Error('invalid');try{localStorage.setItem(K+'_prev',JSON.stringify(S))}catch(e){}const _old=S;try{S=j;mig();ensureZakatCycle();if(!save())throw Error('persist')}catch(e){S=_old;throw e}tab='ov';render();st('تمت الاستعادة بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''),1)}
 let droppedBackup=null;async function restoreFile(file){file=file||droppedBackup;if(!file){ms('اختر ملف JSON أولًا');return}if(file.size>10*1024*1024){ms('الملف أكبر من 10 ميجابايت');return}try{let j=JSON.parse((await file.text()).replace(/^\uFEFF/,'').trim());if(isEnc(j))j=await decUI(j);if(!validBackup(j))throw Error('invalid');if(!(await mfModal.confirm(bkSum(j),{title:'تأكيد استعادة النسخة الاحتياطية',confirmText:'استعادة البيانات'})))return;restoreObject(j);ms('تمت استعادة الملف بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''))}catch(e){ms(encMsg(e,'الملف غير صالح أو تالف؛ لم يتم تغيير البيانات'))}}
 
 
@@ -1196,7 +1196,7 @@ async function bkEnc(text,pw){const salt=crypto.getRandomValues(new Uint8Array(1
 const isEnc=j=>!!(j&&typeof j==='object'&&j.mahfazati_enc===1&&typeof j.salt==='string'&&typeof j.iv==='string'&&typeof j.ct==='string');
 async function bkDec(j,pw){const it=+j.it;if(!(it>=100000&&it<=5e6))throw Error('bad');const k=await bkKey(pw,bkUn(j.salt),it),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:bkUn(j.iv),additionalData:BKA},k,bkUn(j.ct));return JSON.parse(new TextDecoder().decode(pt))}
 async function decUI(j){const raw=($('#bkPw')||{}).value||'';if(!raw)throw Error('needpw');for(const p of new Set([raw,raw.trim(),raw.normalize('NFC'),raw.trim().normalize('NFC')])){try{return await bkDec(j,p)}catch(e){}}throw Error('wrongpw')}
-const encMsg=(e,d)=>e&&e.message==='needpw'?'هذه نسخة مشفّرة — اكتب كلمة سرها في خانة «كلمة السر» ضمن النسخة الاحتياطية ثم أعد الاستعادة':e&&e.message==='wrongpw'?'كلمة السر خاطئة أو الملف تالف؛ لم يتم تغيير البيانات':d;
+const encMsg=(e,d)=>e&&e.message==='needpw'?'هذه نسخة مشفّرة — اكتب كلمة سرها في خانة «كلمة السر» ضمن النسخة الاحتياطية ثم أعد الاستعادة':e&&e.message==='wrongpw'?'كلمة السر خاطئة أو الملف تالف؛ لم يتم تغيير البيانات':e&&e.message==='persist'?'تعذّر حفظ النسخة المستعادة على هذا الجهاز؛ أُعيدت البيانات السابقة في الذاكرة. وفّر مساحة ثم حاول مجددًا':d;
 async function backupEnc(){
  if(!(window.isSecureContext&&window.crypto&&crypto.subtle)){ms('التشفير يتطلب فتح التطبيق عبر اتصال آمن (https)');return}
  const pw=($('#bkPw')||{}).value||'',pw2=($('#bkPw2')||{}).value||'';
@@ -5408,7 +5408,7 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
     </div>
     <div class="mf-lab-auto-bar">
       <span class="mf-lab-live-dot" id="mfLabTelemetry">متصل ببيانات محفظتك الحية</span>
-      <button type="button" id="mfLabAutoBtn" class="mf-lab-sync-btn on" title="ضبط المنزلقات تلقائياً من الأداء الفعلي لمحفظتك">↺ مزامنة تلقائية مع بياناتي</button>
+      <button type="button" id="mfLabAutoBtn" class="mf-lab-sync-btn on" title="مزامنة مبلغ الإضافة من سجلّك وإعادة ضبط افتراضات السيناريو">↺ مزامنة مبلغ الإضافة والافتراضات</button>
     </div>
     <div id="mfLabInsights" class="mf-lab-insights"></div>
     <div class="mf-lab-tabs" role="tablist">
@@ -5440,11 +5440,11 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
           <input id="mfPMo" type="range" min="0" max="150000" step="500" value="10000">
         </div>
         <div class="mf-lab-ctrl">
-          <label for="mfPRet"><span>العائد السنوي المتوقع</span><bdi dir="ltr" id="mfPRetV">0%</bdi></label>
+          <label for="mfPRet"><span>افتراض العائد السنوي</span><bdi dir="ltr" id="mfPRetV">0%</bdi></label>
           <input id="mfPRet" type="range" min="0" max="50" step="1" value="18">
         </div>
         <div class="mf-lab-ctrl">
-          <label for="mfPInf"><span>التضخم السنوي</span><bdi dir="ltr" id="mfPInfV">0%</bdi></label>
+          <label for="mfPInf"><span>افتراض التضخم السنوي</span><bdi dir="ltr" id="mfPInfV">0%</bdi></label>
           <input id="mfPInf" type="range" min="0" max="45" step="1" value="15">
         </div>
         <div class="mf-lab-ctrl">
@@ -5453,6 +5453,7 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
         </div>
       </div>
       <div id="mfLabProjOut" class="mf-lab-kpis"></div>
+      <p class="mu" style="font-size:11.5px;line-height:1.6;margin:8px 2px">هذه محاكاة افتراضية وليست توقعًا أو ضمانًا. العائد والتضخم افتراضان سنويان قابلان للتعديل؛ تُحتسب الإضافة الشهرية في نهاية كل شهر، والعائد السنوي يُركّب شهريًا. النتائج لا تتنبأ بأداء الأصول.</p>
       <div class="mf-lab-chart-wrap"><canvas id="mfLabChart"></canvas></div>
     </div>
   </div>
@@ -5623,17 +5624,17 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
     }
 
     // 2. Auto annual return from actual portfolio unrealized + realized performance & gold gain
-    let autoReturnPct = 18;
-    const totalInvested = Math.max(0, safeN(b.inv) + safeN(c.goldC) + safeN(c.cv) + safeN(c.cash));
-    const totalGain = safeN(b.unrl) + safeN(b.net) + (safeN(c.goldV) - safeN(c.goldC));
+    // Return and inflation are scenario assumptions, not forecasts inferred from
+    // cumulative portfolio gains (which are not annualized and may include deposits).
+    // Preserve an explicitly entered user assumption; otherwise use a clearly
+    // labeled starting point that the user can change.
+    let autoReturnPct = 8;
     if(typeof PJ !== 'undefined' && safeN(PJ.r) > 0){
       autoReturnPct = Math.min(50, Math.max(0, Math.round(safeN(PJ.r))));
-    } else if(totalInvested > 0){
-      const rawPct = (totalGain / totalInvested) * 100;
-      autoReturnPct = Math.min(50, Math.max(4, Math.round(rawPct * 0.45 + 12)));
     }
 
-    // 3. Auto inflation from live PJ.pi (World Bank / IMF) or fallback 15%
+    // Inflation is a user-editable scenario assumption; 15% is only a starting
+    // value when no explicit assumption has been entered.
     let autoInfPct = 15;
     if(typeof PJ !== 'undefined' && safeN(PJ.pi) > 0){
       autoInfPct = Math.min(45, Math.max(1, Math.round(safeN(PJ.pi))));
@@ -5660,7 +5661,10 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
       });
       if(mktSum > 0 && egxDayChg && (mktSum - egxDayChg) > 0) egxDayPct = (egxDayChg / (mktSum - egxDayChg)) * 100;
     }
-    const topPct = safeN(c.app) > 0 ? (topVal / safeN(c.app) * 100) : 0;
+    // B().bal includes both listed shares and broker cash. Concentration must
+    // use the equity portion only; cash is not a listed-stock holding.
+    const marketValue = Math.max(0, safeN(c.app) - safeN(b.cash));
+    const topPct = marketValue > 0 ? (topVal / marketValue * 100) : 0;
 
     // 5. Foreign currency & hedge shield
     const usdRate = safeN(c.u || c.usd || (typeof S !== 'undefined' && S.usd) || 50);
@@ -5678,7 +5682,7 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
 
     return {
       c, b, baseTotal, autoMonthly, autoReturnPct, autoInfPct,
-      topSym, topVal, topPct, egxDayChg, egxDayPct, fxCash, hedgeVal, hedgePct
+      marketValue, topSym, topVal, topPct, egxDayChg, egxDayPct, fxCash, hedgeVal, hedgePct
     };
   }
 
@@ -5686,22 +5690,16 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
     const tel = document.getElementById('mfLabTelemetry');
     if(tel){
       const egxTxt = meta.egxDayPct ? ` · البورصة اليوم ${meta.egxDayPct>=0?'+':''}${meta.egxDayPct.toFixed(2)}%` : '';
-      tel.textContent = `بيانات محفظتك الحية: ${fmtN(meta.baseTotal)} ج.م${egxTxt}`;
+      tel.textContent = `بيانات محفظتك المسجلة: ${fmtN(meta.baseTotal)} ج.م${egxTxt}`;
     }
 
     const insBox = document.getElementById('mfLabInsights');
     if(insBox){
       const items = [];
-      const realSpread = meta.autoReturnPct - meta.autoInfPct;
       if(meta.topSym && meta.topPct >= 25){
-        items.push(`<div class="mf-lab-ins warn">⚠ <b>تنبيه تركز تلقائي:</b> سهم <b dir="ltr">${typeof E==='function'?E(meta.topSym):meta.topSym}</b> يمثّل <b>${meta.topPct.toFixed(1)}%</b> من محفظة البورصة (${fmtN(meta.topVal)} ج.م) — جرّب سيناريو هبوطه أدناه.</div>`);
+        items.push(`<div class="mf-lab-ins warn">⚠ <b>تنبيه تركز:</b> سهم <b dir="ltr">${typeof E==='function'?E(meta.topSym):meta.topSym}</b> يمثّل <b>${meta.topPct.toFixed(1)}%</b> من قيمة الأسهم المقدّرة (${fmtN(meta.topVal)} ج.م) — اختبر أثر هبوطه أدناه.</div>`);
       }
-      if(realSpread >= 3){
-        const yrsDouble = Math.max(1, Math.round(72 / realSpread));
-        items.push(`<div class="mf-lab-ins good">✓ <b>عائدك الحقيقي التقديري:</b> <b dir="ltr">+${realSpread}%</b> سنوياً فوق التضخم (${meta.autoInfPct}%) — تضاعف القوة الشرائية متوقع خلال ~${yrsDouble} سنوات.</div>`);
-      } else {
-        items.push(`<div class="mf-lab-ins warn">⚠ <b>هامش التحوّط للتضخم ضيق:</b> العائد التقديري (${meta.autoReturnPct}%) قريب من التضخم (${meta.autoInfPct}%) — راجع توزيع الأصول ذات العائد الأعلى.</div>`);
-      }
+      items.push(`<div class="mf-lab-ins">ℹ <b>تنبيه منهجي:</b> العائد (${meta.autoReturnPct}%) والتضخم (${meta.autoInfPct}%) افتراضان للسيناريو قابلان للتعديل، وليسا توقعًا للسوق أو استنتاجًا من أرباحك السابقة.</div>`);
       insBox.innerHTML = items.join('');
     }
 
@@ -5738,15 +5736,23 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
     document.getElementById('mfSGoldV').textContent = (g>=0?'+':'') + Math.round(g*100) + '%';
     document.getElementById('mfSEgxV').textContent = (e>=0?'+':'') + Math.round(e*100) + '%';
 
-    const topImpact = labTopSymShock ? (meta.topVal * (labTopSymShock / 100)) : 0;
+    const topImpact = labTopSymShock
+      ? (meta.topVal * (1 + e) * (labTopSymShock / 100))
+      : 0;
     const newGold = safeN(meta.c.goldV) * (1 + g);
-    const newEgx = Math.max(0, safeN(meta.c.app) * (1 + e) + topImpact);
+    // The EGX shock applies to shares, not the broker's idle cash balance.
+    const brokerCash = Math.max(0, safeN(meta.b.cash));
+    const newEgx = Math.max(0, safeN(meta.marketValue) * (1 + e) + topImpact) + brokerCash;
     const newCr = safeN(meta.c.crV) * (1 + u);
-    const otherTotal = Math.max(0, meta.baseTotal - safeN(meta.c.goldV) - safeN(meta.c.app) - safeN(meta.c.crV));
-    const newTotal = newGold + newEgx + newCr + otherTotal + (meta.fxCash * u);
-    const diff = newTotal - meta.baseTotal;
-    const pct = meta.baseTotal > 0 ? (diff / meta.baseTotal * 100) : 0;
-    const hedgeShare = newTotal > 0 ? ((newGold + newCr + meta.fxCash * (1 + u)) / newTotal * 100) : 0;
+    // Separate foreign-currency cash so the USD shock is applied exactly once.
+    const otherTotal = meta.baseTotal - safeN(meta.c.goldV) - safeN(meta.c.app) - safeN(meta.c.crV) - safeN(meta.fxCash);
+    const newFxCash = safeN(meta.fxCash) * (1 + u);
+    const newTotal = newGold + newEgx + newCr + otherTotal + newFxCash;
+    const rawDiff = newTotal - meta.baseTotal;
+    const diff = Math.abs(rawDiff) < 0.5 ? 0 : rawDiff;
+    const rawPct = meta.baseTotal > 0 ? (diff / meta.baseTotal * 100) : 0;
+    const pct = Math.abs(rawPct) < 0.05 ? 0 : rawPct;
+    const hedgeShare = newTotal > 0 ? ((newGold + newCr + newFxCash) / newTotal * 100) : 0;
     const afterLiab = Math.max(0, newTotal - safeN(meta.c.liab));
 
     const out = document.getElementById('mfLabShockOut');
@@ -5776,7 +5782,7 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
     let cur = base, cSum = base;
     for(let y=1; y<=yrs; y++){
       for(let m=0; m<12; m++){
-        cur = cur * (1 + ret/12) + mo;
+        cur = cur * Math.pow(1 + ret, 1/12) + mo;
         cSum += mo;
       }
       labels.push('سنة ' + y);
@@ -5785,7 +5791,8 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
       contrib.push(Math.round(cSum));
     }
     const endNom = nom[nom.length-1], endReal = real[real.length-1];
-    const realGain = endReal - base;
+    const rawGain = endReal - base;
+    const realGain = Math.abs(rawGain) < 0.5 ? 0 : rawGain;
     const out = document.getElementById('mfLabProjOut');
     if(out){
       out.innerHTML = `
@@ -6023,6 +6030,18 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
 
   const TAB_KEYS = ['ov','inv','egx','an','in','pf','tx','zk','hl'];
   document.addEventListener('keydown', e => {
+    // Keep keyboard focus inside the topmost open dialog (accessibility).
+    const activeDialog = activeResolve && backdrop && !backdrop.hidden ? backdrop
+      : (labBack && !labBack.hidden ? labBack : (cmdBack && !cmdBack.hidden ? cmdBack : null));
+    if(e.key === 'Tab' && activeDialog){
+      const focusables = [...activeDialog.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')]
+        .filter(el => !el.hidden && el.getAttribute('aria-hidden') !== 'true' && el.getClientRects().length);
+      if(focusables.length){
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if(e.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))){e.preventDefault();last.focus();}
+        else if(!e.shiftKey && (document.activeElement === last || !activeDialog.contains(document.activeElement))){e.preventDefault();first.focus();}
+      }
+    }
     if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){
       e.preventDefault();
       if(cmdBack && !cmdBack.hidden) closeCmd();
