@@ -818,7 +818,7 @@ function bkNotice(){let t=null;try{t=+localStorage.getItem('lastBackup')||null}c
 function spark(qs){const v=qs.map(x=>num(x[1])).filter(x=>x>0);if(v.length<2)return'';const mx=Math.max(...v),mn=Math.min(...v),pt=v.map((y,i)=>(i/(v.length-1)*120).toFixed(1)+','+(32-(y-mn)/(mx-mn||1)*28).toFixed(1));return`<svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,36 ${pt.join(' ')} 120,36"/><polyline points="${pt.join(' ')}"/></svg>`}
 function vOv(c){const Y0=+td().slice(0,4)-1,base=num((S.q.find(x=>x[0]==Y0+'-Q4')||['',0])[1]),net=c.total-base-c.i26,qs=[...S.q,['الآن',c.total]],mx=Math.max(0,...qs.map(x=>num(x[1])));
 const zk=zkRemNow(c),zc=c.days===null?'mu':c.days<=30?'dn':c.days<=60?'au':'up',gg=c.goldV-c.goldC,sg2=c.app-c.inv,need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3;
-return`${bkNotice()}<div class="hero"><small style="letter-spacing:.01em;opacity:.88">إجمالي الثروة (ج.م)</small><b>${N(c.total)}</b>${(()=>{const zb=zkEffBase(c),z=zb*.025,rem=zkRemNow(c),dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||'')?Math.round((D0(S.zk.due)-D0(td()))/864e5):null;const zkChip=rem>0?`<span class="mf-hero-chip gold">🕌 زكاة متبقية: <b dir="ltr">${N(rem)}</b> ج.م${dy!==null?` (${dy>=0?dy+' يوم':'متأخر '+Math.abs(dy)+' يوم'})`:''}</span>`:`<span class="mf-hero-chip">✓ الزكاة مسددة</span>`;return`<div class="mf-hero-chips"><span class="mf-hero-chip">≈ <b dir="ltr">$${N(c.total/c.u)}</b></span><span class="mf-hero-chip">≈ <b dir="ltr">${N(c.total/c.u*3.64,0)}</b> ر.ق</span>${zkChip}${rem>0?(c.cash>=rem?`<span class="mf-hero-chip" title="النقدية المتاحة مطروحًا منها الزكاة المتبقية">💧 سيولة حرة: <b dir="ltr">${N(c.cash-rem)}</b> ج.م</span>`:`<span class="mf-hero-chip gold" title="الفرق المطلوب تدبيره لتغطية الزكاة المتبقية بالنقدية المتاحة">⚠ عجز سيولة للزكاة: <b dir="ltr">${N(rem-c.cash)}</b> ج.م</span>`):''}</div>`})()}<div class="mf-hero-net pvn"><span>🛡️ الصافي بعد الزكاة والأقساط المتبقية:</span><b dir="ltr">≈ ${N(c.total-zk-c.liab)} ج.م</b></div>${base>0?`<div class="hrow"><span title="إجمالي التغيّر في الثروة منذ رصيد نهاية ${Y0}"><i>التغيّر منذ نهاية ${Y0}</i><b class="${cl(c.total-base)}" dir="ltr">${sg(c.total-base)}</b><em class="mf-hpct ${c.total-base>=0?'up':'dn'}">${c.total-base>=0?'▲':'▼'} ${P(Math.abs(c.total-base)/base)}</em></span><span title="ما أضفتَه من مال جديد (عمليات + دخل موزَّع) منذ نهاية ${Y0}"><i>ضخّ هذه السنة</i><b dir="ltr">${N(c.i26)}</b><em class="mf-hpct au">${P(c.i26/base)}</em></span><span title="التغيّر في الثروة بعد خصم المال الجديد الذي ضخَخته"><i>نمو الأصول (بلا الضخّ)</i><b class="${cl(net)}" dir="ltr">${sg(net)}</b><em class="mf-hpct ${net>=0?'up':'dn'}">${net>=0?'▲':'▼'} ${P(Math.abs(net)/base)}</em></span><small class="hnote">النسب من رصيد نهاية ${Y0} · نمو الأصول = التغيّر − الضخّ · العقار محسوب بالمدفوع فقط</small></div>`:'<small style="display:block;margin-top:6px">ثبّت رصيد الربع الرابع للسنة الماضية من «الصحة» لتظهر مقارنة السنة</small>'}${spark(qs)}</div>
+return`${bkNotice()}<div class="hero" id="mfHeroCard">${(()=>{const _hc=(()=>{try{return localStorage.getItem('mf_hero_cur')||'EGP'}catch(_){return 'EGP'}})();const _vE=N(c.total),_vU='$'+N(c.total/c.u),_vQ=N(c.total/c.u*3.64,0)+' ر.ق';const _main=_hc==='USD'?_vU:_hc==='QAR'?_vQ:_vE;const _lbl=_hc==='USD'?'إجمالي الثروة (دولار)':_hc==='QAR'?'إجمالي الثروة (ريال قطري)':'إجمالي الثروة (ج.م)';const zb=zkEffBase(c),z=zb*.025,rem=zkRemNow(c),dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||'')?Math.round((D0(S.zk.due)-D0(td()))/864e5):null;const _netV=N(c.total-zk-c.liab);const _liqOk=rem<=0||c.cash>=rem;const _liqVal=rem>0?(_liqOk?N(c.cash-rem):N(rem-c.cash)):N(c.cash);const _liqLbl=rem>0?(_liqOk?'💧 سيولة حرة بعد الزكاة':'⚠ عجز سيولة للزكاة'):'💧 السيولة النقدية';const _zkSub=rem>0?`🕌 زكاة: <b class="mf-ltr-num">${N(rem)}</b> ج.م${dy!==null?` (${dy>=0?dy+' يوم':'متأخر '+Math.abs(dy)+' يوم'})`:''}`:'✓ الزكاة مسددة';return`<div class="mf-hero-top"><div><small class="mf-hero-kicker">${_lbl}</small><b class="mf-hero-big pvn" id="mfHeroVal" data-egp="${_vE}" data-usd="${_vU}" data-qar="${_vQ}" dir="ltr">${_main}</b><div class="mf-hero-eq pvn"><span>≈ <b class="mf-ltr-num">${_vU}</b></span><span>·</span><span><b class="mf-ltr-num">${N(c.total/c.u*3.64,0)}</b> ر.ق</span></div></div><div class="mf-hero-cur" role="group" aria-label="عملة العرض"><button type="button" data-hcur="EGP" class="${_hc==='EGP'?'on':''}">ج.م</button><button type="button" data-hcur="USD" class="${_hc==='USD'?'on':''}">USD</button><button type="button" data-hcur="QAR" class="${_hc==='QAR'?'on':''}">ر.ق</button></div></div><div class="mf-hero-bento"><div class="mf-hb-tile"><span class="mf-hb-lbl">🛡️ الصافي بعد الزكاة والأقساط</span><b class="mf-hb-val pvn">≈ <span class="mf-ltr-num">${_netV}</span> ج.م</b><small class="mf-hb-sub">بعد خصم الالتزامات والزكاة</small></div><button type="button" class="mf-hb-tile mf-hb-btn ${_liqOk?'':'warn'}" data-nav="zk"><span class="mf-hb-lbl">${_liqLbl}</span><b class="mf-hb-val pvn"><span class="mf-ltr-num">${_liqVal}</span> ج.م</b><small class="mf-hb-sub">${_zkSub}</small></button></div>`})()}${base>0?`<div class="hrow"><span title="إجمالي التغيّر في الثروة منذ رصيد نهاية ${Y0}"><i>التغيّر منذ نهاية ${Y0}</i><b class="${cl(c.total-base)} mf-ltr-num">${sg(c.total-base)}</b><em class="mf-hpct ${c.total-base>=0?'up':'dn'} mf-ltr-num">${c.total-base>=0?'▲':'▼'} ${P(Math.abs(c.total-base)/base)}</em></span><span title="ما أضفتَه من مال جديد (عمليات + دخل موزَّع) منذ نهاية ${Y0}"><i>ضخّ هذه السنة</i><b class="mf-ltr-num">${N(c.i26)}</b><em class="mf-hpct au mf-ltr-num">${P(c.i26/base)}</em></span><span title="التغيّر في الثروة بعد خصم المال الجديد الذي ضخَخته"><i>نمو الأصول (بلا الضخّ)</i><b class="${cl(net)} mf-ltr-num">${sg(net)}</b><em class="mf-hpct ${net>=0?'up':'dn'} mf-ltr-num">${net>=0?'▲':'▼'} ${P(Math.abs(net)/base)}</em></span><small class="hnote">النسب من رصيد نهاية ${Y0} · نمو الأصول = التغيّر − الضخّ · العقار محسوب بالمدفوع فقط</small></div>`:'<small style="display:block;margin-top:6px">ثبّت رصيد الربع الرابع للسنة الماضية من «الصحة» لتظهر مقارنة السنة</small>'}${spark(qs)}</div>
 <div class="bar">${c.rows.map(r=>`<i data-tip="${E(r[0])}
 ${N(r[1])} ج.م · ${P(c.total?r[1]/c.total:0)}" style="width:${c.total>0?Math.max(0,r[1]/c.total*100):0}%;background:${r[3]}"></i>`).join('')}</div>
 ${reviewCard(c)}${(()=>{
@@ -2304,7 +2304,7 @@ document.addEventListener('click',function(e){
 <script>
 /* v81: محفظة الأسهم الحية (مرتبطة تلقائياً بتبويب البورصة) */
 (function(){
-  const SEED_EGX = {"px":"https://yahoo-proxy.tarek500500.workers.dev/","auto":true,"lim":30,"lastFetch":0,"h":[["AMOC","الإسكندرية للزيوت المعدنية – أموك",23962,"بتروكيماويات / طاقة",7.955549620232034],["SWDY","السويدي إليكتريك",1296,"صناعات كهربائية",81.67093364197531],["MICH","مصر لصناعة الكيماويات",2155,"كيماويات",30.066529002320188],["POUL","القاهرة للدواجن",3457,"أغذية",10.39592999710732],["OLFI","عبور لاند",1426,"أغذية",22.67420056100982],["ETEL","المصرية للاتصالات",586,"اتصالات",129.73375272580205],["ORWE","النساجون الشرقيون",2778,"غزل ونسيج",22.355561555075592],["VLMRA","فالمور القابضة",851,"قابضة (أسمدة وطاقة)",29.961997649823736]],"q":{"VLMRA":{"price":24.03,"prev":24.5,"chgPct":-1.9183673469387708,"time":1796836517286,"cachedAt":1796836520689,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":24.5,"low":23.94,"vol":2732825},"ORWE":{"price":23.35,"prev":23.31,"chgPct":0.1716001716001832,"time":1796836517101,"cachedAt":1796836520554,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":23.5,"low":23.01,"vol":597164},"ETEL":{"price":137.99,"prev":134.75,"chgPct":2.4044526901669827,"time":1796836516642,"cachedAt":1796836518956,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":137.99,"low":134,"vol":2554717},"OLFI":{"price":19.7,"prev":19.79,"chgPct":-0.45477513895906957,"time":1796836517148,"cachedAt":1796836518667,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":19.96,"low":19.44,"vol":127620},"POUL":{"price":6.53,"prev":6.68,"chgPct":-2.24550898203592,"time":1796836516850,"cachedAt":1796836518576,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":6.7,"low":6.51,"vol":6058273},"AMOC":{"price":11.37,"prev":11.5,"chgPct":-1.1304347826087024,"time":1796836516155,"cachedAt":1796836516156,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":11.54,"low":11.22,"vol":2820214},"MICH":{"price":43.21,"prev":44.72,"chgPct":-3.376565295169942,"time":1796836516146,"cachedAt":1796836516147,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":44.74,"low":43.1,"vol":147247},"SWDY":{"price":114.59,"prev":115.87,"chgPct":-1.1046862863553992,"time":1796836516079,"cachedAt":1796836516081,"status":"آخر إغلاق","sess":"2026-12-09","source":"TradingView","open":null,"high":116.25,"low":113.4,"vol":202035}}};
+  const SEED_EGX = {"px":"https://yahoo-proxy.tarek500500.workers.dev/","auto":true,"lim":30,"lastFetch":0,"h":[["AMOC","الإسكندرية للزيوت المعدنية – أموك",23962,"بتروكيماويات / طاقة",7.955549620232034],["SWDY","السويدي إليكتريك",1296,"صناعات كهربائية",81.67093364197531],["MICH","مصر لصناعة الكيماويات",2155,"كيماويات",30.066529002320188],["POUL","القاهرة للدواجن",3457,"أغذية",10.39592999710732],["OLFI","عبور لاند",1426,"أغذية",22.67420056100982],["ETEL","المصرية للاتصالات",586,"اتصالات",129.73375272580205],["ORWE","النساجون الشرقيون",2778,"غزل ونسيج",22.355561555075592],["VLMRA","فالمور القابضة",851,"قابضة (أسمدة وطاقة)",29.961997649823736]],"q":{"VLMRA":{"price":24.48,"prev":24.03,"chgPct":1.8726591760299671,"time":1796922900000,"cachedAt":1796922900000,"status":"آخر إغلاق","sess":"2026-12-10","source":"TradingView","open":null,"high":24.6,"low":23.95,"vol":2732825},"ORWE":{"price":23.49,"prev":23.35,"chgPct":0.599571734475357,"time":1796922900000,"cachedAt":1796922900000,"status":"آخر إغلاق","sess":"2026-12-10","source":"TradingView","open":null,"high":23.6,"low":23.25,"vol":597164},"ETEL":{"price":135.02,"prev":137.99,"chgPct":-2.152329878976733,"time":1796922900000,"cachedAt":1796922900000,"status":"آخر إغلاق","sess":"2026-12-10","source":"TradingView","open":null,"high":138.2,"low":134.8,"vol":2554717},"OLFI":{"price":19.49,"prev":19.7,"chgPct":-1.0659898477157426,"time":1796922900000,"cachedAt":1796922900000,"status":"آخر إغلاق","sess":"2026-12-10","source":"TradingView","open":null,"high":19.75,"low":19.4,"vol":127620},"POUL":{"price":6.61,"prev":6.53,"chgPct":1.2251148545176171,"time":1796922900000,"cachedAt":1796922900000,"status":"آخر إغلاق","sess":"2026-12-10","source":"TradingView","open":null,"high":6.68,"low":6.5,"vol":6058273},"AMOC":{"price":11.29,"prev":11.37,"chgPct":-0.7036059806508344,"time":1796922900000,"cachedAt":1796922900000,"status":"آخر إغلاق","sess":"2026-12-10","source":"TradingView","open":null,"high":11.42,"low":11.18,"vol":2820214},"MICH":{"price":44.0,"prev":43.21,"chgPct":1.8282804906271766,"time":1796922900000,"cachedAt":1796922900000,"status":"آخر إغلاق","sess":"2026-12-10","source":"TradingView","open":null,"high":44.2,"low":43.15,"vol":147247},"SWDY":{"price":114.0,"prev":114.59,"chgPct":-0.514879134304913,"time":1796922900000,"cachedAt":1796922900000,"status":"آخر إغلاق","sess":"2026-12-10","source":"TradingView","open":null,"high":115.1,"low":113.5,"vol":202035}}};
   const DEF_PX = 'https://yahoo-proxy.tarek500500.workers.dev/';
   const EGX_LIST = [
     ['ABUK','أبوقير للأسمدة'],['AMOC','الإسكندرية للزيوت المعدنية – أموك'],['VLMRA','فالمور القابضة'],
@@ -2431,7 +2431,7 @@ document.addEventListener('click',function(e){
       if(px>0){
         okN++;tot+=val;
         if(q.prev>0){dChg=qty*(px-q.prev);dPct=(px/q.prev-1)*100;chg+=dChg;prevTot+=qty*q.prev;withChg++}
-        else if(q.chgPct!=null&&isFinite(q.chgPct)){dPct=q.chgPct;dChg=val*(q.chgPct/100);chg+=dChg;prevTot+=val/(1+q.chgPct/100);withChg++}
+        else if(q.chgPct!=null&&isFinite(q.chgPct)){const _den=1+q.chgPct/100;if(_den>0){const _pv=val/_den;dPct=q.chgPct;dChg=val-_pv;chg+=dChg;prevTot+=_pv;withChg++}}
       }
       if(cVal>0){cost+=cVal;withCost++}
       const upl=px>0&&cVal>0?val-cVal:null,uplPct=upl!=null&&cVal>0?upl/cVal:null;
@@ -2440,14 +2440,14 @@ document.addEventListener('click',function(e){
     rows.forEach(r=>{r.w=tot>0&&r.val>0?r.val/tot*100:0});
     const withPct=rows.filter(r=>r.dPct!=null).sort((a,b)=>b.dPct-a.dPct);
     const eff=r=>r.val>0?r.val:(r.px>0?0:r.cVal),effTot=rows.reduce((a,r)=>a+eff(r),0),sec={},secVal={};rows.forEach(r=>{const v=eff(r);if(v>0){secVal[r.sec]=(secVal[r.sec]||0)+v;sec[r.sec]=(sec[r.sec]||0)+(effTot>0?v/effTot*100:0)}});
-    const upl=tot>0&&cost>0?tot-cost:null;
+    const pricedCost=rows.reduce((a,r)=>a+(r.px>0&&r.cVal>0?r.cVal:0),0);const upl=tot>0&&pricedCost>0?rows.reduce((a,r)=>a+(r.upl!=null?r.upl:0),0):null;
     
     const byW=[...rows].sort((a,b)=>b.w-a.w);
-    const top3W=byW.slice(0,3).reduce((a,r)=>a+r.w,0);
+    const top2W=byW.slice(0,2).reduce((a,r)=>a+r.w,0),top2Syms=byW.slice(0,2).map(r=>r.sym).join(' + '),top3W=byW.slice(0,3).reduce((a,r)=>a+r.w,0);
     const byUpl=rows.filter(r=>r.upl!=null).sort((a,b)=>b.upl-a.upl);
     const dayUp=rows.filter(r=>r.dPct!=null&&r.dPct>0).length,dayDn=rows.filter(r=>r.dPct!=null&&r.dPct<0).length;
     const uplUp=rows.filter(r=>r.upl!=null&&r.upl>0).length,uplDn=rows.filter(r=>r.upl!=null&&r.upl<0).length;
-    return{rows,tot:r2(tot),cost:r2(cost),upl:upl!=null?r2(upl):null,uplPct:upl!=null&&cost>0?upl/cost:null,chg:r2(chg),pct:prevTot>0?chg/prevTot*100:null,okN,n:rows.length,withCost,best:withPct[0],worst:withPct[withPct.length-1],top:byW[0],top3W,bestUpl:byUpl[0],worstUpl:byUpl[byUpl.length-1],dayUp,dayDn,uplUp,uplDn,sec,secVal};
+    return{rows,tot:r2(tot),cost:r2(cost),upl:upl!=null?r2(upl):null,uplPct:upl!=null&&pricedCost>0?upl/pricedCost:null,chg:r2(chg),pct:prevTot>0?chg/prevTot*100:null,okN,n:rows.length,withCost,best:withPct[0],worst:withPct[withPct.length-1],top:byW[0],top2W,top2Syms,top3W,bestUpl:byUpl[0],worstUpl:byUpl[byUpl.length-1],dayUp,dayDn,uplUp,uplDn,sec,secVal};
   }
 
   function syncEgxToBourse(forceSave,forceReset){
@@ -2517,9 +2517,9 @@ document.addEventListener('click',function(e){
     const hdr=`<section class="c" id="egx-kpi"><div class="egx-hdr"><div><h2 style="margin:0">📡 البورصة الحية (تحديث تلقائي)</h2><p class="mu" style="margin:4px 0 0;font-size:12.5px">يُحدّث تلقائياً قيمة الأسهم (<b>${N(S.man.sm,2)}</b> ج.م${S.egx.ovSm?' · معدّل يدوياً':''}) والتكلفة (<b>${N(S.man.cb,2)}</b> ج.م${S.egx.ovCb?' · معدّل يدوياً':''}) في تبويب البورصة</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${sessBadge}<span class="egx-pill ${pillCls}">${pillTxt}</span><button type="button" class="p" data-a="egxref"${egxBusy?' disabled':''}>⟳ تحديث ومزامنة</button></div></div>${egxBusy?`<div class="egx-prog"><i id="egxPbar" style="width:${egxTotal?egxDone/egxTotal*100:0}%"></i></div><p class="mu" id="egxPtxt" style="font-size:12px;margin:0">جاري جلب الأسعار... ${egxDone} / ${egxTotal}</p>`:''}
     <div class="ks" style="margin-top:12px">
       ${kp('القيمة السوقية للأسهم',N(d.tot,2)+' ج.م',d.okN+' من '+d.n+' سهم · متزامن مع البورصة')}
-      ${kp('التغير اليومي',sg(d.chg)+' ج.م',d.pct==null?'—':LT((d.pct>0?'+':'')+N(d.pct,2)+'%'),cl(d.chg))}
+      ${kp('التغير اليومي',LT(sg(d.chg))+' ج.م',d.pct==null?'—':LT((d.pct>0?'+':'')+N(d.pct,2)+'%'),cl(d.chg))}
       ${kp('التكلفة (Cost Basis)',d.cost>0?N(d.cost,2)+' ج.م':'—','متوسط التكلفة × الكمية')}
-      ${kp('الربح غير المحقق',d.upl==null?'—':sg(d.upl)+' ج.م',d.uplPct==null?'—':P(d.uplPct),d.upl==null?'mu':cl(d.upl))}
+      ${kp('الربح غير المحقق',d.upl==null?'—':LT(sg(d.upl))+' ج.م',d.uplPct==null?'—':LT(P(d.uplPct)),d.upl==null?'mu':cl(d.upl))}
       ${kp('إجمالي البورصة (مع الكاش)',N(d.tot+num(S.man.sc),2)+' ج.م','كاش الوسيط '+N(S.man.sc,2)+' ج.م')}
       ${kp('الأفضل / الأسوأ اليوم',(d.best?E(d.best.sym):'—')+' / '+(d.worst?E(d.worst.sym):'—'),(d.best?LT((d.best.dPct>0?'+':'')+N(d.best.dPct,2)+'%'):'')+' '+(d.worst?LT((d.worst.dPct>0?'+':'')+N(d.worst.dPct,2)+'%'):''))}
     </div>
@@ -2531,7 +2531,7 @@ document.addEventListener('click',function(e){
 
     const secCols=['#176652','#2F7F86','#C99A2E','#8A63A8','#B5694A','#6C7FA0','#7FA35C','#8C8C8C'];
     const secList=Object.entries(d.sec).sort((a,b)=>b[1]-a[1]);
-    const secBar=secList.length?`<div class="egx-sbar" aria-label="توزيع القطاعات">${secList.map(([k,v],i)=>`<i title="${E(k)}: ${N(v,1)}%" style="flex:${Math.max(.5,v).toFixed(2)} 1 0;background:${secCols[i%secCols.length]}"></i>`).join('')}</div><div class="egx-sec-tags">${secList.map(([k,v],i)=>`<span class="egx-sec-tag"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${secCols[i%secCols.length]};margin-inline-end:5px"></i>${E(k)}: <b>${N(v,1)}%</b> <small class="mu">(${N(d.secVal[k]||0,0)} ج.م)</small></span>`).join('')}</div>`:'<p class="mu">لا توجد بيانات قطاعات بعد.</p>';
+    const secBar=secList.length?`<div class="egx-sbar" aria-label="توزيع القطاعات">${secList.map(([k,v],i)=>`<i title="${E(k)}: ${N(v,1)}%" style="flex:${Math.max(.5,v).toFixed(2)} 1 0;background:${secCols[i%secCols.length]}"></i>`).join('')}</div><div class="egx-sec-grid">${secList.map(([k,v],i)=>{const col=secCols[i%secCols.length];return`<div class="egx-sec-row"><div class="egx-sec-top"><span class="egx-sec-name"><i style="background:${col}"></i>${E(k)}</span><span class="egx-sec-val"><b dir="ltr">${N(v,1)}%</b> <small class="mu">${N(d.secVal[k]||0,0)} ج.م</small></span></div><div class="egx-sec-bar"><i style="width:${Math.min(100,v).toFixed(1)}%;background:${col}"></i></div></div>`}).join('')}</div>`:'<p class="mu">لا توجد بيانات قطاعات بعد.</p>';
     const totCash=d.tot+num(S.man.sc),cashW=totCash>0?num(S.man.sc)/totCash*100:0;
     const beNeed=d.worstUpl&&d.worstUpl.upl<0&&d.worstUpl.px>0&&d.worstUpl.avg>0?((d.worstUpl.avg/d.worstUpl.px-1)*100):null;
     const tradesList=Array.isArray(S.egx.trades)?S.egx.trades:[];
@@ -2544,14 +2544,14 @@ document.addEventListener('click',function(e){
     const ana=`<section class="c" id="egx-ana"><h2>🧭 تحليل المحفظة والقطاعات</h2>
     ${secBar}
     <div class="ks" style="margin-top:12px">
-      ${kp('تركّز أكبر 3 أسهم',N(d.top3W,1)+'%',(d.top?'الأكبر: '+E(d.top.sym)+' ('+N(d.top.w,1)+'%)':'—')+' · تنوّع فعّال '+N(effN,1)+' أسهم',d.top3W>70?'dn':'up')}
-      ${kp('أكبر رابح (عن التكلفة)',d.bestUpl?E(d.bestUpl.sym):'—',d.bestUpl?sg(d.bestUpl.upl)+' ج.م ('+P(d.bestUpl.uplPct)+')':'—',d.bestUpl?cl(d.bestUpl.upl):'mu')}
-      ${kp('الأكثر تراجعاً (عن التكلفة)',d.worstUpl?E(d.worstUpl.sym):'—',d.worstUpl?sg(d.worstUpl.upl)+' ج.م'+(beNeed!=null?' · للتعادل '+LT('+'+N(beNeed,1)+'%'):''):'—',d.worstUpl?cl(d.worstUpl.upl):'mu')}
-      ${kp('السيولة بالوساطة',N(num(S.man.sc),2)+' ج.م',N(cashW,2)+'% من رصيد البورصة')}
+      ${kp('تركّز أكبر 3 أسهم',LT(N(d.top3W,1)+'%'),(d.top?'الأكبر: '+E(d.top.sym)+' ('+N(d.top.w,1)+'%)':'—')+' · تنوّع فعّال '+N(effN,1)+' أسهم',d.top3W>70?'dn':'up')}
+      ${kp('أكبر رابح (عن التكلفة)',d.bestUpl?E(d.bestUpl.sym):'—',d.bestUpl?LT(sg(d.bestUpl.upl))+' ج.م ('+LT(P(d.bestUpl.uplPct))+')':'—',d.bestUpl?cl(d.bestUpl.upl):'mu')}
+      ${kp('الأكثر تراجعاً (عن التكلفة)',d.worstUpl?E(d.worstUpl.sym):'—',d.worstUpl?LT(sg(d.worstUpl.upl))+' ج.م'+(beNeed!=null?' · للتعادل '+LT('+'+N(beNeed,1)+'%'):''):'—',d.worstUpl?cl(d.worstUpl.upl):'mu')}
+      ${kp('السيولة بالوساطة',N(num(S.man.sc),2)+' ج.م',LT(N(cashW,2)+'%')+' من رصيد البورصة')}
       ${kp('الربح المحقق (صفقات)',sg(realizedPnl)+' ج.م',tradesList.length?N(tradesList.length)+' صفقة مسجلة':'لا توجد صفقات بيع بعد',realizedPnl===0?'mu':cl(realizedPnl))}
-      ${kp('توزيعات متوقعة (12م)',expDiv12>0?N(expDiv12,0)+' ج.م':'—',expDiv12>0?'عائد متوقع '+N(divYield,2)+'% سنوياً':'تُحسب تلقائياً عند جلب الأسعار',expDiv12>0?'up':'mu')}
+      ${kp('توزيعات متوقعة (12م)',expDiv12>0?N(expDiv12,0)+' ج.م':'—',expDiv12>0?'عائد متوقع '+LT(N(divYield,2)+'%')+' سنوياً':'تُحسب تلقائياً عند جلب الأسعار',expDiv12>0?'up':'mu')}
     </div>
-    ${overLim.length||cashW<3||cashW>35?`<div class="notice" style="margin-top:10px;font-size:12px"><b>💡 إشارات ذكية:</b> ${overLim.length?'تركّز مرتفع في '+overLim.join('، ')+' · ':''}${cashW<3?'السيولة النقدية منخفضة ('+N(cashW,1)+'%) لاقتناص التراجعات':cashW>35?'كاش مرتفع ('+N(cashW,1)+'%) — راجع فرص الضخ في مختبر القرار':'توازن السيولة والأسهم ضمن النطاق المرن'}</div>`:''}
+    ${overLim.length||d.top2W>=50||cashW<3||cashW>35?`<div class="notice" style="margin-top:10px;font-size:12px"><b>💡 إشارات ذكية:</b> ${overLim.length?'تركّز مرتفع في '+overLim.join('، ')+' · ':''}${d.top2W>=50&&d.top2Syms?'أكبر سهمين ('+E(d.top2Syms)+') يمثلان '+N(d.top2W,1)+'% · ':''}${cashW<3?'السيولة النقدية منخفضة ('+N(cashW,1)+'%) لاقتناص التراجعات':cashW>35?'كاش مرتفع ('+N(cashW,1)+'%) — راجع فرص الضخ في مختبر القرار':'توازن السيولة والأسهم ضمن النطاق المرن'}</div>`:''}
     </section>`;
 
     const sortOpts=[['w','الوزن'],['val','القيمة'],['upl','الربح/الخسارة'],['uplPct','نسبة الربح'],['dPct','التغير اليومي'],['sym','الرمز'],['orig','الترتيب الأصلي']];
@@ -2576,7 +2576,7 @@ document.addEventListener('click',function(e){
     const tbl=`<section class="c" id="egx-list"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h2 style="margin:0">📊 الأسهم المملوكة (${filtered.length}${filtered.length!==d.n?' من '+d.n:''})</h2><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select data-f="egxSort" aria-label="ترتيب الأسهم" style="min-height:36px">${sortOpts.map(([k,l])=>`<option value="${k}"${egxSort===k?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="ghost" data-a="egxdir" style="min-height:36px;padding:4px 10px">${egxDir>0?'⬆':'⬇'}</button><button type="button" class="ghost" data-a="egxcsv" style="min-height:36px;padding:4px 10px;font-size:12px">⬇ CSV</button></div></div>
     <div class="egx-flt"><input id="egxSearch" aria-label="بحث في الأسهم" type="search" placeholder="ابحث بالرمز أو الاسم أو القطاع..." value="${E(egxQ)}"><select id="egxFltSel" aria-label="فلتر الأسهم">${fltOpts.map(([k,l])=>`<option value="${k}"${egxFlt===k?' selected':''}>${l}</option>`).join('')}</select></div>
     <div class="tb"><table><tr><th scope="col">السهم</th><th scope="col">الكمية</th><th scope="col">متوسط التكلفة</th><th scope="col">السعر</th><th scope="col">التغير اليومي</th><th scope="col">القيمة</th><th scope="col">الربح/الخسارة</th><th scope="col">الوزن</th><th scope="col">تعديل</th></tr>
-    ${sorted.length?sorted.map(r=>{const rngTxt=(r.q&&r.q.low>0&&r.q.high>0)?`<br><small class="mu" dir="ltr">${N(r.q.low,2)}–${N(r.q.high,2)}</small>`:'';const _nt=(S.egx.notes&&S.egx.notes[r.sym])||null,_hit=_nt&&_nt.alert>0&&r.px>0&&r.px>=_nt.alert;return`<tr><td><b>${E(r.sym)}</b> <button type="button" class="ghost" style="padding:1px 6px;font-size:11px;min-height:22px" data-a="egxnote" data-sym="${E(r.sym)}" title="ملاحظة وسعر تنبيه">📝</button><br><small class="mu">${E(r.name)}</small>${_nt&&(_nt.note||_nt.alert>0)?`<br><small class="${_hit?'up':'mu'}" style="display:inline-block;margin-top:2px">${_nt.note?'📝 '+E(_nt.note):''}${_nt.alert>0?(_nt.note?' · ':'')+'🎯 '+N(_nt.alert,2)+(_hit?' ✓':''):''}</small>`:''}</td><td class="pvn">${N(r.qty)}</td><td class="pvn">${r.avg>0?N(r.avg,2):'—'}</td><td class="pvn"><b>${r.px>0?N(r.px,2):'—'}</b>${r.q&&r.q.source==='ذاكرة محلية'?' <small class="au">◷</small>':''}${rngTxt}</td><td class="${r.dPct==null?'mu':cl(r.dPct)} pvn">${r.dPct==null?'—':LT((r.dPct>0?'+':'')+N(r.dPct,2)+'%')}${r.dChg!=null?'<br><small>'+sg(r.dChg)+' ج.م</small>':''}</td><td class="pvn">${r.px>0?N(r.val,2):'—'}</td><td class="${r.upl==null?'mu':cl(r.upl)} pvn">${r.upl==null?'—':sg(r.upl)+'<br><small>'+P(r.uplPct)+'</small>'}</td><td class="pvn">${N(r.w,1)}%<div class="egx-wbar"><i style="width:${Math.min(100,r.w)}%"></i></div></td><td style="white-space:nowrap"><button type="button" class="ghost" data-a="egxtech" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px;margin-inline-end:4px">تحليل</button><button type="button" class="ghost" data-a="egxfill" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px">تعديل</button></td></tr>`}).join(''):'<tr><td colspan="9" class="mu">لا توجد أسهم مطابقة للبحث أو الفلتر الحالي.</td></tr>'}
+    ${sorted.length?sorted.map(r=>{const rngTxt=(r.q&&r.q.low>0&&r.q.high>0)?`<br><small class="mu" dir="ltr">${N(r.q.low,2)}–${N(r.q.high,2)}</small>`:'';const _nt=(S.egx.notes&&S.egx.notes[r.sym])||null,_hit=_nt&&_nt.alert>0&&r.px>0&&r.px>=_nt.alert;return`<tr><td><b>${E(r.sym)}</b> <button type="button" class="ghost" style="padding:1px 6px;font-size:11px;min-height:22px" data-a="egxnote" data-sym="${E(r.sym)}" title="ملاحظة وسعر تنبيه">📝</button><br><small class="mu">${E(r.name)}</small>${_nt&&(_nt.note||_nt.alert>0)?`<br><small class="${_hit?'up':'mu'}" style="display:inline-block;margin-top:2px">${_nt.note?'📝 '+E(_nt.note):''}${_nt.alert>0?(_nt.note?' · ':'')+'🎯 '+N(_nt.alert,2)+(_hit?' ✓':''):''}</small>`:''}</td><td class="pvn">${N(r.qty)}</td><td class="pvn">${r.avg>0?N(r.avg,2):'—'}</td><td class="pvn"><b>${r.px>0?N(r.px,2):'—'}</b>${r.q&&r.q.source==='ذاكرة محلية'?' <small class="au">◷</small>':''}${rngTxt}</td><td class="${r.dPct==null?'mu':cl(r.dPct)} pvn">${r.dPct==null?'—':LT((r.dPct>0?'+':'')+N(r.dPct,2)+'%')}${r.dChg!=null?'<br><small>'+LT(sg(r.dChg))+' ج.م</small>':''}</td><td class="pvn">${r.px>0?N(r.val,2):'—'}</td><td class="${r.upl==null?'mu':cl(r.upl)} pvn">${r.upl==null?'—':LT(sg(r.upl))+'<br><small>'+LT(P(r.uplPct))+'</small>'}</td><td class="pvn">${LT(N(r.w,1)+'%')}<div class="egx-wbar"><i style="width:${Math.min(100,r.w)}%"></i></div></td><td style="white-space:nowrap"><button type="button" class="ghost" data-a="egxtech" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px;margin-inline-end:4px">تحليل</button><button type="button" class="ghost" data-a="egxfill" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px">تعديل</button></td></tr>`}).join(''):'<tr><td colspan="9" class="mu">لا توجد أسهم مطابقة للبحث أو الفلتر الحالي.</td></tr>'}
     </table></div><p class="mu" style="font-size:12px;margin:8px 0 0">مصدر الأسعار: TradingView عبر الوسيط السحابي ثم Yahoo احتياطياً · <button type="button" class="ghost" data-st="Stocks" style="min-height:28px;padding:2px 8px;font-size:12px">عرض ملخص البورصة في الاستثمارات ›</button></p></section>`;
 
     const dl=`<datalist id="egxSyms">${EGX_LIST.map(([s,n])=>`<option value="${s}">${E(n)}</option>`).join('')}</datalist>`;
@@ -2686,8 +2686,9 @@ document.addEventListener('click',function(e){
     if(a==='egxexec'){
       const act=document.getElementById('egxAct')?.value||'buy';
       const sym=nzSym(document.getElementById('egxSym')?.value);
-      const qty=Math.floor(num(document.getElementById('egxQty')?.value));
-      const prc=num(document.getElementById('egxAvg')?.value);
+      const _qRaw=pn(document.getElementById('egxQty')?.value),_pRaw=pn(document.getElementById('egxAvg')?.value);
+      const qty=Number.isFinite(_qRaw)?Math.floor(_qRaw):-1;
+      const prc=Number.isFinite(_pRaw)?_pRaw:0;
       const nm=(document.getElementById('egxNm')?.value||'').trim();
       const sec=(document.getElementById('egxSec')?.value||'').trim();
       if(!/^[A-Z0-9\-]{2,12}$/.test(sym))return st('⚠ اكتب رمز سهم صحيح (مثل AMOC أو COMI)');
@@ -2703,9 +2704,8 @@ document.addEventListener('click',function(e){
       else if(act==='set'&&prc>0)newA=prc;
       const syncCash=document.getElementById('egxSyncCash')?.checked;
       const tradePrc=prc>0?prc:(S.egx.q[sym]?.price||oldA||0);
-      let realPnl=null;
-      if(syncCash&&(act==='buy'||act==='sell')&&tradePrc>0){
-        let cashShort=0;if(act==='buy'){const needCash=r2(qty*tradePrc),curCash=num(S.man.sc);if(needCash>curCash)cashShort=r2(needCash-curCash);S.man.sc=Math.max(0,r2(curCash-needCash));}
+      let realPnl=null,cashShort=0;
+      if(syncCash&&(act==='buy'||act==='sell')&&tradePrc>0){if(act==='buy'){const needCash=r2(qty*tradePrc),curCash=num(S.man.sc);if(needCash>curCash)cashShort=r2(needCash-curCash);S.man.sc=Math.max(0,r2(curCash-needCash));}
         else{
           realPnl=r2((tradePrc-oldA)*qty);
           S.man.sc=r2(num(S.man.sc)+qty*tradePrc);
@@ -2892,7 +2892,7 @@ document.addEventListener('click',function(e){
       if(S.man){
         bState.capital=Object.assign(bState.capital||{},{cash:+S.man.sc||0,divs:+S.man.dv||0});
       }
-      localStorage.setItem('basira_egx_state_v1',JSON.stringify(bState));
+      try{localStorage.setItem('basira_egx_state_v1',JSON.stringify(bState));}catch(_){}
     }catch(_){}
   }
 
@@ -3346,23 +3346,24 @@ document.addEventListener('click',function(e){
       }
       const dayPct=egxPrevTot>0?(egxDayChg/egxPrevTot*100):null;
 
-      const daySign=egxDayChg>=0?'\u200E+':'\u200E−';
-      const dayPctSign=(dayPct||0)>=0?'\u200E+':'\u200E−';
-      const dayTxt=dayPct!=null?`${daySign}${Math.abs(Math.round(egxDayChg)).toLocaleString('en-US')} (${dayPctSign}${Math.abs(dayPct).toFixed(2)}%)`:'';
-      const foSign=(latestFo||0)>=0?'\u200E+':'\u200E−';
-      const foTxt=latestFo==null?'—':`<b dir="ltr">${foSign}${Math.abs(Number(latestFo)).toFixed(1)}</b> م`;
+      const daySign=egxDayChg>=0?'+':'-';
+      const dayPctSign=(dayPct||0)>=0?'+':'-';
+      const dayValStr=dayPct!=null?`${daySign}${Math.abs(Math.round(egxDayChg)).toLocaleString('en-US')}`:'';
+      const dayPctStr=dayPct!=null?`${dayPctSign}${Math.abs(dayPct).toFixed(2)}%`:'';
+      const foSign=(latestFo||0)>=0?'+':'-';
+      const foTxt=latestFo==null?'—':`<b class="mf-ltr-num">${foSign}${Math.abs(Number(latestFo)).toFixed(1)}</b> م`;
 
       const cHero=typeof C==='function'?C():null;
       const totUsd=(cHero&&cHero.total>0&&st&&st.usd>0)?Math.round(cHero.total/st.usd):null;
       const isLiveSes=ses.dot==='#34d399';
       const pulse=document.createElement('div');
       pulse.id='mfOvPulse';
-      pulse.className='mf-ov-pulse';
+      pulse.className='mf-ov-pulse-grid';
       pulse.innerHTML=`
-        <span class="mf-ov-pill"><i class="${isLiveSes?'mf-dot-live':''}" style="background:${ses.dot}"></i>${ses.txt}</span>
-        <span class="mf-ov-pill"><b dir="ltr">USD ${usd} • Gold $${oz}</b></span>
-        ${dayPct!=null?`<span class="mf-ov-pill">البورصة اليوم: <b dir="ltr" style="color:${egxDayChg>=0?'#6ee7b7':'#fda4af'}">${dayTxt}</b></span>`:`<span class="mf-ov-pill">أكبر سهم: <b dir="ltr">${E(topSym)}</b> (${egxVal>0?(topW/egxVal*100).toFixed(1):'0'}%)</span>`}
-        <span class="mf-ov-pill">صافي الأجانب: <span style="color:${latestFo==null?'inherit':latestFo>=0?'#6ee7b7':'#fda4af'}">${foTxt}</span></span>
+        <div class="mf-pulse-cell"><span class="mf-pulse-k">حالة السوق</span><strong class="mf-pulse-v"><i class="${isLiveSes?'mf-dot-live':''}" style="background:${ses.dot}"></i>${ses.txt}</strong></div>
+        <div class="mf-pulse-cell"><span class="mf-pulse-k">الصرف والذهب</span><strong class="mf-pulse-v mf-ltr-num">USD ${usd} · $${oz}</strong></div>
+        <button type="button" class="mf-pulse-cell mf-pulse-btn" data-nav="egx"><span class="mf-pulse-k">البورصة اليوم</span>${dayPct!=null?`<strong class="mf-pulse-v pvn" style="color:${egxDayChg>=0?'#6ee7b7':'#fda4af'}"><span class="mf-ltr-num">${dayValStr}</span> <em class="mf-pulse-pct mf-ltr-num">${dayPctStr}</em></strong>`:`<strong class="mf-pulse-v"><span class="mf-ltr-num">${E(topSym)}</span> <em class="mf-pulse-pct mf-ltr-num">${egxVal>0?(topW/egxVal*100).toFixed(1):'0'}%</em></strong>`}</button>
+        <button type="button" class="mf-pulse-cell mf-pulse-btn" data-nav="egx"><span class="mf-pulse-k">صافي الأجانب</span><strong class="mf-pulse-v pvn" style="color:${latestFo==null?'inherit':latestFo>=0?'#6ee7b7':'#fda4af'}">${foTxt}</strong></button>
       `;
       hero.appendChild(pulse);
     }
@@ -3515,11 +3516,11 @@ document.addEventListener('click',function(e){
             <span style="font-size:12px;font-weight:800;color:${hCol}"><b dir="ltr">${health}/100</b> · ${hLbl}</span>
           </div>
           <div class="mf-health-bar"><i style="width:${health}%;background:${hCol}"></i></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11px;opacity:.78;margin-bottom:10px">
-            <span>تنويع: <b dir="ltr">${Math.round(divSc)}/25</b></span>
-            <span>اتساع فني: <b dir="ltr">${techSc}/25</b></span>
-            <span>سيولة: <b dir="ltr">${liqSc}/25</b></span>
-            <span>تحوط صلب: <b dir="ltr">${hardSc}/25</b></span>
+          <div class="mf-health-subgrid">
+            <span>تنويع <b dir="ltr">${Math.round(divSc)}/25</b></span>
+            <span>اتساع فني <b dir="ltr">${techSc}/25</b></span>
+            <span>سيولة <b dir="ltr">${liqSc}/25</b></span>
+            <span>تحوط صلب <b dir="ltr">${hardSc}/25</b></span>
           </div>
           <div class="mf-ov-alerts">
             ${alerts.slice(0,3).map((a,idx)=>`<div class="mf-ov-alert"><span>• ${a.txt}</span><button type="button" class="ghost" data-ov-act="${idx}">${a.btn}</button></div>`).join('')}
@@ -3711,7 +3712,7 @@ document.addEventListener('click',function(e){
 
   function exportCsv(){
     if(!DIST)return;
-    const {cols,rows}=sortedRows(DIST),q=v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    const {cols,rows}=sortedRows(DIST),q=v=>{let t=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(t)&&!/^-?\d+(\.\d+)?$/.test(t))t="'"+t;return /[",\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
     const csv='\ufeff'+[cols.map(c=>q(c.t)).join(',')].concat(rows.map(r=>cols.map(c=>q(c.csv(r))).join(','))).join('\r\n');
     try{
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
@@ -4589,7 +4590,7 @@ document.addEventListener('click',function(e){
       else if(fo==null)fo=+(-((eg||0)+(ar||0))).toFixed(3);
       arr.push({date:dt,eg,ar,fo,inst,ind,source:'إدخال يدوي ذكي'});
       arr.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
-      localStorage.setItem(FLOW_KEY,JSON.stringify(arr.slice(-30)));
+      try{localStorage.setItem(FLOW_KEY,JSON.stringify(arr.slice(-30)));}catch(_){}
       try{localStorage.setItem('mf_egx_flows_ts_v1',String(Date.now()));}catch(_){}
       const old=document.getElementById('mfV86Flows');if(old)old.remove();
       if(typeof render==='function')render();
@@ -6385,7 +6386,7 @@ details.egx-fold[open]>summary{margin-bottom:8px}
       return `<button type="button" class="egx-tile" data-egx="tile" data-sym="${esc(r.sym)}" aria-pressed="${r.sym===focusSym}" style="--w:${Math.max(6,Math.round(r.w))};background:${col}" title="${esc(r.name)} · وزن ${f(r.w,1)}%${r.dChg!=null?' · مساهمة اليوم '+sg(r.dChg)+' ج.م':''}"><b>${esc(r.sym)}</b><small dir="ltr">${p==null?'—':sg(p,2)+'%'}</small></button>`}).join('');
     let fc='';const r=rows.find(x=>x.sym===focusSym);
     if(r){const q=r.q||{},dv=q.div1Y>0&&r.px>0?f(q.div1Y*0.9/r.px*100,1)+'%':'—';
-      fc=`<div class="egx-focus" id="egxFocus"><div class="egx-fh"><b>${esc(r.sym)}</b><span class="mu">${esc(r.name)} · ${esc(r.sec)}</span><button type="button" class="egx-x" data-egx="close" aria-label="إغلاق">✕</button></div><div class="egx-fg"><span>السعر<b>${f(r.px,2)}</b></span><span>اليوم<b class="${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</b></span><span>الوزن<b>${f(r.w,1)}%</b></span><span>القيمة (ج.م)<b>${f(r.val)}</b></span><span>المتوسط<b>${r.avg>0?f(r.avg,2):'—'}</b></span><span>غير محقق<b class="${cls(r.upl)}" dir="ltr">${r.upl==null?'—':sg(r.upl)+' ('+sg(r.uplPct*100,1)+'%)'}</b></span><span>عائد توزيعات 12 شهر (صافي 10%)<b>${dv}</b></span></div><div class="egx-fa"><button type="button" class="p" data-egx="trade">شراء / بيع / تعديل</button><button type="button" data-egx="row">إظهار في الجدول</button></div></div>`}
+      fc=`<div class="egx-focus" id="egxFocus"><div class="egx-fh"><b>${esc(r.sym)}</b><span class="mu">${esc(r.name)} · ${esc(r.sec)}</span><button type="button" class="egx-x" data-egx="close" aria-label="إغلاق">✕</button></div><div class="egx-fg"><span>السعر<b dir="ltr">${f(r.px,2)}</b></span><span>اليوم<b class="${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</b></span><span>الكمية<b dir="ltr">${f(r.qty)}</b></span><span>الوزن<b dir="ltr">${f(r.w,1)}%</b></span><span>القيمة (ج.م)<b dir="ltr">${f(r.val)}</b></span><span>المتوسط<b dir="ltr">${r.avg>0?f(r.avg,2):'—'}</b></span><span>غير محقق<b class="${cls(r.upl)}" dir="ltr">${r.upl==null?'—':sg(r.upl)+' ('+sg(r.uplPct*100,1)+'%)'}</b></span><span>عائد التوزيعات (صافي 10%)<b dir="ltr">${dv}</b></span></div><div class="egx-fa"><button type="button" class="p" data-egx="trade">شراء / بيع / تعديل</button><button type="button" data-egx="row">إظهار في الجدول</button></div></div>`}
     hm.innerHTML=`<div class="egx-hmh"><h3>🗺️ خريطة اليوم <small class="mu">(المساحة = الوزن · اللون = التغير)</small></h3><span class="mu" style="font-size:12px"><b class="up">${d.dayUp}</b> صاعد · <b class="dn">${d.dayDn}</b> هابط${best&&best.dChg>0?` · أكبر مساهم <b>${esc(best.sym)}</b> <span class="up" dir="ltr">${sg(best.dChg)}</span>`:''}${worst&&worst.dChg<0?` · أكبر ضاغط <b>${esc(worst.sym)}</b> <span class="dn" dir="ltr">${sg(worst.dChg)}</span>`:''}</span></div><div class="egx-heat">${tiles}</div>${fc}`;
     const nt=kpi.querySelector('.notice');nt?kpi.insertBefore(hm,nt):kpi.appendChild(hm);
   }
@@ -6410,5 +6411,761 @@ details.egx-fold[open]>summary{margin-bottom:8px}
 })();
 </script>
 
+<style id="mf-v148-design-system">
+/* ===== Mahfazati v148 Unified Design System ===== */
+:root{
+  --bg:#F1F5F7;
+  --sf:#FFFFFF;
+  --sf2:#F8FAFC;
+  --ink:#0F172A;
+  --mu:#475569;
+  --ln:#DCE4E8;
+  --ac:#0F766E;
+  --ac2:#14B8A6;
+  --ac-ink:#FFFFFF;
+  --up:#0D7A5F;
+  --dn:#C8372D;
+  --au:#A16207;
+  --glow:rgba(15,118,110,.12);
+  --shadow:0 8px 24px rgba(15,23,42,.06);
+  --shadow-lg:0 18px 42px rgba(15,23,42,.10);
+  --mf-focus:0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#0A1014;
+    --sf:#111A20;
+    --sf2:#16222A;
+    --ink:#EAF1F4;
+    --mu:#94A8B3;
+    --ln:#22323C;
+    --ac:#2DD4BF;
+    --ac2:#5EEAD4;
+    --ac-ink:#042F2E;
+    --up:#34D399;
+    --dn:#F87171;
+    --au:#FBBF24;
+    --glow:rgba(45,212,191,.11);
+    --shadow:0 10px 28px rgba(0,0,0,.32);
+    --shadow-lg:0 22px 48px rgba(0,0,0,.48);
+    color-scheme:dark;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#0A1014;
+  --sf:#111A20;
+  --sf2:#16222A;
+  --ink:#EAF1F4;
+  --mu:#94A8B3;
+  --ln:#22323C;
+  --ac:#2DD4BF;
+  --ac2:#5EEAD4;
+  --ac-ink:#042F2E;
+  --up:#34D399;
+  --dn:#F87171;
+  --au:#FBBF24;
+  --glow:rgba(45,212,191,.11);
+  --shadow:0 10px 28px rgba(0,0,0,.32);
+  --shadow-lg:0 22px 48px rgba(0,0,0,.48);
+  color-scheme:dark;
+}
+
+/* Header & Brand */
+header{
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--ln) 80%,transparent);
+}
+.brandmark{
+  background:linear-gradient(135deg,var(--ac),var(--ac2));
+  color:var(--ac-ink);
+  box-shadow:0 6px 16px var(--glow);
+}
+.brand h1 span{
+  background:color-mix(in srgb,var(--ac) 14%,var(--sf));
+  color:var(--ac);
+  border:1px solid color-mix(in srgb,var(--ac) 28%,transparent);
+}
+#st{
+  background:var(--sf);
+  border:1px solid var(--ln);
+  color:var(--ink);
+  font-weight:600;
+}
+
+/* Tab Navigation Bar */
+nav{
+  display:flex;
+  gap:5px;
+  padding:5px;
+  margin:10px 0 16px;
+  border:1px solid var(--ln);
+  border-radius:16px;
+  background:color-mix(in srgb,var(--sf) 88%,transparent);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav button{
+  border:0;
+  border-radius:11px;
+  padding:8px 13px;
+  min-height:40px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--mu);
+  background:transparent;
+  transition:background .16s ease,color .16s ease,transform .1s ease;
+}
+nav button:hover{
+  color:var(--ink);
+  background:color-mix(in srgb,var(--ac) 8%,transparent);
+}
+nav button.on{
+  background:var(--ac);
+  color:var(--ac-ink);
+  font-weight:700;
+  box-shadow:0 4px 12px var(--glow);
+}
+
+/* Quick Jump Pills */
+.jump{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  padding:2px 2px 8px;
+  margin:2px 0 10px;
+  scrollbar-width:none;
+}
+.jump::-webkit-scrollbar{display:none}
+.jump a,.jump button{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid var(--ln);
+  background:var(--sf);
+  color:var(--mu);
+  font-size:12.5px;
+  font-weight:600;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.jump a:hover,.jump button:hover{
+  color:var(--ink);
+  border-color:color-mix(in srgb,var(--ac) 50%,var(--ln));
+  background:color-mix(in srgb,var(--ac) 7%,var(--sf));
+}
+
+/* Cards, KPIs & Notices */
+section.c,.c{
+  background:var(--sf);
+  border:1px solid var(--ln);
+  border-radius:18px;
+  padding:16px;
+  margin:14px 0;
+  box-shadow:var(--shadow);
+}
+.c>h2,.c>details>summary>b{
+  font-size:15.5px;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+.ks{
+  gap:10px;
+}
+.k{
+  background:var(--sf2);
+  border:1px solid var(--ln);
+  border-top:2.5px solid color-mix(in srgb,var(--ac) 45%,var(--ln));
+  border-radius:13px;
+  padding:10px 12px;
+}
+.k span,.k i{
+  font-size:11.5px;
+  color:var(--mu);
+}
+.k b{
+  font-size:18.5px;
+  font-weight:800;
+  margin-top:2px;
+}
+.notice{
+  background:color-mix(in srgb,var(--au) 8%,var(--sf));
+  border:1px solid color-mix(in srgb,var(--au) 28%,var(--ln));
+  border-inline-start:3.5px solid var(--au);
+  border-radius:13px;
+  padding:10px 13px;
+}
+
+/* Interactive Tables */
+.tb{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  border:1px solid var(--ln);
+  border-radius:14px;
+  background:var(--sf);
+}
+.tb table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+}
+.tb th{
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:var(--sf2);
+  color:var(--mu);
+  font-weight:700;
+  font-size:12px;
+  padding:10px;
+  border-bottom:1.5px solid var(--ln);
+  white-space:nowrap;
+}
+.tb td{
+  padding:10px;
+  border-bottom:1px solid color-mix(in srgb,var(--ln) 75%,transparent);
+  font-variant-numeric:tabular-nums;
+  transition:background .12s ease;
+}
+.tb tbody tr:hover td,.tb tr:hover td{
+  background:color-mix(in srgb,var(--ac) 5%,transparent);
+}
+.tb tr:last-child td{
+  border-bottom:0;
+}
+.mf-dt tbody tr.hl td{
+  background:color-mix(in srgb,var(--ac) 12%,var(--sf));
+}
+.mf-th{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-weight:700;
+}
+.mf-th:hover{
+  color:var(--ac);
+}
+
+/* Buttons, Pills & Inputs */
+button{
+  border-radius:10px;
+  border:1px solid var(--ln);
+  background:var(--sf);
+  color:var(--ink);
+  font-weight:600;
+  transition:background .14s,border-color .14s,transform .1s,filter .14s;
+}
+button:active{transform:scale(.98)}
+button.p,.chips button.on,.mf-tech-pill.active,.mf-btn-primary,#fab{
+  background:var(--ac);
+  color:var(--ac-ink);
+  border-color:transparent;
+}
+button.p:hover,.chips button.on:hover,.mf-tech-pill.active:hover,.mf-btn-primary:hover{
+  filter:brightness(1.06);
+}
+.mf-tech-pill{
+  background:var(--sf2);
+  color:var(--ink);
+  border:1px solid var(--ln);
+}
+.mf-range-bar>i{
+  background:var(--ac);
+}
+.an-hero{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 9%,var(--sf)),var(--sf) 68%);
+  border-color:color-mix(in srgb,var(--ac) 28%,var(--ln));
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea{
+  background:var(--sf2);
+  border:1px solid var(--ln);
+  border-radius:10px;
+  padding:8px 11px;
+  color:var(--ink);
+  transition:border-color .15s,box-shadow .15s;
+}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{
+  border-color:var(--ac);
+  box-shadow:var(--mf-focus);
+  outline:none;
+}
+.sh{
+  border-radius:22px 22px 0 0;
+  box-shadow:var(--shadow-lg);
+}
+@media(max-width:560px){
+  .w{padding:14px 12px 104px}
+  header{margin:-14px -12px 12px;padding:12px}
+  section.c,.c{padding:13px;border-radius:15px}
+  .tb th,.tb td{padding:8px 7px;font-size:13px}
+}
+
+/* Unstick top chrome so nothing blocks reading while scrolling */
+header{
+  position:relative!important;
+  top:auto!important;
+  z-index:2!important;
+}
+nav{
+  position:relative!important;
+  top:auto!important;
+  z-index:2!important;
+}
+.chips{
+  position:static!important;
+  top:auto!important;
+}
+#egxBar{
+  position:static!important;
+  top:auto!important;
+  z-index:1!important;
+  background:var(--sf)!important;
+  box-shadow:var(--shadow);
+  padding:12px 14px!important;
+  border-radius:16px!important;
+  gap:10px 14px!important;
+}
+#egxBar .egx-pill{
+  font-size:12px;
+  padding:4px 10px;
+}
+
+/* Crisp section heading accent bar instead of oversized arch */
+.c h2{
+  position:relative;
+  padding-inline-start:12px;
+}
+.c h2::before{
+  content:"";
+  position:absolute;
+  inset-inline-start:0;
+  top:50%;
+  width:3.5px!important;
+  height:18px!important;
+  margin-top:-9px!important;
+  border-radius:999px!important;
+  background:linear-gradient(180deg,var(--ac),var(--ac2))!important;
+}
+
+/* Subtle floating buttons that don't crowd cards on mobile */
+#fab{
+  width:50px!important;
+  height:50px!important;
+  font-size:26px!important;
+  box-shadow:0 8px 20px var(--glow),0 4px 12px rgba(0,0,0,.18)!important;
+}
+#mfTopBtn{
+  width:38px!important;
+  height:38px!important;
+  font-size:16px!important;
+  opacity:.9;
+}
+
+/* Better tab & card rhythm across all 9 tabs */
+.egx-tile{
+  border-radius:13px!important;
+  padding:9px 11px!important;
+}
+details.c,section.c details{
+  border-radius:14px;
+}
+details.egx-fold>summary{
+  font-size:15px!important;
+  font-weight:800!important;
+  padding:2px 0;
+}
+
+
+/* Redesigned Sector Breakdown Grid (#egx-ana) */
+.egx-sbar{
+  display:flex;
+  height:11px;
+  gap:2px;
+  border-radius:999px;
+  overflow:hidden;
+  margin:8px 0 12px;
+  background:var(--ln);
+}
+.egx-sec-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:8px 14px;
+  margin:4px 0 6px;
+}
+.egx-sec-row{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:8px 10px;
+  border-radius:11px;
+  background:var(--sf2);
+  border:1px solid color-mix(in srgb,var(--ln) 80%,transparent);
+}
+.egx-sec-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12.5px;
+}
+.egx-sec-name{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-weight:700;
+  color:var(--ink);
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.egx-sec-name i{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  flex:none;
+}
+.egx-sec-val{
+  display:inline-flex;
+  align-items:baseline;
+  gap:6px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.egx-sec-val b{
+  font-size:13px;
+  color:var(--ink);
+}
+.egx-sec-bar{
+  height:5px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--ln) 75%,transparent);
+  overflow:hidden;
+}
+.egx-sec-bar i{
+  display:block;
+  height:100%;
+  border-radius:999px;
+}
+
+/* Redesigned #egxFocus Stock Quick Card */
+.egx-focus{
+  margin-top:12px!important;
+  padding:14px!important;
+  border-radius:16px!important;
+  background:var(--sf2)!important;
+  border:1px solid color-mix(in srgb,var(--ac) 24%,var(--ln))!important;
+  box-shadow:var(--shadow);
+}
+.egx-fh{
+  padding-bottom:8px;
+  border-bottom:1px solid var(--ln);
+}
+.egx-fg{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+  margin:10px 0 12px!important;
+}
+@media(min-width:600px){
+  .egx-fg{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+}
+.egx-fg span{
+  background:var(--sf);
+  border:1px solid var(--ln);
+  border-radius:11px;
+  padding:8px 10px;
+  gap:3px;
+}
+.egx-fg b{
+  font-size:14.5px!important;
+  font-variant-numeric:tabular-nums;
+}
+.egx-fa{
+  display:flex!important;
+  gap:8px!important;
+}
+.egx-fa button{
+  flex:1!important;
+  min-height:42px!important;
+  border-radius:11px!important;
+}
+
+
+/* Executive Summary 4-Pillar Grid & Alert Row Polish */
+.mf-health-subgrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+  margin:8px 0 12px;
+}
+@media(min-width:560px){
+  .mf-health-subgrid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+.mf-health-subgrid span{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:10px;
+  background:var(--sf2);
+  border:1px solid var(--ln);
+  font-size:11.5px;
+  color:var(--mu);
+}
+.mf-health-subgrid b{
+  font-size:12.5px;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.mf-ov-alert{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  padding:10px 12px!important;
+  border-radius:12px!important;
+}
+.mf-ov-alert button{
+  flex:none!important;
+  white-space:nowrap!important;
+  min-height:34px!important;
+  padding:4px 12px!important;
+  font-size:12px!important;
+}
+
+</style>
+<style id="mf-hero-v149-css">
+.mf-ltr-num{
+  direction:ltr!important;
+  unicode-bidi:bidi-override!important;
+  display:inline-block!important;
+}
+.mf-hero-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.mf-hero-kicker{
+  display:block;
+  font-size:12px;
+  color:rgba(226,232,240,.82);
+  margin-bottom:2px;
+}
+.mf-hero-big{
+  display:block;
+  font-size:clamp(2.1rem,6vw,2.85rem);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-.02em;
+  color:#fff;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 4px 18px rgba(0,0,0,.22);
+}
+.mf-hero-eq{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:4px;
+  font-size:12px;
+  color:rgba(226,232,240,.78);
+}
+.mf-hero-cur{
+  display:inline-flex;
+  gap:3px;
+  padding:3px;
+  border-radius:999px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.14);
+}
+.mf-hero-cur button{
+  border:0;
+  background:transparent;
+  color:rgba(241,245,249,.78);
+  font-size:11.5px;
+  font-weight:700;
+  padding:4px 10px;
+  min-height:28px;
+  border-radius:999px;
+}
+.mf-hero-cur button.on{
+  background:rgba(255,255,255,.94);
+  color:#062b23;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+.mf-hero-bento{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:8px;
+  margin-top:12px;
+}
+.mf-hb-tile{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:start;
+  gap:3px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:rgba(0,0,0,.20);
+  border:1px solid rgba(255,255,255,.11);
+  color:#f8fafc;
+}
+.mf-hb-btn{
+  width:100%;
+  cursor:pointer;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.mf-hb-btn:hover{
+  background:rgba(255,255,255,.11);
+  border-color:rgba(255,255,255,.22);
+}
+.mf-hb-tile.warn{
+  background:rgba(250,204,21,.12);
+  border-color:rgba(250,204,21,.34);
+}
+.mf-hb-lbl{
+  font-size:11.5px;
+  color:rgba(226,232,240,.80);
+}
+.mf-hb-val{
+  font-size:15px;
+  font-weight:800;
+  color:#fff;
+  font-variant-numeric:tabular-nums;
+}
+.mf-hb-sub{
+  font-size:11px;
+  color:rgba(226,232,240,.75);
+}
+.mf-ov-pulse-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+@media(min-width:620px){
+  .mf-ov-pulse-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+.mf-pulse-cell{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:start;
+  gap:3px;
+  padding:8px 10px;
+  border-radius:12px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.11);
+  color:#f8fafc;
+}
+.mf-pulse-btn{
+  width:100%;
+  cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.mf-pulse-btn:hover{
+  background:rgba(255,255,255,.13);
+  border-color:rgba(255,255,255,.22);
+}
+.mf-pulse-k{
+  font-size:11px;
+  color:rgba(226,232,240,.74);
+}
+.mf-pulse-v{
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  font-size:12.5px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.mf-pulse-v i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  display:inline-block;
+}
+.mf-pulse-pct{
+  font-style:normal;
+  font-size:11px;
+  padding:1px 6px;
+  border-radius:999px;
+  background:rgba(255,255,255,.10);
+}
+
+/* Override legacy .hero b { font-size: clamp(34px, 9vw, 56px); display: block } */
+.hero .mf-hero-eq b,
+.hero .mf-hero-bento b,
+.hero .mf-ov-pulse-grid b{
+  font-size:inherit!important;
+  line-height:inherit!important;
+  display:inline-block!important;
+  font-weight:800!important;
+  margin:0!important;
+  background:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  text-shadow:none!important;
+  color:inherit!important;
+}
+.hero .mf-hero-big{
+  font-size:clamp(1.85rem,6.8vw,2.6rem)!important;
+  line-height:1.12!important;
+  display:block!important;
+  font-weight:800!important;
+  color:#fff!important;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.hero .mf-hb-val{
+  font-size:15px!important;
+  line-height:1.3!important;
+  display:block!important;
+}
+</style>
+<script id="mf-hero-v149-js">
+(function(){
+  document.addEventListener('click',function(e){
+    const hb=e.target&&e.target.closest?e.target.closest('[data-hcur]'):null;
+    if(hb){
+      const cur=hb.dataset.hcur||'EGP';
+      try{localStorage.setItem('mf_hero_cur',cur);}catch(_){}
+      const card=document.getElementById('mfHeroCard');
+      const valEl=document.getElementById('mfHeroVal');
+      const kick=card?card.querySelector('.mf-hero-kicker'):null;
+      if(valEl){
+        valEl.textContent=cur==='USD'?valEl.dataset.usd:cur==='QAR'?valEl.dataset.qar:valEl.dataset.egp;
+        if(kick)kick.textContent=cur==='USD'?'إجمالي الثروة (دولار)':cur==='QAR'?'إجمالي الثروة (ريال قطري)':'إجمالي الثروة (ج.م)';
+        card.querySelectorAll('[data-hcur]').forEach(b=>b.classList.toggle('on',b.dataset.hcur===cur));
+      }
+      return;
+    }
+    const nb=e.target&&e.target.closest?e.target.closest('#mfHeroCard [data-nav]'):null;
+    if(nb){
+      const t=nb.dataset.nav;
+      if(t&&typeof window.go==='function')window.go(t);
+      else{const btn=document.querySelector('nav button[data-t="'+t+'"]');if(btn)btn.click();}
+    }
+  });
+})();
+</script>
 </body>
 </html>
