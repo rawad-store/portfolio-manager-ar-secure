@@ -947,7 +947,7 @@ return`${bkNotice()}${(()=>{
     data-goal="${_goal?num(_goal[1]):0}">
     <div class="mf-v3-card">
       <div class="mf-v3-top">
-        <div class="mf-v3-badge"><i style="background:${_sesDot}"></i><span>${_sesTxt}</span></div>
+        <div class="mf-v3-top-r"><div class="mf-v3-badge"><i style="background:${_sesDot}"></i><span>${_sesTxt}</span></div><button type="button" class="mf-v3-refbtn" id="mfV3Refresh" title="تحديث أسعار الدولار والذهب والبورصة الآن"><span class="mf-v3-rico">⟳</span><span>تحديث</span></button></div>
         <div class="mf-v3-cur" role="group" aria-label="عملة العرض">
           <button type="button" data-hcur="EGP" class="${_hc==='EGP'?'on':''}">ج.م</button>
           <button type="button" data-hcur="USD" class="${_hc==='USD'?'on':''}">USD</button>
@@ -1102,7 +1102,7 @@ return`${bkNotice()}${(()=>{
         <button type="button" data-nav="pf" data-scroll="pf-pr" title="تحديث سعر الصرف"><span>الدولار</span><b class="mf-ltr-num" id="mfV3MacUsd">${N(c.u,2)}</b></button>
         <button type="button" data-nav="pf" data-scroll="pf-pr" title="تحديث سعر الذهب"><span>الذهب</span><b class="mf-ltr-num" id="mfV3MacOz" style="color:#e5be67">$${N(S.oz,0)}</b></button>
         <button type="button" data-nav="egx" title="فتح محفظة البورصة الحية"><span>البورصة</span><b class="pvn mf-ltr-num" style="color:${_egxDayPct==null?'inherit':_egxDay>=0?'#34d399':'#fb7185'}">${_egxDayPct==null?'—':(_egxDayPct>=0?'+':'')+_egxDayPct.toFixed(2)+'%'}</b></button>
-        <button type="button" data-nav="egx" data-scroll="egx-flows" title="عرض تدفقات الأجانب"><span>الأجانب</span><b class="pvn mf-ltr-num" style="color:${_foNet==null?'inherit':_foNet>=0?'#34d399':'#fb7185'}">${_foNet==null?'—':(_foNet>=0?'+':'-')+Math.abs(_foNet).toFixed(1)+'M'}</b></button>
+        <button type="button" data-nav="egx" data-scroll="mfV86Flows" title="عرض تدفقات الأجانب"><span>الأجانب</span><b class="pvn mf-ltr-num" style="color:${_foNet==null?'inherit':_foNet>=0?'#34d399':'#fb7185'}">${_foNet==null?'—':(_foNet>=0?'+':'-')+Math.abs(_foNet).toFixed(1)+'M'}</b></button>
       </div>
     </div>
   </div>`;
@@ -7233,220 +7233,6 @@ details.egx-fold>summary{
 }
 
 </style>
-<style id="mf-hero-v149-css">
-.mf-ltr-num{
-  direction:ltr!important;
-  unicode-bidi:bidi-override!important;
-  display:inline-block!important;
-}
-.mf-hero-top{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.mf-hero-kicker{
-  display:block;
-  font-size:12px;
-  color:rgba(226,232,240,.82);
-  margin-bottom:2px;
-}
-.mf-hero-big{
-  display:block;
-  font-size:clamp(2.1rem,6vw,2.85rem);
-  font-weight:800;
-  line-height:1.08;
-  letter-spacing:-.02em;
-  color:#fff;
-  font-variant-numeric:tabular-nums;
-  text-shadow:0 4px 18px rgba(0,0,0,.22);
-}
-.mf-hero-eq{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  margin-top:4px;
-  font-size:12px;
-  color:rgba(226,232,240,.78);
-}
-.mf-hero-cur{
-  display:inline-flex;
-  gap:3px;
-  padding:3px;
-  border-radius:999px;
-  background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.14);
-}
-.mf-hero-cur button{
-  border:0;
-  background:transparent;
-  color:rgba(241,245,249,.78);
-  font-size:11.5px;
-  font-weight:700;
-  padding:4px 10px;
-  min-height:28px;
-  border-radius:999px;
-}
-.mf-hero-cur button.on{
-  background:rgba(255,255,255,.94);
-  color:#062b23;
-  box-shadow:0 2px 8px rgba(0,0,0,.18);
-}
-.mf-hero-bento{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
-  gap:8px;
-  margin-top:12px;
-}
-.mf-hb-tile{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  text-align:start;
-  gap:3px;
-  padding:10px 12px;
-  border-radius:14px;
-  background:rgba(0,0,0,.20);
-  border:1px solid rgba(255,255,255,.11);
-  color:#f8fafc;
-}
-.mf-hb-btn{
-  width:100%;
-  cursor:pointer;
-  transition:background .15s,border-color .15s,transform .1s;
-}
-.mf-hb-btn:hover{
-  background:rgba(255,255,255,.11);
-  border-color:rgba(255,255,255,.22);
-}
-.mf-hb-tile.warn{
-  background:rgba(250,204,21,.12);
-  border-color:rgba(250,204,21,.34);
-}
-.mf-hb-lbl{
-  font-size:11.5px;
-  color:rgba(226,232,240,.80);
-}
-.mf-hb-val{
-  font-size:15px;
-  font-weight:800;
-  color:#fff;
-  font-variant-numeric:tabular-nums;
-}
-.mf-hb-sub{
-  font-size:11px;
-  color:rgba(226,232,240,.75);
-}
-.mf-ov-pulse-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-  margin-top:12px;
-  padding-top:12px;
-  border-top:1px solid rgba(255,255,255,.12);
-}
-@media(min-width:620px){
-  .mf-ov-pulse-grid{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-}
-.mf-pulse-cell{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  text-align:start;
-  gap:3px;
-  padding:8px 10px;
-  border-radius:12px;
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.11);
-  color:#f8fafc;
-}
-.mf-pulse-btn{
-  width:100%;
-  cursor:pointer;
-  transition:background .15s,border-color .15s;
-}
-.mf-pulse-btn:hover{
-  background:rgba(255,255,255,.13);
-  border-color:rgba(255,255,255,.22);
-}
-.mf-pulse-k{
-  font-size:11px;
-  color:rgba(226,232,240,.74);
-}
-.mf-pulse-v{
-  display:inline-flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:5px;
-  font-size:12.5px;
-  font-weight:800;
-  font-variant-numeric:tabular-nums;
-}
-.mf-pulse-v i{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  display:inline-block;
-}
-.mf-pulse-pct{
-  font-style:normal;
-  font-size:11px;
-  padding:1px 6px;
-  border-radius:999px;
-  background:rgba(255,255,255,.10);
-}
-
-/* Override legacy .hero b { font-size: clamp(34px, 9vw, 56px); display: block } */
-.hero .mf-hero-eq b,
-.hero .mf-hero-bento b,
-.hero .mf-ov-pulse-grid b{
-  font-size:inherit!important;
-  line-height:inherit!important;
-  display:inline-block!important;
-  font-weight:800!important;
-  margin:0!important;
-  background:none!important;
-  -webkit-background-clip:border-box!important;
-  background-clip:border-box!important;
-  text-shadow:none!important;
-  color:inherit!important;
-}
-.hero .mf-hero-big{
-  font-size:clamp(1.85rem,6.8vw,2.6rem)!important;
-  line-height:1.12!important;
-  display:block!important;
-  font-weight:800!important;
-  color:#fff!important;
-  max-width:100%;
-  overflow-wrap:anywhere;
-}
-.hero .mf-hb-val{
-  font-size:15px!important;
-  line-height:1.3!important;
-  display:block!important;
-}
-
-/* Print / PDF Export Anti-Truncation & RTL Formula Clarity */
-@media print{
-  .tb{overflow:visible!important;border:0!important}
-  .tb th,.tb td{white-space:normal!important;font-size:11.5px!important;padding:6px 5px!important}
-  .cr span,.hero .hrow>span i,.k span,.k i,.egx-sec-name{
-    white-space:normal!important;
-    overflow:visible!important;
-    text-overflow:clip!important;
-  }
-  .c,.k,tr{break-inside:avoid;page-break-inside:avoid}
-  details,details.c{display:block!important}
-  details>*{display:block!important}
-}
-
-/* Fix 360px horizontal overflow in Income tab (#inf) */
-#inf{grid-template-columns:minmax(0,1fr)!important}
-#inf>*{min-width:0}
-</style>
 <script id="mf-hero-v149-js">
 (function(){
   document.addEventListener('click',function(e){
@@ -7651,6 +7437,14 @@ body.pv .mf-v3-spark{filter:blur(6px)}
 .mf-v3-goalbtn:hover{background:rgba(255,255,255,.03)}
 .mf-v3-kpibtn{transition:background .15s}
 .mf-v3-kpibtn:active,.mf-v3-macro>button:active,.mf-v3-insp-go:active{transform:scale(.97)}
+
+.mf-v3-top-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mf-v3-refbtn{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;min-height:24px!important;border-radius:999px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.28);font-size:10.5px;font-weight:700;color:#6ee7b7;cursor:pointer;transition:background .15s,transform .12s}
+.mf-v3-refbtn:hover{background:rgba(52,211,153,.22)}
+.mf-v3-refbtn:active{transform:scale(.96)}
+.mf-v3-refbtn.loading{opacity:.75;pointer-events:none}
+.mf-v3-refbtn.loading .mf-v3-rico{display:inline-block;animation:mfSpin .8s linear infinite}
+@keyframes mfSpin{to{transform:rotate(360deg)}}
 </style>
 <script id="mf-hero-v3-js">
 (function(){
@@ -7885,7 +7679,29 @@ body.pv .mf-v3-spark{filter:blur(6px)}
     }
     const sp=e.target.closest&&e.target.closest('[data-simpreset]');
     if(sp){applySimPreset(sp.dataset.simpreset);return;}
-    if(e.target&&e.target.id==='mfV3SimReset'){applySimPreset('reset');}
+    if(e.target&&e.target.id==='mfV3SimReset'){applySimPreset('reset');return;}
+    const rf=e.target&&e.target.closest?e.target.closest('#mfV3Refresh'):null;
+    if(rf&&!rf.classList.contains('loading')){
+      rf.classList.add('loading');
+      const lbl=rf.querySelector('span:last-child');
+      if(lbl)lbl.textContent='جاري...';
+      (async()=>{
+        try{
+          const jobs=[];
+          if(typeof window.__mfFetchTvFxGold==='function')jobs.push(window.__mfFetchTvFxGold(false));
+          if(typeof window.__mfMaybeRefreshEgx==='function')jobs.push(window.__mfMaybeRefreshEgx(0));
+          if(typeof window.__mfFetchFlows==='function')jobs.push(window.__mfFetchFlows(true));
+          if(jobs.length)await Promise.allSettled(jobs);
+          if(typeof render==='function')render();
+          if(typeof st==='function')st('✔ تم تحديث الأسعار والمحفظة');
+        }catch(_){
+          if(typeof st==='function')st('⚠ تعذّر التحديث التلقائي الآن');
+        }finally{
+          const btn=document.getElementById('mfV3Refresh');
+          if(btn){btn.classList.remove('loading');const s=btn.querySelector('span:last-child');if(s)s.textContent='تحديث';}
+        }
+      })();
+    }
   });
 
   document.addEventListener('input',function(e){
