@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="محفظتي"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; img-src 'self' data: blob: https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' https://yahoo-proxy.tarek500500.workers.dev https://*.tradingview.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://api.gold-api.com https://open.er-api.com https://cdn.jsdelivr.net https://hapijournal.com https://api.worldbank.org https://www.imf.org http://localhost:* http://127.0.0.1:*; img-src 'self' data: blob: https:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="لوحة تحكم مالية شخصية: الثروة والاستثمارات والدخل والزكاة">
 <title>محفظتي الاحترافية</title>
@@ -23,6 +23,37 @@
 //# sourceMappingURL=chart.umd.js.map
 </script>
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script id="mf-fetch-dedupe">(function(){
+/* يدمج طلبات GET المتطابقة نحو مصادر خارجية (الأسعار/الأسهم/التضخم) فلا تُرسل الوحدات المتراكبة نفس الطلب 6-8 مرات عند الإقلاع.
+   الردّ المشترك يُنسخ لكل مستدعٍ، وكل مستدعٍ يحتفظ بمهلته (AbortSignal) الخاصة. الفاشل لا يُخزَّن أبدًا. */
+try{if(window.__mfFetchDedupe||typeof window.fetch!=='function')return;window.__mfFetchDedupe=1;
+var of=window.fetch.bind(window),M=new Map(),TTL=10000;
+window.fetch=function(input,init){
+ try{
+  if(typeof input!=='string')return of(input,init);
+  var m=String((init&&init.method)||'GET').toUpperCase();
+  if(m!=='GET'||(init&&init.body))return of(input,init);
+  var u=new URL(input,location.href);
+  if(u.origin===location.origin||!/^https?:$/.test(u.protocol))return of(input,init);
+  var key=u.href,sig=init&&init.signal,e=M.get(key);
+  if(sig&&sig.aborted)return of(input,init);
+  if(!e){
+   var i2={};for(var k in init)if(k!=='signal')i2[k]=init[k];
+   var p=of(input,i2);e={p:p};M.set(key,e);
+   var drop=function(){if(M.get(key)===e)M.delete(key)};
+   p.then(function(r){if(!r||!r.ok)drop();else setTimeout(drop,TTL)},drop);
+   setTimeout(drop,45000);
+  }
+  var q=e.p.then(function(r){return r.clone()});
+  if(!sig)return q;
+  return new Promise(function(res,rej){
+   var ab=function(){rej(new DOMException('The operation was aborted.','AbortError'))};
+   sig.addEventListener('abort',ab,{once:true});
+   q.then(function(r){sig.removeEventListener('abort',ab);res(r)},function(x){sig.removeEventListener('abort',ab);rej(x)});
+  });
+ }catch(_){return of(input,init)}
+};}catch(_){}
+})();</script>
 <style>
 :root{--bg:#EDF0F1;--sf:#fff;--ink:#13212A;--mu:#5B6B75;--ln:#D3DADF;--au:#8A5F00;--up:#176652;--dn:#AE3526;--ac:#F5F0E6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E1517;--sf:#162023;--ink:#E7EEEC;--mu:#8FA2A8;--ln:#27373C;--au:#E0B84F;--up:#52C4A7;--dn:#EA8573;--ac:#6FC3CB;color-scheme:dark}}
@@ -818,7 +849,242 @@ function bkNotice(){let t=null;try{t=+localStorage.getItem('lastBackup')||null}c
 function spark(qs){const v=qs.map(x=>num(x[1])).filter(x=>x>0);if(v.length<2)return'';const mx=Math.max(...v),mn=Math.min(...v),pt=v.map((y,i)=>(i/(v.length-1)*120).toFixed(1)+','+(32-(y-mn)/(mx-mn||1)*28).toFixed(1));return`<svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,36 ${pt.join(' ')} 120,36"/><polyline points="${pt.join(' ')}"/></svg>`}
 function vOv(c){const Y0=+td().slice(0,4)-1,base=num((S.q.find(x=>x[0]==Y0+'-Q4')||['',0])[1]),net=c.total-base-c.i26,qs=[...S.q,['الآن',c.total]],mx=Math.max(0,...qs.map(x=>num(x[1])));
 const zk=zkRemNow(c),zc=c.days===null?'mu':c.days<=30?'dn':c.days<=60?'au':'up',gg=c.goldV-c.goldC,sg2=c.app-c.inv,need=(c.days!==null&&c.days<=90?zk:0)+num(S.re.mo)*3;
-return`${bkNotice()}<div class="hero" id="mfHeroCard">${(()=>{const _hc=(()=>{try{return localStorage.getItem('mf_hero_cur')||'EGP'}catch(_){return 'EGP'}})();const _vE=N(c.total),_vU='$'+N(c.total/c.u),_vQ=N(c.total/c.u*3.64,0)+' ر.ق';const _main=_hc==='USD'?_vU:_hc==='QAR'?_vQ:_vE;const _lbl=_hc==='USD'?'إجمالي الثروة (دولار)':_hc==='QAR'?'إجمالي الثروة (ريال قطري)':'إجمالي الثروة (ج.م)';const zb=zkEffBase(c),z=zb*.025,rem=zkRemNow(c),dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||'')?Math.round((D0(S.zk.due)-D0(td()))/864e5):null;const _netV=N(c.total-zk-c.liab);const _liqOk=rem<=0||c.cash>=rem;const _liqVal=rem>0?(_liqOk?N(c.cash-rem):N(rem-c.cash)):N(c.cash);const _liqLbl=rem>0?(_liqOk?'💧 سيولة حرة بعد الزكاة':'⚠ عجز سيولة للزكاة'):'💧 السيولة النقدية';const _zkSub=rem>0?`🕌 زكاة: <b class="mf-ltr-num">${N(rem)}</b> ج.م${dy!==null?` (${dy>=0?dy+' يوم':'متأخر '+Math.abs(dy)+' يوم'})`:''}`:'✓ الزكاة مسددة';return`<div class="mf-hero-top"><div><small class="mf-hero-kicker">${_lbl}</small><b class="mf-hero-big pvn" id="mfHeroVal" data-egp="${_vE}" data-usd="${_vU}" data-qar="${_vQ}" dir="ltr">${_main}</b><div class="mf-hero-eq pvn"><span>≈ <b class="mf-ltr-num">${_vU}</b></span><span>·</span><span><b class="mf-ltr-num">${N(c.total/c.u*3.64,0)}</b> ر.ق</span></div></div><div class="mf-hero-cur" role="group" aria-label="عملة العرض"><button type="button" data-hcur="EGP" class="${_hc==='EGP'?'on':''}">ج.م</button><button type="button" data-hcur="USD" class="${_hc==='USD'?'on':''}">USD</button><button type="button" data-hcur="QAR" class="${_hc==='QAR'?'on':''}">ر.ق</button></div></div><div class="mf-hero-bento"><div class="mf-hb-tile"><span class="mf-hb-lbl">🛡️ الصافي بعد الزكاة والأقساط</span><b class="mf-hb-val pvn">≈ <span class="mf-ltr-num">${_netV}</span> ج.م</b><small class="mf-hb-sub">بعد خصم الالتزامات والزكاة</small></div><button type="button" class="mf-hb-tile mf-hb-btn ${_liqOk?'':'warn'}" data-nav="zk"><span class="mf-hb-lbl">${_liqLbl}</span><b class="mf-hb-val pvn"><span class="mf-ltr-num">${_liqVal}</span> ج.م</b><small class="mf-hb-sub">${_zkSub}</small></button></div>`})()}${base>0?`<div class="hrow"><span title="إجمالي التغيّر في الثروة منذ رصيد نهاية ${Y0}"><i>التغيّر منذ نهاية ${Y0}</i><b class="${cl(c.total-base)} mf-ltr-num">${sg(c.total-base)}</b><em class="mf-hpct ${c.total-base>=0?'up':'dn'} mf-ltr-num">${c.total-base>=0?'▲':'▼'} ${P(Math.abs(c.total-base)/base)}</em></span><span title="ما أضفتَه من مال جديد (عمليات + دخل موزَّع) منذ نهاية ${Y0}"><i>ضخّ هذه السنة</i><b class="mf-ltr-num">${N(c.i26)}</b><em class="mf-hpct au mf-ltr-num">${P(c.i26/base)}</em></span><span title="التغيّر في الثروة بعد خصم المال الجديد الذي ضخَخته"><i>نمو الأصول (بلا الضخّ)</i><b class="${cl(net)} mf-ltr-num">${sg(net)}</b><em class="mf-hpct ${net>=0?'up':'dn'} mf-ltr-num">${net>=0?'▲':'▼'} ${P(Math.abs(net)/base)}</em></span><small class="hnote">النسب من رصيد نهاية ${Y0} · نمو الأصول = التغيّر − الضخّ · العقار محسوب بالمدفوع فقط</small></div>`:'<small style="display:block;margin-top:6px">ثبّت رصيد الربع الرابع للسنة الماضية من «الصحة» لتظهر مقارنة السنة</small>'}${spark(qs)}</div>
+return`${bkNotice()}${(()=>{
+  const _hc=(()=>{try{return localStorage.getItem('mf_hero_cur')||'EGP'}catch(_){return 'EGP'}})();
+  const _qarRate = c.u>0 ? c.u/3.64 : 14.887;
+  const _rate = _hc==='USD' ? (c.u||1) : (_hc==='QAR' ? _qarRate : 1);
+  const _uLbl = _hc==='USD' ? '$' : (_hc==='QAR' ? 'ر.ق' : 'ج.م');
+  const _fmtH = (v, signed=false) => {
+    const x = v / _rate;
+    const abs = Math.round(Math.abs(x)).toLocaleString('en-US');
+    if(signed) return (x>0?'+':x<0?'-':'') + abs;
+    return (x<0?'-':'') + abs;
+  };
+  const zb=zkEffBase(c), rem=zkRemNow(c), dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||'')?Math.round((D0(S.zk.due)-D0(td()))/864e5):null;
+  const _netRaw = c.total - rem - c.liab;
+  const _liqOk = rem<=0 || c.cash>=rem;
+  const _liqRaw = rem>0 ? (_liqOk ? c.cash-rem : rem-c.cash) : c.cash;
+  const _liqLbl = rem>0 ? (_liqOk ? 'سيولة حرة' : 'عجز زكاة') : 'سيولة متاحة';
+  const _zkPct = dy!==null ? Math.min(100, Math.max(0, (354-Math.max(0,dy))/354*100)) : 0;
+  const _zkDash = 69.1, _zkOff = (_zkDash * (1 - _zkPct/100)).toFixed(1);
+
+  // Sparkline SVG from qs
+  const _pts = qs.filter(x=>num(x[1])>0).map(x=>({l:String(x[0]), v:num(x[1])}));
+  let _sparkSvg = '';
+  let _sparkGrowth = '';
+  if(_pts.length>=2){
+    const _mn = Math.min(..._pts.map(p=>p.v))*0.94, _mx = Math.max(..._pts.map(p=>p.v))*1.03;
+    const _W=116, _H=38, _pad=4;
+    const _coords = _pts.map((p,i)=>({
+      x: _pad + (i/(_pts.length-1))*(_W-_pad*2),
+      y: _H - _pad - ((p.v-_mn)/((_mx-_mn)||1))*(_H-_pad*2),
+      l: p.l, v: p.v
+    }));
+    const _ld = _coords.map((pt,i)=>(i===0?'M':'L')+pt.x.toFixed(1)+','+pt.y.toFixed(1)).join(' ');
+    const _ad = _ld + ` L${_coords[_coords.length-1].x.toFixed(1)},${_H} L${_coords[0].x.toFixed(1)},${_H} Z`;
+    const _last = _coords[_coords.length-1];
+    const _gPct = _pts[0].v>0 ? ((_last.v/_pts[0].v-1)*100) : 0;
+    _sparkGrowth = (_gPct>=0?'+':'') + Math.round(_gPct) + '% منذ ' + E(_pts[0].l.slice(0,4));
+    _sparkSvg = `<svg class="mf-v3-spark" viewBox="0 0 ${_W} ${_H}" data-pts="${E(JSON.stringify(_coords.map(pt=>({x:+pt.x.toFixed(1),l:pt.l,v:Math.round(pt.v)}))))}"><defs><linearGradient id="mfV3Sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.32"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs><path d="${_ad}" fill="url(#mfV3Sg)"/><path d="${_ld}" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${_last.x.toFixed(1)}" cy="${_last.y.toFixed(1)}" r="3.2" fill="#34d399"/></svg>`;
+  }
+
+  // Session & Macro
+  let _sesDot='#94a3b8', _sesTxt='البورصة مغلقة';
+  try{
+    const _p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    const _g=t=>(_p.find(x=>x.type===t)||{}).value||'';
+    const _m=(+_g('hour'))*60+(+_g('minute')), _d=['Sun','Mon','Tue','Wed','Thu'].includes(_g('weekday'));
+    if(_d&&_m>=600&&_m<870){_sesDot='#34d399';_sesTxt='البورصة مفتوحة';}
+    else if(_d&&_m>=570&&_m<600){_sesDot='#fbbf24';_sesTxt='ما قبل الافتتاح';}
+  }catch(_){}
+
+  let _egxDay=0, _egxPrev=0;
+  const _egxItems=[];
+  if(S.egx&&Array.isArray(S.egx.h)){
+    S.egx.h.forEach(r=>{
+      const q=(S.egx.q&&S.egx.q[r[0]])||{};
+      const qty=num(r[2]), avg=num(r[4]), px=num(q.price)||avg;
+      const mv=qty*px, cv=qty*avg;
+      if(q.price>0&&q.prev>0){_egxDay+=qty*(q.price-q.prev);_egxPrev+=qty*q.prev;}
+      _egxItems.push({sym:r[0], val:mv, pnl:cv>0?((mv-cv)/cv*100):0});
+    });
+  }
+  _egxItems.sort((a,b)=>b.val-a.val);
+  const _egxDayPct = _egxPrev>0 ? (_egxDay/_egxPrev*100) : null;
+  let _foNet = null;
+  try{
+    const _fl=typeof window.__mfLoadFlows==='function'?window.__mfLoadFlows():JSON.parse(localStorage.getItem('mf_egx_flows_v1')||'[]');
+    if(Array.isArray(_fl)&&_fl.length)_foNet=_fl[_fl.length-1].fo;
+  }catch(_){}
+
+  // Performance & Goal
+  const _chgY = c.total - base;
+  const _infPct = base>0 ? (c.i26/base*100) : 0;
+  const _orgPct = base>0 ? (net/base*100) : 0;
+  const _chgPct = base>0 ? (_chgY/base*100) : 0;
+  const _inflowShare = _chgY>0 ? Math.min(100, Math.max(0, c.i26/_chgY*100)) : 50;
+  const _goal = (Array.isArray(S.goals)&&S.goals[0]) ? S.goals[0] : null;
+  const _goalPct = (_goal&&num(_goal[1])>0) ? Math.min(100, c.total/num(_goal[1])*100) : 0;
+
+  // Sensitivity bases for Simulator
+  const _fxRates = FX(c.u);
+  const _fxCashEgp = (S.cash||[]).filter(x=>x[1]!=='EGP').reduce((a,x)=>a+num(x[2])*(_fxRates[x[1]]||0),0);
+  const _usdSensEgp = _fxCashEgp + c.crV;
+
+  return `<div class="hero mf-v3-rim" id="mfHeroCard"
+    data-total="${c.total}" data-net="${_netRaw}" data-liq="${_liqRaw}" data-zakat="${rem}"
+    data-usd="${c.u}" data-oz="${S.oz}" data-gold="${c.goldV}" data-stocks="${c.app}" data-usdsens="${_usdSensEgp}"
+    data-chg="${_chgY}" data-inf="${c.i26}" data-org="${net}" data-egx="${c.app}">
+    <div class="mf-v3-card">
+      <div class="mf-v3-top">
+        <div class="mf-v3-badge"><i style="background:${_sesDot}"></i><span>${_sesTxt}</span></div>
+        <div class="mf-v3-cur" role="group" aria-label="عملة العرض">
+          <button type="button" data-hcur="EGP" class="${_hc==='EGP'?'on':''}">ج.م</button>
+          <button type="button" data-hcur="USD" class="${_hc==='USD'?'on':''}">USD</button>
+          <button type="button" data-hcur="QAR" class="${_hc==='QAR'?'on':''}">ر.ق</button>
+        </div>
+      </div>
+
+      <div class="mf-v3-stage">
+        <div style="min-width:0">
+          <div class="mf-v3-kicker">إجمالي الثروة <span class="mf-v3-simtag" id="mfV3SimTag" hidden>محاكاة</span></div>
+          <div class="mf-v3-main">
+            <b class="mf-hero-big pvn" id="mfHeroVal" dir="ltr">${_fmtH(c.total)}</b>
+            <span class="mf-v3-unit" id="mfV3Unit">${_uLbl}</span>
+          </div>
+          <div class="mf-v3-eq pvn" id="mfV3Eq">
+            ${_hc==='EGP'?`<span>≈ <b class="mf-ltr-num">$${N(c.total/c.u)}</b></span><span>·</span><span><b class="mf-ltr-num">${N(c.total/c.u*3.64,0)}</b> ر.ق</span>`:
+              _hc==='USD'?`<span>≈ <b class="mf-ltr-num">${N(c.total)}</b> ج.م</span><span>·</span><span><b class="mf-ltr-num">${N(c.total/c.u*3.64,0)}</b> ر.ق</span>`:
+              `<span>≈ <b class="mf-ltr-num">${N(c.total)}</b> ج.م</span><span>·</span><span><b class="mf-ltr-num">$${N(c.total/c.u)}</b></span>`}
+          </div>
+        </div>
+        ${_sparkSvg?`<div class="mf-v3-sparkbox">${_sparkSvg}<span class="mf-v3-sparkcap pvn" id="mfV3SparkCap" data-def="${E(_sparkGrowth)}">${E(_sparkGrowth)}</span></div>`:''}
+      </div>
+
+      <div class="mf-v3-kpis">
+        <div class="mf-v3-kpi">
+          <span class="mf-v3-klbl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>الصافي الحقيقي</span></span>
+          <b class="mf-v3-kval pvn" id="mfV3Net" dir="ltr">${_fmtH(_netRaw)} ${_uLbl}</b>
+          <span class="mf-v3-ksub">بعد الزكاة والأقساط</span>
+        </div>
+        <div class="mf-v3-kpi">
+          <span class="mf-v3-klbl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>${_liqLbl}</span></span>
+          <b class="mf-v3-kval pvn" id="mfV3Liq" dir="ltr" style="${_liqOk?'':'color:#fda4af'}">${_fmtH(_liqRaw)} ${_uLbl}</b>
+          <span class="mf-v3-ksub">${_liqOk?'متاحة فوراً':'أقل من الزكاة'}</span>
+        </div>
+        <button type="button" class="mf-v3-kpi mf-v3-kpibtn" data-nav="zk">
+          <div class="mf-v3-zkrow">
+            <svg width="24" height="24" viewBox="0 0 28 28" style="flex-shrink:0;transform:rotate(-90deg)"><circle cx="14" cy="14" r="11" fill="none" stroke="rgba(229,190,103,0.22)" stroke-width="3"/><circle cx="14" cy="14" r="11" fill="none" stroke="#e5be67" stroke-width="3" stroke-dasharray="${_zkDash}" stroke-dashoffset="${_zkOff}" stroke-linecap="round"/></svg>
+            <div>
+              <span class="mf-v3-klbl" style="color:#e5be67">زكاة مستحقة</span>
+              <b class="mf-v3-kval pvn" id="mfV3Zk" dir="ltr" style="color:#e5be67">${rem>0?_fmtH(rem)+' '+_uLbl:'مسددة ✓'}</b>
+              <span class="mf-v3-ksub">${rem>0?(dy!==null?(dy>=0?`متبقي ${dy} يوم`:`متأخر ${Math.abs(dy)} يوم`):'اضغط للتفاصيل'):'الحول مكتمل'}</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <div class="mf-v3-tabs" role="tablist">
+        <button type="button" class="mf-v3-tab on" data-v3tab="alloc" role="tab" aria-selected="true" tabindex="0">توزيع الأصول</button>
+        <button type="button" class="mf-v3-tab" data-v3tab="perf" role="tab" aria-selected="false" tabindex="-1">الأداء والهدف</button>
+        <button type="button" class="mf-v3-tab" data-v3tab="egx" role="tab" aria-selected="false" tabindex="-1">محفظة الأسهم</button>
+        <button type="button" class="mf-v3-tab" data-v3tab="sim" role="tab" aria-selected="false" tabindex="-1">محاكي السعر</button>
+      </div>
+
+      <div class="mf-v3-deck">
+        <div class="mf-v3-pane on" data-v3pane="alloc" role="tabpanel">
+          ${(()=>{
+            const _topR = c.rows.reduce((a,b)=>b[1]>a[1]?b:a, c.rows[0]||['—',0,0,'#e5be67']);
+            const _topPct = c.total>0?(_topR[1]/c.total*100):0;
+            const _R = 31, _C = 2*Math.PI*_R;
+            let _acc = 0;
+            const _nz = c.rows.filter(r=>r[1]>0).length;
+            const _arcs = c.rows.map((r,i)=>{
+              const _f = c.total>0?(r[1]/c.total):0;
+              if(_f<=0.0005) return '';
+              const _gap = _nz>1 ? 2.2 : 0;
+              const _len = Math.max(0.5, _f*_C - _gap);
+              const _off = -_acc*_C;
+              _acc += _f;
+              return `<circle class="mf-v3-darc" data-v3darc="${i}" cx="40" cy="40" r="${_R}" fill="none" stroke="${r[3]}" stroke-width="8.5" stroke-dasharray="${_len.toFixed(2)} ${(_C-_len).toFixed(2)}" stroke-dashoffset="${_off.toFixed(2)}" stroke-linecap="${_nz>1?'round':'butt'}"/>`;
+            }).join('');
+            return `<div class="mf-v3-alloc-top">
+              <div class="mf-v3-donut-wrap">
+                <svg class="mf-v3-donut" viewBox="0 0 80 80">${_arcs}</svg>
+                <div class="mf-v3-dcenter" id="mfV3DCenter" data-def-pct="${_topPct.toFixed(1)}%" data-def-lbl="${c.rows.length} أصول" data-def-col="#e5be67">
+                  <b class="mf-ltr-num" id="mfV3DPct" style="color:#e5be67">${_topPct.toFixed(1)}%</b>
+                  <span id="mfV3DLbl">${E(_topR[0])}</span>
+                </div>
+              </div>
+              <div class="mf-v3-insp" id="mfV3Insp" data-top-idx="${c.rows.indexOf(_topR)}">
+                <div class="mf-v3-insp-hd">
+                  <span class="mf-v3-insp-name"><i id="mfV3IDot" style="background:${_topR[3]}"></i><b id="mfV3IName">${E(_topR[0])}</b></span>
+                  <button type="button" class="mf-v3-insp-go" id="mfV3IGo" data-nav="${_topR[0]==='البورصة'?'egx':'inv'}">التفاصيل ↗</button>
+                </div>
+                <div class="mf-v3-insp-val pvn" id="mfV3IVal"><span dir="ltr">${_fmtH(_topR[1])}</span> <small>${_uLbl}</small></div>
+                <div class="mf-v3-insp-meta" id="mfV3IMeta">
+                  ${_topR[2]>0?(()=>{const _tp=_topR[2]*100,_df=_topPct-_tp;return `<span>الهدف ${Math.round(_tp)}%</span><em class="${Math.abs(_df)<=2?'mf-eq':(_df>0?'mf-ov':'mf-un')}" dir="ltr">${_df>=0?'+':''}${_df.toFixed(1)}%</em>`;})():`<span>أكبر وزن في المحفظة</span><em class="mf-eq" dir="ltr">${_topPct.toFixed(1)}%</em>`}
+                </div>
+              </div>
+            </div>`;
+          })()}
+          <div class="mf-v3-abar">${c.rows.map((r,i)=>`<i class="mf-v3-seg" data-v3seg="${i}" style="width:${c.total>0?Math.max(1.2,r[1]/c.total*100).toFixed(1):0}%;background:${r[3]}" title="${E(r[0])}"></i>`).join('')}</div>
+          <div class="mf-v3-agrid">${c.rows.map((r,i)=>{
+            const _pct = c.total>0?(r[1]/c.total*100):0;
+            const _tgt = r[2]>0?Math.round(r[2]*100):0;
+            const _cmp = _hc==='EGP'?(r[1]>=1000?Math.round(r[1]/1000)+'K':Math.round(r[1])):_fmtH(r[1]);
+            const _nav = r[0]==='البورصة'?'egx':'inv';
+            return `<button type="button" class="mf-v3-arow" data-v3arow="${i}" data-val="${r[1]}" data-pct="${_pct.toFixed(1)}" data-tgt="${_tgt}" data-name="${E(r[0])}" data-col="${r[3]}" data-navto="${_nav}">
+              <div class="mf-v3-arow-in">
+                <span class="mf-v3-aname"><i style="background:${r[3]}"></i><span>${E(r[0])}</span></span>
+                <span class="mf-v3-amet pvn mf-ltr-num"><span>${_pct.toFixed(1)}%</span><small>· ${_cmp}</small></span>
+              </div>
+              <span class="mf-v3-aprog"><i style="width:${Math.min(100,_pct).toFixed(1)}%;background:${r[3]}"></i></span>
+            </button>`;
+          }).join('')}</div>
+        </div>
+
+        <div class="mf-v3-pane" data-v3pane="perf" role="tabpanel">
+          ${base>0?`<div class="mf-v3-p3">
+            <div class="mf-v3-pbox"><span>منذ نهاية ${Y0}</span><b class="pvn mf-ltr-num" id="mfV3Chg">${_fmtH(_chgY,true)}</b><em class="${_chgY>=0?'up':'dn'} mf-ltr-num">${_chgY>=0?'▲':'▼'} ${Math.abs(_chgPct).toFixed(1)}%</em></div>
+            <div class="mf-v3-pbox"><span>ضخّ هذه السنة</span><b class="pvn mf-ltr-num" id="mfV3Inf">${_fmtH(c.i26)}</b><em class="au mf-ltr-num">${_infPct.toFixed(1)}%</em></div>
+            <div class="mf-v3-pbox"><span>نمو الأصول</span><b class="pvn mf-ltr-num" id="mfV3Org">${_fmtH(net,true)}</b><em class="${net>=0?'up':'dn'} mf-ltr-num">${net>=0?'▲':'▼'} ${Math.abs(_orgPct).toFixed(1)}%</em></div>
+          </div>`:'<p class="mf-v3-ksub" style="text-align:center;margin:4px 0">ثبّت رصيد نهاية السنة الماضية من «الصحة» لعرض مقارنة الأداء.</p>'}
+          ${_goal?`<div class="mf-v3-goal">
+            <div class="mf-v3-ghd"><span>هدف «${E(_goal[0])}» (${E(String(_goal[2]).slice(0,4))})</span><b class="pvn mf-ltr-num" style="color:#34d399">${_goalPct.toFixed(1)}% · ${(num(_goal[1])/1e6).toFixed(1)}M</b></div>
+            <div class="mf-v3-gtrack"><i id="mfV3GoalFill" style="width:${_goalPct.toFixed(1)}%"></i></div>
+            <div class="mf-v3-gnote"><span>${base>0&&_chgY>0?`تفكيك الزيادة: ${Math.round(_inflowShare)}% ضخّ · ${Math.round(100-_inflowShare)}% نمو`:'العقار محسوب بالمدفوع فقط'}</span><span>${E(String(_goal[2]))}</span></div>
+          </div>`:''}
+        </div>
+
+        <div class="mf-v3-pane" data-v3pane="egx" role="tabpanel">
+          <div class="mf-v3-ehd">
+            <span>قيمة الأسهم: <b class="pvn mf-ltr-num" id="mfV3EgxTot">${_fmtH(c.app)} ${_uLbl}</b></span>
+            <span class="mf-v3-epill ${sg2>=0?'up':'dn'} pvn">الكلي: <span dir="ltr">${_fmtH(sg2,true)} (${c.inv>0?(sg2/c.inv*100).toFixed(1):'0'}%)</span></span>
+          </div>
+          <div class="mf-v3-egrid">${_egxItems.slice(0,8).map(it=>{
+            const _ev = _hc==='EGP'?(it.val>=1000?Math.round(it.val/1000)+'K':Math.round(it.val)):_fmtH(it.val);
+            return `<div class="mf-v3-eitem" data-val="${it.val}"><b>${E(it.sym)}</b><span class="pvn mf-ltr-num">${_ev}</span><em class="${it.pnl>=0?'up':'dn'} mf-ltr-num">${it.pnl>=0?'+':''}${it.pnl.toFixed(1)}%</em></div>`;
+          }).join('')||'<span class="mf-v3-ksub">لا توجد أسهم مسجلة</span>'}</div>
+        </div>
+
+        <div class="mf-v3-pane" data-v3pane="sim" role="tabpanel">
+          <div class="mf-v3-srow"><div><span>سعر الدولار (ج.م)</span><b class="mf-ltr-num" id="mfV3SimUsdL">${num(c.u,2).toFixed(2)}</b></div><input type="range" id="mfV3SimUsd" min="${Math.max(20,Math.floor(c.u*0.75))}" max="${Math.ceil(c.u*1.4)}" step="0.25" value="${c.u}"></div>
+          <div class="mf-v3-srow"><div><span>أونصة الذهب ($)</span><b class="mf-ltr-num" id="mfV3SimOzL">$${Math.round(S.oz).toLocaleString('en-US')}</b></div><input type="range" id="mfV3SimOz" min="${Math.max(1500,Math.floor(S.oz*0.75/20)*20)}" max="${Math.ceil(S.oz*1.35/20)*20}" step="20" value="${Math.round(S.oz)}"></div>
+          <div class="mf-v3-srow"><div><span>تغير البورصة (%)</span><b class="mf-ltr-num" id="mfV3SimEgxL">0%</b></div><input type="range" id="mfV3SimEgx" min="-25" max="25" step="1" value="0"></div>
+          <div class="mf-v3-sfoot"><span id="mfV3SimDelta">أثر المحاكاة: <b dir="ltr">0</b></span><button type="button" id="mfV3SimReset">إعادة ضبط</button></div>
+        </div>
+      </div>
+
+      <div class="mf-v3-macro" id="mfOvPulse">
+        <div><span>الدولار</span><b class="mf-ltr-num">${N(c.u,2)}</b></div>
+        <div><span>الذهب</span><b class="mf-ltr-num" style="color:#e5be67">$${N(S.oz,0)}</b></div>
+        <button type="button" data-nav="egx"><span>البورصة</span><b class="pvn mf-ltr-num" style="color:${_egxDayPct==null?'inherit':_egxDay>=0?'#34d399':'#fb7185'}">${_egxDayPct==null?'—':(_egxDayPct>=0?'+':'')+_egxDayPct.toFixed(2)+'%'}</b></button>
+        <button type="button" data-nav="egx"><span>الأجانب</span><b class="pvn mf-ltr-num" style="color:${_foNet==null?'inherit':_foNet>=0?'#34d399':'#fb7185'}">${_foNet==null?'—':(_foNet>=0?'+':'-')+Math.abs(_foNet).toFixed(1)+'M'}</b></button>
+      </div>
+    </div>
+  </div>`;
+})()}
 <div class="bar">${c.rows.map(r=>`<i data-tip="${E(r[0])}
 ${N(r[1])} ج.م · ${P(c.total?r[1]/c.total:0)}" style="width:${c.total>0?Math.max(0,r[1]/c.total*100):0}%;background:${r[3]}"></i>`).join('')}</div>
 ${reviewCard(c)}${(()=>{
@@ -980,7 +1246,7 @@ if(kk>0&&zr>0&&c.days!==null&&c.days>=0&&c.cash-kk<zr)ow.push(['dn',`بعد اس
 if(ee>0)ow.push(['mu','راجع شروط كسر الشهادة (غرامة أو فقد جزء من العائد) قبل التنفيذ، وأدخل نسبة الغرامة إن وُجدت.']);
 if(K.dep>0)ow.push(['mu','من تكلفة السيارة وديعة ≈ '+N(K.dep)+' ريال تُستردّ بعد 5 سنوات، فجزء من أثر الثروة مؤقت.']);
 if(S.zk&&S.zk.manual)ow.push(['mu','الأساس في قسم الزكاة يدوي حاليًا؛ هذا الحساب من ثروتك الفعلية.']);
-const gVal0=num(c.goldV),sVal0=num(c.app),gVal1=Math.max(0,gVal0-gg*gp),sVal1=Math.max(0,sVal0-ss);const gw0=W0>0?gVal0/W0:0,gw1=W1>0?gVal1/W1:0,sw0=W0>0?sVal0/W0:0,sw1=W1>0?sVal1/W1:0;const moSave=x.n>0?used/x.n:0;return`<div class="ks">${kp('الحصيلة الصافية (ريال)',N(netQ),'≈ '+N(net)+' ج.م')}${kp('العجز المتبقي (ريال)',N(left),'كان '+N(x.gap)+' · وفر شهري ≈ '+N(moSave)+' ر.ق/شهر',left>0?'au':'up')}${kp('الثروة بعد (ج.م)',N(W1),(W1<W0?'انخفاض ':'ارتفاع ')+N(Math.abs(W1-W0))+' ('+P(W0?Math.abs(W1-W0)/W0:0)+')',W1<W0?'dn':'')}${kp('الزكاة السنوية بعد (ج.م)',N(z1),'قبل '+N(z0)+' · '+(z1<z0?'وفر ':'زيادة ')+N(Math.abs(z1-z0)),z1<z0?'up':'')}${gg>0?kp('وزن الذهب بعد',P(gw1),'كان '+P(gw0)):''}${ss>0?kp('وزن البورصة بعد',P(sw1),'كان '+P(sw0)):''}</div>${carRd(ow)}`}
+const gVal0=num(c.goldV),sVal0=num(c.app),gVal1=Math.max(0,gVal0-gg*gp),sVal1=Math.max(0,sVal0-ss);const gw0=W0>0?gVal0/W0:0,gw1=W1>0?gVal1/W1:0,sw0=W0>0?sVal0/W0:0,sw1=W1>0?sVal1/W1:0;const moSave=x.n>0?used/x.n:0;let goalKpi='';try{const _gs=Array.isArray(S.goals)?S.goals:[],_g=_gs.find(g=>/استقرار|مصر|2030/.test(String(g[0]||'')))||_gs[0];if(_g&&num(_g[1])>0&&RD(_g[2])){const _T=num(_g[1]),_n=Math.max(1,Math.round((D0(_g[2])-D0(td()))/864e5/30.4375)),_r=(typeof PJ==='object'&&PJ?num(pz(PJ.r))/100:0.12);const _p0=typeof pmtG==='function'?pmtG(W0,_T,_r,_n):0,_p1=typeof pmtG==='function'?pmtG(W1,_T,_r,_n):0;goalKpi=kp('أثر هدف '+E(_g[0]),N(_p1)+' ج.م/ش','كان '+N(_p0)+' ج.م/ش (زيادة '+N(Math.max(0,_p1-_p0))+')');}}catch(_){}return`<div class="ks">${kp('الحصيلة الصافية (ريال)',N(netQ),'≈ '+N(net)+' ج.م')}${kp('العجز المتبقي (ريال)',N(left),'كان '+N(x.gap)+' · وفر شهري ≈ '+N(moSave)+' ر.ق/شهر',left>0?'au':'up')}${kp('الثروة بعد (ج.م)',N(W1),(W1<W0?'انخفاض ':'ارتفاع ')+N(Math.abs(W1-W0))+' ('+P(W0?Math.abs(W1-W0)/W0:0)+')',W1<W0?'dn':'')}${kp('الزكاة السنوية بعد (ج.م)',N(z1),'قبل '+N(z0)+' · '+(z1<z0?'وفر ':'زيادة ')+N(Math.abs(z1-z0)),z1<z0?'up':'')}${gg>0?kp('وزن الذهب بعد',P(gw1),'كان '+P(gw0)):''}${ss>0?kp('وزن البورصة بعد',P(sw1),'كان '+P(sw0)):''}${goalKpi}</div>${carRd(ow)}`}
 function carFill(c,w){const v=carWiVals(c),{x,q,gp,cp,pp,gg,ss,ee,kk,eT,kT}=v;if(!(x.gap>0))return'لا عجز في الخطة الحالية';if(!(gp>0&&q>0))return'⚠ أسعار الذهب أو الصرف غير صالحة';const tot=x.gap*q,fk=1-cp/100,fp=1-pp/100,oG=gg*gp*fk,oS=ss*fk,oE=ee*fp,oK=kk;
 if(w==='gold'){const n=tot-oS-oE-oK;WI.g=String(Math.ceil(Math.max(0,n)/(fk*gp)*10)/10)}
 else if(w==='cert'){if(!(eT>0))return'⚠ لا توجد قيمة للشهادة';const n=tot-oG-oS-oK;WI.ce=String(Math.min(Math.floor(eT),Math.ceil(Math.max(0,n)/fp)))}
@@ -1292,7 +1558,7 @@ function AN(c){c=c||C();const t=td(),u=c.u,b=B(),A={t,c,b};
  A.pf=A.gL>0?A.gW/A.gL:NaN;A.avgCl=A.nCl?cl_.reduce((s,x)=>s+num(x[5]),0)/A.nCl:NaN;A.purR=(b.dv+Math.max(0,b.cls))>0?b.th/(b.dv+Math.max(0,b.cls)):NaN;A.profM=mseries(pr,x=>x[1],x=>x[5]);A.rec=recon(b);
  A.cap=c.cap;A.cryGap=Math.max(0,c.cap-num(S.man.cr));
  const mkm=t.slice(0,7),pdm=S.tx.filter(x=>x[0]=='RealEstate'&&x[1].slice(0,7)==mkm).reduce((s,x)=>s+num(x[5]),0)+S.im.filter(m=>m.d.slice(0,7)==mkm).reduce((s,m)=>s+num(m.a.RealEstate),0),off=num(S.re.mo)>0&&pdm>=num(S.re.mo)?1:0,dayR=(S.re.start||'').slice(8,10)||'01',zm=DRE.test(S.zk.due||'')?S.zk.due.slice(0,7):'';
- let cum=0,minC=c.cash,short='';A.cf=[];if(off===1&&zm===mkm&&A.zk>0){cum+=A.zk;const bal0=c.cash-cum;if(bal0<minC)minC=bal0;if(!short&&bal0<0)short=mkm;A.cf.push({mo:mkm,inst:0,z:A.zk,cum,bal:bal0,date:S.zk.due})}for(let i=0;i<12;i++){const mo=MN(mkm+'-01',i+off).slice(0,7),inst=i<c.rn?num(S.re.mo):0,z=(zm&&mo===zm&&A.zk>0)?A.zk:0;cum+=inst+z;const bal=c.cash-cum;if(bal<minC)minC=bal;if(!short&&bal<0)short=mo;A.cf.push({mo,inst,z,cum,bal,date:MN(mo+'-'+dayR,0)})}A.cfMin=minC;A.cfShort=short;A.zkOut=A.zk>0&&!A.cf.some(r=>r.z>0);
+ let cum=0,minC=c.cash,short='',schedExtra=0;const _exByMo={};(Array.isArray(S.re.x)?S.re.x:[]).forEach(x=>{const remX=Math.max(0,num(x[1])-num(x[2])),dtX=String(x[3]||'').slice(0,7);if(remX>0&&/^\d{4}-\d{2}$/.test(dtX))_exByMo[dtX]=(_exByMo[dtX]||0)+remX;});A.cf=[];if(off===1&&zm===mkm&&A.zk>0){const ex0=_exByMo[mkm]||0;schedExtra+=ex0;cum+=A.zk+ex0;const bal0=c.cash-cum;if(bal0<minC)minC=bal0;if(!short&&bal0<0)short=mkm;A.cf.push({mo:mkm,inst:0,z:A.zk,extra:ex0,cum,bal:bal0,date:S.zk.due})}for(let i=0;i<12;i++){const mo=MN(mkm+'-01',i+off).slice(0,7),inst=i<c.rn?num(S.re.mo):0,z=(zm&&mo===zm&&A.zk>0)?A.zk:0,extra=_exByMo[mo]||0;schedExtra+=extra;cum+=inst+z+extra;const bal=c.cash-cum;if(bal<minC)minC=bal;if(!short&&bal<0)short=mo;A.cf.push({mo,inst,z,extra,cum,bal,date:MN(mo+'-'+dayR,0)})}A.cfMin=minC;A.cfShort=short;A.zkOut=A.zk>0&&!A.cf.some(r=>r.z>0);A.xlUnsched=Math.max(0,A.xl-schedExtra);
  return A}
 function pmtG(W,T,rAnn,n){const rem=Math.max(0,T-W);if(rem<=0)return 0;if(n<=0)return rem;const m=Math.pow(1+Math.max(-.5,Math.min(2,rAnn)),1/12)-1,need=T-W*Math.pow(1+m,n);if(need<=0)return 0;return Math.abs(m)<1e-12?need/n:need*m/(Math.pow(1+m,n)-1)}
 function goalHtml(A,r){const W=A.c.total;const _gs=Array.isArray(S.goals)?S.goals:[];if(!_gs.length)return'<p class="empty">لا أهداف بعد — أضف هدفًا لتعرف المطلوب ادخاره شهريًا.</p>';
@@ -1419,7 +1685,7 @@ ${(()=>{
 <h2 style="margin-top:16px">سيناريو مخصّص</h2><div class="g">${[['g','الذهب عالميًا %'],['s','الأسهم %'],['c','الكريبتو %'],['u','الدولار مقابل الجنيه %']].map(a=>`<label>${a[1]}<input data-sx="${a[0]}" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${E(SX[a[0]])}"></label>`).join('')}</div><div id="sxOut">${sxHtml(A,SX)}</div><p class="mu gr">النموذج: الذهب والكريبتو والنقد الأجنبي تتأثر بتغير الدولار والسعر العالمي معًا؛ الأسهم بتغيرها فقط؛ الشهادة والعقار والمكتبة والنقد بالجنيه بلا تغيير. ليست توقعًا.</p></section>
 <section class="c" id="an-liq"><h2>السيولة والالتزامات</h2>${barRows(A.tiers.map(x=>[x[0],c.total>0?x[1]/c.total:0,x[2],N(x[1])+' ج.م']),r=>P(r[1]))}<div class="ks">${kp('التزامات 12 شهرًا',N(A.ob12),'زكاة '+N(A.zkIn)+' + '+N(Math.min(c.rn,12))+' قسط '+N(A.inst12))}${kp('تغطية بالنقدية',cv(A.cov0),'',A.cov0>=1?'up':'dn')}${kp('تغطية نقدية + بورصة + كريبتو',cv(A.cov1),'',A.cov1>=1?'up':'dn')}${kp('دفعات عقار إضافية',N(A.xl),'غير مجدولة (مواعيدها حسب العقد)','au')}</div>
 <div class="ks">${kp('الدخل المستلم هذه السنة',N(A.teYtd),N(A.imN)+' من '+N(A.monthsNow)+' أشهر مسجَّلة')}${kp('ضخّ ÷ دخل',Number.isFinite(A.saveRate)?P(A.saveRate):'—','تقريبي: الأشهر الناقصة ترفعه',cl(A.saveRate))}${kp('القسط ÷ متوسط الدخل',Number.isFinite(A.burden)?P(A.burden):'—','آخر '+Math.min(6,S.im.length)+' سجلات',A.burden>.25?'au':'mu')}</div></section>
-<section class="c" id="an-cf"><h2>جدول الالتزامات والتدفق النقدي (12 شهرًا)</h2><div class="ks">${kp('النقدية الفورية',N(c.cash))}${kp('أدنى رصيد بعد الالتزامات',sg(A.cfMin),'بدون دخل جديد أو تسييل',cl(A.cfMin))}${kp('أول شهر عجز',A.cfShort||'لا يوجد','النقدية وحدها',A.cfShort?'dn':'up')}</div><div class="an-chart-box" style="height:220px"><canvas id="mfChartAnCf"></canvas></div><div class="tb" style="margin-top:10px"><table><tr><th scope="col">الشهر</th><th scope="col">القسط</th><th scope="col">الزكاة</th><th scope="col">التراكمي</th><th scope="col">النقدية بعدها</th></tr>${A.cf.map(r=>`<tr><td>${LT(E(r.mo))}</td><td>${r.inst?N(r.inst):'—'}</td><td>${r.z?N(r.z):'—'}</td><td>${N(r.cum)}</td><td class="${cl(r.bal)}"><b>${sg(r.bal)}</b></td></tr>`).join('')}</table></div><p class="mu gr">${A.zkOut?'موعد الزكاة خارج هذه النافذة. ':''}الجدول يفترض عدم دخول مبالغ جديدة وعدم تسييل أصول؛ الدفعات الإضافية للعقار (${N(A.xl)}) غير مجدولة وخارج الجدول. العجز هنا لا يعني نقصًا فعليًا لأن لديك أصولًا قابلة للتسييل.</p><p><button class="p" data-ics="1">🗓 تنزيل تذكيرات التقويم (ICS)</button></p></section>
+<section class="c" id="an-cf"><h2>جدول الالتزامات والتدفق النقدي (12 شهرًا)</h2><div class="ks">${kp('النقدية الفورية',N(c.cash))}${kp('أدنى رصيد بعد الالتزامات',sg(A.cfMin),'بدون دخل جديد أو تسييل',cl(A.cfMin))}${kp('أول شهر عجز',A.cfShort||'لا يوجد','النقدية وحدها',A.cfShort?'dn':'up')}</div>${A.cfShort?`<div class="notice" role="note" style="margin:10px 0;font-size:12.5px">⚠ <b>تنبيه سيولة استباقي:</b> يُتوقَّع عجز نقدي بدءًا من شهر <b dir="ltr">${E(A.cfShort)}</b> (بقيمة أدنى رصيد <b dir="ltr">${sg(A.cfMin)}</b> ج.م) ما لم يدخل دخل جديد أو يُسيَّل جزء من الأصول.</div>`:''}<div class="an-chart-box" style="height:220px"><canvas id="mfChartAnCf"></canvas></div><div class="tb" style="margin-top:10px"><table><tr><th scope="col">الشهر</th><th scope="col">القسط</th><th scope="col">الزكاة</th><th scope="col">دفعة إضافية</th><th scope="col">التراكمي</th><th scope="col">النقدية بعدها</th></tr>${A.cf.map(r=>`<tr><td>${LT(E(r.mo))}</td><td>${r.inst?N(r.inst):'—'}</td><td>${r.z?N(r.z):'—'}</td><td>${r.extra?N(r.extra):'—'}</td><td>${N(r.cum)}</td><td class="${cl(r.bal)}"><b>${sg(r.bal)}</b></td></tr>`).join('')}</table></div><p class="mu gr">${A.zkOut?'موعد الزكاة خارج هذه النافذة. ':''}الجدول يفترض عدم دخول مبالغ جديدة وعدم تسييل أصول${A.xlUnsched>0?`؛ الدفعات الإضافية غير المجدولة بتاريخ (${N(A.xlUnsched)} ج.م) ما زالت خارج الجدول`:'؛ جميع الدفعات الإضافية ذات المواعيد التقديرية مدمجة بالجدول'}. العجز هنا لا يعني نقصًا فعليًا لأن لديك أصولًا قابلة للتسييل.</p><p><button class="p" data-ics="1">🗓 تنزيل تذكيرات التقويم (ICS)</button></p></section>
 <section class="c" id="an-bro"><h2>البورصة: الأرباح المحققة والمطابقة</h2><div class="ks">${kp('توزيعات الأرباح',N(b.dv),'آخر 12 شهرًا '+N(A.div12))}${kp('عائد التوزيعات',Number.isFinite(A.divY)?PR(A.divY):'—','آخر 12 شهرًا ÷ القيمة السوقية')}${kp('صفقات مغلقة',N(A.nCl),N(A.wins)+' رابحة · '+N(A.losses)+' خاسرة'+(Number.isFinite(winRate)?' · '+P(winRate):''))}${kp('متوسط الصفقة المغلقة',Number.isFinite(A.avgCl)?sg(A.avgCl):'—','صافي الربح ÷ عدد الصفقات',cl(A.avgCl))}${kp('معامل الربح',Number.isFinite(A.pf)?N(A.pf,2):'—',A.gL>0?'إجمالي الأرباح ÷ الخسائر':'لا خسائر مسجَّلة')}${kp('التطهير ÷ الأرباح',Number.isFinite(A.purR)?P(A.purR):'—','تطهير '+N(b.th))}</div>
 ${exLive&&exLive.okN?`<div style="margin:10px 0;padding-top:10px;border-top:1px solid var(--ln)"><h3 style="margin:0 0 8px;font-size:14px">توزيع ومخاطر محفظة البورصة الحية</h3><div class="ks">${kp('الربح غير المحقق (الأسهم)',exLive.upl!=null?sg(exLive.upl):'—',exLive.uplPct!=null?PR(exLive.uplPct)+' على التكلفة':'',exLive.upl!=null?cl(exLive.upl):'mu')}${kp('أكبر 3 أسهم',P((exLive.top3W||0)/100),exLive.top?E(exLive.top.sym)+' ('+N(exLive.top.w,1)+'%)':'',exLive.top&&exLive.top.w>30?'au':'')}${kp('التنوّع الفعّال (الأسهم)',Number.isFinite(exEffN)?N(exEffN,1)+' أسهم':'—','من '+N(exLive.okN)+' أسهم مقوّمة')}${kp('تكلفة الرسوم والتطهير',b.gross>0?P((b.fee+b.th)/b.gross):'—','رسوم '+N(b.fee)+' + تطهير '+N(b.th))}</div>${exSecBars.length?barRows(exSecBars,r=>P(r[1])):''}</div>`:''}
 ${A.profM.some(p=>p[1])?miniBars(A.profM.map(p=>[p[0],Math.max(0,p[1])]),'var(--up)'):''}
@@ -2363,7 +2629,7 @@ document.addEventListener('click',function(e){
   }
   async function viaProxy(url,custom){
     const enc=encodeURIComponent(url),px=((custom||'').trim()||DEF_PX).replace(/\/+$/,'');
-    const list=[px+'/?url='+enc,'https://api.allorigins.win/raw?url='+enc,'https://corsproxy.io/?'+enc,'https://api.codetabs.com/v1/proxy?quest='+enc];
+    const list=[px+'/?url='+enc];
     for(const u of list){
       try{const r=await tfetch(u,11000);if(r.ok){const txt=await r.text();try{const j=JSON.parse(txt);if(j&&typeof j==='object')return j}catch(e){}}}catch(e){}
     }
@@ -2906,14 +3172,14 @@ document.addEventListener('click',function(e){
       const latest=flows[flows.length-1]||{};
       const sg=v=>v==null?'—':`<bdi dir="ltr">${v>=0?'+':'-'}${Math.abs(Number(v)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</bdi> م`;
       const sg1=v=>v==null?'—':`<bdi dir="ltr">${v>=0?'+':'-'}${Math.abs(Number(v)).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})}</bdi>`;
-      const cls=v=>v>=0?'color:#059669':'color:#dc2626';
+      const cls=v=>v>=0?'color:var(--up)':'color:var(--dn)';
       const subRow=(iVal,oVal)=>(iVal!=null||oVal!=null)?`<div class="mf-v86-sub pvn"><span>أفراد: ${sg1(iVal)}</span><span>•</span><span>مؤسسات: ${sg1(oVal)}</span></div>`:'';
 
       const cumFo=flows.reduce((a,b)=>a+(+b.fo||0),0);
       const cumInst=flows.reduce((a,b)=>a+(+b.inst||0),0);
       const smartScore=(latest.fo||0)+(latest.inst||0);
       const signal=smartScore>40?'تجميع أجنبي / مؤسسي إيجابي':smartScore<-40?'ضغط بيعي مؤسسي':'تدوير متوازن وترقب';
-      const sigColor=smartScore>40?'#059669':smartScore<-40?'#dc2626':'#d97706';
+      const sigColor=smartScore>40?'var(--up)':smartScore<-40?'var(--dn)':'var(--au)';
 
       let expDiv=0,divSyms=0;
       try{
@@ -2926,7 +3192,7 @@ document.addEventListener('click',function(e){
         }
       }catch(_){}
 
-      const divRow=expDiv>0?`<div class="mf-v86-box"><div style="font-size:11px;opacity:.72">توزيعات متوقعة (12م)</div><b class="pvn" dir="ltr" style="color:#059669">${Math.round(expDiv).toLocaleString('en-US')} ج.م</b><div style="font-size:10.5px;opacity:.65">${divSyms} أسهم موزعة</div></div>`:'';
+      const divRow=expDiv>0?`<div class="mf-v86-box"><div style="font-size:11px;opacity:.72">توزيعات متوقعة (12م)</div><b class="pvn" dir="ltr" style="color:var(--up)">${Math.round(expDiv).toLocaleString('en-US')} ج.م</b><div style="font-size:10.5px;opacity:.65">${divSyms} أسهم موزعة</div></div>`:'';
       const holdings=(typeof S!=='undefined'&&S.egx&&Array.isArray(S.egx.h))?S.egx.h:[];
       const trades=(typeof S!=='undefined'&&S.egx&&Array.isArray(S.egx.trades))?S.egx.trades:[];
       const symOpts=holdings.map(r=>`<option value="${E(r[0])}">${E(r[0])} — ${E(r[1])}</option>`).join('')+'<option value="__NEW__">+ سهم جديد</option>';
@@ -2984,7 +3250,7 @@ document.addEventListener('click',function(e){
             <button type="button" id="mfTrExec" class="p" style="min-height:34px;padding:4px 14px;font-size:12px">تنفيذ وحفظ الصفقة</button>
             <button type="button" id="mfTrClearLog" class="ghost" style="min-height:34px;padding:4px 10px;font-size:11.5px;display:${trades.length?'inline-flex':'none'}">مسح السجل (${trades.length})</button>
           </div>
-          ${trades.length?`<div class="mf-trade-log">${[...trades].reverse().slice(0,12).map(t=>`<div class="mf-trade-item"><span><b style="color:${t.side==='buy'?'#059669':'#dc2626'}">${t.side==='buy'?'شراء':'بيع'}</b> <b>${E(t.sym)}</b> × <span class="pvn" dir="ltr">${Number(t.qty).toLocaleString('en-US')}</span> @ <span class="pvn" dir="ltr">${Number(t.price).toFixed(2)}</span></span><span class="pvn" dir="ltr" style="opacity:.8">${t.pnl!=null?(t.pnl>=0?'+':'')+Math.round(t.pnl).toLocaleString('en-US')+' ج.م · ':''}${String(t.time||'').slice(0,10)}</span></div>`).join('')}</div>`:''}
+          ${trades.length?`<div class="mf-trade-log">${[...trades].reverse().slice(0,12).map(t=>`<div class="mf-trade-item"><span><b style="color:${t.side==='buy'?'var(--up)':'var(--dn)'}">${t.side==='buy'?'شراء':'بيع'}</b> <b>${E(t.sym)}</b> × <span class="pvn" dir="ltr">${Number(t.qty).toLocaleString('en-US')}</span> @ <span class="pvn" dir="ltr">${Number(t.price).toFixed(2)}</span></span><span class="pvn" dir="ltr" style="opacity:.8">${t.pnl!=null?(t.pnl>=0?'+':'')+Math.round(t.pnl).toLocaleString('en-US')+' ج.م · ':''}${String(t.time||'').slice(0,10)}</span></div>`).join('')}</div>`:''}
         </div>`;
       kpiBox.insertAdjacentElement('afterend',w);
 
@@ -3023,11 +3289,11 @@ document.addEventListener('click',function(e){
           const oldQ=row?+row[2]||0:0, oldC=row?+row[4]||0:0;
           const newAvg=(oldQ+q)>0?((oldQ*oldC)+val)/(oldQ+q):p;
           const afterCash=curCash-val;
-          prevEl.innerHTML=`إجمالي الشراء: <b dir="ltr">${val.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م · المتوسط الجديد: <b dir="ltr">${newAvg.toFixed(2)}</b> · الكاش المتبقي: <b dir="ltr" style="color:${afterCash<0?'#dc2626':'#059669'}">${afterCash.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م`;
+          prevEl.innerHTML=`إجمالي الشراء: <b dir="ltr">${val.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م · المتوسط الجديد: <b dir="ltr">${newAvg.toFixed(2)}</b> · الكاش المتبقي: <b dir="ltr" style="color:${afterCash<0?'var(--dn)':'var(--up)'}">${afterCash.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م`;
         }else{
           const oldC=row?+row[4]||0:0;
           const pnl=row?(p-oldC)*q:0;
-          prevEl.innerHTML=`حصيلة البيع: <b dir="ltr">${val.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م · ${row?`الربح/الخسارة المحققة: <b dir="ltr" style="color:${pnl>=0?'#059669':'#dc2626'}">${pnl>=0?'+':''}${pnl.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م · `:''}الكاش الجديد: <b dir="ltr">${(curCash+val).toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م`;
+          prevEl.innerHTML=`حصيلة البيع: <b dir="ltr">${val.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م · ${row?`الربح/الخسارة المحققة: <b dir="ltr" style="color:${pnl>=0?'var(--up)':'var(--dn)'}">${pnl>=0?'+':''}${pnl.toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م · `:''}الكاش الجديد: <b dir="ltr">${(curCash+val).toLocaleString('en-US',{maximumFractionDigits:2})}</b> ج.م`;
         }
       };
 
@@ -3192,7 +3458,7 @@ document.addEventListener('click',function(e){
       const hapi='https://hapijournal.com/wp-json/wp/v2/posts?per_page=15&_fields=date,date_gmt,title,content';
       const hapiSearch='https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&search=EGX30&_fields=date,date_gmt,title,content';
       const encH=encodeURIComponent(hapi),encS=encodeURIComponent(hapiSearch);
-      for(const t of [hapi,px+'/?url='+encH,'https://api.allorigins.win/raw?url='+encH,'https://corsproxy.io/?'+encH,'https://api.codetabs.com/v1/proxy?quest='+encH,px+'/?url='+encS,'https://api.allorigins.win/raw?url='+encS]){
+      for(const t of [hapi,px+'/?url='+encH,px+'/?url='+encS]){
         const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),10000);
         try{
           const r=await fetch(t,{signal:ctrl.signal,cache:'no-store'});
@@ -3232,7 +3498,7 @@ document.addEventListener('click',function(e){
     const urls=['https://www.egx.com.eg/ar/InvestorsTypePieChart.aspx','https://www.mubasher.info/markets/EGX'];
     const AR='٠١٢٣٤٥٦٧٨٩';
     for(const u of urls){
-      const tries=[px+'/?url='+encodeURIComponent(u),'https://api.allorigins.win/raw?url='+encodeURIComponent(u)];
+      const tries=[px+'/?url='+encodeURIComponent(u)];
       for(const t of tries){
         try{
           const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),10000);
@@ -3450,9 +3716,9 @@ document.addEventListener('click',function(e){
           </div>
           <div class="mf-ov-metrics">
             <div class="mf-ov-m"><small>القيمة السوقية + الكاش</small><b dir="ltr">${Math.round(egxVal+cashInApp).toLocaleString('en-US')} ج.م</b></div>
-            <div class="mf-ov-m"><small>التغير اليومي</small><b dir="ltr" style="color:${egxDayPct==null?'inherit':egxDay>=0?'#059669':'#dc2626'}">${egxDayPct==null?'—':(egxDay>=0?'+':'')+Math.round(egxDay).toLocaleString('en-US')+' ('+(egxDayPct>=0?'+':'')+egxDayPct.toFixed(2)+'%)'}</b></div>
-            <div class="mf-ov-m"><small>الربح غير المحقق</small><b dir="ltr" style="color:${egxPnl>=0?'#059669':'#dc2626'}">${egxPnl>=0?'+':''}${Math.round(egxPnl).toLocaleString('en-US')} (${egxPct.toFixed(1)}%)</b></div>
-            <div class="mf-ov-m"><small>الأقوى / الأضعف</small><b dir="ltr" style="font-size:12.5px"><span style="color:#059669">${E(bestSym)}</span> / <span style="color:#dc2626">${E(worstSym)}</span></b></div>
+            <div class="mf-ov-m"><small>التغير اليومي</small><b dir="ltr" style="color:${egxDayPct==null?'inherit':egxDay>=0?'var(--up)':'var(--dn)'}">${egxDayPct==null?'—':(egxDay>=0?'+':'')+Math.round(egxDay).toLocaleString('en-US')+' ('+(egxDayPct>=0?'+':'')+egxDayPct.toFixed(2)+'%)'}</b></div>
+            <div class="mf-ov-m"><small>الربح غير المحقق</small><b dir="ltr" style="color:${egxPnl>=0?'var(--up)':'var(--dn)'}">${egxPnl>=0?'+':''}${Math.round(egxPnl).toLocaleString('en-US')} (${egxPct.toFixed(1)}%)</b></div>
+            <div class="mf-ov-m"><small>الأقوى / الأضعف</small><b dir="ltr" style="font-size:12.5px"><span style="color:var(--up)">${E(bestSym)}</span> / <span style="color:var(--dn)">${E(worstSym)}</span></b></div>
           </div>
         </div>
         <div class="mf-ov-card">
@@ -3461,10 +3727,10 @@ document.addEventListener('click',function(e){
             <button type="button" class="ghost" data-t="zk" style="min-height:28px;padding:2px 10px;font-size:11.5px">تفاصيل الزكاة ‹</button>
           </div>
           <div class="mf-ov-metrics">
-            <div class="mf-ov-m"><small>تحوط العملة والذهب</small><b dir="ltr" style="color:${hardPct>=40?'#059669':'#d97706'}">${hardPct.toFixed(1)}% صلب</b></div>
-            <div class="mf-ov-m"><small>توزيعات محققة / متوقعة</small><b dir="ltr" style="color:#059669">${Math.round(divs).toLocaleString('en-US')} / ${expDiv>0?Math.round(expDiv).toLocaleString('en-US'):'—'}</b></div>
-            <div class="mf-ov-m"><small>الزكاة المتبقية</small><b dir="ltr" style="color:${zkRem>0?'#d97706':'#059669'}">${Math.round(zkRem).toLocaleString('en-US')} ج.م</b></div>
-            <div class="mf-ov-m"><small>${liqMonths!=null?'غطاء الطوارئ':'تركّز '+topSym}</small><b dir="ltr" style="color:${liqMonths!=null?(liqMonths>=6?'#059669':'#d97706'):(egxVal>0&&(topVal/egxVal*100)>30?'#d97706':'#059669')}">${liqMonths!=null?liqMonths.toFixed(1)+' شهر':(egxVal>0?(topVal/egxVal*100).toFixed(1)+'%':'0%')}</b></div>
+            <div class="mf-ov-m"><small>تحوط العملة والذهب</small><b dir="ltr" style="color:${hardPct>=40?'var(--up)':'var(--au)'}">${hardPct.toFixed(1)}% صلب</b></div>
+            <div class="mf-ov-m"><small>توزيعات محققة / متوقعة</small><b dir="ltr" style="color:var(--up)">${Math.round(divs).toLocaleString('en-US')} / ${expDiv>0?Math.round(expDiv).toLocaleString('en-US'):'—'}</b></div>
+            <div class="mf-ov-m"><small>الزكاة المتبقية</small><b dir="ltr" style="color:${zkRem>0?'var(--au)':'var(--up)'}">${Math.round(zkRem).toLocaleString('en-US')} ج.م</b></div>
+            <div class="mf-ov-m"><small>${liqMonths!=null?'غطاء الطوارئ':'تركّز '+topSym}</small><b dir="ltr" style="color:${liqMonths!=null?(liqMonths>=6?'var(--up)':'var(--au)'):(egxVal>0&&(topVal/egxVal*100)>30?'var(--au)':'var(--up)')}">${liqMonths!=null?liqMonths.toFixed(1)+' شهر':(egxVal>0?(topVal/egxVal*100).toFixed(1)+'%':'0%')}</b></div>
           </div>
         </div>
       `;
@@ -3497,7 +3763,7 @@ document.addEventListener('click',function(e){
         const liqSc=liqMonths!=null?Math.min(25,Math.round((liqMonths/6)*25)):(cashInApp>5000?20:14);
         const hardSc=Math.min(25,Math.round((hardPct/40)*25));
         const health=Math.max(10,Math.min(100,Math.round(divSc+techSc+liqSc+hardSc)));
-        const hCol=health>=75?'#059669':health>=55?'#d97706':'#dc2626';
+        const hCol=health>=75?'var(--up)':health>=55?'var(--au)':'var(--dn)';
         const hLbl=health>=75?'صحة ممتازة':health>=55?'جيدة وتحتاج متابعة':'تتطلب إعادة توازن';
 
         const alerts=[];
@@ -4103,7 +4369,7 @@ document.addEventListener('click',function(e){
     for(const tk of syms){
       const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=1y&interval=1d&includePrePost=false&events=div`;
       const enc=encodeURIComponent(url);
-      tries.push({u:px+'/?url='+enc,tk},{u:'https://api.allorigins.win/raw?url='+enc,tk},{u:'https://corsproxy.io/?'+enc,tk},{u:'https://api.codetabs.com/v1/proxy?quest='+enc,tk});
+      tries.push({u:px+'/?url='+enc,tk});
     }
     const usdRate=(typeof S!=='undefined'&&S.usd>0)?+S.usd:50;
     const livePx=(typeof S!=='undefined'&&S.egx&&S.egx.q&&S.egx.q[sym]&&S.egx.q[sym].price>0)?+S.egx.q[sym].price:0;
@@ -4262,7 +4528,7 @@ document.addEventListener('click',function(e){
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <div>
           <h2 style="margin:0">📈 التحليل الفني ومؤشرات السهم (60 جلسة)</h2>
-          <p class="mu" style="margin:3px 0 0;font-size:12px"><b>${E(selSym)}</b> · ${E(row[1])} · السعر الحالي <b dir="ltr">${pxNow?pxNow.toFixed(2):'—'}</b> ج.م${dayChg!=null?` (<b dir="ltr" style="color:${dayChg>=0?'#059669':'#dc2626'}">${dayChg>=0?'+':''}${dayChg.toFixed(2)}%</b> اليوم)`:''}${(hist&&hist.ts&&typeof fmtExactTs==='function')?' · آخر تحديث: '+fmtExactTs(hist.ts):''}</p>
+          <p class="mu" style="margin:3px 0 0;font-size:12px"><b>${E(selSym)}</b> · ${E(row[1])} · السعر الحالي <b dir="ltr">${pxNow?pxNow.toFixed(2):'—'}</b> ج.م${dayChg!=null?` (<b dir="ltr" style="color:${dayChg>=0?'var(--up)':'var(--dn)'}">${dayChg>=0?'+':''}${dayChg.toFixed(2)}%</b> اليوم)`:''}${(hist&&hist.ts&&typeof fmtExactTs==='function')?' · آخر تحديث: '+fmtExactTs(hist.ts):''}</p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="ghost" id="mfTechFetchOne" style="min-height:32px;padding:4px 10px;font-size:12px"${techBusy?' disabled':''}>${techBusy?'جاري الجلب...':'↻ تحديث '+E(selSym)}</button>
@@ -4270,7 +4536,7 @@ document.addEventListener('click',function(e){
         </div>
       </div>
       <div style="margin:8px 0 2px;padding:7px 10px;border-radius:10px;background:rgba(15,23,42,.04);border:1px solid rgba(148,163,184,.2);font-size:11.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
-        <span>📡 <b>نبض البورصة الحية:</b> <span style="color:#059669">صاعد ${adv}</span> · <span style="color:#dc2626">هابط ${dec}</span></span>
+        <span>📡 <b>نبض البورصة الحية:</b> <span style="color:var(--up)">صاعد ${adv}</span> · <span style="color:var(--dn)">هابط ${dec}</span></span>
         <span>📊 <b>اتساع المحفظة:</b> ${hTot?`${abv50}/${hTot} فوق EMA50`:'بانتظار التاريخ'}${rsiN?` · متوسط RSI <b dir="ltr">${(rsiSum/rsiN).toFixed(0)}</b>`:''}</span>
       </div>
       <div class="mf-tech-pills">
@@ -4290,7 +4556,7 @@ document.addEventListener('click',function(e){
       </div>
       ${lo60!=null?`<div style="margin:10px 0 4px;font-size:11.5px;display:flex;justify-content:space-between" class="mu"><span>قاع 60 جلسة: <b dir="ltr">${lo60.toFixed(2)}</b></span><span>قمة 60 جلسة: <b dir="ltr">${hi60.toFixed(2)}</b></span></div><div class="mf-range-bar"><i style="right:${posPct}%"></i></div>`:''}
       <div style="position:relative;height:220px;margin-top:12px">
-        ${bars60.length?'<canvas id="mfChartEgxTech"></canvas>':'<div style="display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;height:100%;border:1px dashed var(--ln);border-radius:12px;padding:12px;text-align:center"><button type="button" class="p" id="mfTechLoadNow">📡 تحميل رسم 60 جلسة والمؤشرات لـ '+E(selSym)+'</button>'+(selSym==='VLMRA'?'<label class="ghost" style="cursor:pointer;min-height:32px;padding:4px 12px;font-size:12px;display:inline-flex;align-items:center;gap:4px">📂 استيراد vlmra-egp-history.json<input type="file" id="mfVlmraFile" accept=".json,application/json" style="display:none"></label>':'')+(techErr[selSym]?'<small style="color:#dc2626">'+E(techErr[selSym])+'</small>':'')+'</div>'}
+        ${bars60.length?'<canvas id="mfChartEgxTech"></canvas>':'<div style="display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;height:100%;border:1px dashed var(--ln);border-radius:12px;padding:12px;text-align:center"><button type="button" class="p" id="mfTechLoadNow">📡 تحميل رسم 60 جلسة والمؤشرات لـ '+E(selSym)+'</button>'+(selSym==='VLMRA'?'<label class="ghost" style="cursor:pointer;min-height:32px;padding:4px 12px;font-size:12px;display:inline-flex;align-items:center;gap:4px">📂 استيراد vlmra-egp-history.json<input type="file" id="mfVlmraFile" accept=".json,application/json" style="display:none"></label>':'')+(techErr[selSym]?'<small style="color:var(--dn)">'+E(techErr[selSym])+'</small>':'')+'</div>'}
       </div>`;
 
     techSec.querySelectorAll('[data-techsym]').forEach(btn=>{
@@ -4426,7 +4692,7 @@ document.addEventListener('click',function(e){
         const l3=flows.slice(-3);
         const l3Fo=l3.reduce((a,b)=>a+(+b.fo||0),0),l3Inst=l3.reduce((a,b)=>a+(+b.inst||0),0);
         const regime=l3Fo>150&&l3Inst>=-50?'تجميع أجنبي/مؤسسي — أولوية للقياديات والسيولة':(l3Fo<-150||l3Inst<-250)?'ضغط بيعي — تشديد جودة الدخول وحماية الكاش':'توازن وترقب — تجميع تدريجي قرب الدعوم';
-        const regColor=l3Fo>150&&l3Inst>=-50?'#059669':(l3Fo<-150||l3Inst<-250)?'#dc2626':'#d97706';
+        const regColor=l3Fo>150&&l3Inst>=-50?'var(--up)':(l3Fo<-150||l3Inst<-250)?'var(--dn)':'var(--au)';
         const smartApi=window.__mfSmart;
         const p=smartApi&&typeof smartApi.plan==='function'?smartApi.plan({holdings:S.egx.h,quotes:qs,hist,amount:amt,fee:0.35,prof:'bal',reserve:'auto',lim,now:Date.now(),seed:typeof td==='function'?td():new Date().toISOString().slice(0,10)}):null;
         const flowRes=(l3Fo<-150||l3Inst<-250)?20:0;
@@ -4545,7 +4811,7 @@ document.addEventListener('click',function(e){
           <span class="pvn" style="opacity:.8">زخم 3 جلسات: أجانب ${sg(l3Fo)} · مؤسسات ${sg(l3Inst)}</span>
         </div>
         <div style="opacity:.88">• <b>المعنى:</b> ${m1} ${m2}</div>
-        <div style="opacity:.92;color:#059669">• <b>التوصية:</b> ${r1} ${r2}</div>
+        <div style="opacity:.92;color:var(--up)">• <b>التوصية:</b> ${r1} ${r2}</div>
         <div style="font-size:10.5px;opacity:.68">🔄 التحديث التلقائي اليومي مفعّل بعد إغلاق البورصة (14:40 بتوقيت القاهرة) مع استكمال الجلسات الفائتة.</div>`;
       const grid=flowsBox.querySelector('.mf-v86-grid');
       if(grid)grid.insertAdjacentElement('afterend',intel);
@@ -5012,7 +5278,7 @@ async function fetchTvFxGold(manual){
     if(usd==null||oz==null){
       const yh=async tk=>{
         const u=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=1d&interval=1d`;
-        for(const pu of [px+'/?url='+encodeURIComponent(u),'https://api.allorigins.win/raw?url='+encodeURIComponent(u)]){
+        for(const pu of [px+'/?url='+encodeURIComponent(u)]){
           const j=await fetchJsonTimeout(pu,null,8000);
           const p=j&&j.chart&&j.chart.result&&j.chart.result[0]&&j.chart.result[0].meta?+j.chart.result[0].meta.regularMarketPrice:NaN;
           if(Number.isFinite(p)&&p>0)return p;
@@ -5171,7 +5437,7 @@ async function fetchAutoInflation(manual){
     const imfUrl='https://www.imf.org/external/datamapper/api/v1/PCPIPCH/EGY';
     let imf=await fetchJsonT(imfUrl,7000);
     if(!imf)imf=await fetchJsonT(px+'/?url='+encodeURIComponent(imfUrl),8000);
-    if(!imf)imf=await fetchJsonT('https://api.allorigins.win/raw?url='+encodeURIComponent(imfUrl),8000);
+    if(!imf){const _px=(S&&S.egx&&S.egx.px?S.egx.px:'https://yahoo-proxy.tarek500500.workers.dev').replace(/\/+$/,'');imf=await fetchJsonT(_px+'/?url='+encodeURIComponent(imfUrl),8000);}
     const egy=imf&&imf.values&&imf.values.PCPIPCH&&imf.values.PCPIPCH.EGY;
     if(egy&&typeof egy==='object'){
       const yrs=Object.keys(egy).filter(y=>/^\d{4}$/.test(y)&&Number.isFinite(+egy[y])&&+egy[y]>=0.5&&+egy[y]<=80).sort();
@@ -6420,12 +6686,12 @@ details.egx-fold[open]>summary{margin-bottom:8px}
   --ink:#0F172A;
   --mu:#475569;
   --ln:#DCE4E8;
-  --ac:#0F766E;
+  --ac:#0B6A63;
   --ac2:#14B8A6;
   --ac-ink:#FFFFFF;
-  --up:#0D7A5F;
-  --dn:#C8372D;
-  --au:#A16207;
+  --up:#0A6B53;
+  --dn:#B42F26;
+  --au:#8F5506;
   --glow:rgba(15,118,110,.12);
   --shadow:0 8px 24px rgba(15,23,42,.06);
   --shadow-lg:0 18px 42px rgba(15,23,42,.10);
@@ -7140,6 +7406,24 @@ details.egx-fold>summary{
   line-height:1.3!important;
   display:block!important;
 }
+
+/* Print / PDF Export Anti-Truncation & RTL Formula Clarity */
+@media print{
+  .tb{overflow:visible!important;border:0!important}
+  .tb th,.tb td{white-space:normal!important;font-size:11.5px!important;padding:6px 5px!important}
+  .cr span,.hero .hrow>span i,.k span,.k i,.egx-sec-name{
+    white-space:normal!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+  }
+  .c,.k,tr{break-inside:avoid;page-break-inside:avoid}
+  details,details.c{display:block!important}
+  details>*{display:block!important}
+}
+
+/* Fix 360px horizontal overflow in Income tab (#inf) */
+#inf{grid-template-columns:minmax(0,1fr)!important}
+#inf>*{min-width:0}
 </style>
 <script id="mf-hero-v149-js">
 (function(){
@@ -7167,5 +7451,327 @@ details.egx-fold>summary{
   });
 })();
 </script>
+<script id="mf-an-fold-js">
+(function(){
+  const FOLD_AN=['an-risk','an-liq','an-cf','an-bro','an-zk','an-pj','an-car','an-goal'];
+  const OPEN_AN=new Set(['an-risk','an-cf']);
+  function foldAn(){
+    try{if(tab!=='an')return;}catch(_){return;}
+    FOLD_AN.forEach(id=>{
+      const s=document.getElementById(id);
+      if(!s||[...s.children].some(x=>x.tagName==='DETAILS'&&x.classList.contains('egx-fold')))return;
+      const h2=[...s.children].find(x=>x.tagName==='H2');
+      if(!h2)return;
+      const d=document.createElement('details');
+      d.className='egx-fold an-fold';
+      d.dataset.ank=id;
+      if(OPEN_AN.has(id))d.open=true;
+      const sm=document.createElement('summary');
+      sm.innerHTML=h2.innerHTML;
+      h2.remove();
+      while(s.firstChild)d.appendChild(s.firstChild);
+      d.prepend(sm);
+      s.appendChild(d);
+    });
+  }
+  document.addEventListener('toggle',e=>{
+    const t=e.target;
+    if(t&&t.classList&&t.classList.contains('an-fold')){
+      t.open?OPEN_AN.add(t.dataset.ank):OPEN_AN.delete(t.dataset.ank);
+    }
+  },true);
+  /* أزرار التنقل السريع تفتح القسم المطوي قبل الانتقال إليه */
+  document.addEventListener('click',e=>{
+    const b=e.target&&e.target.closest&&e.target.closest('[data-go]');
+    const s=b&&document.getElementById(b.dataset.go);
+    const d=s&&s.querySelector(':scope>details.an-fold');
+    if(d)d.open=true;
+  },true);
+  if(typeof RENDER_HOOKS!=='undefined'&&Array.isArray(RENDER_HOOKS))RENDER_HOOKS.push(foldAn);
+})();
+</script>
+
+<style id="mf-hero-v3-css">
+.hero.mf-v3-rim{
+  padding:1.2px!important;
+  border-radius:26px!important;
+  background:conic-gradient(from 210deg at 50% 50%,rgba(229,190,103,.48),rgba(52,211,153,.26),rgba(255,255,255,.08),rgba(229,190,103,.36))!important;
+  border:0!important;
+  box-shadow:0 24px 54px -18px rgba(4,28,22,.52)!important;
+}
+.hero.mf-v3-rim::before,.hero.mf-v3-rim::after{display:none!important;content:none!important}
+#mfHeroCard + .bar{display:none!important}
+.mf-v3-card{
+  position:relative;overflow:hidden;border-radius:25px;
+  background:radial-gradient(125% 90% at 88% -5%,rgba(16,185,129,.19) 0%,transparent 52%),radial-gradient(95% 80% at 8% 105%,rgba(229,190,103,.12) 0%,transparent 50%),linear-gradient(165deg,#0b2319 0%,#07150f 55%,#040b08 100%);
+  padding:14px 15px 12px;color:#f5f8f6;display:flex;flex-direction:column;gap:10px;
+}
+.mf-v3-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mf-v3-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);font-size:10.5px;font-weight:700;color:#a5bab0;white-space:nowrap}
+.mf-v3-badge i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.mf-v3-cur{display:inline-flex;padding:2.5px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);gap:2px}
+.mf-v3-cur button{font-size:10.5px;font-weight:700;padding:2.5px 9px;min-height:26px;border-radius:7.5px;border:0;background:transparent;color:#a5bab0;cursor:pointer}
+.mf-v3-cur button.on{background:#f5f8f6;color:#07150f}
+.mf-v3-stage{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mf-v3-kicker{font-size:11px;font-weight:700;color:#a5bab0;display:flex;align-items:center;gap:6px}
+.mf-v3-simtag{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:rgba(229,190,103,.16);color:#e5be67}
+.mf-v3-stage>div:first-child{min-width:0;flex:1}.mf-v3-main{display:flex;align-items:baseline;gap:5px;min-width:0}.mf-v3-main b{font-size:clamp(22px,6.2vw,30px)!important;font-weight:800!important;line-height:1.1!important;letter-spacing:-.02em!important;white-space:nowrap!important;display:inline-block!important;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;color:#f5f8f6!important}
+.mf-v3-unit{font-size:12.5px;font-weight:800;color:#e5be67}
+.mf-v3-eq{font-size:11px;font-weight:600;color:#8fa69b;display:flex;align-items:center;gap:6px;margin-top:1px}
+.mf-v3-eq b{font-size:inherit!important;display:inline!important;color:inherit!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important}
+.mf-v3-sparkbox{width:96px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end}
+.mf-v3-spark{width:96px;height:34px;overflow:visible;cursor:crosshair}
+body.pv .mf-v3-spark{filter:blur(6px)}
+.mf-v3-sparkcap{font-size:9.5px;font-weight:700;color:#34d399;white-space:nowrap}
+.mf-v3-kpis{display:grid;grid-template-columns:1.08fr .86fr 1.06fr;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:7px 2px}
+.mf-v3-kpi{padding:0 5px;display:flex;flex-direction:column;justify-content:center;gap:1px;position:relative;text-align:start;background:transparent;border:0;color:inherit}
+.mf-v3-kpi+.mf-v3-kpi::before{content:"";position:absolute;inset-inline-start:0;top:12%;bottom:12%;width:1px;background:rgba(255,255,255,.09)}
+.mf-v3-kpibtn{cursor:pointer;min-height:auto!important;border-radius:10px}
+.mf-v3-kpibtn:hover{background:rgba(255,255,255,.04)}
+.mf-v3-klbl{font-size:9.5px;font-weight:700;color:#8fa69b;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.mf-v3-kval{font-size:clamp(11px,3.1vw,13px)!important;font-weight:800!important;color:#f5f8f6!important;line-height:1.25!important;display:block!important;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;white-space:nowrap}
+.mf-v3-ksub{font-size:9px;font-weight:600;color:#768d82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-v3-zkrow{display:flex;align-items:center;gap:5px}
+.mf-v3-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px}
+.mf-v3-tab{font-size:10px;font-weight:700;padding:5px 2px;min-height:30px!important;border-radius:8.5px;border:0;background:transparent;color:#a5bab0;cursor:pointer;text-align:center;white-space:nowrap}
+.mf-v3-tab.on{background:rgba(255,255,255,.09);color:#e5be67}
+.mf-v3-deck{background:rgba(255,255,255,.038);border:1px solid rgba(255,255,255,.085);border-radius:15px;padding:10px 11px;min-height:126px;display:flex;flex-direction:column;justify-content:center}
+.mf-v3-pane{display:none;flex-direction:column;gap:8px}
+.mf-v3-pane.on{display:flex}
+.mf-v3-abar{height:7px;border-radius:999px;background:rgba(255,255,255,.05);display:flex;gap:2px;overflow:hidden}
+.mf-v3-seg{display:block;height:100%;border-radius:999px;transition:opacity .15s}
+.mf-v3-seg.dim{opacity:.28}
+.mf-v3-agrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px}
+.mf-v3-arow{display:flex;align-items:center;justify-content:space-between;padding:3px 5px;min-height:26px!important;border-radius:7px;border:1px solid transparent;background:transparent;color:#f5f8f6;font-size:9.8px;cursor:pointer}
+.mf-v3-arow.on{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.15)}
+.mf-v3-aname{display:flex;align-items:center;gap:4px;font-weight:700;color:#a5bab0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf-v3-aname i{width:6px;height:6px;border-radius:50%;flex-shrink:0;display:inline-block}
+.mf-v3-amet{display:flex;align-items:center;gap:4px;font-weight:700;white-space:nowrap}
+.mf-v3-amet small{color:#768d82;font-size:9px}
+.mf-v3-p3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
+.mf-v3-pbox{padding:5px 4px;border-radius:10px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;gap:2px}
+.mf-v3-pbox span{font-size:9px;color:#8fa69b;font-weight:700}
+.mf-v3-pbox b{font-size:12.5px!important;font-weight:800!important;display:block!important;color:#f5f8f6!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
+.mf-v3-pbox em{font-style:normal;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.07)}
+.mf-v3-pbox em.up{color:#34d399;background:rgba(52,211,153,.14)}
+.mf-v3-pbox em.dn{color:#fb7185;background:rgba(251,113,133,.14)}
+.mf-v3-pbox em.au{color:#e5be67;background:rgba(229,190,103,.14)}
+.mf-v3-goal{padding-top:6px;border-top:1px dashed rgba(255,255,255,.1);display:flex;flex-direction:column;gap:4px}
+.mf-v3-ghd{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;color:#a5bab0}
+.mf-v3-ghd b{font-size:10px!important;display:inline!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
+.mf-v3-gtrack{height:5.5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.mf-v3-gtrack i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e5be67,#34d399)}
+.mf-v3-gnote{display:flex;justify-content:space-between;font-size:9px;color:#768d82}
+.mf-v3-ehd{display:flex;justify-content:space-between;align-items:center;font-size:10px;padding-bottom:4px;border-bottom:1px dashed rgba(255,255,255,.1);gap:6px;flex-wrap:wrap}
+.mf-v3-ehd b{font-size:10.5px!important;display:inline!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
+.mf-v3-epill{padding:1px 7px;border-radius:999px;font-size:9.5px;font-weight:700;background:rgba(52,211,153,.14);color:#34d399}
+.mf-v3-epill.dn{background:rgba(251,113,133,.14);color:#fb7185}
+.mf-v3-egrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px}
+.mf-v3-eitem{display:flex;align-items:center;justify-content:space-between;font-size:9.8px;padding:3px 6px;border-radius:7px;background:rgba(255,255,255,.03)}
+.mf-v3-eitem b{font-size:10px!important;display:inline!important;color:#f5f8f6!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
+.mf-v3-eitem em{font-style:normal;font-weight:800}
+.mf-v3-eitem em.up{color:#34d399}
+.mf-v3-eitem em.dn{color:#fb7185}
+.mf-v3-srow{display:flex;flex-direction:column;gap:2px}
+.mf-v3-srow div{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#a5bab0}
+.mf-v3-srow b{font-size:10.5px!important;display:inline!important;color:#e5be67!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
+.mf-v3-srow input[type=range]{width:100%;accent-color:#e5be67;height:4px;padding:0;border:0;background:transparent}
+.mf-v3-sfoot{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;padding-top:4px;border-top:1px dashed rgba(255,255,255,.1)}
+.mf-v3-sfoot button{font-size:9.5px;padding:2px 8px;min-height:24px!important;border-radius:7px;background:rgba(255,255,255,.08);color:#f5f8f6;border:1px solid rgba(255,255,255,.16)}
+.mf-v3-macro{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.085);text-align:center}
+.mf-v3-macro>div,.mf-v3-macro>button{display:flex;flex-direction:column;align-items:center;gap:1px;background:transparent;border:0;padding:0;min-height:auto!important;color:inherit}
+.mf-v3-macro span{font-size:8.5px;font-weight:700;color:#768d82}
+.mf-v3-macro b{font-size:10.5px!important;font-weight:800!important;display:inline!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important;color:#f5f8f6}
+
+.mf-v3-alloc-top{display:flex;align-items:center;gap:10px}
+.mf-v3-donut-wrap{position:relative;width:80px;height:80px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.mf-v3-donut{width:80px;height:80px;transform:rotate(-90deg);overflow:visible}
+.mf-v3-darc{cursor:pointer;transition:stroke-width .2s,opacity .2s,filter .2s}
+.mf-v3-darc.on{stroke-width:10.5;filter:drop-shadow(0 0 6px currentColor)}
+.mf-v3-darc.dim{opacity:.25}
+.mf-v3-dcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:6px}
+.mf-v3-dcenter b{font-size:13px!important;font-weight:800!important;line-height:1.1!important;display:block!important;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important}
+.mf-v3-dcenter span{font-size:8.5px;font-weight:700;color:#8fa69b;max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf-v3-insp{flex:1;min-width:0;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:3px;transition:border-color .2s,background .2s}
+.mf-v3-insp-hd{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mf-v3-insp-name{display:flex;align-items:center;gap:5px;min-width:0}
+.mf-v3-insp-name i{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block}
+.mf-v3-insp-name b{font-size:11px!important;font-weight:800!important;color:#f5f8f6!important;display:inline!important;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-v3-insp-go{font-size:9px;font-weight:700;padding:2px 7px;min-height:22px!important;border-radius:999px;background:rgba(229,190,103,.14);color:#e5be67;border:1px solid rgba(229,190,103,.28);cursor:pointer;white-space:nowrap}
+.mf-v3-insp-val{font-size:15px!important;font-weight:800!important;color:#f5f8f6!important;line-height:1.15!important;margin:0!important}
+.mf-v3-insp-meta{display:flex;align-items:center;gap:6px;font-size:9.5px;color:#8fa69b;font-weight:700}
+.mf-v3-insp-meta em{font-style:normal;font-size:9px;font-weight:800;padding:1px 6px;border-radius:999px}
+.mf-v3-insp-meta em.mf-eq{background:rgba(52,211,153,.14);color:#34d399}
+.mf-v3-insp-meta em.mf-ov{background:rgba(229,190,103,.16);color:#e5be67}
+.mf-v3-insp-meta em.mf-un{background:rgba(56,189,248,.16);color:#38bdf8}
+.mf-v3-seg{cursor:pointer}
+.mf-v3-arow{display:flex;flex-direction:column;gap:3px;padding:4px 6px!important;min-height:30px!important;border-radius:8px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);color:#f5f8f6;font-size:9.8px;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.mf-v3-arow:active{transform:scale(.98)}
+.mf-v3-arow.on{background:rgba(255,255,255,.09);border-color:rgba(229,190,103,.38)}
+.mf-v3-arow-in{display:flex;align-items:center;justify-content:space-between;width:100%;gap:4px}
+.mf-v3-aprog{width:100%;height:2px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;display:block}
+.mf-v3-aprog i{display:block;height:100%;border-radius:999px;opacity:.85}
+</style>
+<script id="mf-hero-v3-js">
+(function(){
+  const fmtV3=(v,cur,signed=false)=>{
+    const card=document.getElementById('mfHeroCard');
+    const u=card?+card.dataset.usd:54.19;
+    const rate=cur==='USD'?u:(cur==='QAR'?u/3.64:1);
+    const x=v/rate, abs=Math.round(Math.abs(x)).toLocaleString('en-US');
+    if(signed) return (x>0?'+':x<0?'-':'')+abs;
+    return (x<0?'-':'')+abs;
+  };
+  const uLbl=cur=>cur==='USD'?'$':(cur==='QAR'?'ر.ق':'ج.م');
+
+  function selectV3Asset(idx, toggle){
+    const card=document.getElementById('mfHeroCard'); if(!card)return;
+    const rows=card.querySelectorAll('[data-v3arow]');
+    const target=card.querySelector(`[data-v3arow="${idx}"]`);
+    if(!target)return;
+    const wasOn=target.classList.contains('on');
+    const clear=toggle && wasOn;
+    rows.forEach(x=>x.classList.remove('on'));
+    card.querySelectorAll('[data-v3seg]').forEach(x=>x.classList.remove('dim'));
+    card.querySelectorAll('[data-v3darc]').forEach(x=>x.classList.remove('on','dim'));
+
+    let activeRow=target;
+    if(clear){
+      const insp=document.getElementById('mfV3Insp');
+      const topIdx=insp?insp.dataset.topIdx:'0';
+      activeRow=card.querySelector(`[data-v3arow="${topIdx}"]`)||rows[0];
+    } else {
+      target.classList.add('on');
+      card.querySelectorAll('[data-v3seg]').forEach(x=>{if(x.dataset.v3seg!==String(idx))x.classList.add('dim');});
+      card.querySelectorAll('[data-v3darc]').forEach(x=>{
+        if(x.dataset.v3darc===String(idx))x.classList.add('on');
+        else x.classList.add('dim');
+      });
+    }
+    if(activeRow) renderV3Inspector(activeRow);
+  }
+
+  function renderV3Inspector(row){
+    const cur=(()=>{try{return localStorage.getItem('mf_hero_cur')||'EGP'}catch(_){return 'EGP'}})();
+    const u=uLbl(cur);
+    const val=+row.dataset.val||0, pct=parseFloat(row.dataset.pct||'0'), tgt=parseFloat(row.dataset.tgt||'0');
+    const name=row.dataset.name||'', col=row.dataset.col||'#e5be67', nav=row.dataset.navto||'inv';
+    const dPct=document.getElementById('mfV3DPct'), dLbl=document.getElementById('mfV3DLbl');
+    if(dPct){dPct.textContent=pct.toFixed(1)+'%'; dPct.style.color=col;}
+    if(dLbl) dLbl.textContent=name;
+    const iDot=document.getElementById('mfV3IDot'), iName=document.getElementById('mfV3IName'), iVal=document.getElementById('mfV3IVal'), iMeta=document.getElementById('mfV3IMeta'), iGo=document.getElementById('mfV3IGo');
+    if(iDot) iDot.style.background=col;
+    if(iName) iName.textContent=name;
+    if(iVal) iVal.innerHTML=`<span dir="ltr">${fmtV3(val,cur)}</span> <small>${u}</small>`;
+    if(iGo) iGo.dataset.nav=nav;
+    if(iMeta){
+      if(tgt>0){
+        const df=pct-tgt;
+        const cls=Math.abs(df)<=2?'mf-eq':(df>0?'mf-ov':'mf-un');
+        iMeta.innerHTML=`<span>الهدف ${Math.round(tgt)}%</span><em class="${cls}" dir="ltr">${df>=0?'+':''}${df.toFixed(1)}%</em>`;
+      } else {
+        iMeta.innerHTML=`<span>الوزن الفعلي</span><em class="mf-eq" dir="ltr">${pct.toFixed(1)}%</em>`;
+      }
+    }
+  }
+
+
+  function updateV3Numbers(){
+    const card=document.getElementById('mfHeroCard'); if(!card)return;
+    const cur=(()=>{try{return localStorage.getItem('mf_hero_cur')||'EGP'}catch(_){return 'EGP'}})();
+    const u=uLbl(cur), baseU=+card.dataset.usd||54.19, baseOz=+card.dataset.oz||3730;
+    const sUsd=parseFloat(document.getElementById('mfV3SimUsd')?.value||baseU);
+    const sOz=parseFloat(document.getElementById('mfV3SimOz')?.value||baseOz);
+    const sEgx=parseFloat(document.getElementById('mfV3SimEgx')?.value||0);
+
+    const gVal=+card.dataset.gold||0, stVal=+card.dataset.stocks||0, usdSens=+card.dataset.usdsens||0;
+    const delta=(gVal*((sUsd/baseU)*(sOz/baseOz)-1)) + (stVal*(sEgx/100)) + (usdSens*((sUsd/baseU)-1));
+    const tot=+card.dataset.total + delta, net=+card.dataset.net + delta;
+
+    const simTag=document.getElementById('mfV3SimTag'); if(simTag)simTag.hidden=Math.abs(delta)<1;
+    const hv=document.getElementById('mfHeroVal'); if(hv)hv.textContent=fmtV3(tot,cur);
+    const hu=document.getElementById('mfV3Unit'); if(hu)hu.textContent=u;
+    const eq=document.getElementById('mfV3Eq');
+    if(eq){
+      const usdEq=Math.round(tot/sUsd).toLocaleString('en-US'), qarEq=Math.round(tot/(sUsd/3.64)).toLocaleString('en-US'), egpEq=Math.round(tot).toLocaleString('en-US');
+      eq.innerHTML=cur==='EGP'?`<span>≈ <b class="mf-ltr-num">$${usdEq}</b></span><span>·</span><span><b class="mf-ltr-num">${qarEq}</b> ر.ق</span>`:
+        cur==='USD'?`<span>≈ <b class="mf-ltr-num">${egpEq}</b> ج.م</span><span>·</span><span><b class="mf-ltr-num">${qarEq}</b> ر.ق</span>`:
+        `<span>≈ <b class="mf-ltr-num">${egpEq}</b> ج.م</span><span>·</span><span><b class="mf-ltr-num">$${usdEq}</b></span>`;
+    }
+    const set=(id,val,signed=false,withU=true)=>{const e=document.getElementById(id);if(e)e.textContent=fmtV3(val,cur,signed)+(withU?' '+u:'');};
+    set('mfV3Net',net); set('mfV3Liq',+card.dataset.liq);
+    const zk=+card.dataset.zakat; const zEl=document.getElementById('mfV3Zk'); if(zEl&&zk>0)zEl.textContent=fmtV3(zk,cur)+' '+u;
+    set('mfV3Chg',+card.dataset.chg,true,false); set('mfV3Inf',+card.dataset.inf,false,false); set('mfV3Org',+card.dataset.org,true,false);
+    set('mfV3EgxTot',+card.dataset.egx);
+    card.querySelectorAll('[data-v3arow]').forEach(b=>{const v=+b.dataset.val;const s=b.querySelector('.mf-v3-amet small');if(s)s.textContent='· '+(cur==='EGP'?(v>=1000?Math.round(v/1000)+'K':Math.round(v)):fmtV3(v,cur));});
+    const actRow=card.querySelector('[data-v3arow].on')||card.querySelector(`[data-v3arow="${document.getElementById('mfV3Insp')?.dataset.topIdx||'0'}"]`); if(actRow) renderV3Inspector(actRow);
+    card.querySelectorAll('.mf-v3-eitem').forEach(d=>{const v=+d.dataset.val;const s=d.querySelector('span');if(s)s.textContent=cur==='EGP'?(v>=1000?Math.round(v/1000)+'K':Math.round(v)):fmtV3(v,cur);});
+
+    const dl=document.getElementById('mfV3SimDelta');
+    if(dl){dl.innerHTML=`أثر المحاكاة: <b dir="ltr">${fmtV3(delta,cur,true)}</b> ${u}`; dl.style.color=delta>1?'#34d399':(delta<-1?'#fb7185':'#a5bab0');}
+  }
+
+  document.addEventListener('keydown',function(e){
+    const t=e.target.closest&&e.target.closest('[data-v3tab]');if(!t)return;
+    const k=e.key;if(k!=='ArrowLeft'&&k!=='ArrowRight'&&k!=='Home'&&k!=='End')return;
+    const all=[].slice.call(t.parentNode.querySelectorAll('[data-v3tab]'));let i=all.indexOf(t);
+    const rtl=getComputedStyle(t).direction==='rtl',step=(k==='ArrowRight')===!rtl?1:-1;
+    i=k==='Home'?0:k==='End'?all.length-1:(i+step+all.length)%all.length;
+    e.preventDefault();all[i].focus();all[i].click();
+  });
+  document.addEventListener('click',function(e){
+    const tb=e.target.closest&&e.target.closest('[data-v3tab]');
+    if(tb){
+      const id=tb.dataset.v3tab, card=document.getElementById('mfHeroCard'); if(!card)return;
+      card.querySelectorAll('[data-v3tab]').forEach(x=>{const on=x.dataset.v3tab===id;x.classList.toggle('on',on);x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1});
+      card.querySelectorAll('[data-v3pane]').forEach(x=>x.classList.toggle('on',x.dataset.v3pane===id));
+      return;
+    }
+    const ar=e.target.closest&&(e.target.closest('[data-v3arow]')||e.target.closest('[data-v3seg]')||e.target.closest('[data-v3darc]'));
+    if(ar){
+      const idx=ar.dataset.v3arow??ar.dataset.v3seg??ar.dataset.v3darc;
+      selectV3Asset(idx, true);
+      return;
+    }
+    const hb=e.target.closest&&e.target.closest('[data-hcur]');
+    if(hb){setTimeout(updateV3Numbers,0);return;}
+    if(e.target&&e.target.id==='mfV3SimReset'){
+      const card=document.getElementById('mfHeroCard'); if(!card)return;
+      const u=document.getElementById('mfV3SimUsd'), o=document.getElementById('mfV3SimOz'), g=document.getElementById('mfV3SimEgx');
+      if(u){u.value=card.dataset.usd;document.getElementById('mfV3SimUsdL').textContent=(+card.dataset.usd).toFixed(2);}
+      if(o){o.value=Math.round(+card.dataset.oz);document.getElementById('mfV3SimOzL').textContent='$'+Math.round(+card.dataset.oz).toLocaleString('en-US');}
+      if(g){g.value=0;document.getElementById('mfV3SimEgxL').textContent='0%';}
+      updateV3Numbers();
+    }
+  });
+
+  document.addEventListener('input',function(e){
+    const id=e.target&&e.target.id;
+    if(id==='mfV3SimUsd'||id==='mfV3SimOz'||id==='mfV3SimEgx'){
+      if(id==='mfV3SimUsd')document.getElementById('mfV3SimUsdL').textContent=(+e.target.value).toFixed(2);
+      if(id==='mfV3SimOz')document.getElementById('mfV3SimOzL').textContent='$'+Math.round(+e.target.value).toLocaleString('en-US');
+      if(id==='mfV3SimEgx'){const v=+e.target.value;document.getElementById('mfV3SimEgxL').textContent=(v>=0?'+':'')+v+'%';}
+      updateV3Numbers();
+    }
+  });
+
+  document.addEventListener('mousemove',function(e){
+    const svg=e.target.closest&&e.target.closest('.mf-v3-spark'); if(!svg)return;
+    try{
+      const pts=JSON.parse(svg.dataset.pts||'[]'); if(!pts.length)return;
+      const r=svg.getBoundingClientRect(), rx=((e.clientX-r.left)/r.width)*116;
+      let cl=pts[0], bd=1e9; pts.forEach(p=>{const d=Math.abs(p.x-rx);if(d<bd){bd=d;cl=p;}});
+      const cap=document.getElementById('mfV3SparkCap');
+      if(cap)cap.textContent=cl.l+': '+(cl.v>=1e6?(cl.v/1e6).toFixed(2)+'M':Math.round(cl.v/1e3)+'K');
+    }catch(_){}
+  });
+  document.addEventListener('mouseleave',function(e){
+    if(e.target&&e.target.classList&&e.target.classList.contains('mf-v3-spark')){
+      const cap=document.getElementById('mfV3SparkCap'); if(cap&&cap.dataset.def)cap.textContent=cap.dataset.def;
+    }
+  },true);
+})();
+</script>
+
 </body>
 </html>

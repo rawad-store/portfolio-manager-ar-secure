@@ -1,11 +1,13 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v148';
+const VERSION='v156';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 // ملفات القشرة الأساسية لا تُحذف أبدًا عند التقليم: المفاتيح مرتبة بترتيب الإضافة فكانت أقدمها (وهي ملفات CORE) أول ما يُحذف.
 const CORE_PATHS=new Set(CORE.map(u=>new URL(u,self.location).pathname));
+// الصفحة نفسها فقط: فتح manifest.json أو أيقونة مباشرةً لا يجوز أن يحلّ محل index.html في المخزن.
+const SHELL_PATHS=new Set(['./','./index.html'].map(u=>new URL(u,self.location).pathname));
 const trim=async c=>{try{const ks=await c.keys();if(ks.length<=MAX_ENTRIES)return;const ex=ks.filter(k=>{const u=new URL(k.url);return u.search||!CORE_PATHS.has(u.pathname)});const excess=ks.length-MAX_ENTRIES;for(let i=0;i<Math.min(excess,ex.length);i++)await c.delete(ex[i])}catch(_){}};
 // cache:'reload' يتجاوز ذاكرة HTTP فلا يُخزَّن إصدار قديم من الصفحة عند التثبيت.
 // index.html إلزامي؛ بقية الأصول اختيارية حتى لا يفشل التثبيت بسبب أيقونة مفقودة.
@@ -33,7 +35,8 @@ self.addEventListener('fetch',e=>{
     // Navigation Preload: الرد الذي بدأه المتصفح بالتوازي مع إقلاع العامل يُستخدم أولًا فتقصر مدة الفتح.
     // Promise.resolve().then: أي استثناء متزامن يتحول إلى رفض فيسقط الكود إلى النسخة المخزنة.
     // الطلب يُكمل في الخلفية ويحدّث المخزن حتى لو تأخر، والرد الخاطئ (404/500) لا يحلّ محل النسخة المخزنة.
-    const net=Promise.resolve().then(async()=>{let p=null;try{p=await e.preloadResponse}catch(_){}return p||fetch(req,{cache:'no-cache'})}).then(r=>{if(r&&r.ok&&!r.redirected){const cp=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp)).catch(()=>{})}return r});
+    const isShell=url.origin===self.location.origin&&SHELL_PATHS.has(url.pathname);
+    const net=Promise.resolve().then(async()=>{let p=null;try{p=await e.preloadResponse}catch(_){}return p||fetch(req,{cache:'no-cache'})}).then(r=>{if(isShell&&r&&r.ok&&!r.redirected){const cp=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp)).catch(()=>{})}return r});
     e.waitUntil(net.catch(()=>{}));
     e.respondWith((async()=>{
       try{
