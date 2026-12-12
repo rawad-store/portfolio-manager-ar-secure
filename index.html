@@ -711,6 +711,16 @@ nav button,.jump a{scroll-snap-align:start}
   .bleg span{display:flex !important;align-items:center;justify-content:center;gap:5px;padding:5px 8px !important;border-radius:10px !important;font-size:11.5px !important;white-space:nowrap}
 }
 </style>
+<style id="mf-v144-polish">
+.num-ltr,.mf-ov-pulse b,.mf-ov-m b,.mf-v86-box b{direction:ltr;unicode-bidi:isolate}
+.mf-v86-sub{direction:rtl;unicode-bidi:isolate}
+section.c,[id]{scroll-margin-top:calc(var(--hh,68px) + 56px)}
+.mf-chart-box canvas{width:100%!important;height:100%!important;display:block}
+body.pv .mf-chart-box,body.pv svg.spark,body.pv .dv svg,body.pv .mf-lab-kpi strong{filter:blur(8px);user-select:none;transition:filter .2s ease}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(pointer:coarse){td button,.qa button,.chips button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <script>try{if(localStorage.getItem("wlt1_lock"))document.body.classList.add("lk")}catch(e){}</script>
@@ -739,7 +749,7 @@ const TY={Crypto:'كريبتو',Gold:'ذهب',Stocks:'بورصة',Fee:'رسوم'
 function FX(u){return{USD:u,QAR:u/3.64,SAR:u/3.75,EGP:1}}
 let _stT;window._mfBootTs=window._mfBootTs||Date.now();function st(t,keep){if(t==='حُفظ على الجهاز'&&Date.now()-window._mfBootTs<1800)return;const e=$('#st');if(!e)return;e.textContent=t;e.classList.toggle('wn',/^⚠/.test(t));clearTimeout(_stT);if(t&&!keep&&!/^⚠/.test(t))_stT=setTimeout(()=>{if(e.textContent===t)e.textContent=''},2400)}
 window.toast=window.toast||((m,isErr)=>st((isErr&&!/^⚠/.test(m)?'⚠ ':'')+m));
-function save(){let ok=true;try{zkSync()}catch(e){}try{localStorage.setItem(K,JSON.stringify(S))}catch(e){ok=false}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
+function save(){let ok=true;try{zkSync()}catch(e){}const payload=JSON.stringify(S);try{localStorage.setItem(K,payload)}catch(e){try{if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)){const rh=localStorage.getItem('mf_egx_hist_v1');if(rh){const ho=JSON.parse(rh);if(ho&&typeof ho==='object'){Object.keys(ho).forEach(k=>{if(ho[k]&&Array.isArray(ho[k].bars)&&ho[k].bars.length>60)ho[k].bars=ho[k].bars.slice(-60)});localStorage.setItem('mf_egx_hist_v1',JSON.stringify(ho))}}localStorage.setItem(K,payload)}else ok=false}catch(_){ok=false}}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
 function C(){const ia=(k,f='')=>S.im.reduce((a,m)=>m.d>=f?a+(m.a[k]||0):a,0),inc={bors:ia('Stocks'),gold:ia('Gold'),crypto:ia('Crypto'),lib:ia('Library'),re:ia('RealEstate'),cash:ia('Cash')},t=S.tx,sum=(ty,k,f)=>t.filter(x=>x[0]==ty&&(!f||f(x))).reduce((a,x)=>a+(x[k]||0),0);
 const u=S.usd,gp=S.oz/31.1034768*u,g=sum('Gold',4),goldV=g*gp,gB=sum('Gold',5,x=>x[5]>0)+inc.gold,gG=sum('Gold',4,x=>x[4]>0),gS=-sum('Gold',4,x=>x[4]<0),goldC=Math.max(0,gB-(gG>0?gB/gG*gS:0))+sum('Gold',5,x=>x[5]<=0&&x[4]>=0);
 const cm=new Set(t.filter(x=>x[0]=='Crypto'&&(x[3]||0)>0).map(x=>String(x[1]).slice(0,7))),crDup=S.im.reduce((a,m)=>cm.has(String(m.d).slice(0,7))?a+(m.a.Crypto||0):a,0),cap=sum('Crypto',3)+(inc.crypto-crDup)/u,crV=S.man.cr*u;
@@ -887,13 +897,14 @@ const expGoals=(S.goals||[]).filter(g=>DRE.test(g[2])&&g[2]<td());
 const rc=recon(B());const ck=[[!du.length,'توزيعات بنفس المبلغ',du.length?du.map(e=>{const [name,amount]=e[0].split('\0');return E(name)+' — '+N(amount,2)+' ('+e[1].join('، ')+')'}).join(' | ')+' — راجع كشف السمسرة':'لا يوجد'],[age===null||age<=14,'عمر رصيد كريبتو',age===null?'لا يوجد تاريخ تحديث':('منذ '+age+' يوم (الحد 14)')],[!zd,'زكاة الأعوام السابقة',zd?'يوجد فرق في دورة سابقة (متبقٍ أو زيادة سداد) — راجع سجل الدورات':'مطابقة 2.5%'],[!gq.length,'أشهر دخل ناقصة',gq.length?gq.join('، ')+' — تجاهل التنبيه إن لم يكن لديك دخل في هذه الأشهر':'لا يوجد'],[!z0.length,'تحويل ريال بلا مبلغ جنيه',z0.length?z0.join('، ')+' — أكمل المبلغ بالجنيه من تبويب الدخل إن كان مستلمًا':'لا يوجد'],[Math.abs(go)<=.1,'انحراف الذهب عن الهدف',(go>=0?'أعلى':'أقل')+' من الهدف بـ '+N(Math.abs(go)*100,1)+' نقطة (الحد 10)'],[Math.abs(Object.values(S.plan).reduce((a,v)=>a+num(v),0)-100)<.01,'مجموع نسب التوزيع التلقائي','المطلوب أن يساوي 100%'],[!S.zk.manual,'أساس زكاة الدورة',S.zk.manual?'يدوي ولن يتحدّث تلقائيًا':'تلقائي ويتبع إجمالي ثروتك حتى 3 شعبان'],[!certMissing().length,'نسب الشهادة المعلنة',certMissing().length?'ينقص: '+certMissing().join('، '):'مكتملة'],[pa!==null&&pa<=7,'عمر أسعار الدولار والذهب',pa===null?'لم يُسجَّل تاريخ — حدّث الأسعار من «الأرصدة والأسعار»':'منذ '+pa+' يوم (الحد 7)'],[!gw.length,'ذهب مموَّل من الدخل بلا وزن',gw.length?gw.join('، ')+' — سجّل عملية ذهب في نفس الشهر ليُحتسب الوزن':'لا يوجد'],[sa!==null&&sa<=14,'عمر بيانات البورصة (الخانات الصفراء)',sa===null?'لم تُحدَّث بعد — أدخل القيمة السوقية من صفحة البورصة':'منذ '+sa+' يوم (الحد 14)'],[lbd!==null&&lbd<=30,'آخر نسخة احتياطية',lbd===null?'لم تُنزَّل نسخة من هذا الجهاز بعد':'منذ '+lbd+' يوم (الحد 30)'],[!(c.cap>0&&c.crV<c.cap*c.u*.5)||!!(S.ack&&S.ack.crypto),'رصيد الكريبتو مقابل رأس المال',(S.ack&&S.ack.crypto)?'خسارة مؤكدة: الرصيد '+N(S.man.cr,2)+' من '+N(c.cap,2)+' USDT <button data-ackcr="0">إلغاء التأكيد</button>':'الرصيد '+N(S.man.cr,2)+' USDT مقابل رأس مال '+N(c.cap,2)+' USDT — إن كان الفرق خسارة فعلية فأكّده، وإن كانت سحوبات فسجّلها كعملية سحب في «كريبتو» <button data-ackcr="1">أؤكد أنها خسارة</button>'],[rc.ok,'مطابقة حساب البورصة',rc.msg],[Math.abs(allocSum-100)<.05,'مجموع أوزان أهداف الاستثمار (S.alloc)',Math.abs(allocSum-100)<.05?'100% مضبوط':'المجموع الحالي '+N(allocSum,1)+'% (يفضّل 100%)'],[!txDup.length,'عمليات مكررة محتملة (نفس النوع والتاريخ والمبلغ)',txDup.length?E(txDup.slice(0,4).join('، '))+(txDup.length>4?' (+'+(txDup.length-4)+')':''):'لا يوجد'],[!futTx.length,'عمليات بتاريخ مستقبلي',futTx.length?N(futTx.length)+' عملية بعد تاريخ اليوم':'لا يوجد'],[!expGoals.length,'أهداف مالية منتهية الموعد',expGoals.length?expGoals.map(g=>E(g[0])).join('، '):'لا يوجد'],[true,'نقد الدخل المضاف (للعلم)',c.inc.cash>0?N(c.inc.cash,0)+' ج.م من دخل الأشهر تُضاف تلقائيًا فوق أرصدة الحسابات النقدية — الأرصدة في «الأرصدة والأسعار» يجب أن تكون ما كان عندك قبل تسجيل هذا الدخل':'لا يوجد']];
 return`<nav class="jump" aria-label="أقسام الصحة والنسخ"><a href="#hl-chk">الفحوصات</a><a href="#hl-sys">التخزين والمزامنة</a><a href="#hls">الحصيلة</a><a href="#hl-q">تثبيت ربع</a><a href="#hl-bk">النسخ الاحتياطي</a>${(typeof isSecureContext!=='undefined'&&isSecureContext)?'<a href="#lkSec">القفل</a>':''}</nav><section class="c" id="hl-chk"><h2>فحوصات البيانات <small class="${ck.some(k=>!k[0])?'dn':'up'}">${ck.some(k=>!k[0])?N(ck.filter(k=>!k[0]).length)+' من '+N(ck.length)+' تحتاج انتباهًا':'كلها سليمة'}</small></h2>${(()=>{const okN=ck.filter(k=>k[0]).length,pct=ck.length?okN/ck.length*100:100;return`<div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>مؤشر سلامة البيانات: <b>${N(okN)} / ${N(ck.length)}</b></span><span class="${pct>=90?"up":pct>=70?"au":"dn"}"><b>${N(pct,0)}%</b></span></div><div class="pb"><i style="width:${pct.toFixed(0)}%;background:${pct>=90?"var(--up)":pct>=70?"var(--au)":"var(--dn)"}"></i></div></div>`})()}${ck.map(k=>`<p><b class="${k[0]?'up':'dn'}">${k[0]?'✓':'✗'}</b> ${k[1]}: <span class="mu${/\d[\d,.]{2,}/.test(k[2].replace(/\d{4}-\d{2}(-\d{2})?/g,''))?' pvb':''}">${k[2]}</span></p>`).join('')}</section>
 ${(()=>{
-  let mainKb=0,autoKb=0,cacheKb=0,totKb=0;
+  let mainKb=0,autoKb=0,cacheKb=0,totKb=0;const keySizes=[];
   let infObj=null,flowLast='—',flowTs=0,fxTs=0;
   try{
     for(let i=0;i<localStorage.length;i++){
       const k=localStorage.key(i),v=localStorage.getItem(k)||'';
       const kb=(k.length+v.length)*2/1024;
       totKb+=kb;
+      keySizes.push([k,kb]);
       if(k===K)mainKb+=kb;
       else if(k===K+'_auto')autoKb+=kb;
       else cacheKb+=kb;
@@ -909,7 +920,7 @@ ${(()=>{
   const fxSrc=(S.pds||(()=>{try{return localStorage.getItem('mf_fx_tv_src_v1')||''}catch(_){return''}})());
   const egxTs=(S.egx&&num(S.egx.lastFetch)>0)?num(S.egx.lastFetch):0;
   const fxAge=fxTs?Math.round((Date.now()-fxTs)/60000):null;
-  return`<section class="c" id="hl-sys"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">🛰️ صحة التخزين والمزامنة التلقائية</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="mfHlSyncAllBtn" class="p" style="font-size:12.5px;padding:5px 12px">🔄 فحص ومزامنة جميع المصادر</button><button type="button" id="mfHlForceUpdBtn" class="ghost" style="font-size:12.5px;padding:5px 12px">⬆ تحديث الواجهة (دون مسح البيانات)</button></div></div><div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>استهلاك التخزين المحلي: <b>${N(totKb,1)} KB</b> من ≈ 5,120 KB</span><span class="${qPct<60?'up':qPct<85?'au':'dn'}"><b>${N(qPct,1)}%</b></span></div><div class="pb"><i style="width:${qPct.toFixed(1)}%;background:${qPct<60?'var(--up)':qPct<85?'var(--au)':'var(--dn)'}"></i></div></div><div class="ks">${kp('البيانات الأساسية',N(mainKb,1)+' KB','سجلاتك وإعداداتك')}${kp('النسخ التلقائية',N(autoKb,1)+' KB','لقطات الاسترداد المحلي')}${kp('الأسعار (دولار وذهب)',`<span style="display:block;font-size:13px;line-height:1.45">${S.pd?(E(S.pd)+(fxTs?' · '+fmtExactTime(fxTs):'')):'—'}</span>`,fxAge!==null?'منذ '+N(fxAge)+' د'+(fxSrc?' · '+E(fxSrc):''):'')}${kp('البورصة والتدفقات',`<span style="display:block;font-size:13px;line-height:1.45">${(S.man.sd?E(S.man.sd):'—')+(egxTs?' · '+fmtExactTime(egxTs):'')}</span>`,'آخر تدفق: '+E(flowLast)+(flowTs?' ('+fmtExactTs(flowTs)+')':''))}${kp('التضخم التلقائي',infObj&&Number.isFinite(+infObj.rate)?N(+infObj.rate,1)+'%':'—',infObj?E(infObj.src||'—')+' ('+E(infObj.year||'—')+')'+(infObj.ts?' · '+fmtExactTs(infObj.ts):''):'لم يُجلب بعد')}</div></section>`;
+  return`<section class="c" id="hl-sys"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">🛰️ صحة التخزين والمزامنة التلقائية</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="mfHlSyncAllBtn" class="p" style="font-size:12.5px;padding:5px 12px">🔄 فحص ومزامنة جميع المصادر</button><button type="button" id="mfHlForceUpdBtn" class="ghost" style="font-size:12.5px;padding:5px 12px">⬆ تحديث الواجهة (دون مسح البيانات)</button></div></div><div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>استهلاك التخزين المحلي: <b>${LT(N(totKb,1)+' KB')}</b> من ≈ ${LT('5,120 KB')}</span><span class="${qPct<60?'up':qPct<85?'au':'dn'}"><b>${LT(N(qPct,1)+'%')}</b></span></div><div class="pb"><i style="width:${qPct.toFixed(1)}%;background:${qPct<60?'var(--up)':qPct<85?'var(--au)':'var(--dn)'}"></i></div></div><div class="ks">${kp('البيانات الأساسية',N(mainKb,1)+' KB','سجلاتك وإعداداتك')}${kp('النسخ التلقائية',N(autoKb,1)+' KB','لقطات الاسترداد المحلي')}${kp('الأسعار (دولار وذهب)',`<span style="display:block;font-size:13px;line-height:1.45">${S.pd?(E(S.pd)+(fxTs?' · '+fmtExactTime(fxTs):'')):'—'}</span>`,fxAge!==null?'منذ '+N(fxAge)+' د'+(fxSrc?' · '+E(fxSrc):''):'')}${kp('البورصة والتدفقات',`<span style="display:block;font-size:13px;line-height:1.45">${(S.man.sd?E(S.man.sd):'—')+(egxTs?' · '+fmtExactTime(egxTs):'')}</span>`,'آخر تدفق: '+E(flowLast)+(flowTs?' ('+fmtExactTs(flowTs)+')':''))}${kp('التضخم التلقائي',infObj&&Number.isFinite(+infObj.rate)?N(+infObj.rate,1)+'%':'—',infObj?E(infObj.src||'—')+' ('+E(infObj.year||'—')+')'+(infObj.ts?' · '+fmtExactTs(infObj.ts):''):'لم يُجلب بعد')}</div>${(()=>{const top=keySizes.slice().sort((a,b)=>b[1]-a[1]).slice(0,4).filter(x=>x[1]>=1);if(!top.length)return'';const lb=k=>k===K?'بيانات المحفظة الأساسية':k===K+'_auto'?'اللقطات التلقائية':k===K+'_prev'?'لقطة التراجع السابقة':k==='basira_egx_state_v1'?'تطبيق بصيرة (نفس النطاق)':k==='mf_egx_hist_v1'?'كاش الشموع التاريخية':k==='mf_egx_flows_v1'?'تدفقات المستثمرين':k;return`<p class="mu" style="margin:8px 0 0;font-size:11.5px;line-height:1.7">أكبر المفاتيح: ${top.map(x=>E(lb(x[0]))+' ('+LT(N(x[1],1)+' KB')+')').join(' · ')}</p>`})()}</section>`;
 })()}<section class="c" id="hl-q"><h2>تثبيت رصيد ربع</h2><div class="g"><label>الوسم<input id="ql" value="${new Date().getFullYear()+'-Q'+Math.ceil((new Date().getMonth()+1)/3)}"></label></div><p><button data-a="qsnap">ثبّت الرصيد الحالي <span class="pvb">(${N(c.total)})</span></button></p>${S.q.length?`<div class="tb"><table><tr><th scope="col">الوسم</th><th scope="col">الرصيد</th><th scope="col">التغيّر عن السابق</th><th scope="col"><span class="sr">إجراءات</span></th></tr>${S.q.map((x,i)=>{const prev=i>0?num(S.q[i-1][1]):0,chg=prev>0?(num(x[1])-prev)/prev:NaN;return`<tr><td>${E(x[0])}</td><td>${N(x[1])}</td><td class="${Number.isFinite(chg)?cl(chg):'mu'}">${Number.isFinite(chg)?PR(chg):'—'}</td><td><button data-a="ed" data-k="q" data-i="${i}">تعديل</button></td></tr>`}).join('')}</table></div>`:''}</section><section class="c" id="hl-bk"><h2>نسخة احتياطية</h2><p><button class="p" data-a="bk">تنزيل نسخة JSON</button> <button data-a="rz" data-s="0">مسح كل البيانات (يمكن التراجع)</button> ${(()=>{try{return localStorage.getItem(K+'_prev')?'<button data-a="undo">تراجع عن آخر استعادة</button>':''}catch(e){return''}})()}</p><div class="notice"><b>🔐 نسخة مشفّرة (AES-GCM)</b><div class="g"><label>كلمة السر<input id="bkPw" type="password" autocomplete="off" dir="ltr"></label><label>تأكيد (إن لم يكن القفل مفعّلًا)<input id="bkPw2" type="password" autocomplete="off" dir="ltr"></label></div><button class="p" data-a="bke">تنزيل نسخة مشفّرة</button><p class="mu" style="font-size:12px;margin:6px 0 0">استخدم كلمة سر القفل نفسها؛ لا يمكن فك النسخة بدونها ولا استرجاعها إن نُسيت. تُستعاد النسخة المشفّرة بالطريقة المعتادة بعد كتابة كلمة سرها في الخانة نفسها.</p></div><div id="bkOut"></div>${autoList()}<div class="backupUpload"><label>إرفاق ملف النسخة الاحتياطية<input id="backupFile" type="file" accept=".json,application/json"></label><p id="fileMeta" class="mu">اختر ملف JSON من الهاتف أو الكمبيوتر</p><button data-a="rf">استعادة الملف المرفق</button></div><label>بديل: الصق محتوى النسخة<textarea id="rs" rows="3"></textarea></label><p><button data-a="rs">استعادة النص</button> <span id="ms" class="mu" role="status" aria-live="polite"></span></p><p class="mu">الاستعادة تستبدل البيانات الحالية بعد التحقق والتأكيد. لا تحذف ملف النسخة الأصلية.</p></section>`}
 const _hf=(()=>{try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});return /islamic-umalqura/.test(f.resolvedOptions().calendar||'')?f:null}catch(e){return null}})();
 function hijriParts(date){if(!_hf)return null;try{const o={};_hf.formatToParts(date).forEach(x=>{if(x.type==='year'||x.type==='month'||x.type==='day')o[x.type]=+x.value});if(o.year>=1300&&o.year<=1700&&o.month>=1&&o.month<=12&&o.day>=1)return o}catch(e){}return null}
@@ -1283,7 +1294,7 @@ function AN(c){c=c||C();const t=td(),u=c.u,b=B(),A={t,c,b};
  let cum=0,minC=c.cash,short='';A.cf=[];if(off===1&&zm===mkm&&A.zk>0){cum+=A.zk;const bal0=c.cash-cum;if(bal0<minC)minC=bal0;if(!short&&bal0<0)short=mkm;A.cf.push({mo:mkm,inst:0,z:A.zk,cum,bal:bal0,date:S.zk.due})}for(let i=0;i<12;i++){const mo=MN(mkm+'-01',i+off).slice(0,7),inst=i<c.rn?num(S.re.mo):0,z=(zm&&mo===zm&&A.zk>0)?A.zk:0;cum+=inst+z;const bal=c.cash-cum;if(bal<minC)minC=bal;if(!short&&bal<0)short=mo;A.cf.push({mo,inst,z,cum,bal,date:MN(mo+'-'+dayR,0)})}A.cfMin=minC;A.cfShort=short;A.zkOut=A.zk>0&&!A.cf.some(r=>r.z>0);
  return A}
 function pmtG(W,T,rAnn,n){const rem=Math.max(0,T-W);if(rem<=0)return 0;if(n<=0)return rem;const m=Math.pow(1+Math.max(-.5,Math.min(2,rAnn)),1/12)-1,need=T-W*Math.pow(1+m,n);if(need<=0)return 0;return Math.abs(m)<1e-12?need/n:need*m/(Math.pow(1+m,n)-1)}
-function goalHtml(A,r){const W=A.c.total;if(!S.goals.length)return'<p class="empty">لا أهداف بعد — أضف هدفًا لتعرف المطلوب ادخاره شهريًا.</p>';
+function goalHtml(A,r){const W=A.c.total;const _gs=Array.isArray(S.goals)?S.goals:[];if(!_gs.length)return'<p class="empty">لا أهداف بعد — أضف هدفًا لتعرف المطلوب ادخاره شهريًا.</p>';
 const fl=A.flowPerMonth||0,HL=S.im.filter(m=>num(m.hm)>0).sort((a,b)=>a.d<b.d?1:-1).slice(0,6),av=HL.length?HL.reduce((a,m)=>a+num(m.te)-num(m.hm),0)/HL.length:0,top=HL.length?`<p class="mu" style="margin:0 0 10px;font-size:13px;line-height:1.7">بعد مصاريف البيت يتبقى من المستلم في المتوسط <b>${N(av)}</b> ج.م شهريًا (آخر ${N(HL.length)} أشهر) · متوسط ضخّك الفعلي <b>${N(fl)}</b></p>`:`<p class="mu" style="margin:0 0 10px;font-size:13px;line-height:1.7">متوسط ضخّك الشهري الفعلي <b>${N(fl)}</b> ج.م</p>`;
 return top+`<div class="gal">${S.goals.map((g,i)=>{const T=g[1],n=Math.max(0,Math.round((D0(g[2])-D0(A.t))/864e5/30.4375)),rem=Math.max(0,T-W),a=n>0?rem/n:rem,b=pmtG(W,T,r,n),done=W>=T,st=done?['تحقق ✓','up']:n<=0?['انتهى الموعد','dn']:b<=fl?['على المسار','up']:['يحتاج ضخًّا أعلى','au'],pc=T>0?Math.min(1,W/T):0,gap=fl-b;return`<div class="gcd"><div class="gh"><div><b>${E(g[0])}</b><small class="mu" style="display:block">${E(g[2])} · ${N(n)} شهر متبقٍ</small></div><span class="gst ${st[1]}">${st[0]}</span></div><div class="gbar" role="img" aria-label="التقدم ${Math.round(pc*100)}%"><i style="width:${(pc*100).toFixed(1)}%"></i></div><div class="gm"><span>${N(W)} من ${N(T)}</span><b>${P(pc)}</b></div>${done?'':`<div class="gf"><div><small class="mu">شهريًا بالعائد المفترض</small><b>${N(b)}</b></div><div><small class="mu">شهريًا بلا عائد</small><b>${N(a)}</b></div><div><small class="mu">${gap>=0?'فائض عن ضخّك':'عجز عن ضخّك'}</small><b class="${gap>=0?'up':'dn'}">${N(Math.abs(gap))}</b></div></div>`}<p style="margin:8px 0 0"><button data-a="ed" data-k="goal" data-i="${i}">تعديل</button></p></div>`}).join('')}</div><div class="wif" id="wif" data-w="${W}" data-r="${r}"><h3>🔮 ماذا لو؟</h3><div class="g"><label>ضخّ شهري (ج.م)<input id="wiP" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${Math.round(fl)}"></label><label>تخفيض مصاريف البيت شهريًا<input id="wiC" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="0"></label></div><div id="wiO"></div><p class="mu" style="font-size:12px">يحسب متى تبلغ كل هدف بالعائد المفترض وثروتك الحالية، مع إضافة الضخّ الشهري كاملًا.</p></div>`}
 function icsOut(){const pl=x=>Math.round(x).toLocaleString('en-US'),A=ALAST||AN(C()),ev=[],esc=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m),dt=s=>s.replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
@@ -1555,6 +1566,7 @@ function paint(){
   else{if(go)go.disabled=false;if(p)p.disabled=false;const m=q('#lkm');if(m&&m.classList.contains('err')&&/محاولات كثيرة/.test(m.textContent))lmsg('أدخل كلمة السر لفتح التطبيق')}
 }
 function showLock(){
+  try{document.querySelectorAll('.w,#fab').forEach(el=>el.inert=true)}catch(_){}
   if(!L)return;locked=true;bioTried=false;
   document.body.classList.add('lk');document.body.classList.remove('cv');
   const p=q('#lkp');if(p)p.value='';
@@ -1564,6 +1576,7 @@ function showLock(){
   else if(p&&!waitLeft())try{p.focus()}catch(e){}
 }
 function unlock(){
+  try{document.querySelectorAll('.w,#fab').forEach(el=>el.inert=false)}catch(_){}
   locked=false;clearInterval(tmr);
   document.body.classList.remove('lk','cv');
   const p=q('#lkp');if(p)p.value='';
@@ -6100,5 +6113,38 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
 })();
 </script>
 
+<script id="mf-v144-chart-safe">
+(function(){
+  const arFont='"Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif';
+  if(typeof Chart!=='undefined'&&Chart.defaults&&Chart.defaults.font){
+    Chart.defaults.font.family=arFont;
+  }
+  const mfCharts=new Map();
+  window.mfRenderSafeChart=function(canvasId,config){
+    const canvas=document.getElementById(canvasId);
+    if(!canvas||typeof Chart==='undefined')return null;
+    const prev=mfCharts.get(canvasId)||(typeof Chart.getChart==='function'?Chart.getChart(canvas):null);
+    if(prev){try{prev.destroy()}catch(_){}mfCharts.delete(canvasId)}
+    const opts=(config&&config.options)||{};
+    const pl=opts.plugins||{};
+    const merged={
+      ...config,
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        ...opts,
+        plugins:{
+          ...pl,
+          legend:{...(pl.legend||{}),labels:{font:{family:arFont,size:12},...((pl.legend&&pl.legend.labels)||{})}},
+          tooltip:{titleFont:{family:arFont,size:12},bodyFont:{family:arFont,size:12},...(pl.tooltip||{})}
+        }
+      }
+    };
+    const inst=new Chart(canvas.getContext('2d'),merged);
+    mfCharts.set(canvasId,inst);
+    return inst;
+  };
+})();
+</script>
 </body>
 </html>
