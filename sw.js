@@ -1,6 +1,6 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v161';
+const VERSION='v163';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
@@ -54,7 +54,7 @@ self.addEventListener('fetch',e=>{
     })());
     return}
   // ملفات البيانات (data/*.json): الشبكة أولًا حتى لا تُعرض نسخة قديمة بعد كل تحديث، والمخزنة فقط عند انقطاع الاتصال.
-  if(url.origin===location.origin&&/\/data\/[^/]+\.json$/.test(url.pathname)&&!req.headers.has('range')){
+  if(url.origin===self.location.origin&&/\/data\/[^/]+\.json$/.test(url.pathname)&&!req.headers.has('range')){
     e.respondWith((async()=>{
       const c=await caches.open(CACHE);
       try{const r=await fetch(req,{cache:'no-cache'});if(r&&r.status===200&&r.type==='basic'&&!r.redirected)c.put(req,r.clone()).then(()=>trim(c)).catch(()=>{});return r}
@@ -63,7 +63,7 @@ self.addEventListener('fetch',e=>{
     return}
   // الملفات المحلية فقط (Chart.js صار محليًا ولا اعتماد على CDN): من الذاكرة فورًا مع تحديثها بالخلفية.
   // نخزّن الردود الناجحة (ok) من نفس الأصل فقط — الردود المعتمة (opaque) ليست ok فلا تُخزَّن، وهي تُحسب كحصة تخزين كبيرة.
-  if(url.origin===location.origin&&!req.headers.has('range')){
+  if(url.origin===self.location.origin&&!url.pathname.endsWith('/sw.js')&&!req.headers.has('range')){
     e.respondWith((async()=>{
       const c=await caches.open(CACHE),hit=await c.match(req);
       const net=fetch(req).then(r=>{if(r&&r.status===200&&r.type==='basic'&&!r.redirected)c.put(req,r.clone()).then(()=>trim(c)).catch(()=>{});return r}).catch(()=>null);
