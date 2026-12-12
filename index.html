@@ -792,7 +792,7 @@ const TY={Crypto:'كريبتو',Gold:'ذهب',Stocks:'بورصة',Fee:'رسوم'
 function FX(u){return{USD:u,QAR:u/3.64,SAR:u/3.75,EGP:1}}
 let _stT;window._mfBootTs=window._mfBootTs||Date.now();function st(t,keep){if(t==='حُفظ على الجهاز'&&Date.now()-window._mfBootTs<1800)return;const e=$('#st');if(!e)return;e.textContent=t;e.classList.toggle('wn',/^⚠/.test(t));clearTimeout(_stT);if(t&&!keep&&!/^⚠/.test(t))_stT=setTimeout(()=>{if(e.textContent===t)e.textContent=''},2400)}
 window.toast=window.toast||((m,isErr)=>st((isErr&&!/^⚠/.test(m)?'⚠ ':'')+m));
-function save(){let ok=true;try{zkSync()}catch(e){}const payload=JSON.stringify(S);try{localStorage.setItem(K,payload)}catch(e){try{if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)){const rh=localStorage.getItem('mf_egx_hist_v1');if(rh){const ho=JSON.parse(rh);if(ho&&typeof ho==='object'){Object.keys(ho).forEach(k=>{if(ho[k]&&Array.isArray(ho[k].bars)&&ho[k].bars.length>60)ho[k].bars=ho[k].bars.slice(-60)});localStorage.setItem('mf_egx_hist_v1',JSON.stringify(ho))}}localStorage.setItem(K,payload)}else ok=false}catch(_){ok=false}}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
+function save(){let ok=true;try{zkSync()}catch(e){}if(S&&S.egx&&!window.__mfSyncingBasira)S.egx.lastSaveAt=Date.now();const payload=JSON.stringify(S);try{localStorage.setItem(K,payload)}catch(e){try{if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)){const rh=localStorage.getItem('mf_egx_hist_v1');if(rh){const ho=JSON.parse(rh);if(ho&&typeof ho==='object'){Object.keys(ho).forEach(k=>{if(ho[k]&&Array.isArray(ho[k].bars)&&ho[k].bars.length>60)ho[k].bars=ho[k].bars.slice(-60)});localStorage.setItem('mf_egx_hist_v1',JSON.stringify(ho))}}localStorage.setItem(K,payload)}else ok=false}catch(_){ok=false}}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
 function C(){const ia=(k,f='')=>S.im.reduce((a,m)=>m.d>=f?a+(m.a[k]||0):a,0),inc={bors:ia('Stocks'),gold:ia('Gold'),crypto:ia('Crypto'),lib:ia('Library'),re:ia('RealEstate'),cash:ia('Cash')},t=S.tx,sum=(ty,k,f)=>t.filter(x=>x[0]==ty&&(!f||f(x))).reduce((a,x)=>a+(x[k]||0),0);
 const u=S.usd,gp=S.oz/31.1034768*u,g=sum('Gold',4),goldV=g*gp,gB=sum('Gold',5,x=>x[5]>0)+inc.gold,gG=sum('Gold',4,x=>x[4]>0),gS=-sum('Gold',4,x=>x[4]<0),goldC=Math.max(0,gB-(gG>0?gB/gG*gS:0))+sum('Gold',5,x=>x[5]<=0&&x[4]>=0);
 const cm=new Set(t.filter(x=>x[0]=='Crypto'&&(x[3]||0)>0).map(x=>String(x[1]).slice(0,7))),crDup=S.im.reduce((a,m)=>cm.has(String(m.d).slice(0,7))?a+(m.a.Crypto||0):a,0),cap=sum('Crypto',3)+(inc.crypto-crDup)/u,crV=S.man.cr*u;
@@ -3456,9 +3456,115 @@ document.addEventListener('click',function(e){
       if(S.man){
         bState.capital=Object.assign(bState.capital||{},{cash:+S.man.sc||0,divs:+S.man.dv||0});
       }
+      bState.updatedAt=Date.now();
       try{localStorage.setItem('basira_egx_state_v1',JSON.stringify(bState));}catch(_){}
     }catch(_){}
   }
+
+  // Automatic silent sync FROM Basira (basira_egx_state_v1) into Mahfazati
+  function syncFromBasiraQuiet(forceRender=true){
+    try{
+      if(typeof S==='undefined'||!S.egx||!Array.isArray(S.egx.h))return false;
+      const bRaw=localStorage.getItem('basira_egx_state_v1');
+      if(!bRaw||bRaw[0]!=='{')return false;
+      const b=JSON.parse(bRaw);
+      if(!b||typeof b!=='object')return false;
+
+      let changed=false;
+      const bTs=Number(b.updatedAt)||0;
+      const lastSyncTs=Number(localStorage.getItem('mf_basira_sync_ts')||0);
+      const mSaveTs=Number(S.egx.lastSaveAt||0);
+
+      // 1. Sync investor flows from Basira
+      if(Array.isArray(b.flows)&&b.flows.length){
+        const curFlows=loadFlows();
+        const byDate=new Map(curFlows.map(x=>[x.date,x]));
+        let flowChanged=false;
+        b.flows.forEach(f=>{
+          if(!f||!f.date)return;
+          const prev=byDate.get(f.date);
+          if(!prev||(f.egx30!=null&&prev.egx30==null)||(f.turn!=null&&prev.turn==null)||(f.turnoverB!=null&&prev.turn==null)){
+            const m={...(prev||{}),...f};
+            if(m.turn==null&&f.turnoverB!=null)m.turn=f.turnoverB;
+            byDate.set(f.date,m);
+            flowChanged=true;
+          }
+        });
+        if(flowChanged){
+          saveFlows([...byDate.values()].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0));
+          changed=true;
+        }
+      }
+
+      // 2. Sync fresher live prices & holdings/cash from Basira
+      S.egx.q=S.egx.q||{};
+      const basiraNewerThanSync=bTs>0&&bTs>lastSyncTs&&bTs>mSaveTs;
+      if(Array.isArray(b.holdings)&&b.holdings.length){
+        b.holdings.forEach(bh=>{
+          if(!bh||!bh.sym)return;
+          const sym=String(bh.sym).trim().toUpperCase().replace(/\.CA$/,'');
+          const curQ=S.egx.q[sym]||{};
+          const qTs=Number(curQ.cachedAt||0);
+          if(bh.price>0&&(!curQ.price||(bTs>0&&bTs>qTs))){
+            S.egx.q[sym]={
+              ...curQ,
+              price:Number(bh.price),
+              prev:Number(bh.prev)>0?Number(bh.prev):(curQ.prev||Number(bh.price)),
+              cachedAt:bTs||Date.now(),
+              source:'بصيرة (تلقائي)'
+            };
+            changed=true;
+          }
+          if(basiraNewerThanSync){
+            const idx=S.egx.h.findIndex(r=>r[0]===sym);
+            if(idx>=0){
+              const r=S.egx.h[idx];
+              if(bh.qty>0&&Number(r[2])!==Number(bh.qty)){r[2]=Number(bh.qty);changed=true;}
+              if(bh.cost>0&&Number(r[4])!==Number(bh.cost)){r[4]=Number(bh.cost);changed=true;}
+            }else if(bh.qty>0){
+              S.egx.h.push([sym,String(bh.name||sym),Number(bh.qty),String(bh.sector||'أخرى'),Number(bh.cost)||Number(bh.price)||0]);
+              changed=true;
+            }
+          }
+        });
+      }
+
+      if(basiraNewerThanSync){
+        if(b.capital&&typeof b.capital.cash==='number'&&S.man&&Number(S.man.sc)!==Number(b.capital.cash)){
+          S.man.sc=Math.round(Number(b.capital.cash)*100)/100;
+          changed=true;
+        }
+        if(b.limitPct>=5&&b.limitPct<=100&&Number(S.egx.lim)!==Number(b.limitPct)){
+          S.egx.lim=Number(b.limitPct);
+          changed=true;
+        }
+        if(b.proxy&&typeof b.proxy==='string'&&b.proxy.startsWith('http')&&S.egx.px!==b.proxy){
+          S.egx.px=b.proxy;
+          changed=true;
+        }
+      }
+
+      if(changed){
+        if(bTs>0)try{localStorage.setItem('mf_basira_sync_ts',String(bTs));}catch(_){}
+        window.__mfSyncingBasira=true;
+        try{
+          if(typeof syncEgxToBourse==='function')syncEgxToBourse(false);
+          localStorage.setItem(K,JSON.stringify(S));
+        }finally{
+          window.__mfSyncingBasira=false;
+        }
+        if(forceRender&&typeof render==='function')render();
+      }
+      return changed;
+    }catch(_){return false;}
+  }
+
+  window.addEventListener('storage',e=>{
+    if(e.key==='basira_egx_state_v1'&&e.newValue){
+      syncFromBasiraQuiet(true);
+    }
+  });
+  setTimeout(()=>syncFromBasiraQuiet(true),350);
 
   let tradeOpen=false;
   let tradeSide='buy';
