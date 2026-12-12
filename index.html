@@ -1209,7 +1209,10 @@ ${(()=>{
   const fxSrc=(S.pds||(()=>{try{return localStorage.getItem('mf_fx_tv_src_v1')||''}catch(_){return''}})());
   const egxTs=(S.egx&&num(S.egx.lastFetch)>0)?num(S.egx.lastFetch):0;
   const fxAge=fxTs?Math.round((Date.now()-fxTs)/60000):null;
-  return`<section class="c" id="hl-sys"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">🛰️ صحة التخزين والمزامنة التلقائية</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="mfHlSyncAllBtn" class="p" style="font-size:12.5px;padding:5px 12px">🔄 فحص ومزامنة جميع المصادر</button><button type="button" id="mfHlForceUpdBtn" class="ghost" style="font-size:12.5px;padding:5px 12px">⬆ تحديث الواجهة (دون مسح البيانات)</button></div></div><div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>استهلاك التخزين المحلي: <b>${LT(N(totKb,1)+' KB')}</b> من ≈ ${LT('5,120 KB')}</span><span class="${qPct<60?'up':qPct<85?'au':'dn'}"><b>${LT(N(qPct,1)+'%')}</b></span></div><div class="pb"><i style="width:${qPct.toFixed(1)}%;background:${qPct<60?'var(--up)':qPct<85?'var(--au)':'var(--dn)'}"></i></div></div><div class="ks">${kp('البيانات الأساسية',N(mainKb,1)+' KB','سجلاتك وإعداداتك')}${kp('النسخ التلقائية',N(autoKb,1)+' KB','لقطات الاسترداد المحلي')}${kp('الأسعار (دولار وذهب)',`<span style="display:block;font-size:13px;line-height:1.45">${S.pd?(E(S.pd)+(fxTs?' · '+fmtExactTime(fxTs):'')):'—'}</span>`,fxAge!==null?'منذ '+N(fxAge)+' د'+(fxSrc?' · '+E(fxSrc):''):'')}${kp('البورصة والتدفقات',`<span style="display:block;font-size:13px;line-height:1.45">${(S.man.sd?E(S.man.sd):'—')+(egxTs?' · '+fmtExactTime(egxTs):'')}</span>`,'آخر تدفق: '+E(flowLast)+(flowTs?' ('+fmtExactTs(flowTs)+')':''))}${kp('التضخم التلقائي',infObj&&Number.isFinite(+infObj.rate)?N(+infObj.rate,1)+'%':'—',infObj?E(infObj.src||'—')+' ('+E(infObj.year||'—')+')'+(infObj.ts?' · '+fmtExactTs(infObj.ts):''):'لم يُجلب بعد')}</div>${(()=>{const top=keySizes.slice().sort((a,b)=>b[1]-a[1]).slice(0,4).filter(x=>x[1]>=1);if(!top.length)return'';const lb=k=>k===K?'بيانات المحفظة الأساسية':k===K+'_auto'?'اللقطات التلقائية':k===K+'_prev'?'لقطة التراجع السابقة':k==='basira_egx_state_v1'?'تطبيق بصيرة (نفس النطاق)':k==='mf_egx_hist_v1'?'كاش الشموع التاريخية':k==='mf_egx_flows_v1'?'تدفقات المستثمرين':k;return`<p class="mu" style="margin:8px 0 0;font-size:11.5px;line-height:1.7">أكبر المفاتيح: ${top.map(x=>E(lb(x[0]))+' ('+LT(N(x[1],1)+' KB')+')').join(' · ')}</p>`})()}</section>`;
+  const lb=k=>k===K?'بيانات المحفظة الأساسية':k===K+'_auto'?'اللقطات التلقائية':k===K+'_prev'?'لقطة التراجع السابقة':k===K+'_corrupt'?'نسخة تالفة قديمة':k===K+'_dropped'?'سجلات مستبعدة قديمة':k==='basira_egx_state_v1'?'تطبيق بصيرة (نفس النطاق)':k==='mf_egx_hist_v1'?'كاش الشموع التاريخية':k==='mf_egx_flows_v1'?'تدفقات المستثمرين':k;
+  const topKeys=keySizes.slice().sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=0.5).slice(0,8);
+  const canCleanKb=keySizes.filter(x=>x[0]!==K&&x[0]!=='lk1').reduce((a,x)=>a+x[1],0);
+  return`<section class="c" id="hl-sys"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">🛰️ صحة التخزين والمزامنة التلقائية</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="mfHlSyncAllBtn" class="p" style="font-size:12.5px;padding:5px 12px">🔄 فحص ومزامنة جميع المصادر</button><button type="button" id="mfHlForceUpdBtn" class="ghost" style="font-size:12.5px;padding:5px 12px">⬆ تحديث الواجهة (دون مسح البيانات)</button></div></div><div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>استهلاك التخزين المحلي: <b>${LT(N(totKb,1)+' KB')}</b> من ≈ ${LT('5,120 KB')}</span><span class="${qPct<60?'up':qPct<85?'au':'dn'}"><b>${LT(N(qPct,1)+'%')}</b></span></div><div class="pb"><i style="width:${qPct.toFixed(1)}%;background:${qPct<60?'var(--up)':qPct<85?'var(--au)':'var(--dn)'}"></i></div></div><div class="ks">${kp('البيانات الأساسية',N(mainKb,1)+' KB','سجلاتك وإعداداتك')}${kp('النسخ التلقائية',N(autoKb,1)+' KB','لقطات الاسترداد المحلي')}${kp('الأسعار (دولار وذهب)',`<span style="display:block;font-size:13px;line-height:1.45">${S.pd?(E(S.pd)+(fxTs?' · '+fmtExactTime(fxTs):'')):'—'}</span>`,fxAge!==null?'منذ '+N(fxAge)+' د'+(fxSrc?' · '+E(fxSrc):''):'')}${kp('البورصة والتدفقات',`<span style="display:block;font-size:13px;line-height:1.45">${(S.man.sd?E(S.man.sd):'—')+(egxTs?' · '+fmtExactTime(egxTs):'')}</span>`,'آخر تدفق: '+E(flowLast)+(flowTs?' ('+fmtExactTs(flowTs)+')':''))}${kp('التضخم التلقائي',infObj&&Number.isFinite(+infObj.rate)?N(+infObj.rate,1)+'%':'—',infObj?E(infObj.src||'—')+' ('+E(infObj.year||'—')+')'+(infObj.ts?' · '+fmtExactTs(infObj.ts):''):'لم يُجلب بعد')}</div><div style="margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--sf2,rgba(148,163,184,.06))"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><b style="font-size:12.5px">🧹 تنظيف التخزين المحلي (مع حماية بياناتك الأساسية)</b><span class="mu" style="font-size:11.5px">مساحة غير أساسية: <b dir="ltr" style="white-space:nowrap">${N(canCleanKb,1)} KB</b></span></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button type="button" id="mfHlCleanSafeBtn" class="p" style="font-size:12px;min-height:32px;padding:4px 11px">🧹 تنظيف ذكي آمن</button><button type="button" id="mfHlCleanCacheBtn" class="ghost" style="font-size:12px;min-height:32px;padding:4px 11px">🗑️ مسح كاش الشموع والتدفقات فقط</button><button type="button" id="mfHlAutoCleanTog" class="ghost" style="font-size:11.5px;min-height:32px;padding:4px 10px">${(()=>{try{return localStorage.getItem("mf_auto_clean_v1")==="0"?"⏸ التنظيف التلقائي: متوقف":"⚡ التنظيف التلقائي: مفعّل ✓"}catch(_){return "⚡ التنظيف التلقائي: مفعّل ✓"}})()}</button></div>${topKeys.length?`<div style="display:grid;gap:4px">${topKeys.map(x=>{const isCore=x[0]===K||x[0]==='lk1';return`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;padding:4px 8px;border-radius:8px;background:rgba(148,163,184,.07)"><span>${E(lb(x[0]))} <small class="mu" dir="ltr">(${E(x[0])})</small></span><span style="display:flex;align-items:center;gap:6px"><b dir="ltr" style="white-space:nowrap">${N(x[1],1)} KB</b>${isCore?'<span class="up" style="font-size:10.5px">محمي</span>':`<button type="button" class="ghost" data-del-ls="${E(x[0])}" style="min-height:22px;padding:1px 7px;font-size:10.5px;color:var(--dn)">حذف</button>`}</span></div>`;}).join('')}</div>`:''}</div></section>`;
 })()}<section class="c" id="hl-q"><h2>تثبيت رصيد ربع</h2><div class="g"><label>الوسم<input id="ql" value="${new Date().getFullYear()+'-Q'+Math.ceil((new Date().getMonth()+1)/3)}"></label></div><p><button data-a="qsnap">ثبّت الرصيد الحالي <span class="pvb">(${N(c.total)})</span></button></p>${S.q.length?`<div class="tb"><table><tr><th scope="col">الوسم</th><th scope="col">الرصيد</th><th scope="col">التغيّر عن السابق</th><th scope="col"><span class="sr">إجراءات</span></th></tr>${S.q.map((x,i)=>{const prev=i>0?num(S.q[i-1][1]):0,chg=prev>0?(num(x[1])-prev)/prev:NaN;return`<tr><td>${E(x[0])}</td><td>${N(x[1])}</td><td class="${Number.isFinite(chg)?cl(chg):'mu'}">${Number.isFinite(chg)?PR(chg):'—'}</td><td><button data-a="ed" data-k="q" data-i="${i}">تعديل</button></td></tr>`}).join('')}</table></div>`:''}</section><section class="c" id="hl-bk"><h2>نسخة احتياطية</h2><p><button class="p" data-a="bk">تنزيل نسخة JSON</button> <button data-a="rz" data-s="0">مسح كل البيانات (يمكن التراجع)</button> ${(()=>{try{return localStorage.getItem(K+'_prev')?'<button data-a="undo">تراجع عن آخر استعادة</button>':''}catch(e){return''}})()}</p><div class="notice"><b>🔐 نسخة مشفّرة (AES-GCM)</b><div class="g"><label>كلمة السر<input id="bkPw" type="password" autocomplete="off" dir="ltr"></label><label>تأكيد (إن لم يكن القفل مفعّلًا)<input id="bkPw2" type="password" autocomplete="off" dir="ltr"></label></div><button class="p" data-a="bke">تنزيل نسخة مشفّرة</button><p class="mu" style="font-size:12px;margin:6px 0 0">استخدم كلمة سر القفل نفسها؛ لا يمكن فك النسخة بدونها ولا استرجاعها إن نُسيت. تُستعاد النسخة المشفّرة بالطريقة المعتادة بعد كتابة كلمة سرها في الخانة نفسها.</p></div><div id="bkOut"></div>${autoList()}<div class="backupUpload"><label>إرفاق ملف النسخة الاحتياطية<input id="backupFile" type="file" accept=".json,application/json"></label><p id="fileMeta" class="mu">اختر ملف JSON من الهاتف أو الكمبيوتر</p><button data-a="rf">استعادة الملف المرفق</button></div><label>بديل: الصق محتوى النسخة<textarea id="rs" rows="3"></textarea></label><p><button data-a="rs">استعادة النص</button> <span id="ms" class="mu" role="status" aria-live="polite"></span></p><p class="mu">الاستعادة تستبدل البيانات الحالية بعد التحقق والتأكيد. لا تحذف ملف النسخة الأصلية.</p></section>`}
 const _hf=(()=>{try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});return /islamic-umalqura/.test(f.resolvedOptions().calendar||'')?f:null}catch(e){return null}})();
 function hijriParts(date){if(!_hf)return null;try{const o={};_hf.formatToParts(date).forEach(x=>{if(x.type==='year'||x.type==='month'||x.type==='day')o[x.type]=+x.value});if(o.year>=1300&&o.year<=1700&&o.month>=1&&o.month<=12&&o.day>=1)return o}catch(e){}return null}
@@ -7743,6 +7746,89 @@ body.pv .mf-v3-spark{filter:blur(6px)}
       }catch(_){}
     }
   },true);
+})();
+</script>
+
+<script id="mf-hl-clean-js">
+(function(){
+  function lsTotalKb(){
+    let t=0;
+    try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k)||'';t+=(k.length+v.length)*2/1024;}}catch(_){}
+    return t;
+  }
+  function runSafeCleanup(aggressive){
+    const before=lsTotalKb();
+    try{
+      const rawAuto=localStorage.getItem(K+'_auto');
+      if(rawAuto){
+        const arr=JSON.parse(rawAuto);
+        if(Array.isArray(arr)&&arr.length>2)localStorage.setItem(K+'_auto',JSON.stringify(arr.slice(-2)));
+      }
+      [K+'_corrupt',K+'_dropped'].forEach(k=>localStorage.removeItem(k));
+      if(aggressive||before>2048) localStorage.removeItem(K+'_prev');
+      const rawHist=localStorage.getItem('mf_egx_hist_v1');
+      if(rawHist){
+        const ho=JSON.parse(rawHist), syms=new Set(((S&&S.egx&&S.egx.h)||[]).map(r=>r[0]));
+        if(ho&&typeof ho==='object'){
+          Object.keys(ho).forEach(sym=>{
+            if(syms.size&&!syms.has(sym))delete ho[sym];
+            else if(ho[sym]&&Array.isArray(ho[sym].bars)&&ho[sym].bars.length>40)ho[sym].bars=ho[sym].bars.slice(-40);
+          });
+          localStorage.setItem('mf_egx_hist_v1',JSON.stringify(ho));
+        }
+      }
+    }catch(_){}
+    return Math.max(0,before-lsTotalKb());
+  }
+
+  // Run automatically on startup when enabled (default: ON)
+  setTimeout(function(){
+    try{
+      if(localStorage.getItem('mf_auto_clean_v1')==='0')return;
+      const saved=runSafeCleanup(false);
+      if(saved>=10&&typeof tab!=='undefined'&&tab==='hl'&&typeof render==='function')render();
+    }catch(_){}
+  },1200);
+
+  document.addEventListener('click',async function(e){
+    const tog=e.target&&e.target.closest?e.target.closest('#mfHlAutoCleanTog'):null;
+    if(tog){
+      try{
+        const off=localStorage.getItem('mf_auto_clean_v1')==='0';
+        localStorage.setItem('mf_auto_clean_v1',off?'1':'0');
+        if(off)runSafeCleanup(false);
+        if(typeof render==='function')render();
+        if(typeof st==='function')st(off?'⚡ تم تفعيل التنظيف التلقائي':'⏸ تم إيقاف التنظيف التلقائي');
+      }catch(_){}
+      return;
+    }
+    const safeBtn=e.target&&e.target.closest?e.target.closest('#mfHlCleanSafeBtn'):null;
+    if(safeBtn){
+      const saved=runSafeCleanup(true);
+      if(typeof render==='function')render();
+      if(typeof st==='function')st('✔ تم التنظيف الذكي وتوفير '+saved.toFixed(1)+' KB');
+      return;
+    }
+    const cacheBtn=e.target&&e.target.closest?e.target.closest('#mfHlCleanCacheBtn'):null;
+    if(cacheBtn){
+      const before=lsTotalKb();
+      try{['mf_egx_hist_v1','mf_egx_flows_v1','mf_egx_flows_ts_v1','mf_inf_auto_v1','mf_fx_tv_ts_v1','mf_fx_tv_src_v1'].forEach(k=>localStorage.removeItem(k));}catch(_){}
+      const saved=Math.max(0,before-lsTotalKb());
+      if(typeof render==='function')render();
+      if(typeof st==='function')st('✔ تم مسح الكاش المؤقت وتوفير '+saved.toFixed(1)+' KB');
+      return;
+    }
+    const delBtn=e.target&&e.target.closest?e.target.closest('[data-del-ls]'):null;
+    if(delBtn){
+      const key=delBtn.dataset.delLs;
+      if(!key||key===K||key==='lk1')return;
+      const ok=typeof mfModal!=='undefined'&&mfModal.confirm?await mfModal.confirm('سيتم حذف المفتاح «'+key+'» من التخزين المحلي. بيانات محفظتك الأساسية لن تتأثر. متابعة؟',{title:'تأكيد حذف مفتاح تخزين',confirmText:'حذف',danger:true}):true;
+      if(!ok)return;
+      try{localStorage.removeItem(key);}catch(_){}
+      if(typeof render==='function')render();
+      if(typeof st==='function')st('✔ تم حذف '+key);
+    }
+  });
 })();
 </script>
 </body>
