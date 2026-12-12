@@ -3441,7 +3441,7 @@ document.addEventListener('click',function(e){
   }
   function saveFlows(arr){try{localStorage.setItem(FLOW_KEY,JSON.stringify(arr.slice(-30)))}catch(_){}}
 
-  // Keep optional background mirror for Basira if same-origin
+  // Keep optional background mirror for Basira if same-origin (without overwriting Basira's authoritative stocks)
   function mirrorToBasiraQuiet(){
     try{
       if(typeof S==='undefined'||!S.egx||!Array.isArray(S.egx.h))return;
@@ -3449,14 +3449,11 @@ document.addEventListener('click',function(e){
       if(!bRaw)return;
       const bState=JSON.parse(bRaw);
       if(!bState||typeof bState!=='object')return;
+      if(Array.isArray(bState.holdings)&&bState.holdings.length>0)return;
       bState.holdings=S.egx.h.map(r=>{
         const q=(S.egx.q&&S.egx.q[r[0]])||{};
         return{sym:r[0],name:r[1],qty:+r[2]||0,sector:r[3]||'أخرى',cost:+r[4]||0,price:+q.price||+r[4]||0,prev:+q.prev||+q.price||+r[4]||0};
       });
-      if(S.man){
-        bState.capital=Object.assign(bState.capital||{},{cash:+S.man.sc||0,divs:+S.man.dv||0});
-      }
-      bState.updatedAt=Date.now();
       try{localStorage.setItem('basira_egx_state_v1',JSON.stringify(bState));}catch(_){}
     }catch(_){}
   }
@@ -3498,8 +3495,14 @@ document.addEventListener('click',function(e){
 
       // 2. Sync fresher live prices & holdings/cash from Basira
       S.egx.q=S.egx.q||{};
-      const basiraNewerThanSync=bTs>0&&bTs>lastSyncTs&&bTs>mSaveTs;
+      const basiraNewerThanSync=bTs>0&&bTs>lastSyncTs;
       if(Array.isArray(b.holdings)&&b.holdings.length){
+        if(basiraNewerThanSync){
+          const bSyms=new Set(b.holdings.map(x=>String(x?.sym||'').trim().toUpperCase().replace(/\.CA$/,'')).filter(Boolean));
+          const prevLen=S.egx.h.length;
+          S.egx.h=S.egx.h.filter(r=>bSyms.has(r[0]));
+          if(S.egx.h.length!==prevLen)changed=true;
+        }
         b.holdings.forEach(bh=>{
           if(!bh||!bh.sym)return;
           const sym=String(bh.sym).trim().toUpperCase().replace(/\.CA$/,'');
