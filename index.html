@@ -7765,6 +7765,7 @@ body.pv .mf-v3-spark{filter:blur(6px)}
         if(Array.isArray(arr)&&arr.length>2)localStorage.setItem(K+'_auto',JSON.stringify(arr.slice(-2)));
       }
       [K+'_corrupt',K+'_dropped'].forEach(k=>localStorage.removeItem(k));
+      Object.keys(localStorage).forEach(k=>{if(/^u_y_/.test(k))localStorage.removeItem(k);});
       if(aggressive||before>2048) localStorage.removeItem(K+'_prev');
       const rawHist=localStorage.getItem('mf_egx_hist_v1');
       if(rawHist){
