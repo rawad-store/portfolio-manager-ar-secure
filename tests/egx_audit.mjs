@@ -7,7 +7,7 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 
 // 1. Service Worker version bump
-assert.match(sw, /const VERSION='v177';/, 'sw.js VERSION should be bumped to v177');
+assert.match(sw, /const VERSION='v180';/, 'sw.js VERSION should be bumped to v180');
 
 // 2. Zero duplication invariants in EGX tab
 assert.ok(!html.includes('id="egxSearch"'), 'Duplicate second holdings search input (#egxSearch) should be removed');
@@ -66,3 +66,26 @@ assert.ok(html.includes('class="mf-ltr-num" dir="ltr"'), 'FX conversion and bott
 assert.ok(html.includes('unicode-bidi:isolate!important'), 'Hero card LTR numeric isolation rule must be present');
 
 console.log('PASS: hero_v3 (Total Wealth breakdown, LTR numeric isolation, contrast invariants) passed.');
+
+// 9. Deep Total Wealth audit fixes (v178): crypto basecost scaling, exact zakat baseline delta, dynamic breakdown sync & 3-col non-overflow KPI strip
+assert.ok(html.includes('data-basecost="${_cost}"'), 'Allocation rows must preserve immutable data-basecost for FX scaling');
+assert.ok(html.includes("b.dataset.cost=(+b.dataset.basecost||0)*uRatio;"), 'Crypto cost basis must scale with uRatio instead of undefined dataset.cost');
+assert.ok(html.includes('baseZk + delta*0.025'), 'Simulated zakat must anchor to exact baseline zakat + marginal delta*2.5%');
+assert.ok(html.includes('id="mfV3BrkTot"') && html.includes('id="mfV3BrkNet"'), 'Breakdown drawer cells must have IDs for live currency/simulator sync');
+assert.ok(html.includes('grid-template-columns:repeat(3,minmax(0,1fr))'), 'KPI strip must enforce equal non-overflowing minmax(0,1fr) columns');
+assert.ok(html.includes('#114246 0%,#0c2f35 50%,#071f26 100%'), 'Hero card must use the elevated deep teal-slate gradient');
+console.log('PASS: hero_v178_deep_audit passed.');
+
+// 10. Full Overview tab audit & unified Private-Wealth theme (v179)
+assert.ok(html.includes('id="mf-ov-suite-css"'), 'Unified Overview Private-Wealth CSS suite must exist');
+assert.ok(html.includes('const _fxMap=FX(c.u);'), '#ov-cur must classify all non-EGP currencies via FX(c.u)');
+assert.ok(html.includes('⚠ تجاوز المستلم'), 'flowCard must surface over-allocation deficits when un < -0.5');
+assert.ok(html.includes('id="mfOvFlowCard"'), 'flowCard must use unified mf-ov-sec styling');
+assert.ok(html.includes('<bdi dir="ltr">${sg(c.prof)}</bdi>'), 'Realized net profit KPI must use signed LTR formatting');
+console.log('PASS: overview_v179_full_audit passed.');
+
+// 11. All-tabs unified Private-Wealth theme & FX map parity (v180)
+assert.ok(html.includes('id="mf-all-tabs-css"'), 'Unified all-tabs Private-Wealth CSS suite must exist');
+assert.ok(html.includes('fxCashEgp=(S.cash||[]).filter(x=>x[1]!=="EGP")'), '#pf-sens must evaluate all non-EGP currencies via FX(c.u)');
+assert.ok(html.includes("const _fxAll=typeof FX==='function'?FX(u)"), 'Analytics engine must evaluate all non-EGP currencies via FX(u)');
+console.log('PASS: all_tabs_v180_audit passed.');
