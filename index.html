@@ -3202,8 +3202,20 @@ document.addEventListener('click',function(e){
         if(pt)pt.textContent=`جاري جلب الأسعار... ${egxDone} / ${egxTotal}`;
       }
     };
+    const fetchIdx30=async()=>{
+      try{
+        if(Date.now()<tvDown)return;
+        const r=await tfetch(((px||'').trim()||DEF_PX).replace(/\/+$/,'')+'/tv?s='+encodeURIComponent('EGX:EGX30'),9000);
+        if(!r.ok)return;
+        const j=await r.json(),d=j&&j.data&&j.data[0]&&j.data[0].d;
+        if(Array.isArray(d)&&d[0]>0&&isFinite(+d[0])){
+          const price=+d[0],chgPct=d[1]!=null&&isFinite(+d[1])?+d[1]:null,prev=d[5]!=null&&isFinite(+d[5])&&+d[5]>0?+d[5]:(chgPct!=null&&1+chgPct/100>0?price/(1+chgPct/100):null);
+          S.egx.idx30={price,chgPct,chgPts:prev!=null?price-prev:null,vol:d[2]!=null&&isFinite(+d[2])?+d[2]:null,high:d[3]!=null&&isFinite(+d[3])?+d[3]:null,low:d[4]!=null&&isFinite(+d[4])?+d[4]:null,prev,time:Date.now(),source:'TradingView'};
+        }
+      }catch(_){}
+    };
     try{
-      await Promise.all([worker(),worker(),worker()]);
+      await Promise.all([worker(),worker(),worker(),fetchIdx30()]);
       if(liveOk>0){S.egx.lastFetch=Date.now();egxLastErr=''}
       syncEgxToBourse(true);
       if(!silent&&typeof st==='function')st(liveOk?'✔ تم تحديث '+liveOk+' سهم ومزامنة تبويب البورصة':'⚠ تعذّر جلب أسعار جديدة — تم استخدام المحفوظة');
@@ -7698,9 +7710,52 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
 #app section.c select{text-overflow:ellipsis}
 </style>
 <style id="mf-egx-ui-css">
-#egxBar{position:sticky;top:var(--egxTop,0px);z-index:4;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px 12px;margin:2px 0 10px;border:1px solid var(--ln);border-radius:14px;background:color-mix(in srgb,var(--sf) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:13px}
-#egxBar b{font-variant-numeric:tabular-nums;font-size:15px}#egxBar .egx-bt{display:inline-flex;gap:6px;align-items:baseline;white-space:nowrap}#egxBar .egx-sp{flex:1}
-#egxBar button{min-height:36px;padding:4px 14px;border-radius:999px}
+#egxBar{position:static;display:flex;flex-direction:column;gap:12px;padding:14px;margin:4px 0 12px;border:1px solid var(--ln);border-radius:18px;background:var(--sf);box-shadow:var(--shadow,0 8px 24px -14px rgba(15,23,42,.18));font-size:13px}
+#egxBar .egx-dk-top{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+#egxBar .egx-dk-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#egxBar .egx-dk-title h3{margin:0;font-size:15.5px;font-weight:800;color:var(--ink)}
+#egxBar .egx-dk-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#egxBar .egx-dk-acts button{min-height:34px;padding:4px 12px;border-radius:999px;font-size:12.5px}
+#egxBar .egx-sess-bar{height:4px;border-radius:99px;background:var(--ln);overflow:hidden;margin-top:2px}
+#egxBar .egx-sess-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+#egxBar .egx-kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:9px}
+#egxBar .egx-kcard{padding:10px 12px;border:1px solid var(--ln);border-radius:14px;background:var(--sf2,color-mix(in srgb,var(--bg) 55%,var(--sf)));display:flex;flex-direction:column;gap:4px;min-width:0}
+#egxBar .egx-kcard.hl{border-color:color-mix(in srgb,var(--ac) 35%,var(--ln));background:color-mix(in srgb,var(--ac) 6%,var(--sf))}
+#egxBar .egx-klbl{font-size:11.5px;color:var(--mu);display:flex;justify-content:space-between;align-items:center;gap:6px}
+#egxBar .egx-kval{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.25}
+#egxBar .egx-ksub{font-size:11.5px;color:var(--mu);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+#egxBar .egx-badge{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:700;border:1px solid var(--ln);background:var(--sf)}
+#egxBar .egx-badge.up{color:var(--up);border-color:color-mix(in srgb,var(--up) 35%,transparent);background:color-mix(in srgb,var(--up) 10%,transparent)}
+#egxBar .egx-badge.dn{color:var(--dn);border-color:color-mix(in srgb,var(--dn) 35%,transparent);background:color-mix(in srgb,var(--dn) 10%,transparent)}
+#egxBar .egx-rng{position:relative;height:5px;border-radius:99px;background:var(--ln);margin-top:3px;min-width:66px}
+#egxBar .egx-rng i{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--ac);border:1.5px solid var(--sf);transform:translate(-50%,-50%)}
+#egxBar .egx-tbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:2px}
+#egxBar .egx-fpills{display:flex;gap:5px;flex-wrap:wrap}
+#egxBar .egx-fpill{min-height:28px;padding:3px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2,var(--bg));color:var(--mu);font-size:11.5px;font-weight:700;cursor:pointer}
+#egxBar .egx-fpill[aria-pressed=true]{background:var(--ac);color:var(--ac-ink,#fff);border-color:var(--ac)}
+#egxBar .egx-twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--ln);border-radius:14px}
+#egxBar .egx-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
+#egxBar .egx-tbl th{background:var(--sf2,var(--bg));color:var(--mu);font-weight:700;font-size:11.5px;padding:8px 10px;text-align:start;border-bottom:1px solid var(--ln);white-space:nowrap}
+#egxBar .egx-tbl th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:700;color:inherit}
+#egxBar .egx-tbl th button:hover{color:var(--ink)}
+#egxBar .egx-tbl td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--ln) 65%,transparent);font-variant-numeric:tabular-nums;vertical-align:middle}
+#egxBar .egx-tbl tbody tr{cursor:pointer;transition:background .12s}
+#egxBar .egx-tbl tbody tr:hover{background:color-mix(in srgb,var(--ac) 6%,transparent)}
+#egxBar .egx-tbl tbody tr:last-child td{border-bottom:0}
+#egxBar .egx-wmini{height:4px;border-radius:99px;background:var(--ln);overflow:hidden;margin-top:3px;max-width:68px}
+#egxBar .egx-wmini i{display:block;height:100%;background:var(--ac)}
+#egxBar .egx-ai-strip{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 7%,var(--sf2,var(--bg)));border:1px solid color-mix(in srgb,var(--ac) 24%,var(--ln));font-size:12px;line-height:1.55;color:var(--ink)}
+#egxBar .egx-qsearch{min-height:30px;padding:4px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2,var(--bg));color:var(--ink);font-size:12px;min-width:145px;max-width:210px}
+#egxBar .egx-qsearch:focus{outline:2px solid color-mix(in srgb,var(--ac) 45%,transparent);border-color:var(--ac)}
+#egxBar .egx-row-acts{display:inline-flex;gap:4px;margin-top:4px}
+#egxBar .egx-row-btn{min-height:22px;padding:1px 7px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2,var(--bg));color:var(--mu);font-size:10.5px;font-weight:700;cursor:pointer}
+#egxBar .egx-row-btn:hover{color:var(--ink);border-color:var(--ac)}
+nav.jump[aria-label="أقسام البورصة الحية"]{margin:0 0 8px;padding:4px 2px 6px}
+nav.jump[aria-label="أقسام البورصة الحية"] a{font-size:12px;font-weight:700;padding:5px 12px;background:var(--sf);border-color:var(--ln);transition:background .15s,border-color .15s,color .15s}
+nav.jump[aria-label="أقسام البورصة الحية"] a:hover,nav.jump[aria-label="أقسام البورصة الحية"] a.active{background:var(--ac);color:var(--ac-ink,#fff);border-color:var(--ac)}
+#egx-kpi.egx-clean .egx-hdr,#egx-kpi.egx-clean .ks{display:none!important}
+#egx-kpi.egx-clean .egx-hm{margin-top:0}
+@media(max-width:540px){#egxBar{padding:11px}#egxBar .egx-kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#egxBar .egx-kval{font-size:15px}#egxBar .egx-qsearch{max-width:100%;width:100%}}
 .egx-hm{margin:14px 0 4px}.egx-hmh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}.egx-hmh h3{margin:0;font-size:15px}
 .egx-heat{display:flex;flex-wrap:wrap;gap:5px}
 .egx-tile{flex:var(--w,10) 1 78px;min-height:62px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;text-align:start;padding:7px 9px;border:1px solid var(--ln);border-radius:12px;color:var(--ink);cursor:pointer;font:inherit;transition:transform .12s,box-shadow .12s}
@@ -7721,9 +7776,9 @@ details.egx-fold[open]>summary{margin-bottom:8px}
 </style>
 <script id="mf-egx-ui">
 (function(){
-  const FOLD=['egx-smart','egx-lab','egx-trade','egx-cfg'];
-  const ORDER=['egx-kpi','mfV86Flows','egx-list','egx-ana','egx-tech','egx-smart','egx-lab','egx-trade','egx-cfg'];
-  const OPEN=new Set();let focusSym='',tm=0,obs=null;
+  const FOLD=['egx-smart','egx-lab','egx-list','egx-trade','egx-cfg'];
+  const ORDER=['egx-kpi','mfV86Flows','egx-ana','egx-tech','egx-smart','egx-lab','egx-list','egx-trade','egx-cfg'];
+  const OPEN=new Set();let focusSym='',barFlt='all',barSort='w',barDir=-1,barOpen=true,barQ='',tm=0,obs=null;
   const $=s=>document.querySelector(s);
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const f=(v,dd=0)=>Number(v||0).toLocaleString('en-US',{maximumFractionDigits:dd,minimumFractionDigits:dd});
@@ -7750,21 +7805,131 @@ details.egx-fold[open]>summary{margin-bottom:8px}
   function polish(){
     if(!onEgx())return;const kpi=$('#egx-kpi'),app=$('#app');if(!kpi||!app||typeof window.calcEgx!=='function')return;
     const hd=$('header');document.documentElement.style.setProperty('--egxTop',(hd?hd.offsetHeight:0)+'px');
-    kpi.querySelectorAll('.ks>*').forEach(k=>{if(/الأفضل \/ الأسوأ/.test(k.textContent))k.remove()});
+    const pills=[...kpi.querySelectorAll('.egx-pill')].map(p=>p.outerHTML).join('');
+    kpi.classList.add('egx-clean');
     [...kpi.children].forEach(p=>{if(p.tagName==='P'&&/^\s*اليوم:/.test(p.textContent))p.remove()});
     const d=window.calcEgx(),rows=d.rows.filter(r=>r.px>0).sort((a,b)=>b.w-a.w);
     const jn=$('nav.jump[aria-label="أقسام البورصة الحية"]');
-    if(jn&&jn.parentNode===kpi.parentNode){const a=[...jn.querySelectorAll('a')],key=x=>ORDER.indexOf((x.getAttribute('href')||'').slice(1));
-      const sorted=a.slice().sort((x,y)=>key(x)-key(y));if(a.some((x,i)=>x!==sorted[i]))sorted.forEach(x=>jn.appendChild(x))}
+    if(jn&&jn.parentNode===kpi.parentNode){
+      const JLINKS=[['#egxBar','اللوحة والجدول'],['#egx-kpi','خريطة اليوم'],['#mfV86Flows','التدفقات والصفقات'],['#egx-ana','القطاعات'],['#egx-tech','التحليل الفني'],['#egx-smart','التنبيهات'],['#egx-lab','مختبر القرار'],['#egx-list','إدارة الأسهم ('+d.n+')'],['#egx-trade','شراء / بيع'],['#egx-cfg','الربط']];
+      const jSig=JLINKS.map(x=>x[0]+x[1]).join('|');
+      if(jn.dataset.jsig!==jSig){jn.dataset.jsig=jSig;jn.innerHTML=JLINKS.map(([h,l],i)=>`<a href="${h}"${i===0?' class="active"':''}>${l}</a>`).join('');}
+    }
     FOLD.forEach(id=>foldSec(document.getElementById(id),id));
     {const P=kpi.parentNode,els=ORDER.map(id=>document.getElementById(id)).filter(e=>e&&e.parentNode===P),cur=[...P.children].filter(c=>els.includes(c)),ae=document.activeElement;
       if(cur.some((c,i)=>c!==els[i])&&!(ae&&els.some(e=>e.contains(ae)))){const mk=document.createComment('');P.insertBefore(mk,cur[0]);els.forEach(e=>P.insertBefore(e,mk));mk.remove()}}
-    // الشريط اللاصق
-    const pills=[...kpi.querySelectorAll('.egx-pill')].map(p=>p.outerHTML).join('');
-    const sig=[f(d.tot),f(d.chg),d.pct==null?'':f(d.pct,2),pills].join('|');let bar=$('#egxBar');
-    if(!bar||bar.dataset.sig!==sig){const nb=document.createElement('div');nb.id='egxBar';nb.dataset.sig=sig;
-      nb.innerHTML=`<span class="egx-bt">الأسهم <b>${f(d.tot)}</b> <small class="mu">ج.م</small></span><span class="egx-bt ${cls(d.chg)}">اليوم <b dir="ltr">${d.pct==null?'—':sg(d.pct,2)+'%'}</b> <small dir="ltr">${sg(d.chg)}</small></span>${pills}<span class="egx-sp"></span><button type="button" class="p" data-a="egxref" aria-label="تحديث الأسعار">⟳ تحديث</button>`;
-      if(bar)bar.replaceWith(nb);else(jn||kpi).parentNode.insertBefore(nb,jn||kpi)}
+    // لوحة البورصة الحية والجدول التفاعلي
+    const idx30=(typeof S!=='undefined'&&S.egx&&S.egx.idx30&&S.egx.idx30.price>0)?S.egx.idx30:null;
+    const flows=(typeof window.__mfLoadFlows==='function')?window.__mfLoadFlows():[];
+    const lastFl=flows.length?flows[flows.length-1]:null;
+    const idxVal=idx30?idx30.price:(lastFl&&lastFl.egx30>0?+lastFl.egx30:null);
+    const idxPct=idx30&&idx30.chgPct!=null?idx30.chgPct:null;
+    const idxPts=idx30&&idx30.chgPts!=null?idx30.chgPts:null;
+    const alpha=(d.pct!=null&&idxPct!=null)?(d.pct-idxPct):null;
+    const scCash=typeof S!=='undefined'&&S.man?Number(S.man.sc)||0:0;
+    const totWithCash=d.tot+scCash;
+    const sessProg=(()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>(p.find(x=>x.type===t)||{}).value||'';const wd=g('weekday'),m=(+g('hour')||0)*60+(+g('minute')||0);if(!['Sun','Mon','Tue','Wed','Thu'].includes(wd)||m<600||m>=870)return null;const pct=Math.min(100,Math.max(0,(m-600)/270*100)),rem=870-m;return{pct,rem}}catch(_){return null}})();
+    const bq=barQ.trim().toLowerCase();
+    const sig=[f(d.tot),f(d.chg),d.pct==null?'':f(d.pct,2),f(scCash),idxVal||'',idxPct==null?'':f(idxPct,2),lastFl?lastFl.date:'',pills,barFlt,barSort,barDir,barOpen?1:0,bq,rows.map(r=>r.sym+':'+r.px+':'+(r.dPct??'')).join(',')].join('|');
+    let bar=$('#egxBar');
+    if(!bar||bar.dataset.sig!==sig){
+      const nb=document.createElement('section');nb.id='egxBar';nb.dataset.sig=sig;nb.setAttribute('aria-label','لوحة البورصة الحية والجدول التفاعلي');
+      const fltRows=d.rows.filter(r=>{
+        if(bq&&!(r.sym.toLowerCase().includes(bq)||r.name.toLowerCase().includes(bq)||r.sec.toLowerCase().includes(bq)))return false;
+        if(barFlt==='up')return r.dPct!=null&&r.dPct>0;
+        if(barFlt==='dn')return r.dPct!=null&&r.dPct<0;
+        if(barFlt==='uup')return r.upl!=null&&r.upl>0;
+        if(barFlt==='udn')return r.upl!=null&&r.upl<0;
+        return true;
+      }).slice().sort((a,b)=>{
+        const getV=r=>barSort==='dChg'?(r.dChg??null):barSort==='px'?(r.px||null):r[barSort];
+        const x=getV(a),y=getV(b);
+        if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;
+        return(typeof x==='string'?x.localeCompare(y):x-y)*barDir;
+      });
+      const idxRng=(idx30&&idx30.high>idx30.low&&idx30.low>0)?Math.min(100,Math.max(0,(idx30.price-idx30.low)/(idx30.high-idx30.low)*100)):null;
+      const topC=d.rows.filter(r=>r.dChg!=null).sort((a,b)=>b.dChg-a.dChg);
+      const bestR=topC[0],worstR=topC[topC.length-1];
+      const sortBtn=(k,lbl)=>`<button type="button" data-egx-sort="${k}">${lbl}${barSort===k?(barDir>0?' ▲':' ▼'):''}</button>`;
+      const flts=[['all','الكل ('+d.n+')'],['up','صاعد ('+d.dayUp+')'],['dn','هابط ('+d.dayDn+')'],['uup','رابح ('+d.uplUp+')'],['udn','خاسر ('+d.uplDn+')']];
+      nb.innerHTML=`
+        <div class="egx-dk-top">
+          <div class="egx-dk-title"><h3>📡 لوحة البورصة الحية والمؤشر</h3>${pills}</div>
+          <div class="egx-dk-acts">
+            <button type="button" class="ghost" data-egx="bartog">${barOpen?'إخفاء الجدول ▴':'إظهار الجدول ▾'}</button>
+            <button type="button" class="p" data-a="egxref" aria-label="تحديث الأسعار">⟳ تحديث</button>
+          </div>
+        </div>
+        ${sessProg?`<div><div class="egx-ksub" style="justify-content:space-between"><span>تقدم الجلسة (10:00 – 14:30)</span><span dir="ltr">${Math.round(sessProg.pct)}% · متبقي ${sessProg.rem} د</span></div><div class="egx-sess-bar"><i style="width:${sessProg.pct.toFixed(1)}%"></i></div></div>`:''}
+        <div class="egx-kgrid">
+          <div class="egx-kcard hl">
+            <div class="egx-klbl"><span>مؤشر EGX30</span>${idxPct!=null?`<span class="egx-badge ${cls(idxPct)}" dir="ltr">${sg(idxPct,2)}%</span>`:'<span class="egx-badge">إغلاق</span>'}</div>
+            <div class="egx-kval" dir="ltr">${idxVal!=null?f(idxVal,idx30?2:0):'—'}</div>
+            <div class="egx-ksub">${idxPts!=null?`<span class="${cls(idxPts)}" dir="ltr">${sg(idxPts,1)} نقطة</span>`:(lastFl?`<span>جلسة ${esc(lastFl.date)}</span>`:'<span>اضغط تحديث للجلب الحي</span>')}${idxRng!=null?`<span class="egx-rng" title="${f(idx30.low,0)}–${f(idx30.high,0)}"><i style="left:${idxRng.toFixed(1)}%"></i></span>`:''}</div>
+          </div>
+          <div class="egx-kcard">
+            <div class="egx-klbl"><span>قيمة الأسهم</span><span class="egx-badge">${d.okN}/${d.n}</span></div>
+            <div class="egx-kval">${f(d.tot)} <small class="mu" style="font-size:12px">ج.م</small></div>
+            <div class="egx-ksub"><span>كاش الوساطة: <b>${f(scCash)}</b></span><span>· الإجمالي: <b>${f(totWithCash)}</b></span></div>
+          </div>
+          <div class="egx-kcard">
+            <div class="egx-klbl"><span>التغير اليومي</span>${alpha!=null?`<span class="egx-badge ${cls(alpha)}" dir="ltr">مقابل EGX30: ${sg(alpha,2)}%</span>`:''}</div>
+            <div class="egx-kval ${cls(d.chg)}" dir="ltr">${d.pct==null?'—':sg(d.pct,2)+'%'}</div>
+            <div class="egx-ksub"><span class="${cls(d.chg)}" dir="ltr">${sg(d.chg)} ج.م</span><span>· ${d.dayUp} صاعد / ${d.dayDn} هابط</span></div>
+          </div>
+          <div class="egx-kcard">
+            <div class="egx-klbl"><span>الربح غير المحقق</span>${d.uplPct!=null?`<span class="egx-badge ${cls(d.uplPct)}" dir="ltr">${sg(d.uplPct*100,1)}%</span>`:''}</div>
+            <div class="egx-kval ${d.upl==null?'mu':cls(d.upl)}" dir="ltr">${d.upl==null?'—':sg(d.upl)+' ج.م'}</div>
+            <div class="egx-ksub"><span>التكلفة: ${d.cost>0?f(d.cost):'—'}</span><span>· ${d.uplUp} رابح / ${d.uplDn} خاسر</span></div>
+          </div>
+          <div class="egx-kcard">
+            <div class="egx-klbl"><span>نبض السوق والتدفقات</span>${lastFl&&lastFl.turn?`<span class="egx-badge" dir="ltr">${f(lastFl.turn,2)}B</span>`:''}</div>
+            <div class="egx-kval" style="font-size:13.5px;line-height:1.45">${bestR&&bestR.dChg>0?`<span class="up">▲ ${esc(bestR.sym)} <b dir="ltr">${sg(bestR.dChg)}</b></span>`:'—'}${worstR&&worstR.dChg<0?` <span class="dn">▼ ${esc(worstR.sym)} <b dir="ltr">${sg(worstR.dChg)}</b></span>`:''}</div>
+            <div class="egx-ksub">${lastFl?`<span>الأجانب: <b class="${cls(lastFl.fo)}" dir="ltr">${sg(lastFl.fo,1)}م</b></span><span>· المؤسسات: <b class="${cls(lastFl.inst)}" dir="ltr">${sg(lastFl.inst,1)}م</b></span>`:'<span>لا توجد بيانات تدفقات</span>'}</div>
+          </div>
+        </div>
+        ${(()=>{
+          const hits=d.rows.filter(r=>{const nt=typeof S!=='undefined'&&S.egx&&S.egx.notes&&S.egx.notes[r.sym];return nt&&nt.alert>0&&r.px>0&&r.px>=nt.alert}).map(r=>r.sym);
+          const cashW=totWithCash>0?scCash/totWithCash*100:0;
+          const lim=typeof S!=='undefined'&&S.egx&&S.egx.lim?S.egx.lim:30;
+          const msgs=[];
+          if(hits.length)msgs.push('🎯 حقق السعر المستهدف: <b>'+hits.map(esc).join('، ')+'</b>');
+          if(alpha!=null)msgs.push((alpha>=0?'تفوق على EGX30 بـ ':'تراجع عن EGX30 بـ ')+'<b dir="ltr">'+sg(alpha,2)+'%</b>');
+          if(d.top&&d.top.w>lim)msgs.push('⚠ تركّز '+esc(d.top.sym)+' ('+f(d.top.w,1)+'%)');
+          if(cashW<5)msgs.push('كاش الوساطة منخفض ('+f(cashW,1)+'%)');
+          return msgs.length?`<div class="egx-ai-strip"><span>🧠</span><span>${msgs.join(' · ')}</span></div>`:'';
+        })()}
+        ${barOpen?`
+        <div class="egx-tbar">
+          <div class="egx-fpills" role="group" aria-label="تصفية جدول البورصة الحية">${flts.map(([k,l])=>`<button type="button" class="egx-fpill" data-egx-flt="${k}" aria-pressed="${barFlt===k}">${l}</button>`).join('')}</div>
+          <input id="egxBarQ" class="egx-qsearch" type="search" placeholder="بحث سريع بالرمز أو الاسم..." value="${esc(barQ)}" aria-label="بحث سريع في الأسهم">
+        </div>
+        <div class="egx-twrap"><table class="egx-tbl"><thead><tr>
+          <th>${sortBtn('sym','السهم')}</th>
+          <th>${sortBtn('px','السعر والمدى')}</th>
+          <th>${sortBtn('dPct','اليوم %')}</th>
+          <th>${sortBtn('dChg','المساهمة')}</th>
+          <th>${sortBtn('val','القيمة والوزن')}</th>
+          <th>${sortBtn('upl','الربح / التكلفة')}</th>
+        </tr></thead><tbody>
+          ${fltRows.length?fltRows.map(r=>{
+            const q=r.q||{},hasRng=q.high>q.low&&q.low>0&&r.px>0,rngPos=hasRng?Math.min(100,Math.max(0,(r.px-q.low)/(q.high-q.low)*100)):null;
+            const nt=(typeof S!=='undefined'&&S.egx&&S.egx.notes&&S.egx.notes[r.sym])||null,hit=nt&&nt.alert>0&&r.px>0&&r.px>=nt.alert;
+            return`<tr data-egx="tile" data-sym="${esc(r.sym)}" title="اضغط للتركيز على ${esc(r.sym)}">
+              <td><b>${esc(r.sym)}</b>${nt&&nt.alert>0?` <small class="${hit?'up':'mu'}">🎯</small>`:''}<br><small class="mu">${esc(r.name)}</small><div class="egx-row-acts"><button type="button" class="egx-row-btn" data-a="egxtech" data-sym="${esc(r.sym)}">تحليل</button><button type="button" class="egx-row-btn" data-egx="edit" data-sym="${esc(r.sym)}">تعديل</button></div></td>
+              <td><b dir="ltr">${r.px>0?f(r.px,2):'—'}</b>${hasRng?`<div class="egx-rng" title="${f(q.low,2)}–${f(q.high,2)}"><i style="left:${rngPos.toFixed(1)}%"></i></div><small class="mu" dir="ltr" style="font-size:10.5px">${f(q.low,2)}–${f(q.high,2)}</small>`:''}</td>
+              <td class="${cls(r.dPct)}"><b dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</b></td>
+              <td class="${cls(r.dChg)}"><b dir="ltr">${r.dChg==null?'—':sg(r.dChg)}</b>${r.dChg!=null?' <small class="mu">ج.م</small>':''}</td>
+              <td><b dir="ltr">${r.px>0?f(r.val):'—'}</b><br><small class="mu" dir="ltr">${f(r.w,1)}%</small><div class="egx-wmini"><i style="width:${Math.min(100,r.w).toFixed(1)}%"></i></div></td>
+              <td class="${r.upl==null?'mu':cls(r.upl)}"><b dir="ltr">${r.upl==null?'—':sg(r.upl)}</b>${r.uplPct!=null?`<br><small dir="ltr">${sg(r.uplPct*100,1)}%</small>`:''}${r.avg>0?`<br><small class="mu" dir="ltr">م: ${f(r.avg,2)}</small>`:''}</td>
+            </tr>`;
+          }).join(''):'<tr><td colspan="6" class="mu" style="text-align:center;padding:14px">لا توجد أسهم مطابقة للتصفية الحالية.</td></tr>'}
+        </tbody></table></div>`:''}
+      `;
+      const ae=document.activeElement,keepQ=ae&&ae.id==='egxBarQ',qPos=keepQ?ae.selectionStart:0;
+      if(bar)bar.replaceWith(nb);else if(jn&&jn.parentNode===kpi.parentNode)jn.insertAdjacentElement('afterend',nb);else kpi.parentNode.insertBefore(nb,kpi);
+      if(keepQ){const nq=$('#egxBarQ');if(nq){nq.focus();try{nq.setSelectionRange(qPos,qPos)}catch(_){}}}
+    }
     // خريطة اليوم + بطاقة السهم
     const hs=JSON.stringify([rows.map(r=>[r.sym,r.px,r.dPct,Math.round(r.w)]),focusSym]);let hm=$('#egxHeat');
     if(hm&&hm.dataset.sig===hs)return;if(hm)hm.remove();if(!rows.length)return;
@@ -7783,16 +7948,21 @@ details.egx-fold[open]>summary{margin-bottom:8px}
   document.addEventListener('click',e=>{
     if(!onEgx())return;const T=e.target&&e.target.closest?e.target:null;if(!T)return;
     const a=T.closest('nav.jump a[href^="#"]');
-    if(a){const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(t){e.preventDefault();const dt=t.querySelector(':scope>details.egx-fold');if(dt){dt.open=true;OPEN.add(id)}t.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'})}return}
+    if(a){const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(t){e.preventDefault();const jn=$('nav.jump[aria-label="أقسام البورصة الحية"]');if(jn)jn.querySelectorAll('a').forEach(x=>x.classList.toggle('active',x===a));const dt=t.querySelector(':scope>details.egx-fold');if(dt){dt.open=true;OPEN.add(id)}t.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'})}return}
+    const fb=T.closest('[data-egx-flt]');if(fb){barFlt=fb.dataset.egxFlt||'all';run();return}
+    const sb=T.closest('[data-egx-sort]');if(sb){const sk=sb.dataset.egxSort;if(barSort===sk)barDir*=-1;else{barSort=sk;barDir=sk==='sym'?1:-1}run();return}
     const b=T.closest('[data-egx]');if(!b)return;const k=b.dataset.egx;
-    if(k==='tile'){focusSym=focusSym===b.dataset.sym?'':b.dataset.sym;run()}
+    if(k==='bartog'){barOpen=!barOpen;run()}
+    else if(k==='edit'){const s=$('#egx-trade'),dt=s&&s.querySelector(':scope>details.egx-fold');if(dt){dt.open=true;OPEN.add('egx-trade')}const sym=b.dataset.sym;const fb=document.querySelector('#egx-list [data-a="egxfill"][data-sym="'+sym+'"]');if(fb)fb.click();return}
+    else if(k==='tile'){if(T.closest('button[data-a],button[data-egx="edit"]'))return;focusSym=focusSym===b.dataset.sym?'':b.dataset.sym;run()}
     else if(k==='close'){focusSym='';run()}
-    else if(k==='row'){const re=new RegExp('(^|\\s)'+focusSym.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\s|$)'),tr=[...document.querySelectorAll('#egx-list tr')].find(x=>x.cells&&x.cells[0]&&re.test(x.cells[0].textContent));
+    else if(k==='row'){const ls=$('#egx-list'),ldt=ls&&ls.querySelector(':scope>details.egx-fold');if(ldt){ldt.open=true;OPEN.add('egx-list')}const re=new RegExp('(^|\\s)'+focusSym.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\s|$)'),tr=[...document.querySelectorAll('#egx-list tr')].find(x=>x.cells&&x.cells[0]&&re.test(x.cells[0].textContent));
       if(tr){tr.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});tr.classList.remove('egx-flash');void tr.offsetWidth;tr.classList.add('egx-flash')}}
     else if(k==='trade'){const s=$('#egx-trade'),dt=s&&s.querySelector(':scope>details.egx-fold');if(dt){dt.open=true;OPEN.add('egx-trade')}
       const i=$('#egxSym');if(i&&focusSym){i.value=focusSym;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}
       if(s)s.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});const q=$('#egxQty');if(q)setTimeout(()=>q.focus({preventScroll:true}),350)}
   });
+  document.addEventListener('input',e=>{if(e.target&&e.target.id==='egxBarQ'){barQ=e.target.value||'';run()}});
   const app=$('#app');
   if(app){obs=new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(run,90)});obs.observe(app,{childList:true,subtree:true})}
   setTimeout(()=>{if(onEgx()&&typeof render==='function')render();else run()},0);
