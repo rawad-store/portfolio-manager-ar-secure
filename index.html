@@ -909,7 +909,7 @@ function FX(u){return{USD:u,QAR:u/3.64,SAR:u/3.75,EGP:1}}
 let _stT;window._mfBootTs=window._mfBootTs||Date.now();function st(t,keep){if(t==='حُفظ على الجهاز'&&Date.now()-window._mfBootTs<1800)return;const e=$('#st');if(!e)return;e.textContent=t;e.classList.toggle('wn',/^⚠/.test(t));clearTimeout(_stT);if(t&&!keep&&!/^⚠/.test(t))_stT=setTimeout(()=>{if(e.textContent===t)e.textContent=''},2400)}
 window.toast=window.toast||((m,isErr)=>st((isErr&&!/^⚠/.test(m)?'⚠ ':'')+m));
 window.mfErrLog=window.mfErrLog||function(w,e){try{const k='mf_err_log_v1';let a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),w:String(w||'').slice(0,40),m:String((e&&e.message)||e||'unknown').slice(0,180)});if(a.length>30)a=a.slice(-30);localStorage.setItem(k,JSON.stringify(a))}catch(_){}};
-function save(){let ok=true;try{zkSync()}catch(e){mfErrLog('save:zkSync',e)}if(S&&S.egx&&!window.__mfSyncingBasira)S.egx.lastSaveAt=Date.now();const payload=JSON.stringify(S);try{localStorage.setItem(K,payload)}catch(e){mfErrLog('save:setItem',e);try{if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)){const rh=localStorage.getItem('mf_egx_hist_v1');if(rh){const ho=JSON.parse(rh);if(ho&&typeof ho==='object'){Object.keys(ho).forEach(k=>{if(ho[k]&&Array.isArray(ho[k].bars)&&ho[k].bars.length>60)ho[k].bars=ho[k].bars.slice(-60)});localStorage.setItem('mf_egx_hist_v1',JSON.stringify(ho))}}localStorage.setItem(K,payload)}else ok=false}catch(e2){mfErrLog('save:retry',e2);ok=false}}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
+function save(){let ok=true;try{zkSync()}catch(e){mfErrLog('save:zkSync',e)}if(S&&S.egx&&!window.__mfSyncingBasira){try{const curRaw=localStorage.getItem(K);if(curRaw&&curRaw[0]==='{'){const cur=JSON.parse(curRaw);if(cur&&cur.egx&&Number(cur.egx.lastSaveAt)>Number(S.egx.lastSaveAt||0)){S.egx=cur.egx;if(cur.man&&S.man){['sm','cb','sc'].forEach(k=>{if(Number.isFinite(Number(cur.man[k])))S.man[k]=Number(cur.man[k])})}}}}catch(e){mfErrLog('save:mergeEgx',e)}S.egx.lastSaveAt=Date.now()}const payload=JSON.stringify(S);try{localStorage.setItem(K,payload)}catch(e){mfErrLog('save:setItem',e);try{if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)){const rh=localStorage.getItem('mf_egx_hist_v1');if(rh){const ho=JSON.parse(rh);if(ho&&typeof ho==='object'){Object.keys(ho).forEach(k=>{if(ho[k]&&Array.isArray(ho[k].bars)&&ho[k].bars.length>60)ho[k].bars=ho[k].bars.slice(-60)});localStorage.setItem('mf_egx_hist_v1',JSON.stringify(ho))}}localStorage.setItem(K,payload)}else ok=false}catch(e2){mfErrLog('save:retry',e2);ok=false}}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
 function C(){const ia=(k,f='')=>S.im.reduce((a,m)=>m.d>=f?a+(m.a[k]||0):a,0),inc={bors:ia('Stocks'),gold:ia('Gold'),crypto:ia('Crypto'),lib:ia('Library'),re:ia('RealEstate'),cash:ia('Cash')},t=S.tx,sum=(ty,k,f)=>t.filter(x=>x[0]==ty&&(!f||f(x))).reduce((a,x)=>a+(x[k]||0),0);
 const u=S.usd,gp=S.oz/31.1034768*u,g=sum('Gold',4),goldV=g*gp,gB=sum('Gold',5,x=>x[5]>0)+inc.gold,gG=sum('Gold',4,x=>x[4]>0),gS=-sum('Gold',4,x=>x[4]<0),goldC=Math.max(0,gB-(gG>0?gB/gG*gS:0))+sum('Gold',5,x=>x[5]<=0&&x[4]>=0);
 const cm=new Set(t.filter(x=>x[0]=='Crypto'&&(x[3]||0)>0).map(x=>String(x[1]).slice(0,7))),crDup=S.im.reduce((a,m)=>cm.has(String(m.d).slice(0,7))?a+(m.a.Crypto||0):a,0),cap=sum('Crypto',3)+(inc.crypto-crDup)/u,crV=S.man.cr*u;
@@ -1582,9 +1582,36 @@ function ensureZakatCycle(){
   const before=JSON.stringify([S.zk.cycleStartYear,S.zk.start,S.zk.due,S.zk.base,S.zk.paid,S.zk.manual,S.zk.h.length]),t=td(),tot=()=>{const c=C();return r2(Math.max(0,c.total-c.re-zkDed()))};
   if(!(+S.zk.cycleStartYear>=1300&&+S.zk.cycleStartYear<=1700))S.zk.cycleStartYear=c.startYear;
   else if(+S.zk.cycleStartYear<c.startYear){
-    const fin=(S.zk.manual&&num(S.zk.base)>0)?num(S.zk.base):(t===S.zk.due||!S.zk.last?tot():num(S.zk.last.v)),lb=`${S.zk.cycleStartYear} هـ — ${+S.zk.cycleStartYear+1} هـ`;
-    if(!S.zk.h.some(h=>h[0]===lb))S.zk.h.push([lb,fin,Math.max(0,num(S.zk.paid))]);
-    S.zk.cycleStartYear=c.startYear;S.zk.manual=false;S.zk.paid=0}
+    const fin=(S.zk.manual&&num(S.zk.base)>0)?num(S.zk.base):(t===S.zk.due||!S.zk.last?tot():num(S.zk.last.v)),lb=`${S.zk.cycleStartYear} هـ — ${+S.zk.cycleStartYear+1} هـ`,lastD=(S.zk.last&&S.zk.last.d)?S.zk.last.d:'—';
+    const archiveWith=val=>{if(!S.zk.h.some(h=>h[0]===lb))S.zk.h.push([lb,r2(val),Math.max(0,num(S.zk.paid))]);S.zk.cycleStartYear=c.startYear;S.zk.manual=false;S.zk.paid=0;S.zk.start=c.start;S.zk.due=c.due;S.due=c.due;S.zk.base=tot();S.zk.last={d:t,v:S.zk.base};save();if(typeof render==='function')render()};
+    if(typeof window.mfModal!=='object'||!window.mfModal||typeof window.mfModal.confirm!=='function'){
+      if(!window.__mfZkDeferred){window.__mfZkDeferred=true;addEventListener('load',()=>{window.__mfZkDeferred=false;ensureZakatCycle()},{once:true})}
+      return;
+    }
+    if(!window.__mfZkPromptBusy){
+      window.__mfZkPromptBusy=true;
+      let clickedEdit=false;
+      const cancelBtn=document.getElementById('mfModalCancel');
+      const onCancelClick=()=>{clickedEdit=true};
+      if(cancelBtn)cancelBtn.addEventListener('click',onCancelClick,{capture:true,once:true});
+      const msg=`انتهت دورة الزكاة (${lb}).\nالقيمة المقترحة للأرشفة: ${N(fin,2)} ج.م\nتاريخ آخر لقطة: ${lastD}`;
+      window.mfModal.confirm(msg,{title:'مراجعة أرشفة دورة الزكاة',confirmText:'تأكيد',cancelText:'تعديل'}).then(async ok=>{
+        if(cancelBtn)cancelBtn.removeEventListener('click',onCancelClick,{capture:true});
+        try{
+          if(ok===true){archiveWith(fin);return}
+          if(clickedEdit){
+            const alt=await window.mfModal.prompt(`أدخل قيمة أساس الزكاة البديلة للدورة (${lb}):`,{title:'تعديل قيمة الأرشفة',defaultValue:String(fin),confirmText:'حفظ وأرشفة',cancelText:'إلغاء'});
+            if(alt!==null){
+              const v=pn(alt);
+              if(Number.isFinite(v)&&v>=0){archiveWith(v)}
+              else if(typeof st==='function'){st('⚠ أدخل رقمًا صحيحًا — لم تُؤرشف الدورة بعد')}
+            }
+          }
+        }finally{window.__mfZkPromptBusy=false}
+      });
+    }
+    return;
+  }
   S.zk.start=c.start;S.zk.due=c.due;S.due=c.due;
   if(!S.zk.manual){S.zk.base=tot();S.zk.last={d:t,v:S.zk.base}}
   if(JSON.stringify([S.zk.cycleStartYear,S.zk.start,S.zk.due,S.zk.base,S.zk.paid,S.zk.manual,S.zk.h.length])!==before)save();
@@ -1744,7 +1771,7 @@ return`<p><button data-t="inv">‹ الاستثمارات</button></p>${k=='Stoc
 const ms=t=>{const e=$('#ms');if(e)e.textContent=t};
 function bkSum(j){const L=a=>Array.isArray(a)?a:[],ld=(a,f)=>L(a).reduce((m,x)=>{const d=String(x?f(x):'');return d>m?d:m},''),tx=L(j.tx).length,im=L(j.im).length,t='الملف: '+tx+' عملية (آخر '+(ld(j.tx,x=>x[1])||'—')+') و'+im+' شهر دخل (آخر '+(ld(j.im,x=>x.d)||'—')+').\nالحالي: '+S.tx.length+' عملية و'+S.im.length+' شهر دخل.';return t+((tx<S.tx.length||im<S.im.length)?'\n⚠ الملف يحتوي بيانات أقل من الحالية؛ قد تفقد سجلات أحدث.':'')+'\n\nسيتم استبدال البيانات الحالية (ويمكنك التراجع بعدها). متابعة؟'}
 function validBackup(j){if(!(j&&typeof j==='object'&&!Array.isArray(j)&&Array.isArray(j.tx)&&j.man&&typeof j.man==='object'&&!Array.isArray(j.man)&&Array.isArray(j.im)&&j.cert&&typeof j.cert==='object'&&j.zk&&typeof j.zk==='object'))return false;if(j.schemaVersion!==undefined&&(!Number.isInteger(+j.schemaVersion)||+j.schemaVersion<1||+j.schemaVersion>10))return false;return true}
-function restoreObject(j){if(!validBackup(j))throw Error('invalid');try{localStorage.setItem(K+'_prev',JSON.stringify(S))}catch(e){mfErrLog('restore:prev',e)}const _old=S;try{S=j;mig();ensureZakatCycle();if(!save())throw Error('persist')}catch(e){mfErrLog('restore:apply',e);S=_old;throw e}tab='ov';render();st('تمت الاستعادة بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''),1)}
+function restoreObject(j){if(!validBackup(j))throw Error('invalid');try{localStorage.setItem(K+'_prev',JSON.stringify(S))}catch(e){mfErrLog('restore:prev',e)}const _old=S;try{S=j;mig();ensureZakatCycle();try{const bRaw=localStorage.getItem('basira_egx_state_v1');if(bRaw&&bRaw[0]==='{'){const bObj=JSON.parse(bRaw);if(bObj&&Array.isArray(bObj.holdings)&&bObj.holdings.length&&typeof window.syncFromBasiraQuiet==='function'){localStorage.removeItem('mf_basira_sync_ts');window.syncFromBasiraQuiet(false)}}}catch(_){}if(!save())throw Error('persist')}catch(e){mfErrLog('restore:apply',e);S=_old;throw e}tab='ov';render();st('تمت الاستعادة بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''),1)}
 let droppedBackup=null;async function restoreFile(file){file=file||droppedBackup;if(!file){ms('اختر ملف JSON أولًا');return}if(file.size>10*1024*1024){ms('الملف أكبر من 10 ميجابايت');return}try{let j=JSON.parse((await file.text()).replace(/^\uFEFF/,'').trim());if(isEnc(j))j=await decUI(j);if(!validBackup(j))throw Error('invalid');if(!(await mfModal.confirm(bkSum(j),{title:'تأكيد استعادة النسخة الاحتياطية',confirmText:'استعادة البيانات'})))return;restoreObject(j);ms('تمت استعادة الملف بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''))}catch(e){ms(encMsg(e,'الملف غير صالح أو تالف؛ لم يتم تغيير البيانات'))}}
 
 
@@ -3686,6 +3713,7 @@ document.addEventListener('click',function(e){
       return changed;
     }catch(e){window.mfErrLog&&mfErrLog('sync:basira',e);return false;}
   }
+  window.syncFromBasiraQuiet=syncFromBasiraQuiet;
 
   window.addEventListener('storage',e=>{
     if(e.key==='basira_egx_state_v1'&&e.newValue){
@@ -8981,13 +9009,14 @@ html,body{max-width:100%}
 </script>
 <script id="mf-basira-readonly">(function(){
 /* الأسهم تُدار من «بصيرة»: عرض فقط هنا عندما تكون بياناتها موجودة على نفس الجهاز */
-var K='basira_egx_state_v1',SEL='[data-a="egxexec"],[data-a="egxdel"],[data-a="egximp"],[data-a="egxfill"],[data-egx="trade"],#mfToggleTradeBtn,#mfTrExec';
+var K='basira_egx_state_v1',SEL='[data-a="egxexec"],[data-a="egxdel"],[data-a="egximp"],[data-a="egxfill"],[data-a="egxovrst"],[data-egx="trade"],#mfToggleTradeBtn,#mfTrExec',BI_SEL='[data-bi="sm"],[data-bi="cb"],[data-bi="sc"]';
 function st(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
 var css=document.createElement('style');
-css.textContent='html.mf-ro section:has([data-a="egxexec"]),html.mf-ro [data-a="egximp"],html.mf-ro [data-a="egxfill"],html.mf-ro [data-egx="trade"],html.mf-ro #mfToggleTradeBtn{display:none!important}#mfRoNote{margin:10px 0;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}#mfRoNote a{color:var(--ac);font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);text-decoration:none}#egx-kpi .k b{font-size:clamp(1rem,4.1vw,1.35rem);overflow-wrap:anywhere}';
+css.textContent='html.mf-ro section:has([data-a="egxexec"]),html.mf-ro [data-a="egximp"],html.mf-ro [data-a="egxfill"],html.mf-ro [data-egx="trade"],html.mf-ro #mfToggleTradeBtn,html.mf-ro [data-a="egxovrst"]{display:none!important}html.mf-ro [data-bi="sm"],html.mf-ro [data-bi="cb"],html.mf-ro [data-bi="sc"]{opacity:.72;pointer-events:none}#mfRoNote{margin:10px 0;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}#mfRoNote a{color:var(--ac);font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);text-decoration:none}#egx-kpi .k b{font-size:clamp(1rem,4.1vw,1.35rem);overflow-wrap:anywhere}';
 document.head.appendChild(css);
 function paint(){var s=st(),on=!!(s&&Array.isArray(s.holdings)&&s.holdings.length);
  document.documentElement.classList.toggle('mf-ro',on);
+ document.querySelectorAll(BI_SEL).forEach(function(inp){inp.readOnly=on;if(on)inp.tabIndex=-1;else inp.removeAttribute('tabindex')});
  var n=document.getElementById('mfRoNote'),app=document.getElementById('app'),nav=document.querySelector('#app > nav');
  if(!on){if(n)n.remove();return}
  if(!app||!nav)return;
@@ -8998,6 +9027,8 @@ function paint(){var s=st(),on=!!(s&&Array.isArray(s.holdings)&&s.holdings.lengt
  if(u){var a=document.createElement('a');a.href=u;a.textContent='افتح بصيرة';n.appendChild(a)}}
 window.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest(SEL);
  if(el&&document.documentElement.classList.contains('mf-ro')){e.preventDefault();e.stopImmediatePropagation()}},true);
+['input','change','keydown'].forEach(function(ev){window.addEventListener(ev,function(e){var el=e.target.closest&&e.target.closest(BI_SEL);
+ if(el&&document.documentElement.classList.contains('mf-ro')){e.preventDefault();e.stopImmediatePropagation();if(typeof st==='function')st('الأسهم وكاش الوسيط تُدار من «بصيرة»')}},true)});
 window.addEventListener('storage',function(e){if(e.key===K)paint()});
 document.addEventListener('visibilitychange',paint);
 window.addEventListener('load',paint);paint();
