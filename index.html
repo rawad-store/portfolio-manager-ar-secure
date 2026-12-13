@@ -1209,7 +1209,7 @@ return`${bkNotice()}${(()=>{
             <span>قيمة الأسهم: <b class="pvn mf-ltr-num" id="mfV3EgxTot">${_fmtH(c.app)} ${_uLbl}</b></span>
             <span class="mf-v3-epill ${sg2>=0?'up':'dn'} pvn" id="mfV3EgxPnl">الكلي: <span dir="ltr">${_fmtH(sg2,true)} (${c.inv>0?(sg2/c.inv*100).toFixed(1):'0'}%)</span></span>
           </div>
-          <div class="mf-v3-egrid">${_egxItems.slice(0,8).map(it=>{
+          <div class="mf-v3-egrid">${_egxItems.map(it=>{
             const _ev = _hc==='EGP'?(it.val>=1000?Math.round(it.val/1000)+'K':Math.round(it.val)):_fmtH(it.val);
             return `<button type="button" class="mf-v3-eitem" data-nav="egx" data-val="${it.val}" data-cost="${it.cost}"><b>${E(it.sym)}</b><span class="pvn mf-ltr-num">${_ev}</span><em class="${it.pnl>=0?'up':'dn'} mf-ltr-num">${it.pnl>=0?'+':''}${it.pnl.toFixed(1)}%</em></button>`;
           }).join('')||'<span class="mf-v3-ksub">لا توجد أسهم مسجلة</span>'}</div>
@@ -7409,7 +7409,7 @@ details.egx-fold[open]>summary{margin-bottom:8px}
     const tiles=rows.map(r=>{const p=r.dPct,k=Math.min(1,Math.abs(p||0)/6),col=p==null?'var(--ln)':`color-mix(in srgb,var(${p>=0?'--up':'--dn'}) ${Math.round(10+k*48)}%,var(--sf))`;
       return `<button type="button" class="egx-tile" data-egx="tile" data-sym="${esc(r.sym)}" aria-pressed="${r.sym===focusSym}" style="--w:${Math.max(6,Math.round(r.w))};background:${col}" title="${esc(r.name)} · وزن ${f(r.w,1)}%${r.dChg!=null?' · مساهمة اليوم '+sg(r.dChg)+' ج.م':''}"><b>${esc(r.sym)}</b><small dir="ltr">${p==null?'—':sg(p,2)+'%'}</small></button>`}).join('');
     let fc='';const r=rows.find(x=>x.sym===focusSym);
-    if(r){const q=r.q||{},dv=q.div1Y>0&&r.px>0?f(q.div1Y*0.9/r.px*100,1)+'%':'—';
+    if(r){const q=r.q||{},dv=q.div1Y>0&&r.px>0?f(q.div1Y*0.95/r.px*100,1)+'%':'—';
       fc=`<div class="egx-focus" id="egxFocus"><div class="egx-fh"><b>${esc(r.sym)}</b><span class="mu">${esc(r.name)} · ${esc(r.sec)}</span><button type="button" class="egx-x" data-egx="close" aria-label="إغلاق">✕</button></div><div class="egx-fg"><span>السعر<b dir="ltr">${f(r.px,2)}</b></span><span>اليوم<b class="${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</b></span><span>الكمية<b dir="ltr">${f(r.qty)}</b></span><span>الوزن<b dir="ltr">${f(r.w,1)}%</b></span><span>القيمة (ج.م)<b dir="ltr">${f(r.val)}</b></span><span>المتوسط<b dir="ltr">${r.avg>0?f(r.avg,2):'—'}</b></span><span>غير محقق<b class="${cls(r.upl)}" dir="ltr">${r.upl==null?'—':sg(r.upl)+' ('+sg(r.uplPct*100,1)+'%)'}</b></span><span>عائد التوزيعات (صافي 10%)<b dir="ltr">${dv}</b></span></div><div class="egx-fa"><button type="button" class="p" data-egx="trade">شراء / بيع / تعديل</button><button type="button" data-egx="row">إظهار في الجدول</button></div></div>`}
     hm.innerHTML=`<div class="egx-hmh"><h3>🗺️ خريطة اليوم <small class="mu">(المساحة = الوزن · اللون = التغير)</small></h3><span class="mu" style="font-size:12px"><b class="up">${d.dayUp}</b> صاعد · <b class="dn">${d.dayDn}</b> هابط${best&&best.dChg>0?` · أكبر مساهم <b>${esc(best.sym)}</b> <span class="up" dir="ltr">${sg(best.dChg)}</span>`:''}${worst&&worst.dChg<0?` · أكبر ضاغط <b>${esc(worst.sym)}</b> <span class="dn" dir="ltr">${sg(worst.dChg)}</span>`:''}</span></div><div class="egx-heat">${tiles}</div>${fc}`;
     const nt=kpi.querySelector('.notice');nt?kpi.insertBefore(hm,nt):kpi.appendChild(hm);
@@ -8642,5 +8642,29 @@ html,body{overflow-x:clip;max-width:100%}
   });
 })();
 </script>
+<script id="mf-basira-readonly">(function(){
+/* الأسهم تُدار من «بصيرة»: عرض فقط هنا عندما تكون بياناتها موجودة على نفس الجهاز */
+var K='basira_egx_state_v1',SEL='[data-a="egxexec"],[data-a="egxdel"],[data-a="egximp"],#mfToggleTradeBtn,#mfTrExec';
+function st(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+var css=document.createElement('style');
+css.textContent='html.mf-ro section:has([data-a="egxexec"]),html.mf-ro [data-a="egximp"],html.mf-ro #mfToggleTradeBtn{display:none!important}#mfRoNote{margin:10px 0;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}#mfRoNote a{color:var(--ac);font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);text-decoration:none}#egx-kpi .k b{font-size:clamp(1rem,4.1vw,1.35rem);overflow-wrap:anywhere}';
+document.head.appendChild(css);
+function paint(){var s=st(),on=!!(s&&Array.isArray(s.holdings)&&s.holdings.length);
+ document.documentElement.classList.toggle('mf-ro',on);
+ var n=document.getElementById('mfRoNote'),nav=document.querySelector('nav');
+ if(!on){if(n)n.remove();return}
+ if(!nav)return;
+ if(!n){n=document.createElement('div');n.id='mfRoNote';nav.after(n)}
+ var u='';try{var x=new URL(localStorage.getItem('basira_url')||'',location.href);if(localStorage.getItem('basira_url')&&x.origin===location.origin)u=x.href}catch(e){}
+ var t=Number(s.updatedAt)?new Date(Number(s.updatedAt)).toLocaleString('ar-EG'):'—';
+ n.textContent='🔗 الأسهم تُعدَّل من «بصيرة» · آخر تعديل هناك: '+t+' ';
+ if(u){var a=document.createElement('a');a.href=u;a.textContent='افتح بصيرة';n.appendChild(a)}}
+window.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest(SEL);
+ if(el&&document.documentElement.classList.contains('mf-ro')){e.preventDefault();e.stopImmediatePropagation()}},true);
+window.addEventListener('storage',function(e){if(e.key===K)paint()});
+document.addEventListener('visibilitychange',paint);
+window.addEventListener('load',paint);paint();
+new MutationObserver(function(){if(document.documentElement.classList.contains('mf-ro')&&!document.getElementById('mfRoNote'))paint()}).observe(document.body,{childList:true,subtree:true});
+})();</script>
 </body>
 </html>
