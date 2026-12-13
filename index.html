@@ -4004,8 +4004,8 @@ document.addEventListener('click',function(e){
     const title=(post.title&&post.title.rendered?post.title.rendered:'').replace(/<[^>]+>/g,' ');
     const plain=(post.content&&post.content.rendered?post.content.rendered:'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ');
     const full=title+'\n'+plain;
-    if(!/(اختتم|اختتمت|ختام تعاملات|أغلقت)/.test(full))return null;
-    if(/(السوق الثانوية|أذون الخزانة|سندات الخزانة|منتصف تعاملات|بمستهل|التعاملات الصباحية)/.test(full))return null;
+    if(!/(أنهت|اختتم|اختتمت|ختام تعاملات|ختام|أغلقت|تنهي)/.test(full))return null;
+    if(/(السوق الثانوية|أذون الخزانة|سندات الخزانة|منتصف تعاملات|بمستهل|التعاملات الصباحية)/.test(title))return null;
     const AR='٠١٢٣٤٥٦٧٨٩';
     const norm=full.replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
     const mul=u=>u==='مليار'?1000:u==='الف'?0.001:1;
@@ -9897,5 +9897,73 @@ div.sh{
   } catch (_) {}
 })();
 </script>
+<style id="mf-v208-basira-tables">
+/* v208 — تصميم وتنظيم جداول محفظتي بنفس أسلوب بصيرة (إطار مستدير + ترويسة هادئة + أرقام tabular LTR + فواصل ناعمة + تفاعل سلس) */
+.tw,.tblwrap,.tbl-wrap,.table-wrap{
+  background:var(--sf)!important;
+  border:1px solid var(--ln-strong)!important;
+  border-radius:18px!important;
+  box-shadow:var(--sh-card)!important;
+  overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;
+  margin-top:10px;
+}
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:12.5px;
+  font-variant-numeric:tabular-nums;
+}
+table thead th{
+  background:color-mix(in srgb,var(--sf2) 78%,var(--sf))!important;
+  color:var(--mu)!important;
+  font-size:11.5px!important;
+  font-weight:700!important;
+  padding:11px 12px!important;
+  border-bottom:1px solid var(--ln-strong)!important;
+  white-space:nowrap;
+  letter-spacing:.01em;
+}
+table tbody tr{
+  transition:background-color .18s cubic-bezier(.2,.8,.2,1);
+}
+table tbody td{
+  padding:11px 12px!important;
+  border-bottom:1px solid var(--ln)!important;
+  color:var(--ink2);
+  vertical-align:middle;
+}
+table tbody tr:last-child td{
+  border-bottom:0!important;
+}
+@media(hover:hover){
+  table tbody tr:hover td{
+    background:var(--ac-soft)!important;
+  }
+}
+table td.num,table th.num,table td[dir="ltr"],table bdi{
+  direction:ltr;
+  unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;
+  font-weight:700;
+}
+.egx-card,.stk-card{
+  border-radius:20px!important;
+  border:1px solid var(--ln-strong)!important;
+  box-shadow:var(--sh-card)!important;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s ease,box-shadow .2s ease;
+}
+.egx-card button,.stk-card button{
+  border-radius:999px!important;
+  transition:transform .14s ease,border-color .18s ease,background-color .18s ease;
+}
+.egx-card button:active,.stk-card button:active{
+  transform:scale(.95);
+}
+@media(prefers-reduced-motion:reduce){
+  table tbody tr,.egx-card,.stk-card,.egx-card button,.stk-card button{transition:none!important}
+}
+</style>
 </body>
 </html>
