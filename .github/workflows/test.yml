@@ -1,0 +1,24 @@
+name: Mahfazati & Basira Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Syntax check all inline scripts & service workers
+        run: node tests/check_scripts.mjs
+      - name: Run unit math & security invariants
+        run: node tests/unit_math.mjs
+      - name: Playwright smoke test (0 pageerror)
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm i -D playwright --no-save
+          npx playwright install chromium
+          node tests/playwright_smoke.mjs
