@@ -816,7 +816,9 @@ html,body{max-width:100%}#app{max-width:100%;overflow-x:clip}
 @media(max-width:767px){.mf-chart-grid{grid-template-columns:minmax(0,1fr)!important}}.mf-chart-card,.mf-chart-box{min-width:0;max-width:100%}.mf-chart-card{overflow-x:clip}#mfOvTbl{min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 #mfMobNav{display:none}
 #mfMoreSheet{display:none}
-body.lk #mfMobNav,body.lk #mfMoreSheet{display:none!important}
+.ov{z-index:120!important}
+.sh{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
+body.lk #mfMobNav,body.lk #mfMoreSheet,body:has(.ov) #mfMobNav,body:has(.ov) #fab,body:has(.ov) #mfTopBtn{display:none!important}
 @media(max-width:768px){
   input,select,textarea{font-size:16px!important}
   #app>nav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;gap:6px!important;padding:6px 2px!important;scrollbar-width:none;position:sticky;top:0;z-index:40;background:var(--bg)}
@@ -827,17 +829,18 @@ body.lk #mfMobNav,body.lk #mfMoreSheet{display:none!important}
   #mfTopBtn{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
   #st{bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
   #mfMobNav{
-    position:fixed!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;z-index:95!important;
+    position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;z-index:95!important;
+    margin:0!important;border-radius:0!important;border-bottom:0!important;-webkit-mask-image:none!important;mask-image:none!important;
     transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);
     display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;
-    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
-    background:rgba(255,255,255,.9);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;
+    background:rgba(255,255,255,.97)!important;
     backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
     border-top:1px solid rgba(148,163,184,.25);
     box-shadow:0 -8px 26px rgba(15,23,42,.08);
   }
   :root[data-theme=dark] #mfMobNav{
-    background:rgba(11,22,34,.92);
+    background:rgba(11,22,34,.97)!important;
     border-top-color:rgba(148,163,184,.18);
     box-shadow:0 -10px 28px rgba(0,0,0,.45);
   }
@@ -851,7 +854,7 @@ body.lk #mfMobNav,body.lk #mfMoreSheet{display:none!important}
   .mf-mnav-btn.on::before{content:"";position:absolute;top:0;left:24%;right:24%;height:2.5px;border-radius:999px;background:var(--ac)}
   .mf-mnav-btn:active{transform:scale(.94)}
   #mfMoreSheet.open{
-    position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+    position:fixed;inset:0;z-index:120!important;display:flex;align-items:flex-end;justify-content:center;
     background:rgba(2,6,23,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   }
   .mf-ms-card{
@@ -3515,6 +3518,7 @@ document.addEventListener('click',function(e){
     if(id==='egxFltSel'){egxFlt=e.target.value||'all';render();return}
     if(id==='egxAct'||id==='egxSym'||id==='egxQty'||id==='egxAvg')updateEgxPrev();
   });
+  window.refreshEgx=refreshEgx;
   window.__mfMaybeRefreshEgx=maybeAutoRefresh;
   const egxMarketLive=()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>(p.find(x=>x.type===t)||{}).value||'';const d=g('weekday'),m=(+g('hour')||0)*60+(+g('minute')||0);return ['Sun','Mon','Tue','Wed','Thu'].includes(d)&&m>=595&&m<=875}catch(_){return false}};
   addEventListener('load',()=>setTimeout(()=>{if(!egxAutoTried){egxAutoTried=true;maybeAutoRefresh(0)}},400));
@@ -4106,7 +4110,7 @@ document.addEventListener('click',function(e){
     const meta=mfCairoMeta();
     const cur=loadFlows();
     const latestD=cur.length?cur[cur.length-1].date:'';
-    if((latestD<meta.lastCompleted||(meta.isDay&&meta.m>=880&&latestD!==meta.today))&&navigator.onLine!==false){
+    if((latestD<meta.lastCompleted||(meta.isDay&&meta.m>=880&&latestD!==meta.today))&&navigator.onLine!==false&&!document.body.classList.contains('lk')){
       setTimeout(()=>fetchMfFlows(true),500);
     }
     window.__mfFetchFlows=fetchMfFlows;
@@ -4114,7 +4118,7 @@ document.addEventListener('click',function(e){
       try{
         if(document.hidden||navigator.onLine===false||document.body.classList.contains('lk'))return;
         const mt=mfCairoMeta(),fl=loadFlows(),ld=fl.length?fl[fl.length-1].date:'';
-        if(ld<mt.today&&(!mt.isDay||mt.m>=880||ld<mt.today))fetchMfFlows(true);
+        if(ld<mt.lastCompleted||(mt.isDay&&mt.m>=880&&ld!==mt.today))fetchMfFlows(true);
       }catch(_){}
     };
     addEventListener('pageshow',e=>{if(e&&e.persisted)maybeSyncFlows()});addEventListener('online',maybeSyncFlows);
@@ -6451,6 +6455,8 @@ addEventListener('load',()=>{
         try{if(typeof window.__mfMaybeRefreshEgx==='function')window.__mfMaybeRefreshEgx(0);}catch(_){}
         try{fetchTvFxGold(false);}catch(_){}
         try{if(typeof window.__mfFetchFlows==='function')window.__mfFetchFlows(true);}catch(_){}
+        try{if(typeof window.__mfMaybeFetchInf==='function')window.__mfMaybeFetchInf(86400000);}catch(_){}
+        try{if(typeof window.syncFromBasiraQuiet==='function')window.syncFromBasiraQuiet(true);}catch(_){}
       },250);
     }
     wasLocked=isLocked;
@@ -6563,7 +6569,7 @@ document.addEventListener('click',e=>{
       fetchAutoInflation(false),
       typeof window.__mfFetchTvFxGold==='function'?window.__mfFetchTvFxGold(false):Promise.resolve(),
       typeof window.__mfFetchFlows==='function'?window.__mfFetchFlows(true):Promise.resolve(),
-      typeof window.refreshEgx==='function'?window.refreshEgx(true):Promise.resolve()
+      typeof window.refreshEgx==='function'?window.refreshEgx({silent:true}):Promise.resolve()
     ]).finally(()=>{
       if(typeof st==='function')st('تمت مزامنة جميع المصادر التلقائية');
       if(typeof render==='function')render();
@@ -6572,6 +6578,7 @@ document.addEventListener('click',e=>{
 });
 
 window.__mfFetchInf=fetchAutoInflation;
+window.__mfMaybeFetchInf=maybeFetchInf;
 addEventListener('load',()=>{
   setTimeout(()=>maybeFetchInf(86400000),600);
   addEventListener('online',()=>maybeFetchInf(86400000));
