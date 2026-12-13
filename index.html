@@ -810,22 +810,26 @@ body.pv .mf-deploy-row b,body.pv .mf-deploy-bar{filter:blur(7px)}
 </style>
 <style id="mf-mobile-first-v2">
 button,a,input,select,textarea,[role="button"],.k,.mf-pil,.mf-v3-eitem,.mf-v3-arow{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-html,body,#app{max-width:100%;overflow-x:clip}
+html,body{max-width:100%}#app{max-width:100%;overflow-x:clip}
 .w{overflow-x:clip}
 .mf-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-@media(max-width:767px){.mf-chart-grid{grid-template-columns:1fr!important}}
+@media(max-width:767px){.mf-chart-grid{grid-template-columns:minmax(0,1fr)!important}}.mf-chart-card,.mf-chart-box{min-width:0;max-width:100%}.mf-chart-card{overflow-x:clip}#mfOvTbl{min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 #mfMobNav{display:none}
 #mfMoreSheet{display:none}
+body.lk #mfMobNav,body.lk #mfMoreSheet{display:none!important}
 @media(max-width:768px){
   input,select,textarea{font-size:16px!important}
-  #app>nav{display:none!important}
+  #app>nav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;gap:6px!important;padding:6px 2px!important;scrollbar-width:none;position:sticky;top:0;z-index:40;background:var(--bg)}
+  #app>nav::-webkit-scrollbar{display:none}
+  #app>nav button{flex:0 0 auto!important;white-space:nowrap!important}
   #app:after{height:calc(134px + env(safe-area-inset-bottom,0px))!important}
   #fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;width:54px!important;height:54px!important}
   #mfTopBtn{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
   #st{bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
   #mfMobNav{
-    position:fixed;bottom:0;inset-inline:0;z-index:45;
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;
+    position:fixed!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;z-index:95!important;
+    transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;
     padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
     background:rgba(255,255,255,.9);
     backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
@@ -8949,7 +8953,7 @@ body.pv .mf-v3-spark{filter:blur(6px)}
 })();
 </script>
 <style id="mf-audit-polish">
-html,body{overflow-x:clip;max-width:100%}
+html,body{max-width:100%}
 .w,main#app,.c,section.c{min-width:0}
 .tb{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--au,#8A5F00);outline-offset:2px}
