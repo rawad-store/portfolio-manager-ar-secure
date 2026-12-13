@@ -3578,8 +3578,13 @@ document.addEventListener('click',function(e){
       }
     }catch(_){}
     try{
-      const nw=JSON.parse(localStorage.getItem('u_flows_v1')||'{}');
-      if(nw&&Array.isArray(nw.rows)){
+      const nw=JSON.parse(localStorage.getItem('u_flows_v1')||'null');
+      if(Array.isArray(nw)){
+        nw.slice(-30).forEach(r=>{
+          if(!r||!r.date||byDate.has(r.date))return;
+          byDate.set(r.date,{...r,turn:r.turn??r.turnoverB??null,source:r.source||'مزامنة بصيرة'});
+        });
+      }else if(nw&&Array.isArray(nw.rows)){
         const netOf=l=>!l?null:(l.n!=null?l.n:(l.b!=null&&l.s!=null?l.b-l.s:null));
         const natNet=(v,n)=>{const t=netOf(v[n+'T']);if(t!=null)return t;const i=netOf(v[n+'I']),o=netOf(v[n+'O']);return i==null&&o==null?null:(i||0)+(o||0);};
         nw.rows.slice(-30).forEach(r=>{
@@ -3643,7 +3648,7 @@ document.addEventListener('click',function(e){
           if(!f||typeof f!=='object'||Array.isArray(f)||!RD(f.date))return;
           const prev=byDate.get(f.date);
           const egx30=sNum(f.egx30,0,1e7),turn=sNum(f.turn??f.turnoverB,0,1e6);
-          const missingCore=prev&&(['eg','ar','fo'].some(k=>sNum(f[k],-1e9,1e9)!==null&&prev[k]==null));
+          const missingCore=prev&&(['eg','ar','fo','inst','ind','egI','egO','arI','arO','foI','foO'].some(k=>sNum(f[k],-1e9,1e9)!==null&&prev[k]==null));
           if(!prev||missingCore||(egx30!==null&&prev.egx30==null)||(turn!==null&&prev.turn==null)){
             const clean={date:String(f.date)};
             if(egx30!==null)clean.egx30=egx30;
