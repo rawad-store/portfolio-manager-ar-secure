@@ -1015,8 +1015,8 @@ return`${bkNotice()}${(()=>{
     const _ad = _ld + ` L${_coords[_coords.length-1].x.toFixed(1)},${_H} L${_coords[0].x.toFixed(1)},${_H} Z`;
     const _last = _coords[_coords.length-1];
     const _gPct = _pts[0].v>0 ? ((_last.v/_pts[0].v-1)*100) : 0;
-    _sparkGrowth = (_gPct>=0?'+':'') + Math.round(_gPct) + '% منذ ' + E(_pts[0].l.slice(0,4));
-    _sparkSvg = `<svg class="mf-v3-spark" viewBox="0 0 ${_W} ${_H}" data-pts="${E(JSON.stringify(_coords.map(pt=>({x:+pt.x.toFixed(1),y:+pt.y.toFixed(1),l:pt.l,v:Math.round(pt.v)}))))}"><defs><linearGradient id="mfV3Sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.32"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs><path d="${_ad}" fill="url(#mfV3Sg)"/><path d="${_ld}" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle id="mfV3SparkDot" cx="${_last.x.toFixed(1)}" cy="${_last.y.toFixed(1)}" r="3.4" fill="#34d399" stroke="#07150f" stroke-width="1.2"/></svg>`;
+    _sparkGrowth = `<bdi dir="ltr">${_gPct>=0?'+':''}${Math.round(_gPct)}%</bdi> منذ <bdi dir="ltr">${E(_pts[0].l.slice(0,4))}</bdi>`;
+    _sparkSvg = `<svg class="mf-v3-spark" viewBox="0 0 ${_W} ${_H}" data-pts="${E(JSON.stringify(_coords.map(pt=>({x:+pt.x.toFixed(1),y:+pt.y.toFixed(1),l:pt.l,v:Math.round(pt.v)}))))}"><defs><linearGradient id="mfV3Sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ade80" stop-opacity="0.36"/><stop offset="100%" stop-color="#4ade80" stop-opacity="0"/></linearGradient></defs><path d="${_ad}" fill="url(#mfV3Sg)"/><path d="${_ld}" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle id="mfV3SparkDot" cx="${_last.x.toFixed(1)}" cy="${_last.y.toFixed(1)}" r="3.5" fill="#4ade80" stroke="#061712" stroke-width="1.4"/></svg>`;
   }
 
   // Session & Macro
@@ -1216,18 +1216,30 @@ return`${bkNotice()}${(()=>{
 
       <div class="mf-v3-stage">
         <div style="min-width:0">
-          <div class="mf-v3-kicker">إجمالي الثروة <span class="mf-v3-simtag" id="mfV3SimTag" hidden>محاكاة حية</span></div>
+          <button type="button" class="mf-v3-kicker mf-v3-breakbtn" id="mfV3BreakBtn" aria-expanded="false" aria-controls="mfV3Break" title="عرض تفصيل معادلة إجمالي الثروة والصافي الحقيقي"><span>إجمالي الثروة</span><span class="mf-v3-bchev" aria-hidden="true">▾</span><span class="mf-v3-simtag" id="mfV3SimTag" hidden>محاكاة حية</span></button>
           <div class="mf-v3-main">
             <b class="mf-hero-big pvn" id="mfHeroVal" dir="ltr">${_fmtH(c.total)}</b>
             <span class="mf-v3-unit" id="mfV3Unit">${_uLbl}</span>
           </div>
           <div class="mf-v3-eq pvn" id="mfV3Eq">
-            ${_hc==='EGP'?`<span>≈ <b class="mf-ltr-num">$${N(c.total/c.u)}</b></span><span>·</span><span><b class="mf-ltr-num">${N(c.total/c.u*3.64,0)}</b> ر.ق</span>`:
-              _hc==='USD'?`<span>≈ <b class="mf-ltr-num">${N(c.total)}</b> ج.م</span><span>·</span><span><b class="mf-ltr-num">${N(c.total/c.u*3.64,0)}</b> ر.ق</span>`:
-              `<span>≈ <b class="mf-ltr-num">${N(c.total)}</b> ج.م</span><span>·</span><span><b class="mf-ltr-num">$${N(c.total/c.u)}</b></span>`}
+            ${_hc==='EGP'?`<span>≈ <bdi class="mf-ltr-num" dir="ltr">$${N(c.total/c.u)}</bdi></span><span>·</span><span><bdi class="mf-ltr-num" dir="ltr">${N(c.total/c.u*3.64,0)}</bdi> ر.ق</span>`:
+              _hc==='USD'?`<span>≈ <bdi class="mf-ltr-num" dir="ltr">${N(c.total)}</bdi> ج.م</span><span>·</span><span><bdi class="mf-ltr-num" dir="ltr">${N(c.total/c.u*3.64,0)}</bdi> ر.ق</span>`:
+              `<span>≈ <bdi class="mf-ltr-num" dir="ltr">${N(c.total)}</bdi> ج.م</span><span>·</span><span><bdi class="mf-ltr-num" dir="ltr">$${N(c.total/c.u)}</bdi></span>`}
           </div>
         </div>
-        ${_sparkSvg?`<div class="mf-v3-sparkbox">${_sparkSvg}<span class="mf-v3-sparkcap pvn" id="mfV3SparkCap" data-def="${E(_sparkGrowth)}">${E(_sparkGrowth)}</span></div>`:''}
+        ${_sparkSvg?`<div class="mf-v3-sparkbox">${_sparkSvg}<span class="mf-v3-sparkcap pvn" id="mfV3SparkCap" data-def="${E(_sparkGrowth.replace(/<[^>]+>/g,''))}">${_sparkGrowth}</span></div>`:''}
+      </div>
+      <div class="mf-v3-break" id="mfV3Break" hidden>
+        <div class="mf-v3-break-grid">
+          <div><span>مجموع الأصول (${c.rows.length})</span><b dir="ltr">${_fmtH(c.total)} ${_uLbl}</b></div>
+          <div><span>− الزكاة المتبقية</span><b dir="ltr" style="color:#f5ce72">-${_fmtH(rem)} ${_uLbl}</b></div>
+          <div><span>− التزامات العقار</span><b dir="ltr" style="color:#fb7185">-${_fmtH(c.liab)} ${_uLbl}</b></div>
+          <div class="tot"><span>= الصافي الحقيقي</span><b dir="ltr" style="color:#4ade80">${_fmtH(_netRaw)} ${_uLbl}</b></div>
+        </div>
+        <div class="mf-v3-break-foot">
+          <span>النقدية <b dir="ltr">${_fmtH(c.cash)}</b> − الزكاة <b dir="ltr">${_fmtH(rem)}</b> = <b dir="ltr" style="color:${_liqOk?'#38bdf8':'#fb7185'}">${_fmtH(_liqRaw)} ${_uLbl}</b></span>
+          <span>أساس الصرف: <b dir="ltr">1 USD = ${N(c.u,2)} EGP · 3.64 QAR</b></span>
+        </div>
       </div>
 
       <div class="mf-v3-kpis">
@@ -1382,11 +1394,11 @@ return`${bkNotice()}${(()=>{
       </div>
 
       <div class="mf-v3-macro" id="mfOvPulse">
-        <button type="button" data-nav="pf" data-scroll="pf-pr" title="تحديث سعر الصرف"><span>الدولار</span><b class="mf-ltr-num" id="mfV3MacUsd">${N(c.u,2)}</b></button>
-        <button type="button" data-nav="pf" data-scroll="pf-pr" title="تحديث سعر الذهب"><span>الذهب</span><b class="mf-ltr-num" id="mfV3MacOz" style="color:#e5be67">$${N(S.oz,0)}</b></button>
-        <button type="button" data-nav="egx" title="مؤشر البورصة المصرية EGX30"><span>EGX30</span><b class="pvn mf-ltr-num" style="color:${_idx30Pct==null?'inherit':_idx30Pct>=0?'#34d399':'#fb7185'}">${_idx30Val==null?'—':N(_idx30Val,0)}${_idx30Pct==null?'':' <small style="font-size:8.5px;opacity:.9">('+(_idx30Pct>=0?'+':'')+_idx30Pct.toFixed(1)+'%)</small>'}</b></button>
-        <button type="button" data-nav="egx" title="فتح محفظة البورصة الحية"><span>محفظتي</span><b class="pvn mf-ltr-num" style="color:${_egxDayPct==null?'inherit':_egxDay>=0?'#34d399':'#fb7185'}">${_egxDayPct==null?'—':(_egxDayPct>=0?'+':'')+_egxDayPct.toFixed(2)+'%'}</b></button>
-        <button type="button" data-nav="egx" data-scroll="mfV86Flows" title="عرض تدفقات الأجانب"><span>الأجانب</span><b class="pvn mf-ltr-num" style="color:${_foNet==null?'inherit':_foNet>=0?'#34d399':'#fb7185'}">${_foNet==null?'—':(_foNet>=0?'+':'-')+Math.abs(_foNet).toFixed(1)+'M'}</b></button>
+        <button type="button" data-nav="pf" data-scroll="pf-pr" title="تحديث سعر الصرف"><span>الدولار</span><bdi class="mf-ltr-num" dir="ltr" id="mfV3MacUsd">${N(c.u,2)}</bdi></button>
+        <button type="button" data-nav="pf" data-scroll="pf-pr" title="تحديث سعر الذهب"><span>الذهب</span><bdi class="mf-ltr-num" dir="ltr" id="mfV3MacOz" style="color:#f5ce72">$${N(S.oz,0)}</bdi></button>
+        <button type="button" data-nav="egx" title="مؤشر البورصة المصرية EGX30"><span>EGX30</span><bdi class="pvn mf-ltr-num" dir="ltr" style="color:${_idx30Pct==null?'#f8fafc':_idx30Pct>=0?'#4ade80':'#fb7185'}">${_idx30Val==null?'—':N(_idx30Val,0)}${_idx30Pct==null?'':` <small class="mf-v3-mpct" dir="ltr">(${_idx30Pct>=0?'+':''}${_idx30Pct.toFixed(1)}%)</small>`}</bdi></button>
+        <button type="button" data-nav="egx" title="فتح محفظة البورصة الحية"><span>محفظتي</span><bdi class="pvn mf-ltr-num" dir="ltr" style="color:${_egxDayPct==null?'#f8fafc':_egxDay>=0?'#4ade80':'#fb7185'}">${_egxDayPct==null?'—':`${_egxDayPct>=0?'+':''}${_egxDayPct.toFixed(2)}%`}</bdi></button>
+        <button type="button" data-nav="egx" data-scroll="mfV86Flows" title="عرض تدفقات الأجانب"><span>الأجانب</span><bdi class="pvn mf-ltr-num" dir="ltr" style="color:${_foNet==null?'#f8fafc':_foNet>=0?'#4ade80':'#fb7185'}">${_foNet==null?'—':`${_foNet>=0?'+':'-'}${Math.abs(_foNet).toFixed(1)}M`}</bdi></button>
       </div>
     </div>
   </div>`;
@@ -3146,17 +3158,21 @@ document.addEventListener('click',function(e){
       const sym=r[0],name=r[1],qty=r[2],sec=r[3],avg=r[4],q=qs[sym]||null;
       const px=q&&!q.err&&q.price>0?q.price:0;
       const val=px*qty,cVal=avg>0?avg*qty:0;
-      let dChg=null,dPct=null;
+      let dChg=null,dPct=null,prevVal=0;
       if(px>0){
         okN++;tot+=val;
-        if(q.prev>0){dChg=qty*(px-q.prev);dPct=(px/q.prev-1)*100;chg+=dChg;prevTot+=qty*q.prev;withChg++}
-        else if(q.chgPct!=null&&isFinite(q.chgPct)){const _den=1+q.chgPct/100;if(_den>0){const _pv=val/_den;dPct=q.chgPct;dChg=val-_pv;chg+=dChg;prevTot+=_pv;withChg++}}
+        if(q.prev>0){prevVal=qty*q.prev;dChg=qty*(px-q.prev);dPct=(px/q.prev-1)*100;chg+=dChg;prevTot+=prevVal;withChg++}
+        else if(q.chgPct!=null&&isFinite(q.chgPct)){const _den=1+q.chgPct/100;if(_den>0){prevVal=val/_den;dPct=q.chgPct;dChg=val-prevVal;chg+=dChg;prevTot+=prevVal;withChg++}}
       }
       if(cVal>0){cost+=cVal;withCost++}
       const upl=px>0&&cVal>0?val-cVal:null,uplPct=upl!=null&&cVal>0?upl/cVal:null;
-      return{sym,name,qty,sec,avg,q,px,val,cVal,upl,uplPct,dChg,dPct,w:0};
+      const beNeed=upl!=null&&upl<0&&px>0&&avg>0?((avg/px-1)*100):null;
+      return{sym,name,qty,sec,avg,q,px,val,cVal,upl,uplPct,dChg,dPct,prevVal,beNeed,contribBps:null,w:0};
     });
-    rows.forEach(r=>{r.w=tot>0&&r.val>0?r.val/tot*100:0});
+    rows.forEach(r=>{
+      r.w=tot>0&&r.val>0?r.val/tot*100:0;
+      r.contribBps=(prevTot>0&&r.dChg!=null)?(r.dChg/prevTot*10000):null;
+    });
     const withPct=rows.filter(r=>r.dPct!=null).sort((a,b)=>b.dPct-a.dPct);
     const eff=r=>r.val>0?r.val:(r.px>0?0:r.cVal),effTot=rows.reduce((a,r)=>a+eff(r),0),sec={},secVal={};rows.forEach(r=>{const v=eff(r);if(v>0){secVal[r.sec]=(secVal[r.sec]||0)+v;sec[r.sec]=(sec[r.sec]||0)+(effTot>0?v/effTot*100:0)}});
     const pricedCost=rows.reduce((a,r)=>a+(r.px>0&&r.cVal>0?r.cVal:0),0);const upl=tot>0&&pricedCost>0?rows.reduce((a,r)=>a+(r.upl!=null?r.upl:0),0):null;
@@ -3166,7 +3182,8 @@ document.addEventListener('click',function(e){
     const byUpl=rows.filter(r=>r.upl!=null).sort((a,b)=>b.upl-a.upl);
     const dayUp=rows.filter(r=>r.dPct!=null&&r.dPct>0).length,dayDn=rows.filter(r=>r.dPct!=null&&r.dPct<0).length;
     const uplUp=rows.filter(r=>r.upl!=null&&r.upl>0).length,uplDn=rows.filter(r=>r.upl!=null&&r.upl<0).length;
-    return{rows,tot:r2(tot),cost:r2(cost),upl:upl!=null?r2(upl):null,uplPct:upl!=null&&pricedCost>0?upl/pricedCost:null,chg:r2(chg),pct:prevTot>0?chg/prevTot*100:null,okN,n:rows.length,withCost,best:withPct[0],worst:withPct[withPct.length-1],top:byW[0],top2W,top2Syms,top3W,bestUpl:byUpl[0],worstUpl:byUpl[byUpl.length-1],dayUp,dayDn,uplUp,uplDn,sec,secVal};
+    const unpricedCost=r2(rows.reduce((a,r)=>a+(!(r.px>0)&&r.cVal>0?r.cVal:0),0));
+    return{rows,tot:r2(tot),cost:r2(cost),pricedCost:r2(pricedCost),unpricedCost,prevTot:r2(prevTot),upl:upl!=null?r2(upl):null,uplPct:upl!=null&&pricedCost>0?upl/pricedCost:null,chg:r2(chg),pct:prevTot>0?chg/prevTot*100:null,okN,n:rows.length,withCost,best:withPct[0],worst:withPct[withPct.length-1],top:byW[0],top2W,top2Syms,top3W,bestUpl:byUpl[0],worstUpl:byUpl[byUpl.length-1],dayUp,dayDn,uplUp,uplDn,sec,secVal};
   }
 
   function syncEgxToBourse(forceSave,forceReset){
@@ -3304,11 +3321,19 @@ document.addEventListener('click',function(e){
         return (typeof x==='string'?x.localeCompare(y):x-y)*egxDir;
       });
     }
-    const tbl=`<section class="c" id="egx-list"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h2 style="margin:0">📊 الأسهم المملوكة (${filtered.length}${filtered.length!==d.n?' من '+d.n:''})</h2><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select data-f="egxSort" aria-label="ترتيب الأسهم" style="min-height:36px">${sortOpts.map(([k,l])=>`<option value="${k}"${egxSort===k?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="ghost" data-a="egxdir" style="min-height:36px;padding:4px 10px">${egxDir>0?'⬆':'⬇'}</button><button type="button" class="ghost" data-a="egxcsv" style="min-height:36px;padding:4px 10px;font-size:12px">⬇ CSV</button></div></div>
-    <div class="egx-flt"><input id="egxSearch" aria-label="بحث في الأسهم" type="search" placeholder="ابحث بالرمز أو الاسم أو القطاع..." value="${E(egxQ)}"><select id="egxFltSel" aria-label="فلتر الأسهم">${fltOpts.map(([k,l])=>`<option value="${k}"${egxFlt===k?' selected':''}>${l}</option>`).join('')}</select></div>
-    <div class="tb"><table><tr><th scope="col">السهم</th><th scope="col">الكمية</th><th scope="col">متوسط التكلفة</th><th scope="col">السعر</th><th scope="col">التغير اليومي</th><th scope="col">القيمة</th><th scope="col">الربح/الخسارة</th><th scope="col">الوزن</th><th scope="col">تعديل</th></tr>
-    ${sorted.length?sorted.map(r=>{const rngTxt=(r.q&&r.q.low>0&&r.q.high>0)?`<br><small class="mu" dir="ltr">${N(r.q.low,2)}–${N(r.q.high,2)}</small>`:'';const _nt=(S.egx.notes&&S.egx.notes[r.sym])||null,_hit=_nt&&_nt.alert>0&&r.px>0&&r.px>=_nt.alert;return`<tr><td><b>${E(r.sym)}</b> <button type="button" class="ghost" style="padding:1px 6px;font-size:11px;min-height:22px" data-a="egxnote" data-sym="${E(r.sym)}" title="ملاحظة وسعر تنبيه">📝</button><br><small class="mu">${E(r.name)}</small>${_nt&&(_nt.note||_nt.alert>0)?`<br><small class="${_hit?'up':'mu'}" style="display:inline-block;margin-top:2px">${_nt.note?'📝 '+E(_nt.note):''}${_nt.alert>0?(_nt.note?' · ':'')+'🎯 '+N(_nt.alert,2)+(_hit?' ✓':''):''}</small>`:''}</td><td class="pvn">${N(r.qty)}</td><td class="pvn">${r.avg>0?N(r.avg,2):'—'}</td><td class="pvn"><b>${r.px>0?N(r.px,2):'—'}</b>${r.q&&r.q.source==='ذاكرة محلية'?' <small class="au">◷</small>':''}${rngTxt}</td><td class="${r.dPct==null?'mu':cl(r.dPct)} pvn">${r.dPct==null?'—':LT((r.dPct>0?'+':'')+N(r.dPct,2)+'%')}${r.dChg!=null?'<br><small>'+LT(sg(r.dChg))+' ج.م</small>':''}</td><td class="pvn">${r.px>0?N(r.val,2):'—'}</td><td class="${r.upl==null?'mu':cl(r.upl)} pvn">${r.upl==null?'—':LT(sg(r.upl))+'<br><small>'+LT(P(r.uplPct))+'</small>'}</td><td class="pvn">${LT(N(r.w,1)+'%')}<div class="egx-wbar"><i style="width:${Math.min(100,r.w)}%"></i></div></td><td style="white-space:nowrap"><button type="button" class="ghost" data-a="egxtech" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px;margin-inline-end:4px">تحليل</button><button type="button" class="ghost" data-a="egxfill" data-sym="${E(r.sym)}" style="min-height:30px;padding:2px 8px;font-size:12px">تعديل</button></td></tr>`}).join(''):'<tr><td colspan="9" class="mu">لا توجد أسهم مطابقة للبحث أو الفلتر الحالي.</td></tr>'}
-    </table></div><p class="mu" style="font-size:12px;margin:8px 0 0">مصدر الأسعار: TradingView عبر الوسيط السحابي ثم Yahoo احتياطياً · <button type="button" class="ghost" data-st="Stocks" style="min-height:28px;padding:2px 8px;font-size:12px">عرض ملخص البورصة في الاستثمارات ›</button></p></section>`;
+    const _trRev=[...tradesList].reverse();
+    const _buyCnt=tradesList.filter(t=>t&&t.side==='buy').length,_sellCnt=tradesList.filter(t=>t&&t.side==='sell').length;
+    const tbl=`<section class="c" id="egx-list">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <h2 style="margin:0">🧾 سجل الصفقات وتصدير المحفظة (${N(tradesList.length)})</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="ghost" data-a="egxcsv" style="min-height:34px;padding:4px 11px;font-size:12px">⬇ تصدير جدول الأسهم CSV</button>
+        ${tradesList.length?'<button type="button" class="ghost" data-a="egxclrtr" style="min-height:34px;padding:4px 10px;font-size:12px">مسح السجل</button>':''}
+      </div>
+    </div>
+    <p class="mu" style="font-size:12px;margin:0 0 10px">جدول الأسهم التفاعلي الموحّد معروض في «لوحة البورصة الحية والمؤشر» بالأعلى لمنع التكرار · شراء: <b>${N(_buyCnt)}</b> · بيع: <b>${N(_sellCnt)}</b> · صافي الربح المحقق: <b class="${realizedPnl===0?'mu':cl(realizedPnl)}" dir="ltr">${sg(realizedPnl)} ج.م</b></p>
+    ${_trRev.length?`<div class="tb"><table><tr><th scope="col">التاريخ</th><th scope="col">العملية</th><th scope="col">السهم</th><th scope="col">الكمية</th><th scope="col">السعر</th><th scope="col">القيمة</th><th scope="col">الربح المحقق</th></tr>${_trRev.slice(0,30).map(t=>`<tr><td dir="ltr">${E(String(t.time||'').slice(0,10)||'—')}</td><td><b class="${t.side==='buy'?'up':'dn'}">${t.side==='buy'?'شراء':'بيع'}</b></td><td><b>${E(t.sym)}</b></td><td class="pvn">${N(t.qty)}</td><td class="pvn">${N(t.price,2)}</td><td class="pvn">${N(num(t.qty)*num(t.price),2)}</td><td class="${t.pnl==null?'mu':cl(t.pnl)} pvn">${t.pnl==null?'—':LT(sg(t.pnl))+' ج.م'}</td></tr>`).join('')}</table></div>`:'<p class="mu" style="margin:0;font-size:12.5px">لا توجد صفقات مسجلة بعد. نفّذ أول عملية شراء أو بيع من قسم «شراء / بيع / تعديل سهم» ليُسجَّل أثرها هنا تلقائياً.</p>'}
+    <p class="mu" style="font-size:11.5px;margin:10px 0 0">مصدر الأسعار: TradingView عبر الوسيط السحابي ثم Yahoo احتياطياً · <button type="button" class="ghost" data-st="Stocks" style="min-height:28px;padding:2px 8px;font-size:11.5px">ملخص البورصة في الاستثمارات ›</button></p></section>`;
 
     const dl=`<datalist id="egxSyms">${EGX_LIST.map(([s,n])=>`<option value="${s}">${E(n)}</option>`).join('')}</datalist>`;
     const trade=`<section class="c" id="egx-trade"><h2>🔄 شراء / بيع / تعديل سهم</h2>${dl}
@@ -3405,6 +3430,14 @@ document.addEventListener('click',function(e){
       const bl=new Blob([csv],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(bl),ak=document.createElement('a');
       ak.href=u;ak.download='egx-portfolio-'+td()+'.csv';document.body.appendChild(ak);ak.click();ak.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
       if(typeof st==='function')st('✔ تم تصدير جدول الأسهم CSV');
+      return;
+    }
+    if(a==='egxclrtr'){
+      normEgx();
+      if(!S.egx.trades.length)return;
+      if(!(await mfModal.confirm('هل تريد مسح سجل الصفقات بالكامل؟ لن تتأثر الكميات أو متوسطات التكلفة الحالية.',{title:'مسح سجل الصفقات',confirmText:'مسح السجل',danger:true})))return;
+      S.egx.trades=[];save();render();
+      if(typeof st==='function')st('تم مسح سجل الصفقات');
       return;
     }
     if(a==='egxfill'){
@@ -3787,8 +3820,8 @@ document.addEventListener('click',function(e){
       const _cashCol=_cashPct>=15?'var(--up)':(_cashPct>=5?'var(--au)':'var(--dn)');
       const _tgtCash=Math.round(_egxVal*0.15);
 
-      const divRow=expDiv>0?`<div class="mf-v86-box"><div style="font-size:11px;opacity:.72">توزيعات متوقعة (12م)</div><b class="pvn" dir="ltr" style="color:var(--up)">${Math.round(expDiv).toLocaleString('en-US')} ج.م</b><div style="font-size:10.5px;opacity:.65">${divSyms} أسهم · عائد ${_egxVal>0?(expDiv/_egxVal*100).toFixed(1):'0.0'}%</div></div>`:'';
-      const cashRow=`<div class="mf-v86-box"><div style="font-size:11px;opacity:.72">كاش الوسيط (السيولة)</div><b class="pvn" dir="ltr" style="color:${_cashCol}">${Math.round(_scCash).toLocaleString('en-US')} ج.م</b><div style="font-size:10.5px;opacity:.68">${_cashPct.toFixed(1)}% · هدف 15% (${_tgtCash.toLocaleString('en-US')})</div></div>`;
+      const divRow='';
+      const cashRow='';
 
       const w=document.createElement('div');
       w.id='mfV86Flows';
@@ -3851,8 +3884,11 @@ document.addEventListener('click',function(e){
 
       const box=document.getElementById('mfTradeBox');
       document.getElementById('mfToggleTradeBtn').onclick=()=>{
-        tradeOpen=!tradeOpen;
-        box.style.display=tradeOpen?'grid':'none';
+        const sec=document.getElementById('egx-trade');
+        const dt=sec&&sec.querySelector(':scope>details.egx-fold');
+        if(dt){dt.open=true;dt.dispatchEvent(new Event('toggle',{bubbles:false}));}
+        if(sec){sec.scrollIntoView({behavior:'smooth',block:'start'});const inp=document.getElementById('egxSym');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),320);}
+        else if(box){tradeOpen=!tradeOpen;box.style.display=tradeOpen?'grid':'none';}
       };
 
       const selSym=document.getElementById('mfTrSym');
@@ -5551,7 +5587,7 @@ document.addEventListener('click',function(e){
         ${kp('نطاق 60 جلسة',lo60!=null?LT(lo60.toFixed(2)+' – '+hi60.toFixed(2)):'—','الموقع '+Math.round(posPct)+'%'+(dd60!=null?' · من القمة '+dd60.toFixed(1)+'%':''))}
         ${kp(stopPx!=null?'وقف / هدف (ATR)':'توزيعاتك التقديرية',stopPx!=null?LT(stopPx.toFixed(2)+' / '+t1Px.toFixed(2)):(estDivTot>0?N(estDivTot,0)+' ج.م':'—'),stopPx!=null?'هدف 2: '+t2Px.toFixed(2)+(volRatio!=null?' · سيولة '+volRatio.toFixed(1)+'×':''):(volRatio!=null?'السيولة '+volRatio.toFixed(1)+'× المتوسط':'اضغط تحديث لجلب التاريخ'))}
       </div>
-      ${lo60!=null?`<div style="margin:10px 0 4px;font-size:11.5px;display:flex;justify-content:space-between" class="mu"><span>قاع 60 جلسة: <b dir="ltr">${lo60.toFixed(2)}</b></span><span>قمة 60 جلسة: <b dir="ltr">${hi60.toFixed(2)}</b></span></div><div class="mf-range-bar"><i style="right:${posPct}%"></i></div>`:''}
+      ${lo60!=null?`<div dir="ltr" style="margin:10px 0 4px;font-size:11.5px;display:flex;justify-content:space-between" class="mu"><span>قاع 60ج: <b>${lo60.toFixed(2)}</b></span><span>قمة 60ج: <b>${hi60.toFixed(2)}</b></span></div><div class="mf-range-bar" dir="ltr"><i style="left:${posPct.toFixed(1)}%;right:auto"></i></div>`:''}
       <div style="position:relative;height:220px;margin-top:12px">
         ${bars60.length?'<canvas id="mfChartEgxTech"></canvas>':'<div style="display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;height:100%;border:1px dashed var(--ln);border-radius:12px;padding:12px;text-align:center"><button type="button" class="p" id="mfTechLoadNow">📡 تحميل رسم 60 جلسة والمؤشرات لـ '+E(selSym)+'</button>'+(selSym==='VLMRA'?'<label class="ghost" style="cursor:pointer;min-height:32px;padding:4px 12px;font-size:12px;display:inline-flex;align-items:center;gap:4px">📂 استيراد vlmra-egp-history.json<input type="file" id="mfVlmraFile" accept=".json,application/json" style="display:none"></label>':'')+(techErr[selSym]?'<small style="color:var(--dn)">'+E(techErr[selSym])+'</small>':'')+'</div>'}
       </div>`;
@@ -5663,7 +5699,7 @@ document.addEventListener('click',function(e){
     }).join(''):'<p class="mu" style="margin:0 0 8px;font-size:12.5px">✔ كل الأسهم ضمن حد التركّز الآمن ('+lim+'%).</p>';
 
     lab.innerHTML=`
-      <h2>🧪 مختبر القرار وإعادة التوازن</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">🧪 سيناريوهات إعادة التوازن السريعة</h2><button type="button" class="ghost" style="min-height:30px;padding:3px 10px;font-size:11.5px" onclick="const s=document.getElementById('egx-smart');if(s){const d=s.querySelector(':scope>details');if(d)d.open=true;s.scrollIntoView({behavior:'smooth',block:'start'});}">التوزيع الذكي بالذكاء الاصطناعي ⌄</button></div>
       ${overHtml}
       <div class="mf-lab-grid">
         <label>مبلغ الضخ / السيولة (ج.م)<input id="mfLabAmt" type="number" min="500" step="500" dir="ltr" value="${defCash}"></label>
@@ -5673,7 +5709,6 @@ document.addEventListener('click',function(e){
             <option value="below_lim">توزيع على الأسهم دون حد ${lim}%</option>
             <option value="equal">توزيع متساوي على كل الأسهم</option>
             <option value="winners">تعزيز الأسهم الرابحة (الزخم)</option>
-            <option value="smart_live">🧠 الاستراتيجية الشاملة (فني + مخاطر + تدفقات + لحظي)</option>
           </select>
         </label>
       </div>
@@ -5905,7 +5940,7 @@ document.addEventListener('click',function(e){
       const subRow=(iVal,oVal)=>(iVal!=null||oVal!=null)?`<div class="mf-v86-sub pvn"><span>أفراد: ${sg1(iVal)}</span><span>•</span><span>مؤسسات: ${sg1(oVal)}</span></div>`:'';
       const setBox=(id,title,val,iVal,oVal)=>{
         const el=document.getElementById(id);if(!el)return;
-        el.innerHTML=`<div style="font-size:11px;opacity:.72">${title}</div><b class="pvn" style="color:${val>=0?'var(--up)':'var(--dn)'}">${sg(val)}</b>${subRow(iVal,oVal)}`;
+        el.innerHTML=`<div style="font-size:11px;opacity:.72">${title}</div><b class="pvn" style="color:${val==null?'var(--mu)':val>=0?'var(--up)':'var(--dn)'}">${sg(val)}</b>${subRow(iVal,oVal)}`;
       };
       setBox('mfFlowBoxEg','صافي المصريين',f.eg,f.egI,f.egO);
       setBox('mfFlowBoxAr','صافي العرب',f.ar,f.arI,f.arO);
@@ -7719,63 +7754,106 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
 #app section.c select{text-overflow:ellipsis}
 </style>
 <style id="mf-egx-ui-css">
-#egxBar{position:static;display:flex;flex-direction:column;gap:12px;padding:14px;margin:4px 0 12px;border:1px solid var(--ln);border-radius:18px;background:var(--sf);box-shadow:var(--shadow,0 8px 24px -14px rgba(15,23,42,.18));font-size:13px}
-#egxBar .egx-dk-top{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+#egxBar{position:static;display:flex;flex-direction:column;gap:14px;padding:16px;margin:4px 0 14px;border:1px solid color-mix(in srgb,var(--ac) 22%,var(--ln));border-radius:20px;background:linear-gradient(165deg,color-mix(in srgb,var(--ac) 4%,var(--sf)) 0%,var(--sf) 42%,var(--sf2,var(--sf)) 100%);box-shadow:var(--shadow-lg,0 14px 36px -16px rgba(15,23,42,.22));font-size:13px}
+#egxBar .egx-dk-top{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
 #egxBar .egx-dk-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#egxBar .egx-dk-title h3{margin:0;font-size:15.5px;font-weight:800;color:var(--ink)}
+#egxBar .egx-dk-title h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-0.01em;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+#egxBar .egx-ai-mark{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.02em;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink,#fff)}
 #egxBar .egx-dk-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-#egxBar .egx-dk-acts button{min-height:34px;padding:4px 12px;border-radius:999px;font-size:12.5px}
-#egxBar .egx-sess-bar{height:4px;border-radius:99px;background:var(--ln);overflow:hidden;margin-top:2px}
-#egxBar .egx-sess-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
-#egxBar .egx-kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:9px}
-#egxBar .egx-kcard{padding:10px 12px;border:1px solid var(--ln);border-radius:14px;background:var(--sf2,color-mix(in srgb,var(--bg) 55%,var(--sf)));display:flex;flex-direction:column;gap:4px;min-width:0}
-#egxBar .egx-kcard.hl{border-color:color-mix(in srgb,var(--ac) 35%,var(--ln));background:color-mix(in srgb,var(--ac) 6%,var(--sf))}
-#egxBar .egx-klbl{font-size:11.5px;color:var(--mu);display:flex;justify-content:space-between;align-items:center;gap:6px}
-#egxBar .egx-kval{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.25}
-#egxBar .egx-ksub{font-size:11.5px;color:var(--mu);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
-#egxBar .egx-badge{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:700;border:1px solid var(--ln);background:var(--sf)}
-#egxBar .egx-badge.up{color:var(--up);border-color:color-mix(in srgb,var(--up) 35%,transparent);background:color-mix(in srgb,var(--up) 10%,transparent)}
-#egxBar .egx-badge.dn{color:var(--dn);border-color:color-mix(in srgb,var(--dn) 35%,transparent);background:color-mix(in srgb,var(--dn) 10%,transparent)}
-#egxBar .egx-rng{position:relative;height:5px;border-radius:99px;background:var(--ln);margin-top:3px;min-width:66px}
-#egxBar .egx-rng i{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--ac);border:1.5px solid var(--sf);transform:translate(-50%,-50%)}
-#egxBar .egx-tbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:2px}
+#egxBar .egx-dk-acts button{min-height:34px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700}
+#egxBar .egx-sess-wrap{display:flex;flex-direction:column;gap:4px}
+#egxBar .egx-sess-bar{height:5px;border-radius:999px;background:color-mix(in srgb,var(--ln) 85%,transparent);overflow:hidden}
+#egxBar .egx-sess-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+#egxBar .egx-kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(188px,1fr));gap:10px}
+#egxBar .egx-kcard{position:relative;padding:12px 13px;border:1px solid var(--ln);border-radius:15px;background:var(--sf);display:flex;flex-direction:column;gap:5px;min-width:0;transition:border-color .16s,transform .16s}
+#egxBar .egx-kcard:hover{border-color:color-mix(in srgb,var(--ac) 36%,var(--ln))}
+#egxBar .egx-kcard.hl{border-color:color-mix(in srgb,var(--ac) 42%,var(--ln));background:radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--ac2) 14%,transparent),transparent 58%),linear-gradient(155deg,color-mix(in srgb,var(--ac) 8%,var(--sf)),var(--sf))}
+#egxBar .egx-klbl{font-size:11.5px;color:var(--mu);font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:6px}
+#egxBar .egx-krow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#egxBar .egx-kval{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.2}
+#egxBar .egx-ksub{font-size:11px;color:var(--mu);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+#egxBar .egx-idx-spark{flex:none;width:78px;height:28px;overflow:visible}
+#egxBar .egx-badge{display:inline-flex;align-items:center;gap:3px;padding:1.5px 7.5px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid var(--ln);background:var(--sf2,var(--bg));font-variant-numeric:tabular-nums;white-space:nowrap}
+#egxBar .egx-badge.up{color:var(--up);border-color:color-mix(in srgb,var(--up) 35%,transparent);background:color-mix(in srgb,var(--up) 11%,transparent)}
+#egxBar .egx-badge.dn{color:var(--dn);border-color:color-mix(in srgb,var(--dn) 35%,transparent);background:color-mix(in srgb,var(--dn) 11%,transparent)}
+#egxBar .egx-badge.au{color:var(--au);border-color:color-mix(in srgb,var(--au) 35%,transparent);background:color-mix(in srgb,var(--au) 11%,transparent)}
+#egxBar .egx-rng{position:relative;height:5px;border-radius:999px;background:color-mix(in srgb,var(--ln) 90%,transparent);margin-top:4px;min-width:74px;direction:ltr}
+#egxBar .egx-rng-fill{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 35%,var(--ln)),var(--ac))}
+#egxBar .egx-rng i{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:var(--ac);border:1.8px solid var(--sf);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent);transform:translate(-50%,-50%)}
+#egxBar .egx-ai-strip{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:9px 12px;border-radius:13px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 8%,var(--sf)),color-mix(in srgb,var(--ac2) 5%,var(--sf2,var(--bg))));border:1px solid color-mix(in srgb,var(--ac) 26%,var(--ln));font-size:12px;line-height:1.5;color:var(--ink)}
+#egxBar .egx-ai-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#egxBar .egx-ai-chip{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:2px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 28%,var(--ln));background:var(--sf);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:border-color .14s,background .14s}
+#egxBar .egx-ai-chip:hover{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--sf))}
+#egxBar .egx-tbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#egxBar .egx-tbar-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;min-width:220px}
 #egxBar .egx-fpills{display:flex;gap:5px;flex-wrap:wrap}
-#egxBar .egx-fpill{min-height:28px;padding:3px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2,var(--bg));color:var(--mu);font-size:11.5px;font-weight:700;cursor:pointer}
+#egxBar .egx-fpill{min-height:29px;padding:3px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--mu);font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .14s}
+#egxBar .egx-fpill:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ac) 40%,var(--ln))}
 #egxBar .egx-fpill[aria-pressed=true]{background:var(--ac);color:var(--ac-ink,#fff);border-color:var(--ac)}
-#egxBar .egx-twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--ln);border-radius:14px}
-#egxBar .egx-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
-#egxBar .egx-tbl th{background:var(--sf2,var(--bg));color:var(--mu);font-weight:700;font-size:11.5px;padding:8px 10px;text-align:start;border-bottom:1px solid var(--ln);white-space:nowrap}
+#egxBar .egx-seg{display:inline-flex;padding:2px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2,var(--bg));gap:2px}
+#egxBar .egx-seg button{border:0;background:transparent;color:var(--mu);font-size:11px;font-weight:700;min-height:25px;padding:2px 9px;border-radius:999px;cursor:pointer;font-family:inherit}
+#egxBar .egx-seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 4px rgba(15,23,42,.10)}
+#egxBar .egx-qsearch,#egxBar .egx-sec-sel{min-height:31px;padding:4px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:12px;font-family:inherit}
+#egxBar .egx-qsearch{flex:1;min-width:155px;max-width:230px}
+#egxBar .egx-sec-sel{max-width:165px}
+#egxBar .egx-twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}
+#egxBar .egx-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+#egxBar .egx-tbl th{background:var(--sf2,var(--bg));color:var(--mu);font-weight:700;font-size:11.2px;padding:10px;text-align:start;border-bottom:1px solid var(--ln);white-space:nowrap}
 #egxBar .egx-tbl th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:700;color:inherit}
-#egxBar .egx-tbl th button:hover{color:var(--ink)}
-#egxBar .egx-tbl td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--ln) 65%,transparent);font-variant-numeric:tabular-nums;vertical-align:middle}
-#egxBar .egx-tbl tbody tr{cursor:pointer;transition:background .12s}
-#egxBar .egx-tbl tbody tr:hover{background:color-mix(in srgb,var(--ac) 6%,transparent)}
-#egxBar .egx-tbl tbody tr:last-child td{border-bottom:0}
-#egxBar .egx-wmini{height:4px;border-radius:99px;background:var(--ln);overflow:hidden;margin-top:3px;max-width:68px}
-#egxBar .egx-wmini i{display:block;height:100%;background:var(--ac)}
-#egxBar .egx-ai-strip{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 7%,var(--sf2,var(--bg)));border:1px solid color-mix(in srgb,var(--ac) 24%,var(--ln));font-size:12px;line-height:1.55;color:var(--ink)}
-#egxBar .egx-qsearch{min-height:30px;padding:4px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2,var(--bg));color:var(--ink);font-size:12px;min-width:145px;max-width:210px}
-#egxBar .egx-qsearch:focus{outline:2px solid color-mix(in srgb,var(--ac) 45%,transparent);border-color:var(--ac)}
-#egxBar .egx-row-acts{display:inline-flex;gap:4px;margin-top:4px}
-#egxBar .egx-row-btn{min-height:22px;padding:1px 7px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2,var(--bg));color:var(--mu);font-size:10.5px;font-weight:700;cursor:pointer}
-#egxBar .egx-row-btn:hover{color:var(--ink);border-color:var(--ac)}
+#egxBar .egx-tbl th button:hover,#egxBar .egx-tbl th button.sorted{color:var(--ink)}
+#egxBar .egx-tbl td{padding:9px 10px;border-bottom:1px solid color-mix(in srgb,var(--ln) 65%,transparent);font-variant-numeric:tabular-nums;vertical-align:middle}
+#egxBar .egx-tbl tbody tr.egx-srow{cursor:pointer;transition:background .13s}
+#egxBar .egx-tbl tbody tr.egx-srow:hover{background:color-mix(in srgb,var(--ac) 6%,transparent)}
+#egxBar .egx-tbl tbody tr.egx-srow.open{background:color-mix(in srgb,var(--ac) 9%,transparent)}
+#egxBar .egx-tbl tfoot td{background:var(--sf2,var(--bg));border-top:1.5px solid var(--ln);border-bottom:0;font-weight:700;padding:10px;font-size:12px}
+#egxBar .egx-sym-cell{display:flex;align-items:center;gap:9px;min-width:140px}
+#egxBar .egx-tkr{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:.02em;direction:ltr;border:1px solid color-mix(in srgb,var(--tk,var(--ac)) 34%,var(--ln));background:color-mix(in srgb,var(--tk,var(--ac)) 12%,var(--sf));color:var(--ink)}
+#egxBar .egx-sym-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
+#egxBar .egx-sym-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#egxBar .egx-sec-pill{font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid var(--ln);color:var(--mu);background:var(--sf2,var(--bg));max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#egxBar .egx-spark-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:84px}
+#egxBar .egx-spark{width:84px;height:28px;display:block;overflow:visible}
+#egxBar .egx-spark-empty{width:84px;height:24px;border-radius:6px;border:1px dashed var(--ln);display:grid;place-items:center;font-size:10px;color:var(--mu)}
+#egxBar .egx-wmini{height:4.5px;border-radius:999px;background:color-mix(in srgb,var(--ln) 85%,transparent);overflow:hidden;margin-top:3px;max-width:74px}
+#egxBar .egx-wmini i{display:block;height:100%;background:var(--ac);border-radius:999px}
+#egxBar .egx-wmini.over i{background:var(--dn)}
+#egxBar .egx-ring-cell{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#egxBar .egx-ring{width:30px;height:30px;flex:none;transform:rotate(-90deg)}
+#egxBar .egx-drawer-row td{padding:0!important;background:color-mix(in srgb,var(--ac) 3.5%,var(--sf2,var(--bg)));border-bottom:1px solid color-mix(in srgb,var(--ac) 28%,var(--ln))!important}
+#egxBar .egx-drawer{padding:12px 14px;display:grid;gap:10px}
+#egxBar .egx-dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+#egxBar .egx-dbox{padding:8px 10px;border-radius:11px;border:1px solid var(--ln);background:var(--sf);display:flex;flex-direction:column;gap:3px}
+#egxBar .egx-dbox span{font-size:10.8px;color:var(--mu)}
+#egxBar .egx-dbox b{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink)}
+#egxBar .egx-pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px}
+#egxBar .egx-pil{padding:6px 8px;border-radius:9px;border:1px solid var(--ln);background:var(--sf);font-size:10.8px;display:flex;flex-direction:column;gap:4px}
+#egxBar .egx-pil-top{display:flex;justify-content:space-between;gap:4px;font-variant-numeric:tabular-nums}
+#egxBar .egx-pil-bar{height:4px;border-radius:999px;background:var(--ln);overflow:hidden}
+#egxBar .egx-pil-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+#egxBar .egx-row-acts{display:inline-flex;gap:5px;flex-wrap:wrap;align-items:center}
+#egxBar .egx-row-btn{min-height:26px;padding:2px 9px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:border-color .14s,background .14s}
+#egxBar .egx-row-btn:hover{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--sf))}
+#egxBar .egx-row-btn.pri{background:var(--ac);color:var(--ac-ink,#fff);border-color:var(--ac)}
+#egxBar .egx-mcards{display:none;flex-direction:column;gap:9px}
+#egxBar.force-cards .egx-twrap{display:none}
+#egxBar.force-cards .egx-mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+#egxBar .egx-mcard{padding:11px 12px;border:1px solid var(--ln);border-radius:15px;background:var(--sf);display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .15s}
+#egxBar .egx-mcard.open{border-color:var(--ac)}
+#egxBar .egx-mcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#egxBar .egx-mcard-mid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:11px;padding-top:7px;border-top:1px dashed var(--ln);font-variant-numeric:tabular-nums}
+#egxBar .egx-mcard-mid span{display:flex;flex-direction:column;gap:2px;color:var(--mu)}
+#egxBar .egx-mcard-mid b{color:var(--ink);font-size:12.5px}
+#egxBar .egx-mcard-bot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 nav.jump[aria-label="أقسام البورصة الحية"]{margin:0 0 8px;padding:4px 2px 6px}
 nav.jump[aria-label="أقسام البورصة الحية"] a{font-size:12px;font-weight:700;padding:5px 12px;background:var(--sf);border-color:var(--ln);transition:background .15s,border-color .15s,color .15s}
 nav.jump[aria-label="أقسام البورصة الحية"] a:hover,nav.jump[aria-label="أقسام البورصة الحية"] a.active{background:var(--ac);color:var(--ac-ink,#fff);border-color:var(--ac)}
 #egx-kpi.egx-clean .egx-hdr,#egx-kpi.egx-clean .ks{display:none!important}
 #egx-kpi.egx-clean .egx-hm{margin-top:0}
-#egxBar .egx-kcard:last-child:nth-child(odd){grid-column:1 / -1}
-#egxBar .egx-mcards{display:none;flex-direction:column;gap:8px}
-#egxBar .egx-mcard{padding:10px 12px;border:1px solid var(--ln);border-radius:14px;background:var(--sf2,color-mix(in srgb,var(--bg) 50%,var(--sf)));display:flex;flex-direction:column;gap:6px;cursor:pointer}
-#egxBar .egx-mcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-#egxBar .egx-mcard-mid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:11.5px;padding-top:6px;border-top:1px dashed var(--ln);font-variant-numeric:tabular-nums}
-#egxBar .egx-mcard-mid span{display:flex;flex-direction:column;gap:1px;color:var(--mu)}
-#egxBar .egx-mcard-mid b{color:var(--ink);font-size:12.5px}
-#egxBar .egx-mcard-bot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-@media(max-width:580px){
-  #egxBar{padding:11px}
-  #egxBar .egx-kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #egxBar .egx-kval{font-size:15px}
+@media(max-width:680px){
+  #egxBar{padding:12px}
+  #egxBar .egx-kgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #egxBar .egx-kcard.hl{grid-column:1 / -1}
+  #egxBar .egx-kval{font-size:15.5px}
   #egxBar .egx-qsearch{max-width:100%;width:100%}
   #egxBar .egx-twrap{display:none}
   #egxBar .egx-mcards{display:flex}
@@ -7795,14 +7873,16 @@ details.egx-fold[open]>summary{margin-bottom:8px}
 #egx-kpi,#egx-ana,#egx-list,#egx-tech,#egx-smart,#egx-lab,#egx-trade,#egx-cfg,#mfV86Flows{scroll-margin-top:calc(var(--egxTop,0px) + 64px)}
 @keyframes egxFlash{0%,60%{background:color-mix(in srgb,var(--ac2,var(--au)) 22%,transparent)}100%{background:transparent}}
 .egx-flash td,.egx-flash{animation:egxFlash 1.8s ease-out}
-@media(prefers-reduced-motion:reduce){.egx-flash td,.egx-flash,.egx-tile{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.egx-flash td,.egx-flash,.egx-tile,#egxBar .egx-kcard{animation:none;transition:none}}
 @media print{#egxBar,.egx-hm{display:none!important}details.egx-fold>*{display:block}}
 </style>
 <script id="mf-egx-ui">
 (function(){
   const FOLD=['egx-smart','egx-lab','egx-list','egx-trade','egx-cfg'];
   const ORDER=['egx-kpi','mfV86Flows','egx-ana','egx-tech','egx-smart','egx-lab','egx-list','egx-trade','egx-cfg'];
-  const OPEN=new Set();let focusSym='',barFlt='all',barSort='w',barDir=-1,barOpen=true,barQ='',tm=0,obs=null;
+  const TKR_COLS=['#0B6A63','#2563EB','#7C3AED','#D97706','#059669','#DB2777','#0891B2','#EA580C'];
+  const OPEN=new Set();
+  let focusSym='',barFlt='all',barSec='',barSort='w',barDir=-1,barOpen=true,barMode='table',barLens='all',barQ='',tm=0,obs=null;
   const $=s=>document.querySelector(s);
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const f=(v,dd=0)=>Number(v||0).toLocaleString('en-US',{maximumFractionDigits:dd,minimumFractionDigits:dd});
@@ -7810,9 +7890,47 @@ details.egx-fold[open]>summary{margin-bottom:8px}
   const cls=v=>v>0?'up':v<0?'dn':'mu';
   const onEgx=()=>{try{return tab==='egx'}catch(e){return false}};
   const reduced=()=>matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const tkrColor=sym=>{let h=0;for(let i=0;i<sym.length;i++)h=(h*31+sym.charCodeAt(i))>>>0;return TKR_COLS[h%TKR_COLS.length]};
+  const readHist=()=>{try{return JSON.parse(localStorage.getItem('mf_egx_hist_v1')||'{}')||{}}catch(_){return{}}};
+
+  function buildSparkSvg(vals,w,h,idSuffix,unit){
+    if(!Array.isArray(vals)||vals.length<2)return`<div class="egx-spark-empty" title="اضغط تحديث التاريخ الفني لرسم المنحنى">—</div>`;
+    const mn=Math.min(...vals),mx=Math.max(...vals),span=mx-mn||1;
+    const pad=3,iw=w-pad*2,ih=h-pad*2;
+    const pts=vals.map((v,i)=>{
+      const x=pad+(i/(vals.length-1))*iw;
+      const y=pad+(1-(v-mn)/span)*ih;
+      return[+x.toFixed(1),+y.toFixed(1)];
+    });
+    const line=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ');
+    const area=`${line} L${pts[pts.length-1][0]},${h-1} L${pts[0][0]},${h-1} Z`;
+    const chg=(vals[vals.length-1]/vals[0]-1)*100;
+    const stroke=chg>=0?'var(--up)':'var(--dn)';
+    const gid='egxSp_'+idSuffix.replace(/[^a-zA-Z0-9_-]/g,'');
+    const last=pts[pts.length-1];
+    return`<svg class="egx-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="اتجاه ${vals.length} جلسات (${sg(chg,1)}%)"><title>${vals.length} جلسات · أدنى ${f(mn,2)} · أعلى ${f(mx,2)} · تغير ${sg(chg,2)}%${unit?' '+unit:''}</title><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${stroke}" stop-opacity=".28"/><stop offset="100%" stop-color="${stroke}" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#${gid})"/><path d="${line}" fill="none" stroke="${stroke}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="2.2" fill="${stroke}"/></svg>`;
+  }
+
+  function buildScoreRing(scoreVal){
+    if(scoreVal==null||!Number.isFinite(scoreVal))return`<span class="egx-badge">—</span>`;
+    const s=Math.max(0,Math.min(100,Math.round(scoreVal)));
+    const r=11.5,circ=2*Math.PI*r,off=circ*(1-s/100);
+    const col=s>=65?'var(--up)':s>=45?'var(--au)':'var(--dn)';
+    return`<svg class="egx-ring" viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><circle cx="15" cy="15" r="${r}" fill="none" stroke="var(--ln)" stroke-width="2.6"/><circle cx="15" cy="15" r="${r}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg>`;
+  }
+
+  function scoreSignalLabel(s,thr){
+    if(s==null)return{lbl:'لحظي',cls:''};
+    if(s>=Math.max(70,(thr||50)+12))return{lbl:'تجميع قوي',cls:'up'};
+    if(s>=(thr||50))return{lbl:'تجميع تدريجي',cls:'up'};
+    if(s>=40)return{lbl:'انتظار',cls:'au'};
+    return{lbl:'تجنّب',cls:'dn'};
+  }
+
   function foldSec(s,id){if(!s||[...s.children].some(x=>x.tagName==='DETAILS'&&x.classList.contains('egx-fold')))return;const h2=[...s.children].find(x=>x.tagName==='H2')||s.querySelector('h2');if(!h2)return;
     const d=document.createElement('details');d.className='egx-fold';d.dataset.k=id;if(OPEN.has(id))d.open=true;
     const sm=document.createElement('summary');sm.innerHTML=h2.innerHTML;const hp=h2.parentElement;h2.remove();if(hp&&hp!==s&&!hp.children.length&&!hp.textContent.trim())hp.remove();while(s.firstChild)d.appendChild(s.firstChild);d.prepend(sm);s.appendChild(d)}
+
   const prev=window.vEgx;
   if(typeof prev!=='function')return;
   window.vEgx=function(c){
@@ -7826,6 +7944,55 @@ details.egx-fold[open]>summary{margin-bottom:8px}
       return out.innerHTML;
     }catch(e){console.error('egx-ui',e);return h}
   };
+
+  function openTradeFor(sym){
+    const s=$('#egx-trade'),dt=s&&s.querySelector(':scope>details.egx-fold');
+    if(dt){dt.open=true;OPEN.add('egx-trade')}
+    const row=(typeof S!=='undefined'&&S.egx&&Array.isArray(S.egx.h))?S.egx.h.find(x=>x[0]===sym):null;
+    const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v};
+    if(row){set('egxAct','set');set('egxSym',row[0]);set('egxQty',row[2]);set('egxAvg',row[4]||'');set('egxNm',row[1]);set('egxSec',row[3]);}
+    else if(sym){set('egxSym',sym);}
+    const i=$('#egxSym');
+    if(i){i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));}
+    if(s)s.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});
+    const q=$('#egxQty');if(q)setTimeout(()=>q.focus({preventScroll:true}),320);
+  }
+
+  function buildDrawerHtml(r,lim){
+    const q=r.q||{},m=r.aiM,sc=r.aiSc;
+    const grossDiv=q.div1Y>0&&r.px>0?(q.div1Y/r.px*100):null;
+    const netDiv5=grossDiv!=null?(grossDiv*0.95):null;
+    const stopPx=(m&&m.ok&&m.atr>0&&r.px>0)?Math.max(0,r.px-2*m.atr):null;
+    const t1Px=(m&&m.ok&&m.atr>0&&r.px>0)?(r.px+2*m.atr):null;
+    const t2Px=(m&&m.ok&&m.atr>0&&r.px>0)?(r.px+3.5*m.atr):null;
+    const nt=(typeof S!=='undefined'&&S.egx&&S.egx.notes&&S.egx.notes[r.sym])||null;
+    const pillars=sc&&sc.parts?[
+      ['الاتجاه (EMA)',sc.parts.trend,30],
+      ['الزخم (60ج)',sc.parts.mom,20],
+      ['العائد / المخاطرة',sc.parts.risk,20],
+      ['جودة الدخول (RSI)',sc.parts.entry,15],
+      ['السيولة اليومية',sc.parts.liq,10],
+      ['التوزيعات',sc.parts.inc,5]
+    ]:[];
+    return`<div class="egx-drawer" data-drawer="${esc(r.sym)}">
+      <div class="egx-dgrid">
+        <div class="egx-dbox"><span>الكمية × متوسط التكلفة</span><b dir="ltr">${f(r.qty)} × ${r.avg>0?f(r.avg,2):'—'}</b></div>
+        <div class="egx-dbox"><span>المؤشرات (RSI / EMA20 / EMA50)</span><b dir="ltr">${m&&m.ok&&m.rsi!=null?f(m.rsi,1):'—'} / ${m&&m.ok&&m.e20?f(m.e20,2):'—'} / ${m&&m.ok&&m.e50?f(m.e50,2):'—'}</b></div>
+        <div class="egx-dbox"><span>وقف / أهداف (ATR 14)</span><b dir="ltr">${stopPx!=null?`${f(stopPx,2)} / ${f(t1Px,2)} / ${f(t2Px,2)}`:'بانتظار التاريخ الفني'}</b></div>
+        <div class="egx-dbox"><span>عائد التوزيعات (صافي 5%)</span><b dir="ltr">${netDiv5!=null?`${f(netDiv5,2)}% <small class="mu">(إجمالي ${f(grossDiv,2)}%)</small>`:'—'}</b></div>
+      </div>
+      ${pillars.length?`<div class="egx-pillars">${pillars.map(([lbl,val,mx])=>`<div class="egx-pil"><div class="egx-pil-top"><span>${lbl}</span><b dir="ltr">${f(val,0)}/${mx}</b></div><div class="egx-pil-bar"><i style="width:${Math.min(100,Math.max(0,(val/mx)*100)).toFixed(0)}%"></i></div></div>`).join('')}</div>`:`<div class="mu" style="font-size:11.5px">اضغط «تحليل 60 جلسة» لجلب البيانات التاريخية وتفعيل تفصيل ركائز التقييم الست ومستويات ATR.</div>`}
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="mu" style="font-size:11.5px">${nt&&(nt.note||nt.alert>0)?`📝 ${nt.note?esc(nt.note):''}${nt.alert>0?` · 🎯 تنبيه عند <b dir="ltr">${f(nt.alert,2)}</b>`:''}`:`حد التركّز المعتمد: ${f(lim,0)}%${r.beNeed!=null?` · يلزم <b dir="ltr">+${f(r.beNeed,1)}%</b> للعودة للتعادل`:''}`}</span>
+        <div class="egx-row-acts">
+          <button type="button" class="egx-row-btn pri" data-a="egxtech" data-sym="${esc(r.sym)}">📈 تحليل 60 جلسة</button>
+          <button type="button" class="egx-row-btn" data-egx="edit" data-sym="${esc(r.sym)}">✎ تعديل / صفقة</button>
+          <button type="button" class="egx-row-btn" data-a="egxnote" data-sym="${esc(r.sym)}">📝 ملاحظة وتنبيه</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
   function polish(){
     if(!onEgx())return;const kpi=$('#egx-kpi'),app=$('#app');if(!kpi||!app||typeof window.calcEgx!=='function')return;
     const hd=$('header');document.documentElement.style.setProperty('--egxTop',(hd?hd.offsetHeight:0)+'px');
@@ -7835,138 +8002,240 @@ details.egx-fold[open]>summary{margin-bottom:8px}
     const d=window.calcEgx(),rows=d.rows.filter(r=>r.px>0).sort((a,b)=>b.w-a.w);
     const jn=$('nav.jump[aria-label="أقسام البورصة الحية"]');
     if(jn&&jn.parentNode===kpi.parentNode){
-      const JLINKS=[['#egxBar','اللوحة والجدول'],['#egx-kpi','خريطة اليوم'],['#mfV86Flows','التدفقات والصفقات'],['#egx-ana','القطاعات'],['#egx-tech','التحليل الفني'],['#egx-smart','التنبيهات'],['#egx-lab','مختبر القرار'],['#egx-list','إدارة الأسهم ('+d.n+')'],['#egx-trade','شراء / بيع'],['#egx-cfg','الربط']];
+      const JLINKS=[['#egxBar','اللوحة والجدول'],['#egx-kpi','خريطة اليوم'],['#mfV86Flows','التدفقات'],['#egx-ana','القطاعات'],['#egx-tech','التحليل الفني'],['#egx-smart','التوزيع الذكي'],['#egx-lab','إعادة التوازن'],['#egx-list','سجل الصفقات'],['#egx-trade','شراء / بيع'],['#egx-cfg','الربط']];
       const jSig=JLINKS.map(x=>x[0]+x[1]).join('|');
       if(jn.dataset.jsig!==jSig){jn.dataset.jsig=jSig;jn.innerHTML=JLINKS.map(([h,l],i)=>`<a href="${h}"${i===0?' class="active"':''}>${l}</a>`).join('');}
     }
     FOLD.forEach(id=>foldSec(document.getElementById(id),id));
     {const P=kpi.parentNode,els=ORDER.map(id=>document.getElementById(id)).filter(e=>e&&e.parentNode===P),cur=[...P.children].filter(c=>els.includes(c)),ae=document.activeElement;
       if(cur.some((c,i)=>c!==els[i])&&!(ae&&els.some(e=>e.contains(ae)))){const mk=document.createComment('');P.insertBefore(mk,cur[0]);els.forEach(e=>P.insertBefore(e,mk));mk.remove()}}
-    // لوحة البورصة الحية والجدول التفاعلي
+
+    const hist=readHist();
+    const smart=window.__mfSmart;
+    const lim=(typeof S!=='undefined'&&S.egx&&S.egx.lim)?+S.egx.lim:30;
+    const notesObj=(typeof S!=='undefined'&&S.egx&&S.egx.notes)||{};
+    const enriched=d.rows.map(r=>{
+      const hObj=hist[r.sym];
+      const bars=(hObj&&Array.isArray(hObj.bars))?hObj.bars:[];
+      const sparkVals=bars.slice(-20).map(b=>+b.c).filter(v=>v>0&&Number.isFinite(v));
+      if(r.px>0&&sparkVals.length>=1&&Math.abs(r.px/sparkVals[sparkVals.length-1]-1)>0.0005){sparkVals[sparkVals.length-1]=r.px;}
+      let aiM=null,aiSc=null;
+      if(smart&&typeof smart.metrics==='function'&&typeof smart.score==='function'){
+        try{aiM=smart.metrics(r.sym,r.q||{},hist);if(aiM&&aiM.ok)aiSc=smart.score(aiM);}catch(_){}
+      }
+      const nt=notesObj[r.sym]||null;
+      const alertHit=!!(nt&&nt.alert>0&&r.px>0&&r.px>=nt.alert);
+      return{...r,sparkVals,sparkRet:sparkVals.length>=2?(sparkVals[sparkVals.length-1]/sparkVals[0]-1)*100:null,aiM,aiSc,aiScore:aiSc?aiSc.total:null,nt,alertHit};
+    });
+
+    const sectors=[...new Set(enriched.map(r=>r.sec).filter(Boolean))].sort();
+    if(barSec&&!sectors.includes(barSec))barSec='';
+
     const idx30=(typeof S!=='undefined'&&S.egx&&S.egx.idx30&&S.egx.idx30.price>0)?S.egx.idx30:null;
     const flows=(typeof window.__mfLoadFlows==='function')?window.__mfLoadFlows():[];
     const lastFl=flows.length?flows[flows.length-1]:null;
+    const idxSeries=flows.map(x=>+x.egx30||0).filter(v=>v>0);
+    if(idx30&&idx30.price>0&&(!idxSeries.length||Math.abs(idx30.price-idxSeries[idxSeries.length-1])>0.5))idxSeries.push(idx30.price);
     const idxVal=idx30?idx30.price:(lastFl&&lastFl.egx30>0?+lastFl.egx30:null);
     const idxPct=idx30&&idx30.chgPct!=null?idx30.chgPct:null;
     const idxPts=idx30&&idx30.chgPts!=null?idx30.chgPts:null;
     const alpha=(d.pct!=null&&idxPct!=null)?(d.pct-idxPct):null;
     const scCash=typeof S!=='undefined'&&S.man?Number(S.man.sc)||0:0;
     const totWithCash=d.tot+scCash;
+    const cashW=totWithCash>0?(scCash/totWithCash*100):0;
+    const hhi=d.rows.reduce((a,r)=>a+Math.pow((r.w||0)/100,2),0);
+    const effN=hhi>0?(1/hhi):0;
     const sessProg=(()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>(p.find(x=>x.type===t)||{}).value||'';const wd=g('weekday'),m=(+g('hour')||0)*60+(+g('minute')||0);if(!['Sun','Mon','Tue','Wed','Thu'].includes(wd)||m<600||m>=870)return null;const pct=Math.min(100,Math.max(0,(m-600)/270*100)),rem=870-m;return{pct,rem}}catch(_){return null}})();
     const bq=barQ.trim().toLowerCase();
-    const sig=[f(d.tot),f(d.chg),d.pct==null?'':f(d.pct,2),f(scCash),idxVal||'',idxPct==null?'':f(idxPct,2),lastFl?lastFl.date:'',pills,barFlt,barSort,barDir,barOpen?1:0,bq,rows.map(r=>r.sym+':'+r.px+':'+(r.dPct??'')).join(',')].join('|');
+    const histStamp=Object.values(hist).reduce((mx,x)=>Math.max(mx,+(x&&x.ts)||0),0);
+    const sig=[
+      f(d.tot,2),f(d.chg,2),d.pct==null?'':f(d.pct,2),f(scCash,2),
+      idxVal||'',idxPct==null?'':f(idxPct,2),idx30?(idx30.low||'')+':'+(idx30.high||''):'',
+      lastFl?lastFl.date:'',pills,barFlt,barSec,barSort,barDir,barOpen?1:0,barMode,barLens,focusSym,bq,lim,histStamp,
+      enriched.map(r=>`${r.sym}:${r.qty}:${r.avg}:${r.px}:${r.dPct??''}:${r.aiScore??''}:${r.alertHit?1:0}`).join(',')
+    ].join('|');
+
     let bar=$('#egxBar');
     if(!bar||bar.dataset.sig!==sig){
-      const nb=document.createElement('section');nb.id='egxBar';nb.dataset.sig=sig;nb.setAttribute('aria-label','لوحة البورصة الحية والجدول التفاعلي');
-      const fltRows=d.rows.filter(r=>{
+      const nb=document.createElement('section');nb.id='egxBar';nb.dataset.sig=sig;
+      nb.className=barMode==='cards'?'force-cards':'';
+      nb.setAttribute('aria-label','لوحة البورصة الحية والجدول التفاعلي');
+
+      const fltRows=enriched.filter(r=>{
+        if(barSec&&r.sec!==barSec)return false;
         if(bq&&!(r.sym.toLowerCase().includes(bq)||r.name.toLowerCase().includes(bq)||r.sec.toLowerCase().includes(bq)))return false;
         if(barFlt==='up')return r.dPct!=null&&r.dPct>0;
         if(barFlt==='dn')return r.dPct!=null&&r.dPct<0;
         if(barFlt==='uup')return r.upl!=null&&r.upl>0;
         if(barFlt==='udn')return r.upl!=null&&r.upl<0;
+        if(barFlt==='ai')return r.aiScore!=null&&r.aiScore>=60;
+        if(barFlt==='alert')return r.alertHit||r.w>lim;
         return true;
       }).slice().sort((a,b)=>{
-        const getV=r=>barSort==='dChg'?(r.dChg??null):barSort==='px'?(r.px||null):r[barSort];
+        const getV=r=>{
+          if(barSort==='dChg')return r.dChg??null;
+          if(barSort==='px')return r.px||null;
+          if(barSort==='spark')return r.sparkRet??null;
+          if(barSort==='aiScore')return r.aiScore??null;
+          return r[barSort];
+        };
         const x=getV(a),y=getV(b);
         if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;
         return(typeof x==='string'?x.localeCompare(y):x-y)*barDir;
       });
+
       const idxRng=(idx30&&idx30.high>idx30.low&&idx30.low>0)?Math.min(100,Math.max(0,(idx30.price-idx30.low)/(idx30.high-idx30.low)*100)):null;
-      const topC=d.rows.filter(r=>r.dChg!=null).sort((a,b)=>b.dChg-a.dChg);
+      const topC=enriched.filter(r=>r.dChg!=null).sort((a,b)=>b.dChg-a.dChg);
       const bestR=topC[0],worstR=topC[topC.length-1];
-      const sortBtn=(k,lbl)=>`<button type="button" data-egx-sort="${k}">${lbl}${barSort===k?(barDir>0?' ▲':' ▼'):''}</button>`;
-      const flts=[['all','الكل ('+d.n+')'],['up','صاعد ('+d.dayUp+')'],['dn','هابط ('+d.dayDn+')'],['uup','رابح ('+d.uplUp+')'],['udn','خاسر ('+d.uplDn+')']];
+      const sortBtn=(k,lbl)=>`<button type="button" data-egx-sort="${k}" class="${barSort===k?'sorted':''}">${lbl}${barSort===k?(barDir>0?' ▲':' ▼'):''}</button>`;
+      const strongCnt=enriched.filter(r=>r.aiScore!=null&&r.aiScore>=60).length;
+      const alertCnt=enriched.filter(r=>r.alertHit||r.w>lim).length;
+      const flts=[
+        ['all',`الكل (${d.n})`],
+        ['up',`صاعد (${d.dayUp})`],
+        ['dn',`هابط (${d.dayDn})`],
+        ['uup',`رابح (${d.uplUp})`],
+        ['udn',`خاسر (${d.uplDn})`]
+      ];
+      if(strongCnt>0)flts.push(['ai',`إشارة قوية (${strongCnt})`]);
+      if(alertCnt>0)flts.push(['alert',`تنبيهات (${alertCnt})`]);
+
+      const showSpark=barLens==='all'||barLens==='ai';
+      const showPx=barLens==='all'||barLens==='live';
+      const showDay=barLens==='all'||barLens==='live';
+      const showVal=barLens==='all'||barLens==='live';
+      const showUpl=barLens==='all'||barLens==='live';
+      const showAi=barLens==='all'||barLens==='ai';
+      const colSpan=1+(showSpark?1:0)+(showPx?1:0)+(showDay?1:0)+(showVal?1:0)+(showUpl?1:0)+(showAi?1:0);
+
+      const fltTotVal=fltRows.reduce((a,r)=>a+(r.px>0?r.val:0),0);
+      const fltTotW=fltRows.reduce((a,r)=>a+(r.w||0),0);
+      const fltTotDChg=fltRows.reduce((a,r)=>a+(r.dChg!=null?r.dChg:0),0);
+      const fltTotBps=fltRows.reduce((a,r)=>a+(r.contribBps!=null?r.contribBps:0),0);
+      const fltTotCost=fltRows.reduce((a,r)=>a+(r.px>0&&r.cVal>0?r.cVal:0),0);
+      const fltTotUpl=fltRows.reduce((a,r)=>a+(r.upl!=null?r.upl:0),0);
+      const fltUplPct=fltTotCost>0?(fltTotUpl/fltTotCost*100):null;
+
+      const aiChips=(()=>{
+        const out=[];
+        const hits=enriched.filter(r=>r.alertHit).map(r=>r.sym);
+        if(hits.length)out.push(`<button type="button" class="egx-ai-chip" data-egx-flt="alert">🎯 هدف محقق: ${hits.map(esc).join('، ')}</button>`);
+        if(alpha!=null)out.push(`<span class="egx-ai-chip" style="cursor:default">${alpha>=0?'▲ تفوق على EGX30':'▼ دون EGX30'}: <b dir="ltr" class="${cls(alpha)}">${sg(alpha,2)}% (${sg(alpha*100,0)} bps)</b></span>`);
+        if(d.top&&d.top.w>lim)out.push(`<button type="button" class="egx-ai-chip" data-egx-flt="alert">⚠ تركّز ${esc(d.top.sym)}: ${f(d.top.w,1)}%</button>`);
+        if(strongCnt>0)out.push(`<button type="button" class="egx-ai-chip" data-egx-flt="ai">✦ ${strongCnt} أسهم بدرجة AI ≥ 60</button>`);
+        if(cashW<5)out.push(`<span class="egx-ai-chip" style="cursor:default">كاش الوساطة: <b class="dn" dir="ltr">${f(cashW,1)}%</b></span>`);
+        return out;
+      })();
+
       nb.innerHTML=`
         <div class="egx-dk-top">
-          <div class="egx-dk-title"><h3>📡 لوحة البورصة الحية والمؤشر</h3>${pills}</div>
+          <div class="egx-dk-title"><h3>📡 لوحة البورصة الحية والمؤشر <span class="egx-ai-mark">AI</span></h3>${pills}</div>
           <div class="egx-dk-acts">
+            <button type="button" class="ghost" data-egx="mode" aria-pressed="${barMode==='cards'}">${barMode==='cards'?'⊞ عرض جدول':'⊟ بطاقات'}</button>
+            <button type="button" class="ghost" data-a="egxcsv" title="تصدير CSV">⬇ CSV</button>
             <button type="button" class="ghost" data-egx="bartog">${barOpen?'إخفاء الجدول ▴':'إظهار الجدول ▾'}</button>
             <button type="button" class="p" data-a="egxref" aria-label="تحديث الأسعار">⟳ تحديث</button>
           </div>
         </div>
-        ${sessProg?`<div><div class="egx-ksub" style="justify-content:space-between"><span>تقدم الجلسة (10:00 – 14:30)</span><span dir="ltr">${Math.round(sessProg.pct)}% · متبقي ${sessProg.rem} د</span></div><div class="egx-sess-bar"><i style="width:${sessProg.pct.toFixed(1)}%"></i></div></div>`:''}
+        ${sessProg?`<div class="egx-sess-wrap"><div class="egx-ksub" style="justify-content:space-between"><span>جلسة التداول (10:00 – 14:30 بتوقيت القاهرة)</span><span dir="ltr">${Math.round(sessProg.pct)}% · متبقي ${sessProg.rem} د</span></div><div class="egx-sess-bar"><i style="width:${sessProg.pct.toFixed(1)}%"></i></div></div>`:''}
         <div class="egx-kgrid">
           <div class="egx-kcard hl">
             <div class="egx-klbl"><span>مؤشر EGX30</span>${idxPct!=null?`<span class="egx-badge ${cls(idxPct)}" dir="ltr">${sg(idxPct,2)}%</span>`:'<span class="egx-badge">إغلاق</span>'}</div>
-            <div class="egx-kval" dir="ltr">${idxVal!=null?f(idxVal,idx30?2:0):'—'}</div>
-            <div class="egx-ksub">${idxPts!=null?`<span class="${cls(idxPts)}" dir="ltr">${sg(idxPts,1)} نقطة</span>`:(lastFl?`<span>جلسة ${esc(lastFl.date)}</span>`:'<span>اضغط تحديث للجلب الحي</span>')}${idxRng!=null?`<span class="egx-rng" title="${f(idx30.low,0)}–${f(idx30.high,0)}"><i style="left:${idxRng.toFixed(1)}%"></i></span>`:''}</div>
+            <div class="egx-krow">
+              <div class="egx-kval" dir="ltr">${idxVal!=null?f(idxVal,idx30?2:0):'—'}</div>
+              ${idxSeries.length>=2?`<div class="egx-idx-spark">${buildSparkSvg(idxSeries,78,28,'EGX30','نقطة')}</div>`:''}
+            </div>
+            <div class="egx-ksub">${idxPts!=null?`<span class="${cls(idxPts)}" dir="ltr">${sg(idxPts,1)} نقطة</span>`:(lastFl?`<span>جلسة ${esc(lastFl.date)}</span>`:'<span>اضغط تحديث للجلب الحي</span>')}${lastFl&&lastFl.turn?`<span>· سيولة <b dir="ltr">${f(lastFl.turn,2)}B</b></span>`:''}</div>
+            ${idxRng!=null?`<div class="egx-rng" dir="ltr" title="مدى الجلسة: ${f(idx30.low,0)} – ${f(idx30.high,0)} (${Math.round(idxRng)}%)"><span class="egx-rng-fill" style="width:${idxRng.toFixed(1)}%"></span><i style="left:${idxRng.toFixed(1)}%"></i></div>`:''}
           </div>
           <div class="egx-kcard">
-            <div class="egx-klbl"><span>قيمة الأسهم</span><span class="egx-badge">${d.okN}/${d.n}</span></div>
-            <div class="egx-kval">${f(d.tot)} <small class="mu" style="font-size:12px">ج.م</small></div>
-            <div class="egx-ksub"><span>كاش الوساطة: <b>${f(scCash)}</b></span><span>· الإجمالي: <b>${f(totWithCash)}</b></span></div>
+            <div class="egx-klbl"><span>قيمة الأسهم بالمحفظة</span><span class="egx-badge">${d.okN}/${d.n}</span></div>
+            <div class="egx-kval">${f(d.tot)} <small class="mu" style="font-size:11.5px">ج.م</small></div>
+            <div class="egx-ksub"><span>كاش الوسيط: <b>${f(scCash)}</b> (${f(cashW,1)}%)</span><span>· الكلي: <b>${f(totWithCash)}</b></span></div>
           </div>
           <div class="egx-kcard">
-            <div class="egx-klbl"><span>التغير اليومي</span>${alpha!=null?`<span class="egx-badge ${cls(alpha)}" dir="ltr">مقابل EGX30: ${sg(alpha,2)}%</span>`:''}</div>
-            <div class="egx-kval ${cls(d.chg)}" dir="ltr">${d.pct==null?'—':sg(d.pct,2)+'%'}</div>
-            <div class="egx-ksub"><span class="${cls(d.chg)}" dir="ltr">${sg(d.chg)} ج.م</span><span>· ${d.dayUp} صاعد / ${d.dayDn} هابط</span></div>
+            <div class="egx-klbl"><span>العائد اليومي والألفا</span>${alpha!=null?`<span class="egx-badge ${cls(alpha)}" dir="ltr">α ${sg(alpha,2)}%</span>`:''}</div>
+            <div class="egx-kval ${cls(d.chg)}" dir="ltr">${d.pct==null?'—':`${sg(d.pct,2)}%`}</div>
+            <div class="egx-ksub"><span class="${cls(d.chg)}" dir="ltr">${sg(d.chg)} ج.م</span><span>· <b class="up">${d.dayUp}</b> صاعد / <b class="dn">${d.dayDn}</b> هابط</span></div>
           </div>
           <div class="egx-kcard">
-            <div class="egx-klbl"><span>الربح غير المحقق</span>${d.uplPct!=null?`<span class="egx-badge ${cls(d.uplPct)}" dir="ltr">${sg(d.uplPct*100,1)}%</span>`:''}</div>
+            <div class="egx-klbl"><span>الربح غير المحقق والتنوّع</span>${d.uplPct!=null?`<span class="egx-badge ${cls(d.uplPct)}" dir="ltr">${sg(d.uplPct*100,1)}%</span>`:''}</div>
             <div class="egx-kval ${d.upl==null?'mu':cls(d.upl)}" dir="ltr">${d.upl==null?'—':sg(d.upl)+' ج.م'}</div>
-            <div class="egx-ksub"><span>التكلفة: ${d.cost>0?f(d.cost):'—'}</span><span>· ${d.uplUp} رابح / ${d.uplDn} خاسر</span></div>
+            <div class="egx-ksub"><span>التكلفة: ${d.cost>0?f(d.cost):'—'}</span><span>· تنوّع فعّال <b dir="ltr">${f(effN,1)}</b></span></div>
           </div>
           <div class="egx-kcard">
-            <div class="egx-klbl"><span>نبض السوق والتدفقات</span>${lastFl&&lastFl.turn?`<span class="egx-badge" dir="ltr">${f(lastFl.turn,2)}B</span>`:''}</div>
-            <div class="egx-kval" style="font-size:13.5px;line-height:1.45">${bestR&&bestR.dChg>0?`<span class="up">▲ ${esc(bestR.sym)} <b dir="ltr">${sg(bestR.dChg)}</b></span>`:'—'}${worstR&&worstR.dChg<0?` <span class="dn">▼ ${esc(worstR.sym)} <b dir="ltr">${sg(worstR.dChg)}</b></span>`:''}</div>
-            <div class="egx-ksub">${lastFl?`<span>الأجانب: <b class="${cls(lastFl.fo)}" dir="ltr">${sg(lastFl.fo,1)}م</b></span><span>· المؤسسات: <b class="${cls(lastFl.inst)}" dir="ltr">${sg(lastFl.inst,1)}م</b></span>`:'<span>لا توجد بيانات تدفقات</span>'}</div>
+            <div class="egx-klbl"><span>أكبر محرّك اليوم والتدفقات</span></div>
+            <div class="egx-kval" style="font-size:13px;line-height:1.45">${bestR&&bestR.dChg>0?`<span class="up">▲ ${esc(bestR.sym)} <b dir="ltr">${sg(bestR.contribBps||0,0)}bps</b></span>`:'—'}${worstR&&worstR.dChg<0?` <span class="dn">▼ ${esc(worstR.sym)} <b dir="ltr">${sg(worstR.contribBps||0,0)}bps</b></span>`:''}</div>
+            <div class="egx-ksub">${lastFl?`<span>أجانب: <b class="${cls(lastFl.fo)}" dir="ltr">${sg(lastFl.fo,1)}م</b></span><span>· مؤسسات: <b class="${cls(lastFl.inst)}" dir="ltr">${sg(lastFl.inst,1)}م</b></span>`:'<span>لا توجد تدفقات</span>'}</div>
           </div>
         </div>
-        ${(()=>{
-          const hits=d.rows.filter(r=>{const nt=typeof S!=='undefined'&&S.egx&&S.egx.notes&&S.egx.notes[r.sym];return nt&&nt.alert>0&&r.px>0&&r.px>=nt.alert}).map(r=>r.sym);
-          const cashW=totWithCash>0?scCash/totWithCash*100:0;
-          const lim=typeof S!=='undefined'&&S.egx&&S.egx.lim?S.egx.lim:30;
-          const msgs=[];
-          if(hits.length)msgs.push('🎯 حقق السعر المستهدف: <b>'+hits.map(esc).join('، ')+'</b>');
-          if(alpha!=null)msgs.push((alpha>=0?'تفوق على EGX30 بـ ':'تراجع عن EGX30 بـ ')+'<b dir="ltr">'+sg(alpha,2)+'%</b>');
-          if(d.top&&d.top.w>lim)msgs.push('⚠ تركّز '+esc(d.top.sym)+' ('+f(d.top.w,1)+'%)');
-          if(cashW<5)msgs.push('كاش الوساطة منخفض ('+f(cashW,1)+'%)');
-          return msgs.length?`<div class="egx-ai-strip"><span>🧠</span><span>${msgs.join(' · ')}</span></div>`:'';
-        })()}
+        ${aiChips.length?`<div class="egx-ai-strip"><span><b>✦ ملخص AI الفوري:</b></span><div class="egx-ai-chips">${aiChips.join('')}</div></div>`:''}
         ${barOpen?`
         <div class="egx-tbar">
           <div class="egx-fpills" role="group" aria-label="تصفية جدول البورصة الحية">${flts.map(([k,l])=>`<button type="button" class="egx-fpill" data-egx-flt="${k}" aria-pressed="${barFlt===k}">${l}</button>`).join('')}</div>
-          <input id="egxBarQ" class="egx-qsearch" type="search" placeholder="بحث سريع بالرمز أو الاسم..." value="${esc(barQ)}" aria-label="بحث سريع في الأسهم">
+          <div class="egx-tbar-right">
+            <div class="egx-seg" role="group" aria-label="عدسة الأعمدة">
+              <button type="button" data-egx-lens="all" aria-pressed="${barLens==='all'}">شامل</button>
+              <button type="button" data-egx-lens="live" aria-pressed="${barLens==='live'}">لحظي</button>
+              <button type="button" data-egx-lens="ai" aria-pressed="${barLens==='ai'}">فني AI</button>
+            </div>
+            ${sectors.length>1?`<select id="egxBarSec" class="egx-sec-sel" aria-label="تصفية حسب القطاع"><option value="">كل القطاعات</option>${sectors.map(s=>`<option value="${esc(s)}"${barSec===s?' selected':''}>${esc(s)}</option>`).join('')}</select>`:''}
+            <input id="egxBarQ" class="egx-qsearch" type="search" placeholder="بحث بالرمز أو الاسم أو القطاع..." value="${esc(barQ)}" aria-label="بحث سريع في الأسهم">
+          </div>
         </div>
         <div class="egx-twrap"><table class="egx-tbl"><thead><tr>
-          <th>${sortBtn('sym','السهم')}</th>
-          <th>${sortBtn('px','السعر والمدى')}</th>
-          <th>${sortBtn('dPct','اليوم %')}</th>
-          <th>${sortBtn('dChg','المساهمة')}</th>
-          <th>${sortBtn('val','القيمة والوزن')}</th>
-          <th>${sortBtn('upl','الربح / التكلفة')}</th>
+          <th>${sortBtn('sym','السهم والقطاع')}</th>
+          ${showSpark?`<th>${sortBtn('spark','الاتجاه (20ج)')}</th>`:''}
+          ${showPx?`<th>${sortBtn('px','السعر ومدى الجلسة')}</th>`:''}
+          ${showDay?`<th>${sortBtn('dChg','اليوم والأثر (bps)')}</th>`:''}
+          ${showVal?`<th>${sortBtn('val','القيمة والوزن')}</th>`:''}
+          ${showUpl?`<th>${sortBtn('upl','الربح / التكلفة')}</th>`:''}
+          ${showAi?`<th>${sortBtn('aiScore','تقييم AI')}</th>`:''}
         </tr></thead><tbody>
           ${fltRows.length?fltRows.map(r=>{
             const q=r.q||{},hasRng=q.high>q.low&&q.low>0&&r.px>0,rngPos=hasRng?Math.min(100,Math.max(0,(r.px-q.low)/(q.high-q.low)*100)):null;
-            const nt=(typeof S!=='undefined'&&S.egx&&S.egx.notes&&S.egx.notes[r.sym])||null,hit=nt&&nt.alert>0&&r.px>0&&r.px>=nt.alert;
-            return`<tr data-egx="tile" data-sym="${esc(r.sym)}" title="اضغط للتركيز على ${esc(r.sym)}">
-              <td><b>${esc(r.sym)}</b>${nt&&nt.alert>0?` <small class="${hit?'up':'mu'}">🎯</small>`:''}<br><small class="mu">${esc(r.name)}</small><div class="egx-row-acts"><button type="button" class="egx-row-btn" data-a="egxtech" data-sym="${esc(r.sym)}">تحليل</button><button type="button" class="egx-row-btn" data-egx="edit" data-sym="${esc(r.sym)}">تعديل</button></div></td>
-              <td><b dir="ltr">${r.px>0?f(r.px,2):'—'}</b>${hasRng?`<div class="egx-rng" title="${f(q.low,2)}–${f(q.high,2)}"><i style="left:${rngPos.toFixed(1)}%"></i></div><small class="mu" dir="ltr" style="font-size:10.5px">${f(q.low,2)}–${f(q.high,2)}</small>`:''}</td>
-              <td class="${cls(r.dPct)}"><b dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</b></td>
-              <td class="${cls(r.dChg)}"><b dir="ltr">${r.dChg==null?'—':sg(r.dChg)}</b>${r.dChg!=null?' <small class="mu">ج.م</small>':''}</td>
-              <td><b dir="ltr">${r.px>0?f(r.val):'—'}</b><br><small class="mu" dir="ltr">${f(r.w,1)}%</small><div class="egx-wmini"><i style="width:${Math.min(100,r.w).toFixed(1)}%"></i></div></td>
-              <td class="${r.upl==null?'mu':cls(r.upl)}"><b dir="ltr">${r.upl==null?'—':sg(r.upl)}</b>${r.uplPct!=null?`<br><small dir="ltr">${sg(r.uplPct*100,1)}%</small>`:''}${r.avg>0?`<br><small class="mu" dir="ltr">م: ${f(r.avg,2)}</small>`:''}</td>
-            </tr>`;
-          }).join(''):'<tr><td colspan="6" class="mu" style="text-align:center;padding:14px">لا توجد أسهم مطابقة للتصفية الحالية.</td></tr>'}
-        </tbody></table></div>
+            const isOpen=focusSym===r.sym;
+            const sgInfo=scoreSignalLabel(r.aiScore,50);
+            const overLim=r.w>lim;
+            return`<tr class="egx-srow${isOpen?' open':''}" data-egx="tile" data-sym="${esc(r.sym)}" aria-expanded="${isOpen}" title="اضغط لفتح تفاصيل الذكاء الاصطناعي لـ ${esc(r.sym)}">
+              <td><div class="egx-sym-cell"><span class="egx-tkr" style="--tk:${tkrColor(r.sym)}">${esc(r.sym.slice(0,5))}</span><div class="egx-sym-meta"><div class="egx-sym-top"><b>${esc(r.sym)}</b><span class="egx-sec-pill">${esc(r.sec)}</span>${r.nt&&r.nt.alert>0?`<small class="${r.alertHit?'up':'mu'}" title="تنبيه عند ${f(r.nt.alert,2)}">🎯</small>`:''}${r.nt&&r.nt.note?`<small class="mu" title="${esc(r.nt.note)}">📝</small>`:''}</div><small class="mu" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px">${esc(r.name)}</small></div></div></td>
+              ${showSpark?`<td><div class="egx-spark-wrap">${buildSparkSvg(r.sparkVals,84,28,r.sym,'ج.م')}${r.sparkRet!=null?`<small class="${cls(r.sparkRet)}" dir="ltr" style="font-size:10px;font-weight:700">${sg(r.sparkRet,1)}%</small>`:''}</div></td>`:''}
+              ${showPx?`<td><b dir="ltr">${r.px>0?f(r.px,2):'—'}</b>${q.source==='ذاكرة محلية'?' <small class="au" title="سعر محفوظ محلياً">◷</small>':''}${hasRng?`<div class="egx-rng" dir="ltr" title="المدى: ${f(q.low,2)} – ${f(q.high,2)} (${Math.round(rngPos)}%)"><span class="egx-rng-fill" style="width:${rngPos.toFixed(1)}%"></span><i style="left:${rngPos.toFixed(1)}%"></i></div><small class="mu" dir="ltr" style="font-size:10px">${f(q.low,2)}–${f(q.high,2)}</small>`:''}</td>`:''}
+              ${showDay?`<td class="${cls(r.dPct)}"><span class="egx-badge ${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</span>${r.dChg!=null?`<br><small dir="ltr">${sg(r.dChg)} ج.م${r.contribBps!=null?` · ${sg(r.contribBps,0)}bps`:''}</small>`:''}</td>`:''}
+              ${showVal?`<td><b dir="ltr">${r.px>0?f(r.val):'—'}</b><br><small class="${overLim?'dn':'mu'}" dir="ltr">${f(r.w,1)}%${overLim?' ⚠':''} · ${f(r.qty)} س</small><div class="egx-wmini${overLim?' over':''}"><i style="width:${Math.min(100,r.w).toFixed(1)}%"></i></div></td>`:''}
+              ${showUpl?`<td class="${r.upl==null?'mu':cls(r.upl)}"><b dir="ltr">${r.upl==null?'—':sg(r.upl)}</b>${r.uplPct!=null?`<br><small dir="ltr">${sg(r.uplPct*100,1)}%</small>`:''}${r.avg>0?`<br><small class="mu" dir="ltr">م: ${f(r.avg,2)}</small>`:''}</td>`:''}
+              ${showAi?`<td><div class="egx-ring-cell">${buildScoreRing(r.aiScore)}<div>${r.aiScore!=null?`<b dir="ltr">${r.aiScore}</b><br>`:''}<span class="egx-badge ${sgInfo.cls}" style="font-size:10px;padding:1px 6px">${sgInfo.lbl}</span></div></div></td>`:''}
+            </tr>${isOpen?`<tr class="egx-drawer-row"><td colspan="${colSpan}">${buildDrawerHtml(r,lim)}</td></tr>`:''}`;
+          }).join(''):`<tr><td colspan="${colSpan}" class="mu" style="text-align:center;padding:16px">لا توجد أسهم مطابقة للتصفية الحالية.</td></tr>`}
+        </tbody>${fltRows.length?`<tfoot><tr>
+          <td>الإجمالي المعروض (${fltRows.length})</td>
+          ${showSpark?'<td>—</td>':''}
+          ${showPx?'<td>—</td>':''}
+          ${showDay?`<td class="${cls(fltTotDChg)}" dir="ltr">${sg(fltTotDChg)} ج.م · ${sg(fltTotBps,0)}bps</td>`:''}
+          ${showVal?`<td dir="ltr">${f(fltTotVal)} (${f(fltTotW,1)}%)</td>`:''}
+          ${showUpl?`<td class="${cls(fltTotUpl)}" dir="ltr">${sg(fltTotUpl)}${fltUplPct!=null?` (${sg(fltUplPct,1)}%)`:''}</td>`:''}
+          ${showAi?'<td>—</td>':''}
+        </tr></tfoot>`:''}</table></div>
         <div class="egx-mcards">
           ${fltRows.length?fltRows.map(r=>{
             const q=r.q||{},hasRng=q.high>q.low&&q.low>0&&r.px>0,rngPos=hasRng?Math.min(100,Math.max(0,(r.px-q.low)/(q.high-q.low)*100)):null;
-            const nt=(typeof S!=='undefined'&&S.egx&&S.egx.notes&&S.egx.notes[r.sym])||null,hit=nt&&nt.alert>0&&r.px>0&&r.px>=nt.alert;
-            return`<div class="egx-mcard" data-egx="tile" data-sym="${esc(r.sym)}">
+            const isOpen=focusSym===r.sym,sgInfo=scoreSignalLabel(r.aiScore,50);
+            return`<div class="egx-mcard${isOpen?' open':''}" data-egx="tile" data-sym="${esc(r.sym)}">
               <div class="egx-mcard-top">
-                <div style="min-width:0"><b>${esc(r.sym)}</b>${nt&&nt.alert>0?` <small class="${hit?'up':'mu'}">🎯</small>`:''} <small class="mu">${esc(r.name)}</small></div>
-                <div style="text-align:end;white-space:nowrap"><b dir="ltr">${r.px>0?f(r.px,2):'—'}</b> <span class="egx-badge ${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</span></div>
+                <div class="egx-sym-cell"><span class="egx-tkr" style="--tk:${tkrColor(r.sym)}">${esc(r.sym.slice(0,5))}</span><div class="egx-sym-meta"><b>${esc(r.sym)} <span class="egx-sec-pill">${esc(r.sec)}</span></b><small class="mu">${esc(r.name)}</small></div></div>
+                <div style="text-align:end;white-space:nowrap"><b dir="ltr">${r.px>0?f(r.px,2):'—'}</b><br><span class="egx-badge ${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</span></div>
               </div>
               <div class="egx-mcard-mid">
-                <span>اليوم<b class="${cls(r.dChg)}" dir="ltr">${r.dChg==null?'—':sg(r.dChg)+' ج.م'}</b></span>
+                <span>اليوم / الأثر<b class="${cls(r.dChg)}" dir="ltr">${r.dChg==null?'—':sg(r.dChg)}${r.contribBps!=null?` <small>(${sg(r.contribBps,0)}bps)</small>`:''}</b></span>
                 <span>القيمة (${f(r.w,1)}%)<b dir="ltr">${r.px>0?f(r.val):'—'}</b></span>
                 <span>الربح/الخسارة<b class="${r.upl==null?'mu':cls(r.upl)}" dir="ltr">${r.upl==null?'—':sg(r.upl)}${r.uplPct!=null?' ('+sg(r.uplPct*100,1)+'%)':''}</b></span>
               </div>
               <div class="egx-mcard-bot">
-                <div style="flex:1;min-width:100px">${hasRng?`<div class="egx-rng" title="${f(q.low,2)}–${f(q.high,2)}"><i style="left:${rngPos.toFixed(1)}%"></i></div><small class="mu" dir="ltr" style="font-size:10px">${f(q.low,2)}–${f(q.high,2)}</small>`:`<small class="mu" dir="ltr">متوسط: ${r.avg>0?f(r.avg,2):'—'}</small>`}</div>
-                <div class="egx-row-acts"><button type="button" class="egx-row-btn" data-a="egxtech" data-sym="${esc(r.sym)}">تحليل</button><button type="button" class="egx-row-btn" data-egx="edit" data-sym="${esc(r.sym)}">تعديل</button></div>
+                ${buildSparkSvg(r.sparkVals,76,24,'m_'+r.sym,'ج.م')}
+                ${hasRng?`<div style="flex:1;min-width:86px"><div class="egx-rng" dir="ltr"><span class="egx-rng-fill" style="width:${rngPos.toFixed(1)}%"></span><i style="left:${rngPos.toFixed(1)}%"></i></div></div>`:''}
+                <span class="egx-badge ${sgInfo.cls}">${r.aiScore!=null?'AI '+r.aiScore+' · ':''}${sgInfo.lbl}</span>
               </div>
+              ${isOpen?buildDrawerHtml(r,lim):''}
             </div>`;
           }).join(''):'<div class="mu" style="text-align:center;padding:12px">لا توجد أسهم مطابقة للتصفية الحالية.</div>'}
         </div>`:''}
@@ -7975,7 +8244,8 @@ details.egx-fold[open]>summary{margin-bottom:8px}
       if(bar)bar.replaceWith(nb);else if(jn&&jn.parentNode===kpi.parentNode)jn.insertAdjacentElement('afterend',nb);else kpi.parentNode.insertBefore(nb,kpi);
       if(keepQ){const nq=$('#egxBarQ');if(nq){nq.focus();try{nq.setSelectionRange(qPos,qPos)}catch(_){}}}
     }
-    // خريطة اليوم + بطاقة السهم
+
+    // خريطة اليوم + بطاقة السهم الموحّدة (صافي ضريبة توزيعات 5% متطابقة مع ×0.95)
     const hs=JSON.stringify([rows.map(r=>[r.sym,r.px,r.dPct,Math.round(r.w)]),focusSym]);let hm=$('#egxHeat');
     if(hm&&hm.dataset.sig===hs)return;if(hm)hm.remove();if(!rows.length)return;
     hm=document.createElement('div');hm.id='egxHeat';hm.className='egx-hm';hm.dataset.sig=hs;
@@ -7983,8 +8253,8 @@ details.egx-fold[open]>summary{margin-bottom:8px}
     const tiles=rows.map(r=>{const p=r.dPct,k=Math.min(1,Math.abs(p||0)/6),col=p==null?'var(--ln)':`color-mix(in srgb,var(${p>=0?'--up':'--dn'}) ${Math.round(10+k*48)}%,var(--sf))`;
       return `<button type="button" class="egx-tile" data-egx="tile" data-sym="${esc(r.sym)}" aria-pressed="${r.sym===focusSym}" style="--w:${Math.max(6,Math.round(r.w))};background:${col}" title="${esc(r.name)} · وزن ${f(r.w,1)}%${r.dChg!=null?' · مساهمة اليوم '+sg(r.dChg)+' ج.م':''}"><b>${esc(r.sym)}</b><small dir="ltr">${p==null?'—':sg(p,2)+'%'}</small></button>`}).join('');
     let fc='';const r=rows.find(x=>x.sym===focusSym);
-    if(r){const q=r.q||{},dv=q.div1Y>0&&r.px>0?f(q.div1Y*0.95/r.px*100,1)+'%':'—';
-      fc=`<div class="egx-focus" id="egxFocus"><div class="egx-fh"><b>${esc(r.sym)}</b><span class="mu">${esc(r.name)} · ${esc(r.sec)}</span><button type="button" class="egx-x" data-egx="close" aria-label="إغلاق">✕</button></div><div class="egx-fg"><span>السعر<b dir="ltr">${f(r.px,2)}</b></span><span>اليوم<b class="${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</b></span><span>الكمية<b dir="ltr">${f(r.qty)}</b></span><span>الوزن<b dir="ltr">${f(r.w,1)}%</b></span><span>القيمة (ج.م)<b dir="ltr">${f(r.val)}</b></span><span>المتوسط<b dir="ltr">${r.avg>0?f(r.avg,2):'—'}</b></span><span>غير محقق<b class="${cls(r.upl)}" dir="ltr">${r.upl==null?'—':sg(r.upl)+' ('+sg(r.uplPct*100,1)+'%)'}</b></span><span>عائد التوزيعات (صافي 10%)<b dir="ltr">${dv}</b></span></div><div class="egx-fa"><button type="button" class="p" data-egx="trade">شراء / بيع / تعديل</button><button type="button" data-egx="row">إظهار في الجدول</button></div></div>`}
+    if(r){const q=r.q||{},grossY=q.div1Y>0&&r.px>0?(q.div1Y/r.px*100):null,dv=grossY!=null?f(grossY*0.95,2)+'%':'—';
+      fc=`<div class="egx-focus" id="egxFocus"><div class="egx-fh"><b>${esc(r.sym)}</b><span class="mu">${esc(r.name)} · ${esc(r.sec)}</span><button type="button" class="egx-x" data-egx="close" aria-label="إغلاق">✕</button></div><div class="egx-fg"><span>السعر<b dir="ltr">${f(r.px,2)}</b></span><span>اليوم<b class="${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</b></span><span>الكمية<b dir="ltr">${f(r.qty)}</b></span><span>الوزن<b dir="ltr">${f(r.w,1)}%</b></span><span>القيمة (ج.م)<b dir="ltr">${f(r.val)}</b></span><span>المتوسط<b dir="ltr">${r.avg>0?f(r.avg,2):'—'}</b></span><span>غير محقق<b class="${cls(r.upl)}" dir="ltr">${r.upl==null?'—':sg(r.upl)+' ('+sg(r.uplPct*100,1)+'%)'}</b></span><span>عائد التوزيعات (صافي 5%)<b dir="ltr" title="${grossY!=null?'إجمالي قبل الضريبة: '+f(grossY,2)+'%':''}">${dv}</b></span></div><div class="egx-fa"><button type="button" class="p" data-egx="trade">شراء / بيع / تعديل</button><button type="button" data-egx="row">إظهار في الجدول الذكي</button></div></div>`}
     hm.innerHTML=`<div class="egx-hmh"><h3>🗺️ خريطة اليوم <small class="mu">(المساحة = الوزن · اللون = التغير)</small></h3><span class="mu" style="font-size:12px"><b class="up">${d.dayUp}</b> صاعد · <b class="dn">${d.dayDn}</b> هابط${best&&best.dChg>0?` · أكبر مساهم <b>${esc(best.sym)}</b> <span class="up" dir="ltr">${sg(best.dChg)}</span>`:''}${worst&&worst.dChg<0?` · أكبر ضاغط <b>${esc(worst.sym)}</b> <span class="dn" dir="ltr">${sg(worst.dChg)}</span>`:''}</span></div><div class="egx-heat">${tiles}</div>${fc}`;
     const nt=kpi.querySelector('.notice');nt?kpi.insertBefore(hm,nt):kpi.appendChild(hm);
   }
@@ -7994,19 +8264,20 @@ details.egx-fold[open]>summary{margin-bottom:8px}
     if(!onEgx())return;const T=e.target&&e.target.closest?e.target:null;if(!T)return;
     const a=T.closest('nav.jump a[href^="#"]');
     if(a){const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(t){e.preventDefault();const jn=$('nav.jump[aria-label="أقسام البورصة الحية"]');if(jn)jn.querySelectorAll('a').forEach(x=>x.classList.toggle('active',x===a));const dt=t.querySelector(':scope>details.egx-fold');if(dt){dt.open=true;OPEN.add(id)}t.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'})}return}
-    const fb=T.closest('[data-egx-flt]');if(fb){barFlt=fb.dataset.egxFlt||'all';run();return}
+    const fb=T.closest('[data-egx-flt]');if(fb){barFlt=fb.dataset.egxFlt||'all';barOpen=true;run();return}
+    const lb=T.closest('[data-egx-lens]');if(lb){barLens=lb.dataset.egxLens||'all';run();return}
     const sb=T.closest('[data-egx-sort]');if(sb){const sk=sb.dataset.egxSort;if(barSort===sk)barDir*=-1;else{barSort=sk;barDir=sk==='sym'?1:-1}run();return}
     const b=T.closest('[data-egx]');if(!b)return;const k=b.dataset.egx;
     if(k==='bartog'){barOpen=!barOpen;run()}
-    else if(k==='edit'){const s=$('#egx-trade'),dt=s&&s.querySelector(':scope>details.egx-fold');if(dt){dt.open=true;OPEN.add('egx-trade')}const sym=b.dataset.sym;const fb=document.querySelector('#egx-list [data-a="egxfill"][data-sym="'+sym+'"]');if(fb)fb.click();return}
-    else if(k==='tile'){if(T.closest('button[data-a],button[data-egx="edit"]'))return;focusSym=focusSym===b.dataset.sym?'':b.dataset.sym;run()}
+    else if(k==='mode'){barMode=barMode==='cards'?'table':'cards';barOpen=true;run()}
+    else if(k==='edit'){openTradeFor(b.dataset.sym);return}
+    else if(k==='tile'){if(T.closest('button[data-a],button[data-egx="edit"],.egx-drawer'))return;focusSym=focusSym===b.dataset.sym?'':b.dataset.sym;run()}
     else if(k==='close'){focusSym='';run()}
-    else if(k==='row'){const ls=$('#egx-list'),ldt=ls&&ls.querySelector(':scope>details.egx-fold');if(ldt){ldt.open=true;OPEN.add('egx-list')}const re=new RegExp('(^|\\s)'+focusSym.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\s|$)'),tr=[...document.querySelectorAll('#egx-list tr')].find(x=>x.cells&&x.cells[0]&&re.test(x.cells[0].textContent));
+    else if(k==='row'){barOpen=true;barFlt='all';barSec='';barQ='';run();const tr=document.querySelector('#egxBar tr.egx-srow[data-sym="'+focusSym.replace(/"/g,'')+'"]');
       if(tr){tr.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});tr.classList.remove('egx-flash');void tr.offsetWidth;tr.classList.add('egx-flash')}}
-    else if(k==='trade'){const s=$('#egx-trade'),dt=s&&s.querySelector(':scope>details.egx-fold');if(dt){dt.open=true;OPEN.add('egx-trade')}
-      const i=$('#egxSym');if(i&&focusSym){i.value=focusSym;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}
-      if(s)s.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});const q=$('#egxQty');if(q)setTimeout(()=>q.focus({preventScroll:true}),350)}
+    else if(k==='trade'){openTradeFor(focusSym)}
   });
+  document.addEventListener('change',e=>{if(e.target&&e.target.id==='egxBarSec'){barSec=e.target.value||'';run()}});
   document.addEventListener('input',e=>{if(e.target&&e.target.id==='egxBarQ'){barQ=e.target.value||'';run()}});
   const app=$('#app');
   if(app){obs=new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(run,90)});obs.observe(app,{childList:true,subtree:true})}
@@ -8636,178 +8907,189 @@ details.egx-fold>summary{
 
 <style id="mf-hero-v3-css">
 .hero.mf-v3-rim{
-  padding:1.2px!important;
+  padding:1.5px!important;
   border-radius:26px!important;
-  background:conic-gradient(from 210deg at 50% 50%,rgba(229,190,103,.48),rgba(52,211,153,.26),rgba(255,255,255,.08),rgba(229,190,103,.36))!important;
+  background:conic-gradient(from 215deg at 50% 50%,rgba(245,206,114,.62),rgba(74,222,128,.38),rgba(248,250,252,.18),rgba(245,206,114,.48))!important;
   border:0!important;
-  box-shadow:0 24px 54px -18px rgba(4,28,22,.52)!important;
+  box-shadow:0 26px 56px -18px rgba(3,20,15,.62),0 4px 16px -4px rgba(16,185,129,.16)!important;
 }
 .hero.mf-v3-rim::before,.hero.mf-v3-rim::after{display:none!important;content:none!important}
 #mfHeroCard + .bar{display:none!important}
 .mf-v3-card{
   position:relative;overflow:hidden;border-radius:25px;
-  background:radial-gradient(125% 90% at 88% -5%,rgba(16,185,129,.19) 0%,transparent 52%),radial-gradient(95% 80% at 8% 105%,rgba(229,190,103,.12) 0%,transparent 50%),linear-gradient(165deg,#0b2319 0%,#07150f 55%,#040b08 100%);
-  padding:14px 15px 12px;color:#f5f8f6;display:flex;flex-direction:column;gap:10px;
+  background:
+    radial-gradient(120% 85% at 86% -4%,rgba(16,185,129,.24) 0%,transparent 52%),
+    radial-gradient(95% 78% at 10% 104%,rgba(245,206,114,.15) 0%,transparent 50%),
+    linear-gradient(168deg,#0f2d24 0%,#091c16 54%,#05110d 100%);
+  padding:15px 15px 13px;color:#f8fafc;display:flex;flex-direction:column;gap:11px;
+}
+.mf-v3-card .mf-ltr-num,.mf-v3-card bdi[dir="ltr"],.mf-v3-card [dir="ltr"]{
+  direction:ltr!important;unicode-bidi:isolate!important;font-variant-numeric:tabular-nums!important;
 }
 .mf-v3-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.mf-v3-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);font-size:10.5px;font-weight:700;color:#a5bab0;white-space:nowrap}
-.mf-v3-badge i{width:6px;height:6px;border-radius:50%;display:inline-block}
-.mf-v3-cur{display:inline-flex;padding:2.5px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);gap:2px}
-.mf-v3-cur button{font-size:10.5px;font-weight:700;padding:2.5px 9px;min-height:26px;border-radius:7.5px;border:0;background:transparent;color:#a5bab0;cursor:pointer}
-.mf-v3-cur button.on{background:#f5f8f6;color:#07150f}
+.mf-v3-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(241,245,249,.08);border:1px solid rgba(255,255,255,.16);font-size:11px;font-weight:700;color:#e2eee8;white-space:nowrap}
+.mf-v3-badge i{width:7px;height:7px;border-radius:50%;display:inline-block;box-shadow:0 0 8px currentColor}
+.mf-v3-cur{display:inline-flex;padding:3px;border-radius:11px;background:rgba(241,245,249,.08);border:1px solid rgba(255,255,255,.16);gap:2px}
+.mf-v3-cur button{font-size:11px;font-weight:800;padding:3px 10px;min-height:27px;border-radius:8px;border:0;background:transparent;color:#cbe0d6;cursor:pointer;transition:background .15s,color .15s}
+.mf-v3-cur button.on{background:#ffffff;color:#05140f;box-shadow:0 2px 6px rgba(0,0,0,.28)}
 .mf-v3-stage{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.mf-v3-kicker{font-size:11px;font-weight:700;color:#a5bab0;display:flex;align-items:center;gap:6px}
-.mf-v3-simtag{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:rgba(229,190,103,.16);color:#e5be67}
-.mf-v3-stage>div:first-child{min-width:0;flex:1}.mf-v3-main{display:flex;align-items:baseline;gap:5px;min-width:0}.mf-v3-main b{font-size:clamp(22px,6.2vw,30px)!important;font-weight:800!important;line-height:1.1!important;letter-spacing:-.02em!important;white-space:nowrap!important;display:inline-block!important;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;color:#f5f8f6!important}
-.mf-v3-unit{font-size:12.5px;font-weight:800;color:#e5be67}
-.mf-v3-eq{font-size:11px;font-weight:600;color:#8fa69b;display:flex;align-items:center;gap:6px;margin-top:1px}
-.mf-v3-eq b{font-size:inherit!important;display:inline!important;color:inherit!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important}
-.mf-v3-sparkbox{width:96px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end}
-.mf-v3-spark{width:96px;height:34px;overflow:visible;cursor:crosshair}
+.mf-v3-kicker{font-size:11.5px;font-weight:700;color:#d2e4dc;display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:transparent}
+.mf-v3-breakbtn{cursor:pointer;min-height:22px!important}
+.mf-v3-breakbtn:hover{color:#ffffff}
+.mf-v3-bchev{font-size:11px;color:#f5ce72;transition:transform .18s}
+.mf-v3-breakbtn[aria-expanded="true"] .mf-v3-bchev{transform:rotate(180deg)}
+.mf-v3-simtag{font-size:9.5px;font-weight:800;padding:1.5px 6.5px;border-radius:6px;background:rgba(245,206,114,.22);border:1px solid rgba(245,206,114,.42);color:#fde68a}
+.mf-v3-stage>div:first-child{min-width:0;flex:1}
+.mf-v3-main{display:flex;align-items:baseline;gap:6px;min-width:0;margin-top:2px}
+.mf-v3-main b{font-size:clamp(24px,6.5vw,32px)!important;font-weight:800!important;line-height:1.1!important;letter-spacing:-.025em!important;white-space:nowrap!important;display:inline-block!important;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:0 2px 12px rgba(0,0,0,.28)!important;color:#ffffff!important;font-variant-numeric:tabular-nums!important}
+.mf-v3-unit{font-size:13px;font-weight:800;color:#f5ce72}
+.mf-v3-eq{font-size:11.5px;font-weight:700;color:#c9ded4;display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
+.mf-v3-eq b,.mf-v3-eq bdi{font-size:inherit!important;display:inline-block!important;color:#f1f7f4!important;font-weight:800!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important}
+.mf-v3-break{padding:9px 11px;border-radius:13px;background:rgba(241,245,249,.065);border:1px solid rgba(245,206,114,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);display:grid;gap:7px;font-size:11px}
+.mf-v3-break-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mf-v3-break-grid>div{padding:6px 8px;border-radius:9px;background:rgba(5,17,13,.48);border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:2px}
+.mf-v3-break-grid>div.tot{border-color:rgba(74,222,128,.36);background:rgba(74,222,128,.09)}
+.mf-v3-break-grid span{font-size:10px;color:#bdd3c9;font-weight:700}
+.mf-v3-break-grid b{font-size:12px!important;font-weight:800!important;color:#ffffff;display:inline-block!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
+.mf-v3-break-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:10px;color:#bdd3c9;padding-top:5px;border-top:1px dashed rgba(255,255,255,.14)}
+.mf-v3-sparkbox{width:102px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.mf-v3-spark{width:102px;height:36px;overflow:visible;cursor:crosshair}
 body.pv .mf-v3-spark{filter:blur(6px)}
-.mf-v3-sparkcap{font-size:9.5px;font-weight:700;color:#34d399;white-space:nowrap}
-.mf-v3-kpis{display:grid;grid-template-columns:1.08fr .86fr 1.06fr;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:7px 2px}
-.mf-v3-kpi{padding:0 5px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;position:relative;text-align:start;background:transparent;border:0;color:inherit}
-.mf-v3-kpi+.mf-v3-kpi::before{content:"";position:absolute;inset-inline-start:0;top:12%;bottom:12%;width:1px;background:rgba(255,255,255,.09)}
+.mf-v3-sparkcap{font-size:10px;font-weight:800;color:#4ade80;white-space:nowrap}
+.mf-v3-kpis{display:grid;grid-template-columns:1.08fr .86fr 1.06fr;background:rgba(241,245,249,.072);border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.10);border-radius:15px;padding:9px 3px}
+.mf-v3-kpi{padding:0 6px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;position:relative;text-align:start;background:transparent;border:0;color:inherit}
+.mf-v3-kpi+.mf-v3-kpi::before{content:"";position:absolute;inset-inline-start:0;top:10%;bottom:10%;width:1px;background:rgba(255,255,255,.14)}
 .mf-v3-kpibtn{cursor:pointer;min-height:auto!important;border-radius:10px}
-.mf-v3-kpibtn:hover{background:rgba(255,255,255,.04)}
-.mf-v3-klbl{font-size:9.5px;font-weight:700;color:#8fa69b;display:flex;align-items:center;gap:3px;white-space:nowrap}
-.mf-v3-kval{font-size:clamp(11px,3.1vw,13px)!important;font-weight:800!important;color:#f5f8f6!important;line-height:1.25!important;display:inline-block!important;max-width:100%;text-align:start;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;white-space:nowrap}
-.mf-v3-ksub{font-size:9px;font-weight:600;color:#768d82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-v3-kpibtn:hover{background:rgba(255,255,255,.06)}
+.mf-v3-klbl{font-size:10px;font-weight:700;color:#cfe2d9;display:flex;align-items:center;gap:3.5px;white-space:nowrap}
+.mf-v3-kval{font-size:clamp(11.2px,3.2vw,13.5px)!important;font-weight:800!important;color:#ffffff!important;line-height:1.25!important;display:inline-block!important;max-width:100%;text-align:start;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;white-space:nowrap;font-variant-numeric:tabular-nums!important}
+.mf-v3-ksub{font-size:9.5px;font-weight:600;color:#b2c9be!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mf-v3-zkrow{display:flex;align-items:center;gap:5px}
-.mf-v3-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px}
-.mf-v3-tab{font-size:10px;font-weight:700;padding:5px 2px;min-height:30px!important;border-radius:8.5px;border:0;background:transparent;color:#a5bab0;cursor:pointer;text-align:center;white-space:nowrap}
-.mf-v3-tab.on{background:rgba(255,255,255,.09);color:#e5be67}
-.mf-v3-deck{background:rgba(255,255,255,.038);border:1px solid rgba(255,255,255,.085);border-radius:15px;padding:10px 11px;min-height:126px;display:flex;flex-direction:column;justify-content:center}
-.mf-v3-pane{display:none;flex-direction:column;gap:8px}
+.mf-v3-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:3.5px;background:rgba(241,245,249,.065);border:1px solid rgba(255,255,255,.14);border-radius:13px}
+.mf-v3-tab{font-size:10.5px;font-weight:700;padding:5.5px 2px;min-height:31px!important;border-radius:9px;border:1px solid transparent;background:transparent;color:#cbe0d6;cursor:pointer;text-align:center;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.mf-v3-tab:hover{color:#ffffff}
+.mf-v3-tab.on{background:linear-gradient(180deg,rgba(245,206,114,.22),rgba(245,206,114,.11));border-color:rgba(245,206,114,.44);color:#fde68a}
+.mf-v3-deck{background:rgba(241,245,249,.06);border:1px solid rgba(255,255,255,.135);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);border-radius:16px;padding:11px;min-height:128px;display:flex;flex-direction:column;justify-content:center}
+.mf-v3-pane{display:none;flex-direction:column;gap:9px}
 .mf-v3-pane.on{display:flex}
-.mf-v3-abar{height:7px;border-radius:999px;background:rgba(255,255,255,.05);display:flex;gap:2px;overflow:hidden}
-.mf-v3-seg{display:block;height:100%;border-radius:999px;transition:opacity .15s}
+.mf-v3-abar{height:8px;border-radius:999px;background:rgba(255,255,255,.09);display:flex;gap:2.5px;overflow:hidden}
+.mf-v3-seg{display:block;height:100%;border-radius:999px;transition:opacity .15s;cursor:pointer}
 .mf-v3-seg.dim{opacity:.28}
-.mf-v3-agrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px}
-.mf-v3-arow{display:flex;align-items:center;justify-content:space-between;padding:3px 5px;min-height:26px!important;border-radius:7px;border:1px solid transparent;background:transparent;color:#f5f8f6;font-size:9.8px;cursor:pointer}
-.mf-v3-arow.on{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.15)}
-.mf-v3-aname{display:flex;align-items:center;gap:4px;font-weight:700;color:#a5bab0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mf-v3-aname i{width:6px;height:6px;border-radius:50%;flex-shrink:0;display:inline-block}
-.mf-v3-amet{display:flex;align-items:center;gap:4px;font-weight:700;white-space:nowrap}
-.mf-v3-amet small{color:#768d82;font-size:9px}
-.mf-v3-p3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
-.mf-v3-pbox{padding:5px 4px;border-radius:10px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;gap:2px}
-.mf-v3-pbox span{font-size:9px;color:#8fa69b;font-weight:700}
-.mf-v3-pbox b{font-size:12.5px!important;font-weight:800!important;display:block!important;color:#f5f8f6!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
-.mf-v3-pbox em{font-style:normal;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.07)}
-.mf-v3-pbox em.up{color:#34d399;background:rgba(52,211,153,.14)}
-.mf-v3-pbox em.dn{color:#fb7185;background:rgba(251,113,133,.14)}
-.mf-v3-pbox em.au{color:#e5be67;background:rgba(229,190,103,.14)}
-.mf-v3-goal{padding-top:6px;border-top:1px dashed rgba(255,255,255,.1);display:flex;flex-direction:column;gap:4px}
-.mf-v3-ghd{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;color:#a5bab0}
-.mf-v3-ghd b{font-size:10px!important;display:inline!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
-.mf-v3-gtrack{height:5.5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
-.mf-v3-gtrack i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e5be67,#34d399)}
-.mf-v3-gnote{display:flex;justify-content:space-between;font-size:9px;color:#768d82}
-.mf-v3-ehd{display:flex;justify-content:space-between;align-items:center;font-size:10px;padding-bottom:4px;border-bottom:1px dashed rgba(255,255,255,.1);gap:6px;flex-wrap:wrap}
-.mf-v3-ehd b{font-size:10.5px!important;display:inline!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
-.mf-v3-epill{padding:1px 7px;border-radius:999px;font-size:9.5px;font-weight:700;background:rgba(52,211,153,.14);color:#34d399}
-.mf-v3-epill.dn{background:rgba(251,113,133,.14);color:#fb7185}
-.mf-v3-egrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px}
-.mf-v3-eitem{display:flex;align-items:center;justify-content:space-between;font-size:9.8px;padding:3px 6px;border-radius:7px;background:rgba(255,255,255,.03)}
-.mf-v3-eitem b{font-size:10px!important;display:inline!important;color:#f5f8f6!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
+.mf-v3-agrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 7px}
+.mf-v3-arow{display:flex;flex-direction:column;gap:4px;padding:5.5px 7px!important;min-height:34px!important;border-radius:9px;border:1px solid rgba(255,255,255,.11);background:rgba(5,17,13,.42);color:#f8fafc;font-size:10.2px;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.mf-v3-arow:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+.mf-v3-arow:active{transform:scale(.98)}
+.mf-v3-arow.on{background:rgba(245,206,114,.12);border-color:rgba(245,206,114,.52)}
+.mf-v3-arow-in{display:flex;align-items:center;justify-content:space-between;width:100%;gap:5px}
+.mf-v3-aname{display:flex;align-items:center;gap:5px;font-weight:700;color:#e4efe9;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf-v3-aname i{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block;box-shadow:0 0 6px currentColor}
+.mf-v3-amet{display:flex;align-items:center;gap:4px;font-weight:800;color:#ffffff;white-space:nowrap}
+.mf-v3-amet small{color:#b7cec3;font-size:9.5px;font-weight:700}
+.mf-v3-aprog{width:100%;height:3px;border-radius:999px;background:rgba(255,255,255,.11);overflow:hidden;display:block}
+.mf-v3-aprog i{display:block;height:100%;border-radius:999px;opacity:1}
+.mf-v3-p3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.mf-v3-pbox{padding:6px 5px;border-radius:11px;background:rgba(5,17,13,.46);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;gap:2px}
+.mf-v3-pbox span{font-size:9.5px;color:#c9ded4;font-weight:700}
+.mf-v3-pbox b{font-size:13px!important;font-weight:800!important;display:block!important;color:#ffffff!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
+.mf-v3-pbox em{font-style:normal;font-size:9.5px;font-weight:800;padding:1.5px 6.5px;border-radius:999px;background:rgba(255,255,255,.10)}
+.mf-v3-pbox em.up{color:#4ade80;background:rgba(74,222,128,.16)}
+.mf-v3-pbox em.dn{color:#fb7185;background:rgba(251,113,133,.16)}
+.mf-v3-pbox em.au{color:#f5ce72;background:rgba(245,206,114,.18)}
+.mf-v3-goal{padding-top:7px;border-top:1px dashed rgba(255,255,255,.16);display:flex;flex-direction:column;gap:4px}
+.mf-v3-ghd{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;color:#d6e6de}
+.mf-v3-ghd b{font-size:10.5px!important;display:inline!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
+.mf-v3-gtrack{height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.mf-v3-gtrack i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f5ce72,#4ade80)}
+.mf-v3-gnote{display:flex;justify-content:space-between;font-size:9.5px;color:#b2c9be}
+.mf-v3-ehd{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;padding-bottom:5px;border-bottom:1px dashed rgba(255,255,255,.16);gap:6px;flex-wrap:wrap}
+.mf-v3-ehd b{font-size:11px!important;display:inline!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
+.mf-v3-epill{padding:1.5px 7.5px;border-radius:999px;font-size:10px;font-weight:800;background:rgba(74,222,128,.16);color:#4ade80}
+.mf-v3-epill.dn{background:rgba(251,113,133,.16);color:#fb7185}
+.mf-v3-egrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 7px}
+.mf-v3-eitem{display:flex;align-items:center;justify-content:space-between;font-size:10px;padding:4px 7px;border-radius:8px;background:rgba(5,17,13,.42);border:1px solid rgba(255,255,255,.1);cursor:pointer;text-align:start;color:#f1f7f4;transition:background .15s,border-color .15s}
+.mf-v3-eitem:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+.mf-v3-eitem b{font-size:10.5px!important;display:inline!important;color:#ffffff!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
 .mf-v3-eitem em{font-style:normal;font-weight:800}
-.mf-v3-eitem em.up{color:#34d399}
+.mf-v3-eitem em.up{color:#4ade80}
 .mf-v3-eitem em.dn{color:#fb7185}
 .mf-v3-srow{display:flex;flex-direction:column;gap:2px}
-.mf-v3-srow div{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#a5bab0}
-.mf-v3-srow b{font-size:10.5px!important;display:inline!important;color:#e5be67!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
-.mf-v3-srow input[type=range]{width:100%;accent-color:#e5be67;height:4px;padding:0;border:0;background:transparent}
-.mf-v3-sfoot{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;padding-top:4px;border-top:1px dashed rgba(255,255,255,.1)}
-.mf-v3-sfoot button{font-size:9.5px;padding:2px 8px;min-height:24px!important;border-radius:7px;background:rgba(255,255,255,.08);color:#f5f8f6;border:1px solid rgba(255,255,255,.16)}
-.mf-v3-macro{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:7px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.085);text-align:center}
-.mf-v3-macro>div,.mf-v3-macro>button{display:flex;flex-direction:column;align-items:center;gap:1px;background:transparent;border:0;padding:0;min-height:auto!important;color:inherit}
-.mf-v3-macro span{font-size:8.5px;font-weight:700;color:#768d82}
-.mf-v3-macro b{font-size:10.5px!important;font-weight:800!important;display:inline!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important;color:#f5f8f6}
-
-.mf-v3-alloc-top{display:flex;align-items:center;gap:10px}
-.mf-v3-donut-wrap{position:relative;width:80px;height:80px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.mf-v3-donut{width:80px;height:80px;transform:rotate(-90deg);overflow:visible}
+.mf-v3-srow div{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:#d6e6de}
+.mf-v3-srow b{font-size:11px!important;display:inline!important;color:#f5ce72!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important}
+.mf-v3-srow input[type=range]{width:100%;accent-color:#f5ce72;height:4px;padding:0;border:0;background:transparent}
+.mf-v3-sfoot{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;padding-top:5px;border-top:1px dashed rgba(255,255,255,.16)}
+.mf-v3-sfoot button{font-size:10px;padding:2.5px 9px;min-height:25px!important;border-radius:8px;background:rgba(255,255,255,.12);color:#ffffff;border:1px solid rgba(255,255,255,.22)}
+.mf-v3-macro{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px 6px;border-radius:13px;background:rgba(241,245,249,.072);border:1px solid rgba(255,255,255,.145);box-shadow:inset 0 1px 0 rgba(255,255,255,.09);text-align:center}
+.mf-v3-macro>div,.mf-v3-macro>button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;padding:3px 2px!important;min-height:auto!important;color:inherit;border-radius:8px;cursor:pointer;transition:background .15s}
+.mf-v3-macro>button+button::before{content:"";position:absolute;inset-inline-start:0;top:14%;bottom:14%;width:1px;background:rgba(255,255,255,.12)}
+.mf-v3-macro>button:hover{background:rgba(255,255,255,.08)}
+.mf-v3-macro span{font-size:9.5px;font-weight:700;color:#c7dcd2}
+.mf-v3-macro b,.mf-v3-macro bdi{font-size:11px!important;font-weight:800!important;display:inline-block!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important;color:#f8fafc;line-height:1.25}
+.mf-v3-mpct{display:block;font-size:9px;font-weight:800;opacity:.95;margin-top:1px}
+.mf-v3-alloc-top{display:flex;align-items:center;gap:11px}
+.mf-v3-donut-wrap{position:relative;width:84px;height:84px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.mf-v3-donut{width:84px;height:84px;transform:rotate(-90deg);overflow:visible}
 .mf-v3-darc{cursor:pointer;transition:stroke-width .2s,opacity .2s,filter .2s}
 .mf-v3-darc.on{stroke-width:10.5;filter:drop-shadow(0 0 6px currentColor)}
 .mf-v3-darc.dim{opacity:.25}
 .mf-v3-dcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:6px}
-.mf-v3-dcenter b{font-size:13px!important;font-weight:800!important;line-height:1.1!important;display:block!important;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important}
-.mf-v3-dcenter span{font-size:8.5px;font-weight:700;color:#8fa69b;max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mf-v3-insp{flex:1;min-width:0;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:3px;transition:border-color .2s,background .2s}
+.mf-v3-dcenter b{font-size:13.5px!important;font-weight:800!important;line-height:1.1!important;display:block!important;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important}
+.mf-v3-dcenter span{font-size:9px;font-weight:700;color:#d6e6de;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf-v3-insp{flex:1;min-width:0;padding:9px 11px;border-radius:13px;background:rgba(5,17,13,.46);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:4px;transition:border-color .2s,background .2s}
 .mf-v3-insp-hd{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.mf-v3-insp-name{display:flex;align-items:center;gap:5px;min-width:0}
-.mf-v3-insp-name i{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block}
-.mf-v3-insp-name b{font-size:11px!important;font-weight:800!important;color:#f5f8f6!important;display:inline!important;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mf-v3-insp-go{font-size:9px;font-weight:700;padding:2px 7px;min-height:22px!important;border-radius:999px;background:rgba(229,190,103,.14);color:#e5be67;border:1px solid rgba(229,190,103,.28);cursor:pointer;white-space:nowrap}
-.mf-v3-insp-val{font-size:15px!important;font-weight:800!important;color:#f5f8f6!important;line-height:1.15!important;margin:0!important}
-.mf-v3-insp-meta{display:flex;align-items:center;gap:6px;font-size:9.5px;color:#8fa69b;font-weight:700}
-.mf-v3-insp-meta em{font-style:normal;font-size:9px;font-weight:800;padding:1px 6px;border-radius:999px}
-.mf-v3-insp-meta em.mf-eq{background:rgba(52,211,153,.14);color:#34d399}
-.mf-v3-insp-meta em.mf-ov{background:rgba(229,190,103,.16);color:#e5be67}
-.mf-v3-insp-meta em.mf-un{background:rgba(56,189,248,.16);color:#38bdf8}
-.mf-v3-seg{cursor:pointer}
-.mf-v3-arow{display:flex;flex-direction:column;gap:3px;padding:4px 6px!important;min-height:30px!important;border-radius:8px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);color:#f5f8f6;font-size:9.8px;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
-.mf-v3-arow:active{transform:scale(.98)}
-.mf-v3-arow.on{background:rgba(255,255,255,.09);border-color:rgba(229,190,103,.38)}
-.mf-v3-arow-in{display:flex;align-items:center;justify-content:space-between;width:100%;gap:4px}
-.mf-v3-aprog{width:100%;height:2px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;display:block}
-.mf-v3-aprog i{display:block;height:100%;border-radius:999px;opacity:.85}
-
-.mf-v3-ipnl{font-size:9px;font-weight:800;padding:1px 6px;border-radius:999px;margin-inline-start:auto}
-.mf-v3-ipnl.up{background:rgba(52,211,153,.14);color:#34d399}
-.mf-v3-ipnl.dn{background:rgba(251,113,133,.14);color:#fb7185}
-.mf-v3-spresets{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:2px}
-.mf-v3-spresets button{font-size:9.5px;font-weight:700;padding:3px 4px;min-height:24px!important;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#a5bab0;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.mf-v3-spresets button:hover,.mf-v3-spresets button.on{background:rgba(229,190,103,.16);border-color:rgba(229,190,103,.42);color:#e5be67}
-.mf-v3-eitem{cursor:pointer;border:1px solid transparent;transition:background .15s,border-color .15s;text-align:start;color:inherit}
-.mf-v3-eitem:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
-.mf-v3-gtrack i,.mf-v3-aprog i,.mf-v3-seg,.mf-v3-darc{transition:all .25s ease}
-
-.mf-v3-insp-meta{flex-wrap:wrap;gap:4px 6px!important}
+.mf-v3-insp-name{display:flex;align-items:center;gap:6px;min-width:0}
+.mf-v3-insp-name i{width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block}
+.mf-v3-insp-name b{font-size:11.5px!important;font-weight:800!important;color:#ffffff!important;display:inline!important;margin:0!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-v3-insp-go{font-size:9.5px;font-weight:800;padding:2.5px 8px;min-height:23px!important;border-radius:999px;background:rgba(245,206,114,.18);color:#fde68a;border:1px solid rgba(245,206,114,.38);cursor:pointer;white-space:nowrap}
+.mf-v3-insp-val{font-size:16px!important;font-weight:800!important;color:#ffffff!important;line-height:1.15!important;margin:0!important}
+.mf-v3-insp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px!important;font-size:10px;color:#cfe2d9;font-weight:700}
 .mf-v3-insp-meta>span,.mf-v3-insp-meta>em{white-space:nowrap;display:inline-flex;align-items:center}
-.mf-v3-ipnl{white-space:nowrap;display:inline-flex;align-items:center}
+.mf-v3-insp-meta em{font-style:normal;font-size:9.5px;font-weight:800;padding:1.5px 6.5px;border-radius:999px}
+.mf-v3-insp-meta em.mf-eq{background:rgba(74,222,128,.18);color:#4ade80}
+.mf-v3-insp-meta em.mf-ov{background:rgba(245,206,114,.20);color:#fde68a}
+.mf-v3-insp-meta em.mf-un{background:rgba(56,189,248,.20);color:#7dd3fc}
+.mf-v3-ipnl{font-size:9.5px;font-weight:800;padding:1.5px 6.5px;border-radius:999px;margin-inline-start:auto;white-space:nowrap;display:inline-flex;align-items:center}
+.mf-v3-ipnl.up{background:rgba(74,222,128,.18);color:#4ade80}
+.mf-v3-ipnl.dn{background:rgba(251,113,133,.18);color:#fda4af}
 .mf-v3-arow:last-child:nth-child(odd){grid-column:1 / -1}
-.mf-v3-ksub{color:#94aba0!important}
-.mf-v3-macro>button{cursor:pointer;border-radius:8px;padding:3px 2px!important;transition:background .15s}
-.mf-v3-macro>button:hover{background:rgba(255,255,255,.06)}
+.mf-v3-spresets{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:2px}
+.mf-v3-spresets button{font-size:9.5px;font-weight:700;padding:3.5px 4px;min-height:25px!important;border-radius:7px;background:rgba(5,17,13,.45);border:1px solid rgba(255,255,255,.14);color:#d2e4dc;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.mf-v3-spresets button:hover,.mf-v3-spresets button.on{background:rgba(245,206,114,.20);border-color:rgba(245,206,114,.48);color:#fde68a}
+.mf-v3-gtrack i,.mf-v3-aprog i,.mf-v3-seg,.mf-v3-darc{transition:all .25s ease}
 .mf-v3-goalbtn{width:100%;text-align:start;background:transparent;border-left:0;border-right:0;border-bottom:0;cursor:pointer;border-radius:0 0 8px 8px;transition:background .15s}
-.mf-v3-goalbtn:hover{background:rgba(255,255,255,.03)}
+.mf-v3-goalbtn:hover{background:rgba(255,255,255,.04)}
 .mf-v3-kpibtn{transition:background .15s}
 .mf-v3-kpibtn:active,.mf-v3-macro>button:active,.mf-v3-insp-go:active{transform:scale(.97)}
-
 .mf-v3-top-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.mf-v3-refbtn{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;min-height:24px!important;border-radius:999px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.28);font-size:10.5px;font-weight:700;color:#6ee7b7;cursor:pointer;transition:background .15s,transform .12s}
-.mf-v3-refbtn:hover{background:rgba(52,211,153,.22)}
+.mf-v3-refbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;min-height:26px!important;border-radius:999px;background:rgba(74,222,128,.16);border:1px solid rgba(74,222,128,.38);font-size:10.5px;font-weight:800;color:#86efac;cursor:pointer;transition:background .15s,transform .12s}
+.mf-v3-refbtn:hover{background:rgba(74,222,128,.26)}
 .mf-v3-refbtn:active{transform:scale(.96)}
 .mf-v3-refbtn.loading{opacity:.75;pointer-events:none}
 .mf-v3-refbtn.loading .mf-v3-rico{display:inline-block;animation:mfSpin .8s linear infinite}
 @keyframes mfSpin{to{transform:rotate(360deg)}}
-.mf-v3-alerts{margin-top:8px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);overflow:hidden}
-.mf-v3-albtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:transparent;border:0;color:#e8f3ed;cursor:pointer;text-align:start;min-height:34px!important;transition:background .15s}
-.mf-v3-albtn:hover{background:rgba(255,255,255,.04)}
+.mf-v3-alerts{margin-top:2px;border-radius:12px;background:rgba(241,245,249,.068);border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.mf-v3-albtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;background:transparent;border:0;color:#f8fafc;cursor:pointer;text-align:start;min-height:36px!important;transition:background .15s}
+.mf-v3-albtn:hover{background:rgba(255,255,255,.06)}
 .mf-v3-albtn-r{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
-.mf-v3-aldot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.mf-v3-altitle{font-size:11px;font-weight:800;color:#f4faf7;white-space:nowrap}
-.mf-v3-alcnt{font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.1);color:#e8f3ed;flex-shrink:0}
-.mf-v3-alprev{font-size:10.5px;color:#94aba0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.mf-v3-alchev{font-size:11px;color:#94aba0;transition:transform .2s;flex-shrink:0}
+.mf-v3-aldot{width:7.5px;height:7.5px;border-radius:50%;flex-shrink:0}
+.mf-v3-altitle{font-size:11px;font-weight:800;color:#ffffff;white-space:nowrap}
+.mf-v3-alcnt{font-size:10px;font-weight:800;padding:1.5px 6.5px;border-radius:999px;background:rgba(255,255,255,.15);color:#ffffff;flex-shrink:0}
+.mf-v3-alprev{font-size:10.5px;color:#c2d7cd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mf-v3-alchev{font-size:11px;color:#c2d7cd;transition:transform .2s;flex-shrink:0}
 .mf-v3-albtn[aria-expanded="true"] .mf-v3-alchev{transform:rotate(180deg)}
-.mf-v3-allist{display:none;flex-direction:column;gap:5px;padding:0 8px 8px;border-top:1px solid rgba(255,255,255,.06);padding-top:7px}
+.mf-v3-allist{display:none;flex-direction:column;gap:5px;padding:8px;border-top:1px solid rgba(255,255,255,.10)}
 .mf-v3-allist.open{display:flex}
-.mf-v3-alitem{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);color:#e8f3ed;cursor:pointer;text-align:start;transition:background .15s,border-color .15s}
-.mf-v3-alitem:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.mf-v3-alitem{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:9px;background:rgba(5,17,13,.48);border:1px solid rgba(255,255,255,.10);color:#f8fafc;cursor:pointer;text-align:start;transition:background .15s,border-color .15s}
+.mf-v3-alitem:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
 .mf-v3-alitem-main{display:flex;align-items:flex-start;gap:7px;min-width:0;flex:1}
 .mf-v3-alico{font-size:13px;line-height:1.2;flex-shrink:0}
 .mf-v3-albody{min-width:0;flex:1}
-.mf-v3-alhead{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:#f4faf7;line-height:1.3}
-.mf-v3-altag{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:5px;white-space:nowrap}
-.mf-v3-altag.dn{background:rgba(251,113,133,.16);color:#fda4af}
-.mf-v3-altag.au{background:rgba(251,191,36,.16);color:#fde68a}
-.mf-v3-altag.up{background:rgba(52,211,153,.16);color:#6ee7b7}
-.mf-v3-alsub{font-size:10.5px;color:#9eb5aa;line-height:1.35;margin-top:2px}
-.mf-v3-algo{font-size:12px;color:#94aba0;flex-shrink:0}
+.mf-v3-alhead{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:#ffffff;line-height:1.3}
+.mf-v3-altag{font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:5px;white-space:nowrap}
+.mf-v3-altag.dn{background:rgba(251,113,133,.20);color:#fda4af}
+.mf-v3-altag.au{background:rgba(245,206,114,.20);color:#fde68a}
+.mf-v3-altag.up{background:rgba(74,222,128,.20);color:#86efac}
+.mf-v3-alsub{font-size:10.5px;color:#bdd3c9;line-height:1.35;margin-top:2px}
+.mf-v3-algo{font-size:12px;color:#c2d7cd;flex-shrink:0}
 </style>
 <script id="mf-hero-v3-js">
 (function(){
@@ -8821,6 +9103,15 @@ body.pv .mf-v3-spark{filter:blur(6px)}
   };
   const uLbl=cur=>cur==='USD'?'$':(cur==='QAR'?'ر.ق':'ج.م');
 
+  document.addEventListener('click',e=>{
+    const bb=e.target&&e.target.closest&&e.target.closest('#mfV3BreakBtn');
+    if(!bb)return;
+    const panel=document.getElementById('mfV3Break');
+    if(!panel)return;
+    const open=panel.hidden;
+    panel.hidden=!open;
+    bb.setAttribute('aria-expanded',open?'true':'false');
+  });
   function selectV3Asset(idx, toggle){
     const card=document.getElementById('mfHeroCard'); if(!card)return;
     const rows=card.querySelectorAll('[data-v3arow]');
@@ -8912,9 +9203,9 @@ body.pv .mf-v3-spark{filter:blur(6px)}
     const eq=document.getElementById('mfV3Eq');
     if(eq){
       const usdEq=Math.round(tot/sUsd).toLocaleString('en-US'), qarEq=Math.round(tot/(sUsd/3.64)).toLocaleString('en-US'), egpEq=Math.round(tot).toLocaleString('en-US');
-      eq.innerHTML=cur==='EGP'?`<span>≈ <b class="mf-ltr-num">$${usdEq}</b></span><span>·</span><span><b class="mf-ltr-num">${qarEq}</b> ر.ق</span>`:
-        cur==='USD'?`<span>≈ <b class="mf-ltr-num">${egpEq}</b> ج.م</span><span>·</span><span><b class="mf-ltr-num">${qarEq}</b> ر.ق</span>`:
-        `<span>≈ <b class="mf-ltr-num">${egpEq}</b> ج.م</span><span>·</span><span><b class="mf-ltr-num">$${usdEq}</b></span>`;
+      eq.innerHTML=cur==='EGP'?`<span>≈ <bdi class="mf-ltr-num" dir="ltr">$${usdEq}</bdi></span><span>·</span><span><bdi class="mf-ltr-num" dir="ltr">${qarEq}</bdi> ر.ق</span>`:
+        cur==='USD'?`<span>≈ <bdi class="mf-ltr-num" dir="ltr">${egpEq}</bdi> ج.م</span><span>·</span><span><bdi class="mf-ltr-num" dir="ltr">${qarEq}</bdi> ر.ق</span>`:
+        `<span>≈ <bdi class="mf-ltr-num" dir="ltr">${egpEq}</bdi> ج.م</span><span>·</span><span><bdi class="mf-ltr-num" dir="ltr">$${usdEq}</bdi></span>`;
     }
     const set=(id,val,signed=false,withU=true)=>{const e=document.getElementById(id);if(e)e.textContent=fmtV3(val,cur,signed,sUsd)+(withU?' '+u:'');};
     set('mfV3Net',net);
