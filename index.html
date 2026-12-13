@@ -1042,10 +1042,18 @@ return`${bkNotice()}${(()=>{
   }
   _egxItems.sort((a,b)=>b.val-a.val);
   const _egxDayPct = _egxPrev>0 ? (_egxDay/_egxPrev*100) : null;
-  let _foNet = null;
+  let _foNet = null, _idx30Val = null, _idx30Pct = null;
   try{
     const _fl=typeof window.__mfLoadFlows==='function'?window.__mfLoadFlows():JSON.parse(localStorage.getItem('mf_egx_flows_v1')||'[]');
-    if(Array.isArray(_fl)&&_fl.length)_foNet=_fl[_fl.length-1].fo;
+    if(Array.isArray(_fl)&&_fl.length){
+      const _lf=_fl[_fl.length-1];
+      _foNet=_lf.fo;
+      if(_lf.egx30>0)_idx30Val=+_lf.egx30;
+    }
+    if(S&&S.egx&&S.egx.idx30&&S.egx.idx30.price>0){
+      _idx30Val=+S.egx.idx30.price;
+      if(S.egx.idx30.chgPct!=null)_idx30Pct=+S.egx.idx30.chgPct;
+    }
   }catch(_){}
 
   // Performance & Goal
@@ -1376,7 +1384,8 @@ return`${bkNotice()}${(()=>{
       <div class="mf-v3-macro" id="mfOvPulse">
         <button type="button" data-nav="pf" data-scroll="pf-pr" title="تحديث سعر الصرف"><span>الدولار</span><b class="mf-ltr-num" id="mfV3MacUsd">${N(c.u,2)}</b></button>
         <button type="button" data-nav="pf" data-scroll="pf-pr" title="تحديث سعر الذهب"><span>الذهب</span><b class="mf-ltr-num" id="mfV3MacOz" style="color:#e5be67">$${N(S.oz,0)}</b></button>
-        <button type="button" data-nav="egx" title="فتح محفظة البورصة الحية"><span>البورصة</span><b class="pvn mf-ltr-num" style="color:${_egxDayPct==null?'inherit':_egxDay>=0?'#34d399':'#fb7185'}">${_egxDayPct==null?'—':(_egxDayPct>=0?'+':'')+_egxDayPct.toFixed(2)+'%'}</b></button>
+        <button type="button" data-nav="egx" title="مؤشر البورصة المصرية EGX30"><span>EGX30</span><b class="pvn mf-ltr-num" style="color:${_idx30Pct==null?'inherit':_idx30Pct>=0?'#34d399':'#fb7185'}">${_idx30Val==null?'—':N(_idx30Val,0)}${_idx30Pct==null?'':' <small style="font-size:8.5px;opacity:.9">('+(_idx30Pct>=0?'+':'')+_idx30Pct.toFixed(1)+'%)</small>'}</b></button>
+        <button type="button" data-nav="egx" title="فتح محفظة البورصة الحية"><span>محفظتي</span><b class="pvn mf-ltr-num" style="color:${_egxDayPct==null?'inherit':_egxDay>=0?'#34d399':'#fb7185'}">${_egxDayPct==null?'—':(_egxDayPct>=0?'+':'')+_egxDayPct.toFixed(2)+'%'}</b></button>
         <button type="button" data-nav="egx" data-scroll="mfV86Flows" title="عرض تدفقات الأجانب"><span>الأجانب</span><b class="pvn mf-ltr-num" style="color:${_foNet==null?'inherit':_foNet>=0?'#34d399':'#fb7185'}">${_foNet==null?'—':(_foNet>=0?'+':'-')+Math.abs(_foNet).toFixed(1)+'M'}</b></button>
       </div>
     </div>
@@ -7755,7 +7764,22 @@ nav.jump[aria-label="أقسام البورصة الحية"] a{font-size:12px;fon
 nav.jump[aria-label="أقسام البورصة الحية"] a:hover,nav.jump[aria-label="أقسام البورصة الحية"] a.active{background:var(--ac);color:var(--ac-ink,#fff);border-color:var(--ac)}
 #egx-kpi.egx-clean .egx-hdr,#egx-kpi.egx-clean .ks{display:none!important}
 #egx-kpi.egx-clean .egx-hm{margin-top:0}
-@media(max-width:540px){#egxBar{padding:11px}#egxBar .egx-kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#egxBar .egx-kval{font-size:15px}#egxBar .egx-qsearch{max-width:100%;width:100%}}
+#egxBar .egx-kcard:last-child:nth-child(odd){grid-column:1 / -1}
+#egxBar .egx-mcards{display:none;flex-direction:column;gap:8px}
+#egxBar .egx-mcard{padding:10px 12px;border:1px solid var(--ln);border-radius:14px;background:var(--sf2,color-mix(in srgb,var(--bg) 50%,var(--sf)));display:flex;flex-direction:column;gap:6px;cursor:pointer}
+#egxBar .egx-mcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#egxBar .egx-mcard-mid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:11.5px;padding-top:6px;border-top:1px dashed var(--ln);font-variant-numeric:tabular-nums}
+#egxBar .egx-mcard-mid span{display:flex;flex-direction:column;gap:1px;color:var(--mu)}
+#egxBar .egx-mcard-mid b{color:var(--ink);font-size:12.5px}
+#egxBar .egx-mcard-bot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:580px){
+  #egxBar{padding:11px}
+  #egxBar .egx-kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #egxBar .egx-kval{font-size:15px}
+  #egxBar .egx-qsearch{max-width:100%;width:100%}
+  #egxBar .egx-twrap{display:none}
+  #egxBar .egx-mcards{display:flex}
+}
 .egx-hm{margin:14px 0 4px}.egx-hmh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}.egx-hmh h3{margin:0;font-size:15px}
 .egx-heat{display:flex;flex-wrap:wrap;gap:5px}
 .egx-tile{flex:var(--w,10) 1 78px;min-height:62px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;text-align:start;padding:7px 9px;border:1px solid var(--ln);border-radius:12px;color:var(--ink);cursor:pointer;font:inherit;transition:transform .12s,box-shadow .12s}
@@ -7786,9 +7810,9 @@ details.egx-fold[open]>summary{margin-bottom:8px}
   const cls=v=>v>0?'up':v<0?'dn':'mu';
   const onEgx=()=>{try{return tab==='egx'}catch(e){return false}};
   const reduced=()=>matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function foldSec(s,id){if(!s||[...s.children].some(x=>x.tagName==='DETAILS'&&x.classList.contains('egx-fold')))return;const h2=[...s.children].find(x=>x.tagName==='H2');if(!h2)return;
+  function foldSec(s,id){if(!s||[...s.children].some(x=>x.tagName==='DETAILS'&&x.classList.contains('egx-fold')))return;const h2=[...s.children].find(x=>x.tagName==='H2')||s.querySelector('h2');if(!h2)return;
     const d=document.createElement('details');d.className='egx-fold';d.dataset.k=id;if(OPEN.has(id))d.open=true;
-    const sm=document.createElement('summary');sm.innerHTML=h2.innerHTML;h2.remove();while(s.firstChild)d.appendChild(s.firstChild);d.prepend(sm);s.appendChild(d)}
+    const sm=document.createElement('summary');sm.innerHTML=h2.innerHTML;const hp=h2.parentElement;h2.remove();if(hp&&hp!==s&&!hp.children.length&&!hp.textContent.trim())hp.remove();while(s.firstChild)d.appendChild(s.firstChild);d.prepend(sm);s.appendChild(d)}
   const prev=window.vEgx;
   if(typeof prev!=='function')return;
   window.vEgx=function(c){
@@ -7924,7 +7948,28 @@ details.egx-fold[open]>summary{margin-bottom:8px}
               <td class="${r.upl==null?'mu':cls(r.upl)}"><b dir="ltr">${r.upl==null?'—':sg(r.upl)}</b>${r.uplPct!=null?`<br><small dir="ltr">${sg(r.uplPct*100,1)}%</small>`:''}${r.avg>0?`<br><small class="mu" dir="ltr">م: ${f(r.avg,2)}</small>`:''}</td>
             </tr>`;
           }).join(''):'<tr><td colspan="6" class="mu" style="text-align:center;padding:14px">لا توجد أسهم مطابقة للتصفية الحالية.</td></tr>'}
-        </tbody></table></div>`:''}
+        </tbody></table></div>
+        <div class="egx-mcards">
+          ${fltRows.length?fltRows.map(r=>{
+            const q=r.q||{},hasRng=q.high>q.low&&q.low>0&&r.px>0,rngPos=hasRng?Math.min(100,Math.max(0,(r.px-q.low)/(q.high-q.low)*100)):null;
+            const nt=(typeof S!=='undefined'&&S.egx&&S.egx.notes&&S.egx.notes[r.sym])||null,hit=nt&&nt.alert>0&&r.px>0&&r.px>=nt.alert;
+            return`<div class="egx-mcard" data-egx="tile" data-sym="${esc(r.sym)}">
+              <div class="egx-mcard-top">
+                <div style="min-width:0"><b>${esc(r.sym)}</b>${nt&&nt.alert>0?` <small class="${hit?'up':'mu'}">🎯</small>`:''} <small class="mu">${esc(r.name)}</small></div>
+                <div style="text-align:end;white-space:nowrap"><b dir="ltr">${r.px>0?f(r.px,2):'—'}</b> <span class="egx-badge ${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</span></div>
+              </div>
+              <div class="egx-mcard-mid">
+                <span>اليوم<b class="${cls(r.dChg)}" dir="ltr">${r.dChg==null?'—':sg(r.dChg)+' ج.م'}</b></span>
+                <span>القيمة (${f(r.w,1)}%)<b dir="ltr">${r.px>0?f(r.val):'—'}</b></span>
+                <span>الربح/الخسارة<b class="${r.upl==null?'mu':cls(r.upl)}" dir="ltr">${r.upl==null?'—':sg(r.upl)}${r.uplPct!=null?' ('+sg(r.uplPct*100,1)+'%)':''}</b></span>
+              </div>
+              <div class="egx-mcard-bot">
+                <div style="flex:1;min-width:100px">${hasRng?`<div class="egx-rng" title="${f(q.low,2)}–${f(q.high,2)}"><i style="left:${rngPos.toFixed(1)}%"></i></div><small class="mu" dir="ltr" style="font-size:10px">${f(q.low,2)}–${f(q.high,2)}</small>`:`<small class="mu" dir="ltr">متوسط: ${r.avg>0?f(r.avg,2):'—'}</small>`}</div>
+                <div class="egx-row-acts"><button type="button" class="egx-row-btn" data-a="egxtech" data-sym="${esc(r.sym)}">تحليل</button><button type="button" class="egx-row-btn" data-egx="edit" data-sym="${esc(r.sym)}">تعديل</button></div>
+              </div>
+            </div>`;
+          }).join(''):'<div class="mu" style="text-align:center;padding:12px">لا توجد أسهم مطابقة للتصفية الحالية.</div>'}
+        </div>`:''}
       `;
       const ae=document.activeElement,keepQ=ae&&ae.id==='egxBarQ',qPos=keepQ?ae.selectionStart:0;
       if(bar)bar.replaceWith(nb);else if(jn&&jn.parentNode===kpi.parentNode)jn.insertAdjacentElement('afterend',nb);else kpi.parentNode.insertBefore(nb,kpi);
@@ -8676,7 +8721,7 @@ body.pv .mf-v3-spark{filter:blur(6px)}
 .mf-v3-srow input[type=range]{width:100%;accent-color:#e5be67;height:4px;padding:0;border:0;background:transparent}
 .mf-v3-sfoot{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;padding-top:4px;border-top:1px dashed rgba(255,255,255,.1)}
 .mf-v3-sfoot button{font-size:9.5px;padding:2px 8px;min-height:24px!important;border-radius:7px;background:rgba(255,255,255,.08);color:#f5f8f6;border:1px solid rgba(255,255,255,.16)}
-.mf-v3-macro{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.085);text-align:center}
+.mf-v3-macro{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:7px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.085);text-align:center}
 .mf-v3-macro>div,.mf-v3-macro>button{display:flex;flex-direction:column;align-items:center;gap:1px;background:transparent;border:0;padding:0;min-height:auto!important;color:inherit}
 .mf-v3-macro span{font-size:8.5px;font-weight:700;color:#768d82}
 .mf-v3-macro b{font-size:10.5px!important;font-weight:800!important;display:inline!important;background:none!important;-webkit-background-clip:border-box!important;text-shadow:none!important;margin:0!important;color:#f5f8f6}
