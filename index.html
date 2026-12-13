@@ -4012,7 +4012,7 @@ document.addEventListener('click',function(e){
     const grp=rx=>{
       for(const seg of norm.split(/\n|(?<=\d)\.(?!\d)/)){
         if(!rx.test(seg))continue;
-        const mm=seg.match(/صافي\s*(?:شراء|مشتريات|بيع|مبيعات)?\s*(?:بقيمة|قدره|بنحو)?\s*(?:اجمالية)?\s*(\d+(?:\.\d+)?)\s*(مليار|مليون|الف)?/);
+        const mm=seg.match(/صافي\s*(?:شراء|مشتريات|بيع|مبيعات)?\s*(?:بقيمة|قدره|قدرها|بنحو|نحو|حوالي|بلغ|بلغت|سجل|سجلت|مسجلا|مسجلة|وصل|وصلت|الي|بـ)?\s*(?:اجمالية)?\s*(\d+(?:\.\d+)?)\s*(مليار|مليون|الف)?/);
         if(!mm)continue;
         const head=seg.slice(0,(mm.index||0)+mm[0].length);
         const isSell=/اتجاه البيعي|صافي بيع|صافي مبيعات|نحو البيع/.test(head);
@@ -4075,7 +4075,7 @@ document.addEventListener('click',function(e){
     // 1) Hapi WP-JSON parallel multi-query backfill
     try{
       const hapiQueries=[
-        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=15&_fields=date,date_gmt,title,content',
+        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=15&_fields=date,date_gmt,title,content&_cb='+Date.now(),
         'https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&search=EGX30&_fields=date,date_gmt,title,content',
         'https://hapijournal.com/wp-json/wp/v2/posts?per_page=8&search='+encodeURIComponent('اختتمت البورصة')+'&_fields=date,date_gmt,title,content',
         'https://hapijournal.com/wp-json/wp/v2/posts?per_page=8&search='+encodeURIComponent('المستثمرين الأجانب')+'&_fields=date,date_gmt,title,content'
@@ -10204,6 +10204,280 @@ table tfoot td{
   #egxBar .egx-fpills{
     grid-template-columns:repeat(6,minmax(0,1fr))!important;
   }
+}
+</style>
+<style id="mf-v214-ov-cards">
+/* v214 — توحيد إطار بطاقتي نبض البورصة ودرع السيولة والزكاة (.mf-ov-card) وتقسيم خلاياها الداخلية */
+.mf-ov-card{
+  background:var(--sf)!important;
+  border:1px solid var(--ln-strong)!important;
+  border-radius:20px!important;
+  box-shadow:var(--sh-card)!important;
+  padding:14px!important;
+}
+.mf-ov-card .mf-ov-hd{
+  padding-bottom:10px;
+  margin-bottom:10px;
+  border-bottom:1px solid var(--ln);
+}
+.mf-ov-card .mf-ov-hd button{
+  background:var(--sf2)!important;
+  color:var(--ac)!important;
+  border:1px solid var(--ln-strong)!important;
+  border-radius:999px!important;
+}
+.mf-ov-card > div:last-child > div{
+  background:color-mix(in srgb,var(--sf2) 56%,var(--sf));
+  border:1px solid var(--ln);
+  border-radius:14px;
+  padding:10px 12px;
+}
+</style>
+<style id="mf-v215-investments-deep">
+/* v215 — تعمّق شامل في تبويب الاستثمارات: تغطية حاويات .tb وصفوف الترويسة بدون thead وصفوف السنوات المجمّعة وشريط القفز .jump */
+.tb{
+  background:var(--sf)!important;
+  border:1px solid var(--ln-strong)!important;
+  border-radius:18px!important;
+  box-shadow:var(--sh-card)!important;
+  overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;
+  margin-top:10px;
+}
+.tb table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:12.5px;
+  font-variant-numeric:tabular-nums;
+}
+.tb tr:has(> th) th,
+.tb thead th{
+  background:color-mix(in srgb,var(--sf2) 86%,var(--sf))!important;
+  color:var(--mu)!important;
+  font-size:11.5px!important;
+  font-weight:700!important;
+  padding:11px 12px!important;
+  border-bottom:1.5px solid var(--ln-strong)!important;
+  border-inline-end:1px solid color-mix(in srgb,var(--ln) 65%,transparent);
+  white-space:nowrap;
+  text-align:start;
+}
+.tb tr:has(> th) th:last-child,
+.tb td:last-child{
+  border-inline-end:0;
+}
+.tb td[colspan]{
+  background:var(--ac-soft)!important;
+  color:var(--ink)!important;
+  font-weight:800!important;
+  font-size:12px!important;
+  padding:9px 12px!important;
+  border-top:1px solid var(--ln-strong)!important;
+  border-bottom:1px solid var(--ln-strong)!important;
+  position:static!important;
+}
+.jump{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  gap:6px!important;
+  overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;
+  padding:6px!important;
+  margin-bottom:12px!important;
+  border-radius:16px!important;
+  background:color-mix(in srgb,var(--sf2) 65%,var(--sf))!important;
+  border:1px solid var(--ln)!important;
+}
+.jump a{
+  flex:0 0 auto!important;
+  padding:6px 13px!important;
+  border-radius:999px!important;
+  background:var(--sf)!important;
+  color:var(--ink2)!important;
+  border:1px solid var(--ln-strong)!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  transition:background-color .18s ease,color .18s ease,transform .14s ease;
+}
+@media(hover:hover){
+  .jump a:hover{
+    background:var(--ac-soft)!important;
+    color:var(--ac)!important;
+  }
+}
+.jump a:active{
+  transform:scale(.96);
+}
+@media(prefers-reduced-motion:reduce){
+  .jump a{transition:none!important}
+}
+</style>
+<style id="mf-v216-ledger-hierarchy">
+/* v216 — تمييز بصري دقيق بين عناوين الأقسام (①–④) وصفوف الهوامش والنسب الفرعية داخل جداول .tb */
+.tb td[colspan]{
+  background:color-mix(in srgb,var(--sf2) 45%,var(--sf))!important;
+  color:var(--mu)!important;
+  font-weight:600!important;
+  font-size:11px!important;
+  padding:6px 12px!important;
+  border-top:0!important;
+  border-bottom:1px solid var(--ln)!important;
+}
+.tb td[colspan]:has(b,strong,span){
+  background:var(--ac-soft)!important;
+  color:var(--ink)!important;
+  font-weight:800!important;
+  font-size:12px!important;
+  padding:9px 12px!important;
+  border-top:1px solid var(--ln-strong)!important;
+  border-bottom:1px solid var(--ln-strong)!important;
+}
+</style>
+<style id="mf-v217-bx-ledger">
+/* v217 — إعادة تصميم وتنظيم جدول/دفتر البورصة المصرية (.bx / .bsec / .tagA / .tagG / .tagY / .qa) بأحدث معايير العرض المالي التفاعلي */
+.bx{
+  background:var(--sf)!important;
+  border:1px solid var(--ln-strong)!important;
+  border-radius:22px!important;
+  box-shadow:var(--sh-hero)!important;
+  overflow:hidden!important;
+  margin-top:10px;
+}
+.bx > h3{
+  margin:0!important;
+  padding:13px 16px!important;
+  background:linear-gradient(135deg,var(--ac-soft),transparent 72%),var(--sf2)!important;
+  border-bottom:1.5px solid var(--ln-strong)!important;
+  color:var(--ink)!important;
+  font-size:14.5px!important;
+  font-weight:800!important;
+  text-align:center;
+}
+.bx .bsec{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:6px!important;
+  padding:9px 14px!important;
+  background:color-mix(in srgb,var(--sf2) 86%,var(--sf))!important;
+  border-top:1px solid var(--ln-strong)!important;
+  border-bottom:1px solid var(--ln)!important;
+  border-inline-start:3.5px solid var(--ac)!important;
+  color:var(--ink)!important;
+  font-size:12px!important;
+  font-weight:800!important;
+}
+.bx > div:not(.bsec){
+  padding:10px 14px!important;
+  border-bottom:1px solid var(--ln)!important;
+  transition:background-color .16s ease;
+}
+.bx > div.tot{
+  background:color-mix(in srgb,var(--ac-soft) 55%,var(--sf))!important;
+  border-top:1px solid var(--ln-strong)!important;
+  border-bottom:1.5px solid var(--ln-strong)!important;
+}
+@media(hover:hover){
+  .bx > div:not(.bsec):not(.tot):hover{
+    background:color-mix(in srgb,var(--ac-soft) 45%,transparent)!important;
+  }
+}
+.bx .tagA,.bx .tagG,.bx .tagY{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:4px!important;
+  padding:2px 9px!important;
+  border-radius:999px!important;
+  font-size:10.5px!important;
+  font-weight:700!important;
+  line-height:1.45!important;
+  transition:transform .14s ease,filter .16s ease;
+}
+.bx .tagA{
+  background:var(--sf)!important;
+  color:var(--ink2)!important;
+  border:1px solid var(--ln-strong)!important;
+}
+.bx .tagG{
+  background:var(--up-bg)!important;
+  color:var(--up)!important;
+  border:1px solid color-mix(in srgb,var(--up) 42%,transparent)!important;
+}
+.bx .tagY{
+  background:var(--au-bg)!important;
+  color:var(--au)!important;
+  border:1px solid color-mix(in srgb,var(--au) 42%,transparent)!important;
+}
+.bx button.tagG:active,.bx button.tagY:active{
+  transform:scale(.95);
+}
+.bx input{
+  background:var(--sf2)!important;
+  color:var(--ink)!important;
+  border:1px solid var(--ln-strong)!important;
+  border-radius:12px!important;
+  padding:7px 10px!important;
+  font-variant-numeric:tabular-nums!important;
+  direction:ltr!important;
+  text-align:end!important;
+  font-weight:800!important;
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+.bx input:focus{
+  border-color:var(--ac)!important;
+  box-shadow:0 0 0 3px var(--ac-soft)!important;
+  outline:none;
+}
+.bx b[data-bv]{
+  font-variant-numeric:tabular-nums!important;
+  direction:ltr!important;
+  unicode-bidi:isolate!important;
+  font-weight:800!important;
+}
+.bmsg{
+  margin-top:8px!important;
+  padding:8px 12px!important;
+  border-radius:12px!important;
+  background:color-mix(in srgb,var(--sf2) 70%,var(--sf))!important;
+  border:1px solid var(--ln)!important;
+  font-size:11.5px!important;
+  color:var(--mu)!important;
+}
+.qa{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:7px!important;
+  margin-top:10px!important;
+}
+.qa button{
+  width:100%!important;
+  min-height:36px!important;
+  padding:6px 8px!important;
+  border-radius:999px!important;
+  background:var(--sf)!important;
+  color:var(--ink)!important;
+  border:1px solid var(--ln-strong)!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  white-space:nowrap!important;
+  transition:transform .14s ease,background-color .16s ease,border-color .16s ease;
+}
+.qa button.p{
+  background:var(--ac)!important;
+  color:var(--ac-ink)!important;
+  -webkit-text-fill-color:var(--ac-ink)!important;
+  border-color:var(--ac)!important;
+  box-shadow:0 6px 16px -6px var(--ac);
+}
+.qa button:active{
+  transform:scale(.95);
+}
+@media(prefers-reduced-motion:reduce){
+  .bx > div,.bx input,.bx .tagG,.bx .tagY,.qa button{transition:none!important}
 }
 </style>
 </body>
