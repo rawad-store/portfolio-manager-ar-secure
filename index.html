@@ -1403,7 +1403,7 @@ ${N(r[1])} ج.م · ${P(c.total?r[1]/c.total:0)}" style="width:${c.total>0?Math.
 <div data-ov-layer="ai">${reviewCard(c)}</div>
 <div class="ks mf-ov-kpis" id="ov-kpis" data-ov-layer="pulse">${[
   ['data-st="Gold"',kp('ربح الذهب غير المحقق',`<bdi dir="ltr">${sg(gg)}</bdi>`,P(c.goldC?gg/c.goldC:0)+' على التكلفة',cl(gg))],
-  ['data-t="egx"',kp('ربح البورصة (كلي)',`<bdi dir="ltr">${sg(sg2)}</bdi>`,P(c.inv?sg2/c.inv:0)+' من المستثمر · غير محقق '+sg(S.man.sm-S.man.cb)+' والباقي محقَّق',cl(sg2))],
+  ['data-t="egx"',kp('ربح البورصة (كلي)',`<bdi dir="ltr">${sg(sg2)}</bdi>`,P(c.inv?sg2/c.inv:0)+' من المستثمر · غير محقق <bdi dir="ltr">'+sg(S.man.sm-S.man.cb)+'</bdi> والباقي محقَّق',cl(sg2))],
   ['data-st="Stocks"',kp('أرباح محققة صافية',`<bdi dir="ltr">${sg(c.prof)}</bdi>`,P(c.inv?c.prof/c.inv:0)+' من المستثمر · بعد التطهير والرسوم · ضمن ربح البورصة',cl(c.prof))],
   ['data-st="Crypto"',kp('كريبتو',`<bdi dir="ltr">${P(c.cap?S.man.cr/c.cap-1:0)}</bdi>`,N(S.man.cr)+' من '+N(c.cap)+' USDT'+(ageOf(S.man.cd)!==null?' · '+(ageOf(S.man.cd)>30?'⚠ ':'')+'محدَّث منذ '+N(ageOf(S.man.cd))+' يوم':''),cl(S.man.cr-c.cap))],
   ['data-t="zk"',kp('الزكاة المتبقية',`<bdi dir="ltr">${N(zk)}</bdi>`,(S.zk.base>0?P(zk/(S.zk.base*.025))+' من المستحقة · ':'')+(c.days===null?'موعد غير محدد':'باقٍ '+c.days+' يوم')+(zkArr().length?' · ⚠ متأخرات '+N(zkArr().reduce((a,x)=>a+x[1],0)):''),zkArr().length?'dn':zc)],
@@ -9099,14 +9099,15 @@ body.pv .mf-v3-spark{filter:blur(6px)}
   color:#f8fafc!important;transition:transform .14s ease,border-color .18s ease;
 }
 #ov-kpis.mf-ov-kpis .k:hover{border-color:rgba(245,213,133,.42)!important;transform:translateY(-1px)}
-#ov-kpis.mf-ov-kpis .k span,#ov-kpis.mf-ov-kpis .k small{color:#c9e2df!important}
+#ov-kpis.mf-ov-kpis .k span{color:#d2e8e5!important}
+#ov-kpis.mf-ov-kpis .k i,#ov-kpis.mf-ov-kpis .k small{color:#b9d6d3!important;font-style:normal}
 #ov-kpis.mf-ov-kpis .k b,#ov-kpis.mf-ov-kpis .k bdi{
   direction:ltr!important;unicode-bidi:isolate!important;font-variant-numeric:tabular-nums!important;
-  color:#ffffff!important;
+  color:#ffffff!important;white-space:nowrap;
 }
-#ov-kpis.mf-ov-kpis .k.up b,#ov-kpis.mf-ov-kpis .k.up bdi{color:#5eead4!important}
-#ov-kpis.mf-ov-kpis .k.dn b,#ov-kpis.mf-ov-kpis .k.dn bdi{color:#fda4af!important}
-#ov-kpis.mf-ov-kpis .k.au b,#ov-kpis.mf-ov-kpis .k.au bdi{color:#f5d585!important}
+#ov-kpis.mf-ov-kpis .k.k-up b,#ov-kpis.mf-ov-kpis .k.k-up bdi,#ov-kpis.mf-ov-kpis .k b.up,#ov-kpis.mf-ov-kpis .k b.up bdi{color:#5eead4!important}
+#ov-kpis.mf-ov-kpis .k.k-dn b,#ov-kpis.mf-ov-kpis .k.k-dn bdi,#ov-kpis.mf-ov-kpis .k b.dn,#ov-kpis.mf-ov-kpis .k b.dn bdi{color:#fda4af!important}
+#ov-kpis.mf-ov-kpis .k.k-au b,#ov-kpis.mf-ov-kpis .k.k-au bdi,#ov-kpis.mf-ov-kpis .k b.au,#ov-kpis.mf-ov-kpis .k b.au bdi{color:#f5d585!important}
 
 section.c.mf-ov-sec{
   border-radius:20px!important;padding:15px 14px!important;margin:12px 0!important;
@@ -9127,17 +9128,16 @@ section.c.mf-ov-sec .ks .k{
   border:1px solid rgba(186,230,225,.13)!important;
   color:#f8fafc!important;
 }
-section.c.mf-ov-sec .ks .k span,section.c.mf-ov-sec .ks .k small{color:#c4e0dd!important}
+section.c.mf-ov-sec .ks .k span{color:#d2e8e5!important}
+section.c.mf-ov-sec .ks .k i,section.c.mf-ov-sec .ks .k small{color:#b9d6d3!important;font-style:normal}
 section.c.mf-ov-sec .ks .k b,section.c.mf-ov-sec .ks .k bdi{
   direction:ltr!important;unicode-bidi:isolate!important;font-variant-numeric:tabular-nums!important;
-  color:#ffffff!important;
+  color:#ffffff!important;font-size:clamp(13.5px,3.7vw,18px)!important;white-space:nowrap;
 }
-section.c.mf-ov-sec .ks .k.up b,section.c.mf-ov-sec .ks .k.up bdi{color:#5eead4!important}
-section.c.mf-ov-sec .ks .k.dn b,section.c.mf-ov-sec .ks .k.dn bdi{color:#fda4af!important}
-section.c.mf-ov-sec .ks .k.au b,section.c.mf-ov-sec .ks .k.au bdi{color:#f5d585!important}
+section.c.mf-ov-sec .ks .k.k-up b,section.c.mf-ov-sec .ks .k.k-up bdi,section.c.mf-ov-sec .ks .k b.up,section.c.mf-ov-sec .ks .k b.up bdi{color:#5eead4!important}
+section.c.mf-ov-sec .ks .k.k-dn b,section.c.mf-ov-sec .ks .k.k-dn bdi,section.c.mf-ov-sec .ks .k b.dn,section.c.mf-ov-sec .ks .k b.dn bdi{color:#fda4af!important}
+section.c.mf-ov-sec .ks .k.k-au b,section.c.mf-ov-sec .ks .k.k-au bdi,section.c.mf-ov-sec .ks .k b.au,section.c.mf-ov-sec .ks .k b.au bdi{color:#f5d585!important}
 section.c.mf-ov-sec .mf-ov-bar{background:rgba(6,26,31,.56)!important;border-radius:999px;overflow:hidden;border:1px solid rgba(204,240,236,.12)}
-section.c.mf-ov-sec table{color:#e6f4f2!important}
-section.c.mf-ov-sec td{border-color:rgba(204,240,236,.11)!important;font-variant-numeric:tabular-nums}
 section.c.mf-ov-sec .mf-ov-note{
   background:rgba(245,213,133,.12)!important;border:1px solid rgba(245,213,133,.34)!important;
   color:#fef3c7!important;border-radius:12px!important;
@@ -9150,8 +9150,24 @@ section.c.mf-ov-sec .rvi:hover{background:rgba(226,244,242,.09)!important;border
 </style>
 <style id="mf-all-tabs-css">
 #v section.c,
+#egxBar,
 .sheet section.c,
 #sheet .c{
+  --sf:rgba(6,26,31,.56);
+  --bg:rgba(4,19,24,.68);
+  --bg2:rgba(10,38,45,.72);
+  --card:rgba(6,26,31,.56);
+  --tx:#f1f9f8;
+  --fg:#f1f9f8;
+  --mu:#bdd8d5;
+  --ln:rgba(204,240,236,.16);
+  --glow:rgba(45,212,191,.14);
+  --up:#5eead4;
+  --dn:#fda4af;
+  --au:#f5d585;
+  --ac:#2dd4bf;
+  --ac2:#5eead4;
+  max-width:100%;
   border-radius:20px!important;
   background:
     radial-gradient(112% 84% at 88% -8%,rgba(45,212,191,.16) 0%,transparent 56%),
@@ -9161,85 +9177,111 @@ section.c.mf-ov-sec .rvi:hover{background:rgba(226,244,242,.09)!important;border
   box-shadow:0 16px 34px -18px rgba(7,35,40,.42),inset 0 1px 0 rgba(255,255,255,.11)!important;
   color:#f1f9f8!important;
 }
-#v section.c h2,#v section.c h3,.sheet section.c h2{color:#f8fafc!important}
-#v section.c .mu,.sheet section.c .mu{color:#bdd8d5!important}
-#v section.c label{color:#d7ebe8!important}
+#v section.c h2,#v section.c h3,#egxBar h2,#egxBar h3,.sheet section.c h2{color:#f8fafc!important}
+#v section.c .mu,#egxBar .mu,.sheet section.c .mu{color:#bdd8d5!important}
+#v section.c label,#egxBar label{color:#d7ebe8!important}
 #v section.c input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
 #v section.c select,
-#v section.c textarea{
-  background:rgba(6,26,31,.62)!important;
+#v section.c textarea,
+#egxBar input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+#egxBar select{
+  background:rgba(4,19,24,.72)!important;
   border:1px solid rgba(204,240,236,.22)!important;
   color:#f8fafc!important;
   border-radius:10px!important;
 }
-#v section.c input::placeholder,#v section.c textarea::placeholder{color:#8eb5b2!important}
-#v section.c input:focus,#v section.c select:focus,#v section.c textarea:focus{
+#v section.c input::placeholder,#v section.c textarea::placeholder,#egxBar input::placeholder{color:#8eb5b2!important}
+#v section.c input:focus,#v section.c select:focus,#v section.c textarea:focus,#egxBar input:focus,#egxBar select:focus{
   outline:none!important;
   border-color:rgba(245,213,133,.58)!important;
   box-shadow:0 0 0 2px rgba(245,213,133,.18)!important;
 }
 #v section.c .ks .k{
   min-width:0;
-  background:rgba(6,26,31,.46)!important;
-  border:1px solid rgba(186,230,225,.135)!important;
+  background:rgba(6,26,31,.48)!important;
+  border:1px solid rgba(186,230,225,.14)!important;
   border-radius:13px!important;
   color:#f8fafc!important;
 }
-#v section.c .ks .k span,#v section.c .ks .k small{color:#c4e0dd!important}
+#v section.c .ks .k span{color:#d2e8e5!important}
+#v section.c .ks .k i,#v section.c .ks .k small{color:#b9d6d3!important;font-style:normal}
 #v section.c .ks .k b,#v section.c .ks .k bdi{
   unicode-bidi:isolate!important;
   font-variant-numeric:tabular-nums!important;
   color:#ffffff!important;
+  white-space:nowrap;
 }
-#v section.c .ks .k.up b,#v section.c .ks .k.up bdi{color:#5eead4!important}
-#v section.c .ks .k.dn b,#v section.c .ks .k.dn bdi{color:#fda4af!important}
-#v section.c .ks .k.au b,#v section.c .ks .k.au bdi{color:#f5d585!important}
-#v section.c .tb{
-  border-radius:13px;
-  border:1px solid rgba(204,240,236,.13);
-  background:rgba(6,26,31,.38);
-}
-#v section.c table{color:#e6f4f2!important}
-#v section.c th{
-  color:#f5d585!important;
+#v section.c .ks .k.k-up b,#v section.c .ks .k.k-up bdi,#v section.c .ks .k b.up,#v section.c .ks .k b.up bdi{color:#5eead4!important}
+#v section.c .ks .k.k-dn b,#v section.c .ks .k.k-dn bdi,#v section.c .ks .k b.dn,#v section.c .ks .k b.dn bdi{color:#fda4af!important}
+#v section.c .ks .k.k-au b,#v section.c .ks .k.k-au bdi,#v section.c .ks .k b.au,#v section.c .ks .k b.au bdi{color:#f5d585!important}
+#v section.c .tb,#egxBar .tb,.sheet section.c .tb,#sheet .tb{
+  border-radius:13px!important;
+  border:1px solid rgba(204,240,236,.16)!important;
   background:rgba(6,26,31,.58)!important;
-  border-bottom:1px solid rgba(204,240,236,.16)!important;
+  overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;
 }
-#v section.c td{
-  border-color:rgba(204,240,236,.10)!important;
+#v section.c table,#egxBar table,.sheet section.c table,#sheet table,
+#v section.c tbody,#egxBar tbody,.sheet section.c tbody,#sheet tbody,
+#v section.c tr,#egxBar tr,.sheet section.c tr,#sheet tr{
+  background:transparent!important;
+  color:#eef7f6!important;
+}
+#v section.c th,#egxBar th,.sheet section.c th,#sheet th{
+  color:#f5d585!important;
+  background:rgba(6,26,31,.78)!important;
+  border-bottom:1px solid rgba(204,240,236,.18)!important;
+}
+#v section.c td,#egxBar td,.sheet section.c td,#sheet td{
+  background:transparent!important;
+  color:#eef7f6!important;
+  border-color:rgba(204,240,236,.11)!important;
   font-variant-numeric:tabular-nums;
 }
-#v section.c .notice{
+#v section.c tr:nth-child(even) td,#egxBar tr:nth-child(even) td,.sheet section.c tr:nth-child(even) td,#sheet tr:nth-child(even) td{
+  background:rgba(226,244,242,.045)!important;
+}
+#v section.c .notice,#egxBar .notice{
   background:rgba(245,213,133,.11)!important;
   border:1px solid rgba(245,213,133,.32)!important;
   color:#fef3c7!important;
   border-radius:12px!important;
 }
-#v section.c button.ghost{
+#v section.c button.ghost,#egxBar button.ghost{
   background:rgba(226,244,242,.085)!important;
   border:1px solid rgba(204,240,236,.22)!important;
   color:#e6f4f2!important;
   border-radius:10px!important;
 }
-#v section.c button.ghost:hover{
+#v section.c button.ghost:hover,#egxBar button.ghost:hover{
   background:rgba(245,213,133,.16)!important;
   border-color:rgba(245,213,133,.44)!important;
   color:#fef08a!important;
 }
-#v nav.jump a{
+#v nav.jump a,#v nav.jump button{
   background:linear-gradient(164deg,#103b40 0%,#0b2930 100%)!important;
   border:1px solid rgba(204,240,236,.18)!important;
   color:#d7ebe8!important;
   border-radius:999px!important;
 }
-#v nav.jump a:hover{
+#v nav.jump a:hover,#v nav.jump button:hover{
   border-color:rgba(245,213,133,.48)!important;
   color:#fef08a!important;
 }
-#v section.c details>summary{color:#f5d585!important}
-#v section.c .up{color:#5eead4!important}
-#v section.c .dn{color:#fda4af!important}
-#v section.c .au{color:#f5d585!important}
+#v section.c details>summary,#egxBar details>summary{color:#f5d585!important}
+#v section.c .up,#egxBar .up{color:#5eead4!important}
+#v section.c .dn,#egxBar .dn{color:#fda4af!important}
+#v section.c .au,#egxBar .au{color:#f5d585!important}
+#v section.c bdi,#v section.c [dir="ltr"],#egxBar bdi,#egxBar [dir="ltr"]{
+  unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;
+}
+@media(prefers-reduced-motion:reduce){
+  .mf-v3-card *,#ov-kpis.mf-ov-kpis .k,#v section.c *{
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
+  }
+}
 </style>
 <script id="mf-hero-v3-js">
 (function(){
