@@ -1,6 +1,6 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v182';
+const VERSION='v205';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40; // سقف احتياطي لعدد الملفات المخزَّنة (الطلبات ذات الروابط المتغيرة لا تُراكم ذاكرة بلا حد)
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
@@ -24,7 +24,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 const offline=()=>new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:system-ui;padding:2rem"><h1>لا يوجد اتصال</h1><p>افتح التطبيق مرة واحدة متصلًا بالإنترنت ليُحفظ للعمل دون اتصال.</p></body></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
 const cachedPage=async()=>{try{const c=await caches.open(CACHE);return(await c.match('./index.html',{ignoreSearch:true}))||(await c.match('./',{ignoreSearch:true}))||(await caches.match('./index.html',{ignoreSearch:true}))||(await caches.match('./',{ignoreSearch:true}))}catch(_){return null}};
 self.addEventListener('fetch',e=>{
-  const req=e.request;if(req.method!=='GET')return;
+  const req=e.request;if(req.method!=='GET'||req.cache==='no-store')return;
   // خلل معروف في أدوات المطور: only-if-cached يتطلب same-origin وإلا يفشل الطلب.
   if(req.cache==='only-if-cached'&&req.mode!=='same-origin')return;
   const url=new URL(req.url);
