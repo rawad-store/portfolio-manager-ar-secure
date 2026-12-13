@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="محفظتي"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://yahoo-proxy.tarek500500.workers.dev https://scanner.tradingview.com https://cdn.jsdelivr.net https://open.er-api.com https://api.gold-api.com https://www.imf.org https://api.worldbank.org https://query1.finance.yahoo.com https://www.egx.com.eg https://www.mubasher.info https://hapijournal.com">
 <meta name="format-detection" content="telephone=no"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="لوحة تحكم مالية شخصية: الثروة والاستثمارات والدخل والزكاة">
 <title>محفظتي الاحترافية</title>
 <script id="mf-chartjs-inline">
@@ -808,7 +810,10 @@ body.pv .mf-deploy-row b,body.pv .mf-deploy-bar{filter:blur(7px)}
 </style>
 <style id="mf-mobile-first-v2">
 button,a,input,select,textarea,[role="button"],.k,.mf-pil,.mf-v3-eitem,.mf-v3-arow{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-html,body,.w,#app{max-width:100%;overflow-x:clip}
+html,body,#app{max-width:100%;overflow-x:clip}
+.w{overflow-x:clip}
+.mf-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:767px){.mf-chart-grid{grid-template-columns:1fr!important}}
 #mfMobNav{display:none}
 #mfMoreSheet{display:none}
 @media(max-width:768px){
@@ -876,14 +881,14 @@ html,body,.w,#app{max-width:100%;overflow-x:clip}
 <div class="w"><header><div class="brand"><div class="brandmark" aria-hidden="true">◆</div><div><h1>محفظتي <span>احترافي</span></h1><small>لوحة مالية شخصية</small></div></div>
 <div class="hdr-actions"><button id="mfLabBtn" class="ib mf-lab-trigger" type="button" onclick="window.openWealthLab&&window.openWealthLab('shock')" title="مختبر الضغط والمحاكاة المالية" aria-label="مختبر الضغط والمحاكاة">⚡<span class="mf-lab-pill" aria-hidden="true">محاكاة</span></button><button id="mfCmdBtn" class="ib mf-cmd-trigger" type="button" title="بحث سريع وأوامر (Ctrl+K)" aria-label="بحث سريع">🔍<span class="mf-cmd-pill" aria-hidden="true">Ctrl+K</span></button><button id="tbtn" class="ib" title="تبديل الوضع" aria-label="تبديل الوضع">☾</button><button id="pbtn" class="ib" aria-pressed="false" aria-label="إخفاء الأرقام" title="إخفاء الأرقام">👁</button><button id="ibtn" class="ib" hidden aria-label="تثبيت التطبيق" title="تثبيت التطبيق">⤓</button><button id="lbtn" class="ib" hidden aria-label="قفل التطبيق الآن" title="قفل التطبيق الآن">🔒</button><button id="ubtn" class="ib" data-a="ub" hidden aria-label="تراجع" title="تراجع عن آخر تعديل أو حذف">↶</button></div>
 </header><main id="app"></main></div>
-<div id="lk" role="dialog" aria-modal="true" aria-label="قفل التطبيق"><div class="lkb"><div class="brandmark" aria-hidden="true">◆</div><h2>محفظتي</h2><p id="lkm" role="status">أدخل كلمة السر لفتح التطبيق</p><input id="lkp" type="password" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر"><button id="lkgo" class="p">فتح</button><button id="lkbio" hidden>👆 فتح بالبصمة</button><button id="lkfg">نسيت كلمة السر؟</button></div></div>
+<div id="lk" role="dialog" aria-modal="true" aria-label="قفل التطبيق"><div class="lkb"><div class="brandmark" aria-hidden="true">◆</div><h2>محفظتي</h2><p id="lkm" role="status">أدخل كلمة السر لفتح التطبيق</p><input id="lkp" type="password" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر"><button id="lkgo" class="p">فتح</button><button id="lkbio" hidden>👆 فتح بالبصمة</button><button id="lkfg">نسيت كلمة السر؟</button><p class="mu" style="font-size:11.5px;margin:10px 0 0;opacity:.85">يمنع التصفح العابر ولا يشفّر البيانات</p></div></div>
 <div id="st" role="status" aria-live="polite" title="اضغط للإخفاء"></div>
 <noscript><p style="padding:2rem;font-family:system-ui,sans-serif">يحتاج التطبيق إلى تفعيل JavaScript ليعمل.</p></noscript><div id="sh"></div><button id="fab" data-a="qo" aria-label="تسجيل سريع">+</button>
 <script>
 const OX=[['udhiya','أضحية العيد',30000,'سنوي'],['zakat','إخراج الزكاة',50000,'سنوي'],['silah','صلة الرحم (رمضان)',20000,'سنوي'],['net','إنترنت',500,'شهري'],['ins','تأمين',630,'شهري'],['sadaqa','صدقات',1250,'شهري']],oxS=m=>Object.values((m&&m.ox)||{}).reduce((a,v)=>a+num(v),0);
 
-const SEED={"usd":56,"oz":3880,"cut":"","due":"","tx":[],"man":{"cr":0,"cd":"","sm":0,"sc":0,"cb":0,"lv":0},"cash":[],"cert":{"p":0,"c":0,"r":[0,0,0,0]},"q":[],"zk":{"paid":0,"h":[]},"im":[],"re":{"up":0,"mo":0,"n":0,"start":"","x":[]},"plan":{"Stocks":0,"Gold":0,"Crypto":0,"Library":0,"Cash":0}}
-const INITIAL_BACKUP={"usd":54.19,"oz":3730.06,"cut":"","due":"","tx":[],"man":{"cr":0,"cd":"","sm":0,"sc":0,"cb":0,"lv":0,"sd":"","dv":0},"cash":[],"cert":{"p":0,"c":0,"rates":[],"bd":""},"q":[],"zk":{"paid":0,"h":[],"year":2026,"cycleStartYear":1447,"start":"","due":"","base":0,"last":null,"manual":false,"incZ":0,"incCycle":"","debts":[]},"im":[],"re":{"up":0,"mo":0,"n":0,"start":"","x":[]},"plan":{"Stocks":50,"Gold":20,"Crypto":0,"Library":0,"Cash":30},"alloc":{"Gold":20,"Stocks":25,"Cert":15,"Crypto":5,"Cash":23,"RE":12,"Library":0},"pd":"","ack":{},"goals":[],"hb":0,"oxb":{},"mh":[],"car":{},"cy":{},"egx":{"px":"https://yahoo-proxy.tarek500500.workers.dev/","auto":true,"lim":30,"lastFetch":0,"h":[],"q":{},"ovSm":false,"ovCb":false,"trades":[],"notes":{}}};
+const SEED={"schemaVersion":1,"usd":56,"oz":3880,"cut":"","due":"","tx":[],"man":{"cr":0,"cd":"","sm":0,"sc":0,"cb":0,"lv":0},"cash":[],"cert":{"p":0,"c":0,"r":[0,0,0,0]},"q":[],"zk":{"paid":0,"h":[]},"im":[],"re":{"up":0,"mo":0,"n":0,"start":"","x":[]},"plan":{"Stocks":0,"Gold":0,"Crypto":0,"Library":0,"Cash":0}}
+const INITIAL_BACKUP={"schemaVersion":1,"usd":54.19,"oz":3730.06,"cut":"","due":"","tx":[],"man":{"cr":0,"cd":"","sm":0,"sc":0,"cb":0,"lv":0,"sd":"","dv":0},"cash":[],"cert":{"p":0,"c":0,"rates":[],"bd":""},"q":[],"zk":{"paid":0,"h":[],"year":2026,"cycleStartYear":1447,"start":"","due":"","base":0,"last":null,"manual":false,"incZ":0,"incCycle":"","debts":[]},"im":[],"re":{"up":0,"mo":0,"n":0,"start":"","x":[]},"plan":{"Stocks":50,"Gold":20,"Crypto":0,"Library":0,"Cash":30},"alloc":{"Gold":20,"Stocks":25,"Cert":15,"Crypto":5,"Cash":23,"RE":12,"Library":0},"pd":"","ack":{},"goals":[],"hb":0,"oxb":{},"mh":[],"car":{},"cy":{},"egx":{"px":"https://yahoo-proxy.tarek500500.workers.dev/","auto":true,"lim":30,"lastFetch":0,"h":[],"q":{},"ovSm":false,"ovCb":false,"trades":[],"notes":{}}};
 let S=JSON.parse(JSON.stringify(INITIAL_BACKUP)),tab='ov',flt='',CORRUPT=false,DROP=0;const K='wlt1';
 const fin=v=>Number.isFinite(v)&&Math.abs(v)<=1e13,safeNum=x=>{const n=(typeof x==='number'||(typeof x==='string'&&x.trim()!==''))?Number(x):NaN;return fin(n)?n:0},SS=(v,d='')=>typeof v==='string'?v:(typeof v==='number'&&Number.isFinite(v)?String(v):d);
 const pv=v=>{const x=pn(v);return Number.isFinite(x)?x:0};
@@ -899,7 +904,8 @@ const TY={Crypto:'كريبتو',Gold:'ذهب',Stocks:'بورصة',Fee:'رسوم'
 function FX(u){return{USD:u,QAR:u/3.64,SAR:u/3.75,EGP:1}}
 let _stT;window._mfBootTs=window._mfBootTs||Date.now();function st(t,keep){if(t==='حُفظ على الجهاز'&&Date.now()-window._mfBootTs<1800)return;const e=$('#st');if(!e)return;e.textContent=t;e.classList.toggle('wn',/^⚠/.test(t));clearTimeout(_stT);if(t&&!keep&&!/^⚠/.test(t))_stT=setTimeout(()=>{if(e.textContent===t)e.textContent=''},2400)}
 window.toast=window.toast||((m,isErr)=>st((isErr&&!/^⚠/.test(m)?'⚠ ':'')+m));
-function save(){let ok=true;try{zkSync()}catch(e){}if(S&&S.egx&&!window.__mfSyncingBasira)S.egx.lastSaveAt=Date.now();const payload=JSON.stringify(S);try{localStorage.setItem(K,payload)}catch(e){try{if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)){const rh=localStorage.getItem('mf_egx_hist_v1');if(rh){const ho=JSON.parse(rh);if(ho&&typeof ho==='object'){Object.keys(ho).forEach(k=>{if(ho[k]&&Array.isArray(ho[k].bars)&&ho[k].bars.length>60)ho[k].bars=ho[k].bars.slice(-60)});localStorage.setItem('mf_egx_hist_v1',JSON.stringify(ho))}}localStorage.setItem(K,payload)}else ok=false}catch(_){ok=false}}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
+window.mfErrLog=window.mfErrLog||function(w,e){try{const k='mf_err_log_v1';let a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),w:String(w||'').slice(0,40),m:String((e&&e.message)||e||'unknown').slice(0,180)});if(a.length>30)a=a.slice(-30);localStorage.setItem(k,JSON.stringify(a))}catch(_){}};
+function save(){let ok=true;try{zkSync()}catch(e){mfErrLog('save:zkSync',e)}if(S&&S.egx&&!window.__mfSyncingBasira)S.egx.lastSaveAt=Date.now();const payload=JSON.stringify(S);try{localStorage.setItem(K,payload)}catch(e){mfErrLog('save:setItem',e);try{if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)){const rh=localStorage.getItem('mf_egx_hist_v1');if(rh){const ho=JSON.parse(rh);if(ho&&typeof ho==='object'){Object.keys(ho).forEach(k=>{if(ho[k]&&Array.isArray(ho[k].bars)&&ho[k].bars.length>60)ho[k].bars=ho[k].bars.slice(-60)});localStorage.setItem('mf_egx_hist_v1',JSON.stringify(ho))}}localStorage.setItem(K,payload)}else ok=false}catch(e2){mfErrLog('save:retry',e2);ok=false}}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
 function C(){const ia=(k,f='')=>S.im.reduce((a,m)=>m.d>=f?a+(m.a[k]||0):a,0),inc={bors:ia('Stocks'),gold:ia('Gold'),crypto:ia('Crypto'),lib:ia('Library'),re:ia('RealEstate'),cash:ia('Cash')},t=S.tx,sum=(ty,k,f)=>t.filter(x=>x[0]==ty&&(!f||f(x))).reduce((a,x)=>a+(x[k]||0),0);
 const u=S.usd,gp=S.oz/31.1034768*u,g=sum('Gold',4),goldV=g*gp,gB=sum('Gold',5,x=>x[5]>0)+inc.gold,gG=sum('Gold',4,x=>x[4]>0),gS=-sum('Gold',4,x=>x[4]<0),goldC=Math.max(0,gB-(gG>0?gB/gG*gS:0))+sum('Gold',5,x=>x[5]<=0&&x[4]>=0);
 const cm=new Set(t.filter(x=>x[0]=='Crypto'&&(x[3]||0)>0).map(x=>String(x[1]).slice(0,7))),crDup=S.im.reduce((a,m)=>cm.has(String(m.d).slice(0,7))?a+(m.a.Crypto||0):a,0),cap=sum('Crypto',3)+(inc.crypto-crDup)/u,crV=S.man.cr*u;
@@ -1475,7 +1481,7 @@ ${(()=>{
     flowTs=+localStorage.getItem('mf_egx_flows_ts_v1')||0;
     fxTs=+localStorage.getItem('mf_fx_tv_ts_v1')||0;
   }catch(_){}
-  const qPct=Math.min(100,totKb/5120*100);
+  const qPct=Math.min(100,totKb/5120*100);const est=window.__mfStorageEst;const estPct=(est&&est.quota>0)?Math.min(100,(est.usage||0)/est.quota*100):null;const warn70=(qPct>=70)||(estPct!==null&&estPct>=70);const pState=window.__mfPersistState;const pTxt=pState===true?'محمي (دائم ✓)':pState===false?'غير مضمون (مؤقت)':'جارٍ الفحص…';const errCnt=(()=>{try{const a=JSON.parse(localStorage.getItem('mf_err_log_v1')||'[]');return Array.isArray(a)?a.length:0}catch(_){return 0}})();
   if(!fxTs&&num(S.pdt)>0)fxTs=num(S.pdt);
   const fxSrc=(S.pds||(()=>{try{return localStorage.getItem('mf_fx_tv_src_v1')||''}catch(_){return''}})());
   const egxTs=(S.egx&&num(S.egx.lastFetch)>0)?num(S.egx.lastFetch):0;
@@ -1483,7 +1489,7 @@ ${(()=>{
   const lb=k=>k===K?'بيانات المحفظة الأساسية':(k===K+'_lock'||k==='lk1')?'قفل التطبيق (كلمة السر/البصمة)':k===K+'_auto'?'اللقطات التلقائية':k===K+'_prev'?'لقطة التراجع السابقة':k===K+'_corrupt'?'نسخة تالفة قديمة':k===K+'_dropped'?'سجلات مستبعدة قديمة':k==='basira_egx_state_v1'?'تطبيق بصيرة (نفس النطاق)':k==='mf_egx_hist_v1'?'كاش الشموع التاريخية':k==='mf_egx_flows_v1'?'تدفقات المستثمرين':k;
   const topKeys=keySizes.slice().sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=0.5).slice(0,8);
   const canCleanKb=keySizes.filter(x=>x[0]!==K&&x[0]!==K+'_lock'&&x[0]!=='lk1').reduce((a,x)=>a+x[1],0);
-  return`<section class="c" id="hl-sys"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">🛰️ صحة التخزين والمزامنة التلقائية</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="mfHlSyncAllBtn" class="p" style="font-size:12.5px;padding:5px 12px">🔄 فحص ومزامنة جميع المصادر</button><button type="button" id="mfHlForceUpdBtn" class="ghost" style="font-size:12.5px;padding:5px 12px">⬆ تحديث الواجهة (دون مسح البيانات)</button></div></div><div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>استهلاك التخزين المحلي: <b>${LT(N(totKb,1)+' KB')}</b> من ≈ ${LT('5,120 KB')}</span><span class="${qPct<60?'up':qPct<85?'au':'dn'}"><b>${LT(N(qPct,1)+'%')}</b></span></div><div class="pb"><i style="width:${qPct.toFixed(1)}%;background:${qPct<60?'var(--up)':qPct<85?'var(--au)':'var(--dn)'}"></i></div></div><div class="ks">${kp('البيانات الأساسية',N(mainKb,1)+' KB','سجلاتك وإعداداتك')}${kp('النسخ التلقائية',N(autoKb,1)+' KB','لقطات الاسترداد المحلي')}${kp('الأسعار (دولار وذهب)',`<span style="display:block;font-size:13px;line-height:1.45">${S.pd?(E(S.pd)+(fxTs?' · '+fmtExactTime(fxTs):'')):'—'}</span>`,fxAge!==null?'منذ '+N(fxAge)+' د'+(fxSrc?' · '+E(fxSrc):''):'')}${kp('البورصة والتدفقات',`<span style="display:block;font-size:13px;line-height:1.45">${(S.man.sd?E(S.man.sd):'—')+(egxTs?' · '+fmtExactTime(egxTs):'')}</span>`,'آخر تدفق: '+E(flowLast)+(flowTs?' ('+fmtExactTs(flowTs)+')':''))}${kp('التضخم التلقائي',infObj&&Number.isFinite(+infObj.rate)?N(+infObj.rate,1)+'%':'—',infObj?E(infObj.src||'—')+' ('+E(infObj.year||'—')+')'+(infObj.ts?' · '+fmtExactTs(infObj.ts):''):'لم يُجلب بعد')}</div><div style="margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--sf2,rgba(148,163,184,.06))"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><b style="font-size:12.5px">🧹 تنظيف التخزين المحلي (مع حماية بياناتك الأساسية)</b><span class="mu" style="font-size:11.5px">مساحة غير أساسية: <b dir="ltr" style="white-space:nowrap">${N(canCleanKb,1)} KB</b></span></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button type="button" id="mfHlCleanSafeBtn" class="p" style="font-size:12px;min-height:32px;padding:4px 11px">🧹 تنظيف ذكي آمن</button><button type="button" id="mfHlCleanCacheBtn" class="ghost" style="font-size:12px;min-height:32px;padding:4px 11px">🗑️ مسح كاش الشموع والتدفقات فقط</button><button type="button" id="mfHlAutoCleanTog" class="ghost" style="font-size:11.5px;min-height:32px;padding:4px 10px">${(()=>{try{return localStorage.getItem("mf_auto_clean_v1")==="0"?"⏸ التنظيف التلقائي: متوقف":"⚡ التنظيف التلقائي: مفعّل ✓"}catch(_){return "⚡ التنظيف التلقائي: مفعّل ✓"}})()}</button></div>${topKeys.length?`<div style="display:grid;gap:4px">${topKeys.map(x=>{const isCore=x[0]===K||x[0]===K+'_lock'||x[0]==='lk1';return`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;padding:4px 8px;border-radius:8px;background:rgba(148,163,184,.07)"><span>${E(lb(x[0]))} <small class="mu" dir="ltr">(${E(x[0])})</small></span><span style="display:flex;align-items:center;gap:6px"><b dir="ltr" style="white-space:nowrap">${N(x[1],1)} KB</b>${isCore?'<span class="up" style="font-size:10.5px">محمي</span>':`<button type="button" class="ghost" data-del-ls="${E(x[0])}" style="min-height:22px;padding:1px 7px;font-size:10.5px;color:var(--dn)">حذف</button>`}</span></div>`;}).join('')}</div>`:''}</div></section>`;
+  return`<section class="c" id="hl-sys"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">🛰️ صحة التخزين والمزامنة التلقائية</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="mfHlSyncAllBtn" class="p" style="font-size:12.5px;padding:5px 12px">🔄 فحص ومزامنة جميع المصادر</button><button type="button" id="mfHlForceUpdBtn" class="ghost" style="font-size:12.5px;padding:5px 12px">⬆ تحديث الواجهة (دون مسح البيانات)</button></div></div><div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>استهلاك التخزين المحلي: <b>${LT(N(totKb,1)+' KB')}</b> من ≈ ${LT('5,120 KB')}</span><span class="${qPct<60?'up':qPct<85?'au':'dn'}"><b>${LT(N(qPct,1)+'%')}</b></span></div><div class="pb"><i style="width:${qPct.toFixed(1)}%;background:${qPct<60?'var(--up)':qPct<85?'var(--au)':'var(--dn)'}"></i></div>${warn70?`<div class="notice" style="margin-top:6px;border-color:var(--au);color:var(--au);font-size:12px">⚠ تجاوز التخزين 70% من الحصة المتاحة — يُنصح بتنظيف الكاش أو تنزيل نسخة احتياطية الآن.</div>`:""}<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11.5px;margin-top:6px" class="mu"><span>حماية المتصفح للتخزين (persist): <b class="${pState===true?'up':pState===false?'au':''}">${pTxt}</b></span><span>سجل الأخطاء الحرجة: <b class="${errCnt?'dn':'up'}">${errCnt?errCnt+' خطأ':'0 ✓'}</b></span></div></div><div class="ks">${kp('البيانات الأساسية',N(mainKb,1)+' KB','سجلاتك وإعداداتك')}${kp('النسخ التلقائية',N(autoKb,1)+' KB','لقطات الاسترداد المحلي')}${kp('الأسعار (دولار وذهب)',`<span style="display:block;font-size:13px;line-height:1.45">${S.pd?(E(S.pd)+(fxTs?' · '+fmtExactTime(fxTs):'')):'—'}</span>`,fxAge!==null?'منذ '+N(fxAge)+' د'+(fxSrc?' · '+E(fxSrc):''):'')}${kp('البورصة والتدفقات',`<span style="display:block;font-size:13px;line-height:1.45">${(S.man.sd?E(S.man.sd):'—')+(egxTs?' · '+fmtExactTime(egxTs):'')}</span>`,'آخر تدفق: '+E(flowLast)+(flowTs?' ('+fmtExactTs(flowTs)+')':''))}${kp('التضخم التلقائي',infObj&&Number.isFinite(+infObj.rate)?N(+infObj.rate,1)+'%':'—',infObj?E(infObj.src||'—')+' ('+E(infObj.year||'—')+')'+(infObj.ts?' · '+fmtExactTs(infObj.ts):''):'لم يُجلب بعد')}</div><div style="margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--sf2,rgba(148,163,184,.06))"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><b style="font-size:12.5px">🧹 تنظيف التخزين المحلي (مع حماية بياناتك الأساسية)</b><span class="mu" style="font-size:11.5px">مساحة غير أساسية: <b dir="ltr" style="white-space:nowrap">${N(canCleanKb,1)} KB</b></span></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button type="button" id="mfHlCleanSafeBtn" class="p" style="font-size:12px;min-height:32px;padding:4px 11px">🧹 تنظيف ذكي آمن</button><button type="button" id="mfHlCleanCacheBtn" class="ghost" style="font-size:12px;min-height:32px;padding:4px 11px">🗑️ مسح كاش الشموع والتدفقات فقط</button><button type="button" id="mfHlAutoCleanTog" class="ghost" style="font-size:11.5px;min-height:32px;padding:4px 10px">${(()=>{try{return localStorage.getItem("mf_auto_clean_v1")==="0"?"⏸ التنظيف التلقائي: متوقف":"⚡ التنظيف التلقائي: مفعّل ✓"}catch(_){return "⚡ التنظيف التلقائي: مفعّل ✓"}})()}</button></div>${topKeys.length?`<div style="display:grid;gap:4px">${topKeys.map(x=>{const isCore=x[0]===K||x[0]===K+'_lock'||x[0]==='lk1';return`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;padding:4px 8px;border-radius:8px;background:rgba(148,163,184,.07)"><span>${E(lb(x[0]))} <small class="mu" dir="ltr">(${E(x[0])})</small></span><span style="display:flex;align-items:center;gap:6px"><b dir="ltr" style="white-space:nowrap">${N(x[1],1)} KB</b>${isCore?'<span class="up" style="font-size:10.5px">محمي</span>':`<button type="button" class="ghost" data-del-ls="${E(x[0])}" style="min-height:22px;padding:1px 7px;font-size:10.5px;color:var(--dn)">حذف</button>`}</span></div>`;}).join('')}</div>`:''}</div></section>`;
 })()}<section class="c" id="hl-q"><h2>تثبيت رصيد ربع</h2><div class="g"><label>الوسم<input id="ql" value="${new Date().getFullYear()+'-Q'+Math.ceil((new Date().getMonth()+1)/3)}"></label></div><p><button data-a="qsnap">ثبّت الرصيد الحالي <span class="pvb">(${N(c.total)})</span></button></p>${S.q.length?`<div class="tb"><table><tr><th scope="col">الوسم</th><th scope="col">الرصيد</th><th scope="col">التغيّر عن السابق</th><th scope="col"><span class="sr">إجراءات</span></th></tr>${S.q.map((x,i)=>{const prev=i>0?num(S.q[i-1][1]):0,chg=prev>0?(num(x[1])-prev)/prev:NaN;return`<tr><td>${E(x[0])}</td><td>${N(x[1])}</td><td class="${Number.isFinite(chg)?cl(chg):'mu'}">${Number.isFinite(chg)?PR(chg):'—'}</td><td><button data-a="ed" data-k="q" data-i="${i}">تعديل</button></td></tr>`}).join('')}</table></div>`:''}</section><section class="c" id="hl-bk"><h2>نسخة احتياطية</h2><p><button class="p" data-a="bk">تنزيل نسخة JSON</button> <button data-a="rz" data-s="0">مسح كل البيانات (يمكن التراجع)</button> ${(()=>{try{return localStorage.getItem(K+'_prev')?'<button data-a="undo">تراجع عن آخر استعادة</button>':''}catch(e){return''}})()}</p><div class="notice"><b>🔐 نسخة مشفّرة (AES-GCM)</b><div class="g"><label>كلمة السر<input id="bkPw" type="password" autocomplete="off" dir="ltr"></label><label>تأكيد (إن لم يكن القفل مفعّلًا)<input id="bkPw2" type="password" autocomplete="off" dir="ltr"></label></div><button class="p" data-a="bke">تنزيل نسخة مشفّرة</button><p class="mu" style="font-size:12px;margin:6px 0 0">استخدم كلمة سر القفل نفسها؛ لا يمكن فك النسخة بدونها ولا استرجاعها إن نُسيت. تُستعاد النسخة المشفّرة بالطريقة المعتادة بعد كتابة كلمة سرها في الخانة نفسها.</p></div><div id="bkOut"></div>${autoList()}<div class="backupUpload"><label>إرفاق ملف النسخة الاحتياطية<input id="backupFile" type="file" accept=".json,application/json"></label><p id="fileMeta" class="mu">اختر ملف JSON من الهاتف أو الكمبيوتر</p><button data-a="rf">استعادة الملف المرفق</button></div><label>بديل: الصق محتوى النسخة<textarea id="rs" rows="3"></textarea></label><p><button data-a="rs">استعادة النص</button> <span id="ms" class="mu" role="status" aria-live="polite"></span></p><p class="mu">الاستعادة تستبدل البيانات الحالية بعد التحقق والتأكيد. لا تحذف ملف النسخة الأصلية.</p></section>`}
 const _hf=(()=>{try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});return /islamic-umalqura/.test(f.resolvedOptions().calendar||'')?f:null}catch(e){return null}})();
 function hijriParts(date){if(!_hf)return null;try{const o={};_hf.formatToParts(date).forEach(x=>{if(x.type==='year'||x.type==='month'||x.type==='day')o[x.type]=+x.value});if(o.year>=1300&&o.year<=1700&&o.month>=1&&o.month<=12&&o.day>=1)return o}catch(e){}return null}
@@ -1606,6 +1612,7 @@ ${mv.length?`<section class="c"><h2>حركات رأس المال</h2><div class=
 <details class="c" id="certOpen"${certOpen?' open':''}><summary><b>الرصيد الافتتاحي</b> (نقطة بداية الحساب)</summary><div class="g" style="margin-top:10px">${fl('الرصيد بهذا التاريخ','cert.c',cr.c)}${fl('رأس المال بهذا التاريخ','cert.p',cr.p)}${fl('تاريخ البداية','cert.bd',cr.bd,'date')}</div><span class="mu">كل ما قبل هذا التاريخ مُضمَّن في الرصيد الافتتاحي، وكل نسبة بعده تُحتسب تلقائيًا.</span></details>`}
 function mig(){
  DROP=0;const cp=o=>JSON.parse(JSON.stringify(o));
+ S.schemaVersion=(Number.isInteger(+S.schemaVersion)&&+S.schemaVersion>=1)?+S.schemaVersion:1;
  if(!Array.isArray(S.tx))S.tx=cp(SEED.tx);
  if(!S.man||typeof S.man!=='object')S.man=cp(SEED.man);
  if(!Array.isArray(S.im))S.im=cp(SEED.im);
@@ -1732,8 +1739,8 @@ return`<section class="c"><h2>فلترة كشف ${KN[k]}</h2>${prChips('stpre',s
 return`<p><button data-t="inv">‹ الاستثمارات</button></p>${k=='Stocks'?'':fsec}<div class="hero"><small><s aria-hidden="true" style="background:${R[3]}"></s>${KN[k]}</small><b>${N(val)}</b><small>${P(c.total?val/c.total:0)} من المحفظة${k=='Crypto'?' · '+N(S.man.cr,2)+' USDT':''}</small></div>${kk}${bs}${k=='Stocks'?fsec:''}${x}${lt}${k=='Stocks'?mhSec():''}`}
 const ms=t=>{const e=$('#ms');if(e)e.textContent=t};
 function bkSum(j){const L=a=>Array.isArray(a)?a:[],ld=(a,f)=>L(a).reduce((m,x)=>{const d=String(x?f(x):'');return d>m?d:m},''),tx=L(j.tx).length,im=L(j.im).length,t='الملف: '+tx+' عملية (آخر '+(ld(j.tx,x=>x[1])||'—')+') و'+im+' شهر دخل (آخر '+(ld(j.im,x=>x.d)||'—')+').\nالحالي: '+S.tx.length+' عملية و'+S.im.length+' شهر دخل.';return t+((tx<S.tx.length||im<S.im.length)?'\n⚠ الملف يحتوي بيانات أقل من الحالية؛ قد تفقد سجلات أحدث.':'')+'\n\nسيتم استبدال البيانات الحالية (ويمكنك التراجع بعدها). متابعة؟'}
-function validBackup(j){return !!(j&&typeof j==='object'&&Array.isArray(j.tx)&&j.man&&typeof j.man==='object'&&Array.isArray(j.im)&&j.cert&&j.zk)}
-function restoreObject(j){if(!validBackup(j))throw Error('invalid');try{localStorage.setItem(K+'_prev',JSON.stringify(S))}catch(e){}const _old=S;try{S=j;mig();ensureZakatCycle();if(!save())throw Error('persist')}catch(e){S=_old;throw e}tab='ov';render();st('تمت الاستعادة بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''),1)}
+function validBackup(j){if(!(j&&typeof j==='object'&&!Array.isArray(j)&&Array.isArray(j.tx)&&j.man&&typeof j.man==='object'&&!Array.isArray(j.man)&&Array.isArray(j.im)&&j.cert&&typeof j.cert==='object'&&j.zk&&typeof j.zk==='object'))return false;if(j.schemaVersion!==undefined&&(!Number.isInteger(+j.schemaVersion)||+j.schemaVersion<1||+j.schemaVersion>10))return false;return true}
+function restoreObject(j){if(!validBackup(j))throw Error('invalid');try{localStorage.setItem(K+'_prev',JSON.stringify(S))}catch(e){mfErrLog('restore:prev',e)}const _old=S;try{S=j;mig();ensureZakatCycle();if(!save())throw Error('persist')}catch(e){mfErrLog('restore:apply',e);S=_old;throw e}tab='ov';render();st('تمت الاستعادة بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''),1)}
 let droppedBackup=null;async function restoreFile(file){file=file||droppedBackup;if(!file){ms('اختر ملف JSON أولًا');return}if(file.size>10*1024*1024){ms('الملف أكبر من 10 ميجابايت');return}try{let j=JSON.parse((await file.text()).replace(/^\uFEFF/,'').trim());if(isEnc(j))j=await decUI(j);if(!validBackup(j))throw Error('invalid');if(!(await mfModal.confirm(bkSum(j),{title:'تأكيد استعادة النسخة الاحتياطية',confirmText:'استعادة البيانات'})))return;restoreObject(j);ms('تمت استعادة الملف بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''))}catch(e){ms(encMsg(e,'الملف غير صالح أو تالف؛ لم يتم تغيير البيانات'))}}
 
 
@@ -1815,7 +1822,7 @@ try{localStorage.setItem('lastBackup',String(Date.now()))}catch(z){}
 const h=$('#bkOut');if(h){h.innerHTML=`<div class="notice" role="status"><b>${started?'بدأ تنزيل الملف':'النسخة جاهزة'}:</b> ${E(nm)} (${(blob.size/1024).toFixed(1)} ك.ب)<br>إن لم يبدأ التنزيل في متصفحك أو تطبيقك فاستخدم أحد البدائل:<p><a class="btnl" href="${_bu}" download="${E(nm)}">⤓ تنزيل مباشر</a> <button data-a="bkcopy">نسخ المحتوى</button>${navigator.share?' <button data-a="bkshare">مشاركة</button>':''}</p><textarea id="bkTxt" rows="4" readonly dir="ltr" data-nm="${E(nm)}" aria-label="محتوى النسخة الاحتياطية"></textarea></div>`;$('#bkTxt').value=json}
 ms('تم تجهيز النسخة');st('تم تجهيز النسخة الاحتياطية')}
 
-function autoSnap(){try{const d=td();let a=JSON.parse(localStorage.getItem(K+'_auto')||'[]');if(!Array.isArray(a))a=[];if(!a.length||a[a.length-1].d!==d){a.push({d,s:JSON.stringify(S)});localStorage.setItem(K+'_auto',JSON.stringify(a.slice(-3)))}}catch(e){}}
+function autoSnap(){try{const d=td();let a=JSON.parse(localStorage.getItem(K+'_auto')||'[]');if(!Array.isArray(a))a=[];if(!a.length||a[a.length-1].d!==d){a.push({d,s:JSON.stringify(S)});localStorage.setItem(K+'_auto',JSON.stringify(a.slice(-2)))}}catch(e){}}
 function autoList(){try{const a=JSON.parse(localStorage.getItem(K+'_auto')||'[]');if(!a.length)return'';return`<div class="notice"><b>لقطات تلقائية (${a.length===1?'آخر يوم استخدام':a.length===2?'آخر يومَي استخدام':'آخر '+a.length+' أيام استخدام'})</b> — تُحفظ على هذا الجهاز عند أول فتح كل يوم، وليست بديلًا عن النسخة الاحتياطية.<p>${a.map((x,i)=>`<button data-a="autorest" data-i="${i}">استرجاع ${E(x.d)}</button>`).join(' ')}</p></div>`}catch(e){return''}}
 function csvOut(){const q=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t)&&!/^-?\d+(\.\d+)?$/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'},rows=txFiltered(C()).map(z=>z[0]).map(x=>[x[1],TY[x[0]]||x[0],x[2],x[5],x[3],x[4]].map(q).join(',')),txt='\ufeff'+['التاريخ,النوع,الوصف,مبلغ ج.م,USDT,ذهب 24 جم',...rows].join('\r\n'),nm='transactions-'+td()+'.csv';
 try{const u=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download=nm;l.style.display='none';document.body.appendChild(l);l.click();setTimeout(()=>{l.remove();URL.revokeObjectURL(u)},4000);st('تم تجهيز '+nm+' ('+rows.length+' عملية)')}catch(x){st('⚠ تعذّر تصدير الملف')}}
@@ -2058,7 +2065,7 @@ function planCalc(E,H){const c=C(),W=c.total,reMo=Math.min(Math.max(0,num(S.re.m
 function planRead(){const g=id=>{const e=$('#'+id);return e?Math.max(0,pq(e.value)||0):0};return[g('plE'),g('plH')]}
 function planRender(){const o=$('#plO');if(!o)return;const[E,H]=planRead();if(!(E>0)){o.innerHTML='<p class="mu">أدخل المستلم المتوقع.</p>';return}if(H>E){o.innerHTML='<p class="mu" style="color:var(--dn)">⚠ مصاريف البيت أكبر من المستلم المتوقع.</p>';return}const r=planCalc(E,H),tot=r.rows.reduce((a,x)=>a+x.a,0);o.innerHTML=`<div class="tb"><table><tr><th scope="col">البند</th><th scope="col">المقترح</th><th scope="col">النسبة الآن ← بعد</th><th scope="col">الهدف</th></tr><tr><td>🏠 البيت</td><td>${N(H)}</td><td>—</td><td>—</td></tr>${r.reMo>0?`<tr><td>قسط العقار</td><td>${N(r.reMo)}</td><td>—</td><td>—</td></tr>`:''}${r.rows.map(x=>`<tr><td>${E_(x.n)}</td><td><b>${N(x.a)}</b></td><td>${P(x.p0)} ← ${P(x.p1)}</td><td>${P(x.t)}</td></tr>`).join('')}</table></div><p class="mu" style="margin:6px 0 0">المجموع الموزَّع على الأصول ${N(tot)} من ${N(r.R)} ج.م متاح.</p>`}
 const E_=x=>E(x);
-function planCard(){const L=NONLV().filter(m=>num(m.te)>0).slice(0,3),e0=L.length?Math.round(L.reduce((a,m)=>a+num(m.te),0)/L.length/100)*100:0,Lh=NONLV().filter(m=>num(m.hm)>0).slice(0,3),h0=S.hb>0?S.hb:(Lh.length?Math.round(Lh.reduce((a,m)=>a+num(m.hm),0)/Lh.length/100)*100:0);return`<section class="c" id="plan"><h2>🧭 مقترح توزيع الدخل القادم</h2><div class="g"><label>المستلم المتوقع (ج.م)<input id="plE" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${e0||''}"></label><label>مصاريف البيت (ج.م)<input id="plH" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${h0||''}"></label></div><div id="plO"></div><p><button type="button" data-a="plapply">طبّق على نموذج الإضافة</button></p><p class="mu" style="font-size:12px">اقتراح حسابي لتقريب نسب محفظتك من أهدافك بعد البيت وقسط العقار. المبلغ الافتراضي هو متوسط آخر 3 أشهر عمل، وليس توصية استثمارية.</p></section>`}
+function planCard(){const L=NONLV().filter(m=>num(m.te)>0).slice(0,3),e0=L.length?Math.round(L.reduce((a,m)=>a+num(m.te),0)/L.length/100)*100:0,Lh=NONLV().filter(m=>num(m.hm)>0).slice(0,3),h0=S.hb>0?S.hb:(Lh.length?Math.round(Lh.reduce((a,m)=>a+num(m.hm),0)/Lh.length/100)*100:0);return`<section class="c" id="plan-card"><h2>🧭 مقترح توزيع الدخل القادم</h2><div class="g"><label>المستلم المتوقع (ج.م)<input id="plE" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${e0||''}"></label><label>مصاريف البيت (ج.م)<input id="plH" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${h0||''}"></label></div><div id="plO"></div><p><button type="button" data-a="plapply">طبّق على نموذج الإضافة</button></p><p class="mu" style="font-size:12px">اقتراح حسابي لتقريب نسب محفظتك من أهدافك بعد البيت وقسط العقار. المبلغ الافتراضي هو متوسط آخر 3 أشهر عمل، وليس توصية استثمارية.</p></section>`}
 function wiCalc(){const w=$('#wif'),o=$('#wiO');if(!w||!o)return;const W=+w.dataset.w,r=+w.dataset.r,P0=Math.max(0,pq($('#wiP').value)||0),C0=Math.max(0,pq($('#wiC').value)||0),P1=P0+C0,m=Math.pow(1+Math.max(-.5,Math.min(2,r)),1/12)-1;o.innerHTML=S.goals.map(g=>{const T=g[1],tgt=Math.round((D0(g[2])-D0(td()))/864e5/30.4375);let n;if(W>=T)n=0;else if(Math.abs(m)<1e-9)n=P1>0?(T-W)/P1:Infinity;else{const a=T+P1/m,b=W+P1/m;n=(a>0&&b>0&&a>b)?Math.log(a/b)/Math.log(1+m):Infinity}if(!Number.isFinite(n)||n>600)return`<div class="wir"><b>${E(g[0])}</b><span class="dn">لا يتحقق بهذا الضخّ خلال 50 سنة</span></div>`;n=Math.ceil(n);const d=MN(td(),n).slice(0,7),df=tgt-n;return`<div class="wir"><b>${E(g[0])}</b><span>يتحقق في <b>${d}</b> (${N(n)} شهر)</span><span class="${df>=0?'up':'dn'}">${n===0?'✓ متحقق':df>=0?'✓ قبل موعدك بـ '+N(df)+' شهرًا':'⚠ بعد موعدك بـ '+N(-df)+' شهرًا'}</span></div>`}).join('')}
 function reviewCard(c){const it=[],td0=td(),L=[...S.im].sort((a,b)=>a.d<b.d?1:-1),last=L[0],pd=/^\d{4}-\d{2}-\d{2}$/.test(S.pd||'')?Math.round((D0(td0)-D0(S.pd))/864e5):null;if(pd!==null&&pd>7)it.push(['🏷️','الأسعار محدّثة منذ '+N(pd)+' يومًا','pf']);if(!S.im.some(m=>m.d.startsWith(td0.slice(0,7)))&&+td0.slice(8)>=5)it.push(['📥','لم يُسجَّل دخل '+td0.slice(0,7),'in']);if(last){const inv=Object.values(last.a||{}).reduce((a,v)=>a+num(v),0),un=num(last.te)-inv-num(last.hm)-oxS(last);if(un>.5&&!last.lv)it.push(['🧮',N(un)+' ج.م غير موزَّعة في '+last.d.slice(0,7),'in']);if(!last.lv&&num(last.te)>0&&!(num(last.hm)>0))it.push(['🏠','لم تُسجَّل مصاريف البيت لشهر '+last.d.slice(0,7),'in']);if(S.hb>0&&num(last.hm)>S.hb)it.push(['⚠','مصاريف البيت فوق الميزانية بـ '+N(num(last.hm)-S.hb)+' ج.م ('+last.d.slice(0,7)+')','in'])}if(c.days!==null&&c.days!==undefined&&c.days<=60&&c.days>=0)it.push(['🕌','الزكاة بعد '+N(c.days)+' يومًا','zk']);return`<section class="c rvw"><h2>✅ مراجعة الشهر</h2>${it.length?it.map(x=>`<button type="button" class="rvi" data-a="gotab" data-t="${x[2]}"><span>${x[0]}</span><span>${E(x[1])}</span><span aria-hidden="true">‹</span></button>`).join(''):'<p class="mu" style="margin:0">✓ لا توجد مهام معلّقة — كل شيء محدّث.</p>'}</section>`}
 document.addEventListener('change',e=>{
@@ -2194,7 +2201,8 @@ if(CORRUPT)st('⚠ تعذّر قراءة البيانات المحفوظة؛ ن�
 addEventListener('storage',e=>{if(e.key!==K||!e.newValue)return;try{const j=JSON.parse(e.newValue);if(j&&typeof j==='object'&&!Array.isArray(j)){S=j;mig();render();st('تحدّثت البيانات من نافذة أخرى')}}catch(x){}});
 (function(){const qp=new URLSearchParams(location.search);
 if(qp.get('a')==='qo'){Q.on=true;sheet()}else if(['ov','inv','egx','an','in','pf','tx','zk','hl'].includes(qp.get('t'))){tab=qp.get('t')}
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+window.__mfPersistState=null;window.__mfStorageEst=null;
+try{if(navigator.storage){if(navigator.storage.persisted){navigator.storage.persisted().then(v=>{window.__mfPersistState=!!v;if(!v&&navigator.storage.persist)return navigator.storage.persist().then(p=>{window.__mfPersistState=!!p})}).catch(()=>{})}else if(navigator.storage.persist){navigator.storage.persist().then(p=>{window.__mfPersistState=!!p}).catch(()=>{})}if(navigator.storage.estimate){navigator.storage.estimate().then(e=>{window.__mfStorageEst=e}).catch(()=>{})}}}catch(e){}
 let dp=null;const ib=document.getElementById('ibtn');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(ib)ib.hidden=false});
 addEventListener('appinstalled',()=>{dp=null;if(ib)ib.hidden=true;st('تم تثبيت التطبيق')});
@@ -2212,8 +2220,8 @@ const b64=u=>{let s='';new Uint8Array(u).forEach(c=>s+=String.fromCharCode(c));r
 const unb64=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 const norm=s=>String(s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x0660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x06F0);
 const eq=(a,b)=>{if(a.length!==b.length)return false;let r=0;for(let i=0;i<a.length;i++)r|=a.charCodeAt(i)^b.charCodeAt(i);return r===0};
-const load=()=>{try{const j=JSON.parse(localStorage.getItem(LK));L=j&&typeof j.h==='string'&&typeof j.s==='string'&&j.it>0?j:null}catch(e){L=null}};
-const put=()=>{try{if(L)localStorage.setItem(LK,JSON.stringify(L));else localStorage.removeItem(LK);return true}catch(e){return false}};
+const load=()=>{try{const j=JSON.parse(localStorage.getItem(LK));L=j&&typeof j.h==='string'&&typeof j.s==='string'&&j.it>0?j:null}catch(e){window.mfErrLog&&mfErrLog('lock:load',e);L=null}};
+const put=()=>{try{if(L)localStorage.setItem(LK,JSON.stringify(L));else localStorage.removeItem(LK);return true}catch(e){window.mfErrLog&&mfErrLog('lock:put',e);return false}};
 const hash=async(pw,salt,it)=>{const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,256))};
 const waitLeft=()=>L?Math.max(0,Math.ceil((L.until-Date.now())/1000)):0;
 const fmt=s=>s>=60?Math.ceil(s/60)+' دقيقة':s+' ثانية';
@@ -2791,7 +2799,7 @@ requestAnimationFrame(fix)})();
 /* فهرس سريع لأقسام «نظرة عامة» الطويلة */
 (function(){var app=document.getElementById('app');if(!app)return;
 var MAP=[['أولويات التنفيذ','ov-act','الأولويات'],['هيكل العملة','ov-cur','العملة والسيولة'],['الأداء عبر الزمن','jperf','الأداء'],['السيولة مقابل','jl','السيولة'],['حدود التركّز','jt','التركّز'],['مؤشر صحة','jh','الصحة'],['التوزيع مقابل الهدف','jg','الأهداف'],['حصيلة الثروة','ovs','الحصيلة والربح']];
-function add(){if(app.querySelector('.jump'))return;var hero=app.querySelector('.hero'),lg=app.querySelector('.bar')||hero;if(!hero||!lg)return;
+function add(){if((typeof tab!=='undefined'&&tab==='ov')||app.querySelector('.jump'))return;var hero=app.querySelector('.hero'),lg=app.querySelector('.bar')||hero;if(!hero||!lg)return;
 var items=[],secs=app.querySelectorAll('section');MAP.forEach(function(m){for(var i=0;i<secs.length;i++){var h=secs[i].querySelector('h2');if(h&&h.textContent.indexOf(m[0])>=0){if(!secs[i].id)secs[i].id=m[1];items.push([secs[i].id,m[2]]);break}}});
 if(items.length<3)return;var d=document.createElement('div');d.className='jump';d.setAttribute('role','navigation');d.setAttribute('aria-label','الانتقال السريع بين أقسام نظرة عامة');
 items.forEach(function(x){var a=document.createElement('a');a.href='#'+x[0];a.textContent=x[1];a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(x[0]);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});d.appendChild(a)});
@@ -3569,24 +3577,31 @@ document.addEventListener('click',function(e){
       const bRaw=localStorage.getItem('basira_egx_state_v1');
       if(!bRaw||bRaw[0]!=='{')return false;
       const b=JSON.parse(bRaw);
-      if(!b||typeof b!=='object')return false;
+      if(!b||typeof b!=='object'||Array.isArray(b))return false;
+      const sTxt=(v,mx=80)=>typeof v==='string'?v.trim().slice(0,mx):'';
+      const sNum=(v,mn=0,mx=1e12)=>{const n=Number(v);return Number.isFinite(n)&&n>=mn&&n<=mx?n:null;};
 
       let changed=false;
-      const bTs=Number(b.updatedAt)||0;
+      const bTs=Number.isFinite(Number(b.updatedAt))&&Number(b.updatedAt)>0?Number(b.updatedAt):0;
       const lastSyncTs=Number(localStorage.getItem('mf_basira_sync_ts')||0);
       const mSaveTs=Number(S.egx.lastSaveAt||0);
 
-      // 1. Sync investor flows from Basira
+      // 1. Sync investor flows from Basira (validated shape)
       if(Array.isArray(b.flows)&&b.flows.length){
         const curFlows=loadFlows();
         const byDate=new Map(curFlows.map(x=>[x.date,x]));
         let flowChanged=false;
         b.flows.forEach(f=>{
-          if(!f||!f.date)return;
+          if(!f||typeof f!=='object'||Array.isArray(f)||!RD(f.date))return;
           const prev=byDate.get(f.date);
-          if(!prev||(f.egx30!=null&&prev.egx30==null)||(f.turn!=null&&prev.turn==null)||(f.turnoverB!=null&&prev.turn==null)){
-            const m={...(prev||{}),...f};
-            if(m.turn==null&&f.turnoverB!=null)m.turn=f.turnoverB;
+          const egx30=sNum(f.egx30,0,1e7),turn=sNum(f.turn??f.turnoverB,0,1e6);
+          if(!prev||(egx30!==null&&prev.egx30==null)||(turn!==null&&prev.turn==null)){
+            const clean={date:String(f.date)};
+            if(egx30!==null)clean.egx30=egx30;
+            if(turn!==null)clean.turn=turn;
+            if(f.source)clean.source=sTxt(f.source,40);
+            ['inst','arab','foreign','egy','egx70'].forEach(k=>{const v=sNum(f[k],-1e9,1e9);if(v!==null)clean[k]=v;});
+            const m={...(prev||{}),...clean};
             byDate.set(f.date,m);
             flowChanged=true;
           }
@@ -3608,15 +3623,17 @@ document.addEventListener('click',function(e){
           if(S.egx.h.length!==prevLen)changed=true;
         }
         b.holdings.forEach(bh=>{
-          if(!bh||!bh.sym)return;
-          const sym=String(bh.sym).trim().toUpperCase().replace(/\.CA$/,'');
+          if(!bh||typeof bh!=='object'||Array.isArray(bh)||!bh.sym)return;
+          const sym=sTxt(String(bh.sym).toUpperCase().replace(/\.CA$/,''),16);
+          if(!/^[A-Z0-9._-]{1,16}$/.test(sym))return;
+          const price=sNum(bh.price,0,1e7),prevP=sNum(bh.prev,0,1e7),qty=sNum(bh.qty,0,1e10),cost=sNum(bh.cost,0,1e7);
           const curQ=S.egx.q[sym]||{};
           const qTs=Number(curQ.cachedAt||0);
-          if(bh.price>0&&(!curQ.price||(bTs>0&&bTs>qTs))){
+          if(price!==null&&price>0&&(!curQ.price||(bTs>0&&bTs>qTs))){
             S.egx.q[sym]={
               ...curQ,
-              price:Number(bh.price),
-              prev:Number(bh.prev)>0?Number(bh.prev):(curQ.prev||Number(bh.price)),
+              price:price,
+              prev:(prevP!==null&&prevP>0)?prevP:(curQ.prev||price),
               cachedAt:bTs||Date.now(),
               source:'بصيرة (تلقائي)'
             };
@@ -3626,10 +3643,10 @@ document.addEventListener('click',function(e){
             const idx=S.egx.h.findIndex(r=>r[0]===sym);
             if(idx>=0){
               const r=S.egx.h[idx];
-              if(bh.qty>0&&Number(r[2])!==Number(bh.qty)){r[2]=Number(bh.qty);changed=true;}
-              if(bh.cost>0&&Number(r[4])!==Number(bh.cost)){r[4]=Number(bh.cost);changed=true;}
-            }else if(bh.qty>0){
-              S.egx.h.push([sym,String(bh.name||sym),Number(bh.qty),String(bh.sector||'أخرى'),Number(bh.cost)||Number(bh.price)||0]);
+              if(qty!==null&&qty>0&&Number(r[2])!==qty){r[2]=qty;changed=true;}
+              if(cost!==null&&cost>0&&Number(r[4])!==cost){r[4]=cost;changed=true;}
+            }else if(qty!==null&&qty>0){
+              S.egx.h.push([sym,sTxt(bh.name,60)||sym,qty,sTxt(bh.sector,40)||'أخرى',(cost!==null&&cost>0)?cost:(price||0)]);
               changed=true;
             }
           }
@@ -3645,7 +3662,7 @@ document.addEventListener('click',function(e){
           S.egx.lim=Number(b.limitPct);
           changed=true;
         }
-        if(b.proxy&&typeof b.proxy==='string'&&b.proxy.startsWith('http')&&S.egx.px!==b.proxy){
+        if(b.proxy&&typeof b.proxy==='string'&&/^https:\/\/[a-zA-Z0-9.-]+/.test(b.proxy)&&S.egx.px!==b.proxy){
           S.egx.px=b.proxy;
           changed=true;
         }
@@ -3663,7 +3680,7 @@ document.addEventListener('click',function(e){
         if(forceRender&&typeof render==='function')render();
       }
       return changed;
-    }catch(_){return false;}
+    }catch(e){window.mfErrLog&&mfErrLog('sync:basira',e);return false;}
   }
 
   window.addEventListener('storage',e=>{
@@ -4289,7 +4306,8 @@ document.addEventListener('click',function(e){
           </div>
         </div>
       `;
-      bleg.insertAdjacentElement('afterend',exec);
+      const ovAnchor=document.getElementById('mfOvLayers')||document.getElementById('mfOvQuick')||bleg;
+      ovAnchor.insertAdjacentElement('afterend',exec);
 
       // Executive Intelligence & Portfolio Health Score Card (#mfOvIntel)
       if(!document.getElementById('mfOvIntel')){
@@ -5838,7 +5856,7 @@ document.addEventListener('click',function(e){
       setBox('mfFlowBoxInst','صافي المؤسسات',f.inst,f.ind,f.inst);
       const td=document.getElementById('mfFlowTitleDate');if(td)td.textContent=f.date||'—';
       const tm=document.getElementById('mfFlowTitleMeta');
-      if(tm)tm.innerHTML=`${f.source||'البورصة المصرية'}${f.egx30?` · EGX30: <bdi dir="ltr">${Number(f.egx30).toLocaleString('en-US')}</bdi>`:''}${f.turn?` · سيولة: ${Number(f.turn).toFixed(2)} مليار`:''}`;
+      if(tm)tm.innerHTML=`${E(f.source||'البورصة المصرية')}${f.egx30?` · EGX30: <bdi dir="ltr">${Number(f.egx30).toLocaleString('en-US')}</bdi>`:''}${f.turn?` · سيولة: ${Number(f.turn).toFixed(2)} مليار`:''}`;
       const sc=(f.fo||0)+(f.inst||0);
       const sp=document.getElementById('mfFlowSigPill');
       if(sp){
@@ -8966,10 +8984,10 @@ css.textContent='html.mf-ro section:has([data-a="egxexec"]),html.mf-ro [data-a="
 document.head.appendChild(css);
 function paint(){var s=st(),on=!!(s&&Array.isArray(s.holdings)&&s.holdings.length);
  document.documentElement.classList.toggle('mf-ro',on);
- var n=document.getElementById('mfRoNote'),nav=document.querySelector('nav');
+ var n=document.getElementById('mfRoNote'),app=document.getElementById('app'),nav=document.querySelector('#app > nav');
  if(!on){if(n)n.remove();return}
- if(!nav)return;
- if(!n){n=document.createElement('div');n.id='mfRoNote';nav.after(n)}
+ if(!app||!nav)return;
+ if(!n||n.parentElement!==app){if(n)n.remove();n=document.createElement('div');n.id='mfRoNote';nav.after(n)}
  var u='';try{var x=new URL(localStorage.getItem('basira_url')||'',location.href);if(localStorage.getItem('basira_url')&&x.origin===location.origin)u=x.href}catch(e){}
  var t=Number(s.updatedAt)?new Date(Number(s.updatedAt)).toLocaleString('ar-EG'):'—';
  n.textContent='🔗 الأسهم تُعدَّل من «بصيرة» · آخر تعديل هناك: '+t+' ';
