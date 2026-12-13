@@ -7680,6 +7680,16 @@ nav.jump[aria-label="أقسام البورصة الحية"] a{font-size:12px;fon
 nav.jump[aria-label="أقسام البورصة الحية"] a:hover,nav.jump[aria-label="أقسام البورصة الحية"] a.active{}
 #egx-kpi.egx-clean .egx-hdr,#egx-kpi.egx-clean .ks{display:none!important}
 #egx-kpi.egx-clean .egx-hm{margin-top:0}
+@keyframes mfLensIn{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
+#egxBar .egx-lens-anim{animation:mfLensIn .22s cubic-bezier(.22,1,.36,1)}
+#egxBar.force-table .egx-twrap{display:block!important}
+#egxBar.force-table .egx-mcards{display:none!important}
+#egxBar .egx-mcard.egx-flash,#egxBar tr.egx-srow.egx-flash td{box-shadow:inset 0 0 0 2px #2dd4bf,0 0 18px rgba(45,212,191,.35)!important;background:color-mix(in srgb,var(--ac) 16%,var(--sf))!important;transition:box-shadow .25s,background .25s}
+#egxFocus{animation:mfLensIn .2s cubic-bezier(.22,1,.36,1)}
+#egxFocus .egx-fg{gap:7px}
+#egxFocus .egx-fg>span{padding:9px 11px;min-height:0}
+#egxFocus .egx-fa button{transition:transform .14s ease,filter .14s ease}
+#egxFocus .egx-fa button:active{transform:scale(.97)}
 @media(max-width:680px){#egxBar{padding:12px}
   #egxBar .egx-kgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   #egxBar .egx-kcard.hl{grid-column:1 / -1}
@@ -7887,7 +7897,7 @@ details.egx-fold[open]>summary{margin-bottom:8px}
 
     let bar=$('#egxBar');
     if(!bar||bar.dataset.sig!==sig){
-      const nb=document.createElement('section');nb.id='egxBar';nb.dataset.sig=sig;
+      const nb=document.createElement('section');nb.id='egxBar';nb.dataset.sig=sig;nb.classList.toggle('force-cards',barMode==='cards');nb.classList.toggle('force-table',barMode==='table');
       nb.className=barMode==='cards'?'force-cards':'';
       nb.setAttribute('aria-label','لوحة البورصة الحية والجدول التفاعلي');
 
@@ -8046,25 +8056,46 @@ details.egx-fold[open]>summary{margin-bottom:8px}
           ${showUpl?`<td class="${cls(fltTotUpl)}" dir="ltr">${sg(fltTotUpl)}${fltUplPct!=null?` (${sg(fltUplPct,1)}%)`:''}</td>`:''}
           ${showAi?'<td>—</td>':''}
         </tr></tfoot>`:''}</table></div>
-        <div class="egx-mcards">
+        <div class="egx-mcards egx-lens-anim" data-active-lens="${barLens}">
           ${fltRows.length?fltRows.map(r=>{
             const q=r.q||{},hasRng=q.high>q.low&&q.low>0&&r.px>0,rngPos=hasRng?Math.min(100,Math.max(0,(r.px-q.low)/(q.high-q.low)*100)):null;
-            const isOpen=focusSym===r.sym,sgInfo=scoreSignalLabel(r.aiScore,50);
+            const isOpen=focusSym===r.sym,sgInfo=scoreSignalLabel(r.aiScore,50),overLim=r.w>lim;
+            const bodyHtml=barLens==='live'
+              ?`<div class="egx-mcard-mid">
+                  <span>السعر اللحظي<b dir="ltr">${r.px>0?f(r.px,2):'—'}</b></span>
+                  <span>التغير / الأثر<b class="${cls(r.dChg)}" dir="ltr">${r.dChg==null?'—':sg(r.dChg)}${r.contribBps!=null?` (${sg(r.contribBps,0)}bps)`:''}</b></span>
+                  <span>الوزن (${overLim?'تجاوز':'سليم'})<b class="${overLim?'dn':''}" dir="ltr">${f(r.w,1)}%</b></span>
+                </div>
+                <div class="egx-mcard-bot" style="gap:10px">
+                  ${hasRng?`<div style="flex:1;min-width:130px"><div style="display:flex;justify-content:space-between;font-size:10px;opacity:.78" dir="ltr"><span>${f(q.low,2)}</span><span>مدى الجلسة ${Math.round(rngPos)}%</span><span>${f(q.high,2)}</span></div><div class="egx-rng" dir="ltr"><span class="egx-rng-fill" style="width:${rngPos.toFixed(1)}%"></span><i style="left:${rngPos.toFixed(1)}%"></i></div></div>`:'<small class="mu">لا يتوفر مدى لحظي للجلسة</small>'}
+                  <span class="egx-badge ${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</span>
+                </div>`
+              :barLens==='ai'
+              ?`<div class="egx-mcard-mid">
+                  <span>تقييم AI<b class="${sgInfo.cls}" dir="ltr">${r.aiScore!=null?r.aiScore+'/100':'—'}</b></span>
+                  <span>الإشارة الفنية<b class="${sgInfo.cls}">${sgInfo.lbl}</b></span>
+                  <span>اتجاه 20 جلسة<b class="${cls(r.sparkRet)}" dir="ltr">${r.sparkRet!=null?sg(r.sparkRet,1)+'%':'—'}</b></span>
+                </div>
+                <div class="egx-mcard-bot">
+                  <div class="egx-ring-cell">${buildScoreRing(r.aiScore)}<small class="mu">${r.alertHit?'🎯 وصل للتنبيه':overLim?'⚠ أعلى من سقف '+lim+'%':'ضمن نطاق الأمان'}</small></div>
+                  ${buildSparkSvg(r.sparkVals,92,26,'mai_'+r.sym,'ج.م')}
+                </div>`
+              :`<div class="egx-mcard-mid">
+                  <span>اليوم / الأثر<b class="${cls(r.dChg)}" dir="ltr">${r.dChg==null?'—':sg(r.dChg)}${r.contribBps!=null?` <small>(${sg(r.contribBps,0)}bps)</small>`:''}</b></span>
+                  <span>القيمة (${f(r.w,1)}%)<b dir="ltr">${r.px>0?f(r.val):'—'}</b></span>
+                  <span>الربح/الخسارة<b class="${r.upl==null?'mu':cls(r.upl)}" dir="ltr">${r.upl==null?'—':sg(r.upl)}${r.uplPct!=null?' ('+sg(r.uplPct*100,1)+'%)':''}</b></span>
+                </div>
+                <div class="egx-mcard-bot">
+                  ${buildSparkSvg(r.sparkVals,76,24,'m_'+r.sym,'ج.م')}
+                  ${hasRng?`<div style="flex:1;min-width:86px"><div class="egx-rng" dir="ltr"><span class="egx-rng-fill" style="width:${rngPos.toFixed(1)}%"></span><i style="left:${rngPos.toFixed(1)}%"></i></div></div>`:''}
+                  <span class="egx-badge ${sgInfo.cls}">${r.aiScore!=null?'AI '+r.aiScore+' · ':''}${sgInfo.lbl}</span>
+                </div>`;
             return`<div class="egx-mcard${isOpen?' open':''}" data-egx="tile" data-sym="${esc(r.sym)}">
               <div class="egx-mcard-top">
                 <div class="egx-sym-cell"><span class="egx-tkr" style="--tk:${tkrColor(r.sym)}">${esc(r.sym.slice(0,5))}</span><div class="egx-sym-meta"><b>${esc(r.sym)} <span class="egx-sec-pill">${esc(r.sec)}</span></b><small class="mu">${esc(r.name)}</small></div></div>
                 <div style="text-align:end;white-space:nowrap"><b dir="ltr">${r.px>0?f(r.px,2):'—'}</b><br><span class="egx-badge ${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</span></div>
               </div>
-              <div class="egx-mcard-mid">
-                <span>اليوم / الأثر<b class="${cls(r.dChg)}" dir="ltr">${r.dChg==null?'—':sg(r.dChg)}${r.contribBps!=null?` <small>(${sg(r.contribBps,0)}bps)</small>`:''}</b></span>
-                <span>القيمة (${f(r.w,1)}%)<b dir="ltr">${r.px>0?f(r.val):'—'}</b></span>
-                <span>الربح/الخسارة<b class="${r.upl==null?'mu':cls(r.upl)}" dir="ltr">${r.upl==null?'—':sg(r.upl)}${r.uplPct!=null?' ('+sg(r.uplPct*100,1)+'%)':''}</b></span>
-              </div>
-              <div class="egx-mcard-bot">
-                ${buildSparkSvg(r.sparkVals,76,24,'m_'+r.sym,'ج.م')}
-                ${hasRng?`<div style="flex:1;min-width:86px"><div class="egx-rng" dir="ltr"><span class="egx-rng-fill" style="width:${rngPos.toFixed(1)}%"></span><i style="left:${rngPos.toFixed(1)}%"></i></div></div>`:''}
-                <span class="egx-badge ${sgInfo.cls}">${r.aiScore!=null?'AI '+r.aiScore+' · ':''}${sgInfo.lbl}</span>
-              </div>
+              ${bodyHtml}
               ${isOpen?buildDrawerHtml(r,lim):''}
             </div>`;
           }).join(''):'<div class="mu" style="text-align:center;padding:12px">لا توجد أسهم مطابقة للتصفية الحالية.</div>'}
@@ -8103,8 +8134,9 @@ details.egx-fold[open]>summary{margin-bottom:8px}
     else if(k==='edit'){openTradeFor(b.dataset.sym);return}
     else if(k==='tile'){if(T.closest('button[data-a],button[data-egx="edit"],.egx-drawer'))return;focusSym=focusSym===b.dataset.sym?'':b.dataset.sym;run()}
     else if(k==='close'){focusSym='';run()}
-    else if(k==='row'){barOpen=true;barFlt='all';barSec='';barQ='';run();const tr=document.querySelector('#egxBar tr.egx-srow[data-sym="'+focusSym.replace(/"/g,'')+'"]');
-      if(tr){tr.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});tr.classList.remove('egx-flash');void tr.offsetWidth;tr.classList.add('egx-flash')}}
+    else if(k==='row'){const safeSym=(focusSym||'').replace(/"/g,'');barOpen=true;barFlt='all';barSec='';barQ='';run();
+      requestAnimationFrame(()=>{const tr=document.querySelector('#egxBar tr.egx-srow[data-sym="'+safeSym+'"]');const mc=document.querySelector('#egxBar .egx-mcard[data-sym="'+safeSym+'"]');const vis=[tr,mc].find(el=>el&&el.offsetParent!==null)||mc||tr;
+        if(vis){vis.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});vis.classList.remove('egx-flash');void vis.offsetWidth;vis.classList.add('egx-flash');setTimeout(()=>vis.classList.remove('egx-flash'),1600);}});}
     else if(k==='trade'){openTradeFor(focusSym)}
   });
   document.addEventListener('change',e=>{if(e.target&&e.target.id==='egxBarSec'){barSec=e.target.value||'';run()}});
