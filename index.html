@@ -822,11 +822,239 @@ body.lk #mfMobNav,body.lk #mfMoreSheet,body:has(.ov) #mfMobNav,body:has(.ov) #fa
 }
 @media print{#mfMobNav,#mfMoreSheet{display:none!important}}
 </style>
+
+<style id="mf-dark-harmony-v222">
+  :root:not([data-theme="light"]),
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --dk-canvas: #070d1c;
+    --dk-surface: #0b1426;
+    --dk-well: #0f1b33;
+    --dk-modal: #111f3a;
+    --dk-ink: #f1f5f9;
+    --dk-ink-2: #cbd5e1;
+    --dk-muted: #94a3b8;
+    --dk-line: rgba(148, 163, 184, 0.16);
+    --dk-line-strong: rgba(45, 212, 191, 0.44);
+    --dk-up: #34d399;
+    --dk-dn: #fb7185;
+    --dk-flow-fo: #06b6d4;
+    --dk-flow-inst: #6366f1;
+    --dk-flow-eg: #f59e0b;
+    scrollbar-color: rgba(148, 163, 184, 0.32) transparent;
+    scrollbar-width: thin;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root:not([data-theme="light"]) ::selection {
+    background: rgba(45, 212, 191, 0.32);
+    color: #f8fafc;
+  }
+  :root:not([data-theme="light"]) select option,
+  :root:not([data-theme="light"]) select optgroup {
+    background-color: #0b1426;
+    color: #f1f5f9;
+  }
+  :root:not([data-theme="light"]) input:-webkit-autofill,
+  :root:not([data-theme="light"]) textarea:-webkit-autofill,
+  :root:not([data-theme="light"]) select:-webkit-autofill {
+    -webkit-text-fill-color: #f1f5f9 !important;
+    box-shadow: 0 0 0 1000px #0f1b33 inset !important;
+    border-color: var(--dk-line-strong) !important;
+  }
+  :root:not([data-theme="light"]) :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid rgba(45, 212, 191, 0.72);
+    outline-offset: 2px;
+  }
+  :root:not([data-theme="light"]) dialog::backdrop {
+    background: rgba(2, 6, 23, 0.76);
+    backdrop-filter: blur(6px);
+  }
+  @media (prefers-contrast: more) {
+    :root:not([data-theme="light"]) {
+      --dk-muted: #cbd5e1;
+      --dk-line: rgba(203, 213, 225, 0.34);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+</style>
+<script>
+(function(){
+  function syncThemeMeta(){
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    document.documentElement.style.colorScheme = isLight ? 'light' : 'dark';
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){
+      if (!m.getAttribute('media')) m.setAttribute('content', isLight ? '#EEF4F3' : '#070D1C');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncThemeMeta);
+  else syncThemeMeta();
+  new MutationObserver(syncThemeMeta).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
+
+<style id="mf-mobile-table-legend-v223">
+  @media (max-width: 520px) {
+    .tw, .table-wrap, .egx-tw {
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+    table th, table td {
+      padding-inline: 6px !important;
+      font-size: 12px !important;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .mf-v3-arow, .mf-v3-arow > span, .mf-v3-arow b {
+      min-width: 0;
+      font-size: 11.5px !important;
+      gap: 4px !important;
+    }
+    .mf-v3-arow .mf-v3-aname,
+    .mf-v3-arow > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+</style>
+
+
+
+
+<style id="mf-tables-grid-v227">
+  .tw, .table-wrap, .egx-tw, .sc {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 16px !important;
+    scrollbar-width: thin;
+  }
+  :root:not([data-theme="light"]) :is(.tw, .table-wrap, .egx-tw, .sc) {
+    border: 1px solid rgba(45, 212, 191, 0.24) !important;
+    background: linear-gradient(180deg, #0a1428 0%, #070f1e 100%) !important;
+    box-shadow: 0 18px 42px -26px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  }
+  :root[data-theme="light"] :is(.tw, .table-wrap, .egx-tw, .sc) {
+    border: 1px solid rgba(13, 118, 110, 0.22) !important;
+    background: #ffffff !important;
+    box-shadow: 0 12px 28px -20px rgba(15, 23, 42, 0.16) !important;
+  }
+  table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+  table th,
+  table td,
+  table th:first-child,
+  table td:first-child,
+  table th:last-child,
+  table td:last-child {
+    position: static !important;
+    inset-inline-start: auto !important;
+    inset-inline-end: auto !important;
+    left: auto !important;
+    right: auto !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    font-variant-numeric: tabular-nums;
+    padding: 11px 12px !important;
+    vertical-align: middle;
+    border-top: none !important;
+    border-inline-start: none !important;
+  }
+  :root:not([data-theme="light"]) table thead tr {
+    background: linear-gradient(180deg, rgba(18, 34, 62, 0.98) 0%, rgba(11, 22, 41, 0.98) 100%) !important;
+  }
+  :root:not([data-theme="light"]) table thead th {
+    color: #cbd5e1 !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em;
+    border-bottom: 1.5px solid rgba(45, 212, 191, 0.30) !important;
+    white-space: nowrap;
+  }
+  :root:not([data-theme="light"]) table thead th:not(:last-child) {
+    border-inline-end: 1px solid rgba(45, 212, 191, 0.18) !important;
+  }
+  :root:not([data-theme="light"]) table tbody td:not(:last-child),
+  :root:not([data-theme="light"]) table tfoot td:not(:last-child) {
+    border-inline-end: 1px solid rgba(148, 163, 184, 0.13) !important;
+  }
+  :root:not([data-theme="light"]) table :is(th:first-child, td:first-child):not(:last-child) {
+    border-inline-end: 1px solid rgba(45, 212, 191, 0.22) !important;
+  }
+  :root:not([data-theme="light"]) table tbody tr {
+    transition: background-color 0.16s ease;
+  }
+  :root:not([data-theme="light"]) table tbody tr:nth-child(even) {
+    background: rgba(148, 163, 184, 0.036) !important;
+  }
+  :root:not([data-theme="light"]) table tbody tr:hover {
+    background: rgba(45, 212, 191, 0.07) !important;
+  }
+  :root:not([data-theme="light"]) table tbody tr:not(:last-child) td {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+  }
+  :root:not([data-theme="light"]) table tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+  :root:not([data-theme="light"]) table :is(tfoot tr, tr.tot, tr.total) {
+    background: rgba(45, 212, 191, 0.065) !important;
+  }
+  :root:not([data-theme="light"]) table :is(tfoot td, tr.tot td, tr.total td) {
+    border-top: 1.5px solid rgba(45, 212, 191, 0.30) !important;
+    font-weight: 700;
+  }
+  :root[data-theme="light"] table thead tr {
+    background: #eaf3f1 !important;
+  }
+  :root[data-theme="light"] table thead th {
+    color: #0f2930 !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    border-bottom: 1.5px solid rgba(13, 118, 110, 0.24) !important;
+  }
+  :root[data-theme="light"] table :is(th:not(:last-child), td:not(:last-child)) {
+    border-inline-end: 1px solid rgba(15, 23, 42, 0.085) !important;
+  }
+  :root[data-theme="light"] table tbody tr:not(:last-child) td {
+    border-bottom: 1px solid rgba(15, 23, 42, 0.095) !important;
+  }
+  :root[data-theme="light"] table tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+  table td:first-child button,
+  table td:first-child .pill {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-inline: 0 !important;
+  }
+</style>
+
+<style id="mf-final-clearance-v228">
+  @media (max-width: 768px) {
+    main, #app {
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+</style>
 </head>
 <body>
 <script>try{if(localStorage.getItem("wlt1_lock"))document.body.classList.add("lk")}catch(e){}</script>
 <div class="w"><header><div class="brand"><div class="brandmark" aria-hidden="true">◆</div><div><h1>محفظتي <span>احترافي</span></h1><small>لوحة مالية شخصية</small></div></div>
-<div class="hdr-actions"><button id="mfLabBtn" class="ib mf-lab-trigger" type="button" onclick="window.openWealthLab&&window.openWealthLab('shock')" title="مختبر الضغط والمحاكاة المالية" aria-label="مختبر الضغط والمحاكاة">⚡<span class="mf-lab-pill" aria-hidden="true">محاكاة</span></button><button id="mfCmdBtn" class="ib mf-cmd-trigger" type="button" title="بحث سريع وأوامر (Ctrl+K)" aria-label="بحث سريع">🔍<span class="mf-cmd-pill" aria-hidden="true">Ctrl+K</span></button><button id="tbtn" class="ib" title="تبديل الوضع" aria-label="تبديل الوضع">☾</button><button id="pbtn" class="ib" aria-pressed="false" aria-label="إخفاء الأرقام" title="إخفاء الأرقام">👁</button><button id="ibtn" class="ib" hidden aria-label="تثبيت التطبيق" title="تثبيت التطبيق">⤓</button><button id="lbtn" class="ib" hidden aria-label="قفل التطبيق الآن" title="قفل التطبيق الآن">🔒</button><button id="ubtn" class="ib" data-a="ub" hidden aria-label="تراجع" title="تراجع عن آخر تعديل أو حذف">↶</button></div>
+<div class="hdr-actions"><button id="mfLabBtn" class="ib mf-lab-trigger" type="button" data-open-lab="shock" title="مختبر الضغط والمحاكاة المالية" aria-label="مختبر الضغط والمحاكاة">⚡<span class="mf-lab-pill" aria-hidden="true">محاكاة</span></button><button id="mfCmdBtn" class="ib mf-cmd-trigger" type="button" title="بحث سريع وأوامر (Ctrl+K)" aria-label="بحث سريع">🔍<span class="mf-cmd-pill" aria-hidden="true">Ctrl+K</span></button><button id="tbtn" class="ib" title="تبديل الوضع" aria-label="تبديل الوضع">☾</button><button id="pbtn" class="ib" aria-pressed="false" aria-label="إخفاء الأرقام" title="إخفاء الأرقام">👁</button><button id="ibtn" class="ib" hidden aria-label="تثبيت التطبيق" title="تثبيت التطبيق">⤓</button><button id="lbtn" class="ib" hidden aria-label="قفل التطبيق الآن" title="قفل التطبيق الآن">🔒</button><button id="ubtn" class="ib" data-a="ub" hidden aria-label="تراجع" title="تراجع عن آخر تعديل أو حذف">↶</button></div>
 </header><main id="app"></main></div>
 <div id="lk" role="dialog" aria-modal="true" aria-label="قفل التطبيق"><div class="lkb"><div class="brandmark" aria-hidden="true">◆</div><h2>محفظتي</h2><p id="lkm" role="status">أدخل كلمة السر لفتح التطبيق</p><input id="lkp" type="password" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر"><button id="lkgo" class="p">فتح</button><button id="lkbio" hidden>👆 فتح بالبصمة</button><button id="lkfg">نسيت كلمة السر؟</button><p class="mu" style="font-size:11.5px;margin:10px 0 0;opacity:.85">يمنع التصفح العابر ولا يشفّر البيانات</p></div></div>
 <div id="st" role="status" aria-live="polite" title="اضغط للإخفاء"></div>
@@ -7898,7 +8126,6 @@ details.egx-fold[open]>summary{margin-bottom:8px}
     let bar=$('#egxBar');
     if(!bar||bar.dataset.sig!==sig){
       const nb=document.createElement('section');nb.id='egxBar';nb.dataset.sig=sig;nb.classList.toggle('force-cards',barMode==='cards');nb.classList.toggle('force-table',barMode==='table');
-      nb.className=barMode==='cards'?'force-cards':'';
       nb.setAttribute('aria-label','لوحة البورصة الحية والجدول التفاعلي');
 
       const fltRows=enriched.filter(r=>{
@@ -10516,5 +10743,6 @@ table tfoot td{
   .bx > div,.bx input,.bx .tagG,.bx .tagY,.qa button{transition:none!important}
 }
 </style>
+<script>(function(){document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest("[data-open-lab]"):null;if(b&&typeof window.openWealthLab==="function")window.openWealthLab(b.getAttribute("data-open-lab")||"shock");});})();</script>
 </body>
 </html>
