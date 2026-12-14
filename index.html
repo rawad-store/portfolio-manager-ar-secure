@@ -4640,10 +4640,10 @@ document.addEventListener('click',function(e){
     try{
       const cb=Date.now();
       const hapiQueries=[
-        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&_fields=id,date,date_gmt,title,content&_cb='+cb,
-        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&search=EGX30&_fields=id,date,date_gmt,title,content&_cb='+cb,
-        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=8&search='+encodeURIComponent('مؤشر البورصة الرئيسي')+'&_fields=id,date,date_gmt,title,content&_cb='+cb,
-        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=8&search='+encodeURIComponent('تعاملات المستثمرين المصريين')+'&_fields=id,date,date_gmt,title,content&_cb='+cb
+        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&_fields=id,date,date_gmt,title,content',
+        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=8&search=EGX30&_fields=id,date,date_gmt,title,content',
+        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=8&search='+encodeURIComponent('مؤشر البورصة الرئيسي')+'&_fields=id,date,date_gmt,title,content',
+        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=8&search='+encodeURIComponent('تعاملات المستثمرين المصريين')+'&_fields=id,date,date_gmt,title,content'
       ];
       const fetchMfHapi=u=>Promise.any([
         fetch(u,{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error(r.status);const t=await r.text();if(!t||t.trim()[0]!=='[')throw Error('bad');return t;}),
@@ -4680,6 +4680,80 @@ document.addEventListener('click',function(e){
         if(maxFetchedDate>=targetDate){
           if(!silent&&typeof toast==='function')toast('✔ تم تحديث '+cnt+' جلسات (الأحدث: '+maxFetchedDate+')');
           return;
+        }
+      }
+    }catch(_){}
+    // 1b) Hapi RSS Feed + Homepage Article Fallback (if wp-json is blocked/throttled)
+    try{
+      const rssUrls=['https://hapijournal.com/feed/','https://hapijournal.com/category/'+encodeURIComponent('سوق-مال')+'/feed/'];
+      const rssRes=await Promise.allSettled(rssUrls.map(u=>raceProxyText(u,txt=>(txt&&/<(rss|feed|channel|item)\b/i.test(txt))?txt:null)));
+      let arr=loadFlows(),cntRss=0;
+      const parseRss=(xml)=>{
+        const items=[];
+        const doc=new DOMParser().parseFromString(xml,'text/xml');
+        doc.querySelectorAll('item').forEach(it=>{
+          const t=(it.querySelector('title')?.textContent||'').trim();
+          const pub=(it.querySelector('pubDate')?.textContent||'').trim();
+          const cNode=it.getElementsByTagName('content:encoded')[0]||it.querySelector('encoded,description');
+          const body=cNode?cNode.textContent:'';
+          let iso='';
+          if(pub){const dt=new Date(pub);if(!isNaN(dt))iso=mfCairoDate(dt)+'T15:00:00';}
+          items.push({date:iso,title:{rendered:t},content:{rendered:body}});
+        });
+        return items;
+      };
+      for(const r of rssRes){
+        if(r.status!=='fulfilled'||!r.value)continue;
+        for(const p of parseRss(r.value)){
+          const parsed=mfParseHapiPost(p);
+          if(parsed){
+            const prev=arr.find(x=>x.date===parsed.date)||{};
+            const merged={...prev,...parsed,egI:parsed.egI??prev.egI??null,egO:parsed.egO??prev.egO??null,arI:parsed.arI??prev.arI??null,arO:parsed.arO??prev.arO??null,foI:parsed.foI??prev.foI??null,foO:parsed.foO??prev.foO??null,egx30:parsed.egx30??prev.egx30??null,turn:parsed.turn??prev.turn??null};
+            arr=arr.filter(x=>x.date!==parsed.date);arr.push(merged);cntRss++;
+            if(!maxFetchedDate||parsed.date>maxFetchedDate)maxFetchedDate=parsed.date;
+          }
+        }
+      }
+      if(cntRss>0){
+        arr.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+        saveFlows(arr);
+        if(maxFetchedDate>=targetDate){try{localStorage.setItem(FLOW_TS_KEY,String(Date.now()));}catch(_){}}
+        const old=document.getElementById('mfV86Flows');if(old)old.remove();
+        injectV86Widgets();
+        if(maxFetchedDate>=targetDate){
+          if(!silent&&typeof toast==='function')toast('✔ تم تحديث '+cntRss+' جلسات عبر خلاصة حابي (الأحدث: '+maxFetchedDate+')');
+          return;
+        }
+      }
+      // 1c) Scrape today's Hapi article URL from homepage if still missing targetDate
+      if(!maxFetchedDate||maxFetchedDate<targetDate){
+        const homeHtml=await raceProxyText('https://hapijournal.com/',txt=>(txt&&txt.includes('hapijournal.com'))?txt:null);
+        if(homeHtml){
+          const dSlash=targetDate.replace(/-/g,'/');
+          const linkRe=new RegExp('https?:\\/\\/hapijournal\\.com\\/'+dSlash+'\\/[^"\'<>\\s]+','gi');
+          const links=Array.from(new Set(homeHtml.match(linkRe)||[])).slice(0,6);
+          for(const lnk of links){
+            try{
+              const artHtml=await raceProxyText(lnk,txt=>(txt&&txt.includes('المستثمرين'))?txt:null);
+              if(!artHtml)continue;
+              const doc=new DOMParser().parseFromString(artHtml,'text/html');
+              const h1=(doc.querySelector('h1')?.textContent||doc.title||'').trim();
+              const bodyHtml=(doc.querySelector('article,.entry-content,.post-content')?.innerHTML||doc.body?.innerHTML||'');
+              const parsed=mfParseHapiPost({date:targetDate+'T15:00:00',title:{rendered:h1},content:{rendered:bodyHtml}});
+              if(parsed){
+                const prev=arr.find(x=>x.date===parsed.date)||{};
+                const merged={...prev,...parsed,egI:parsed.egI??prev.egI??null,egO:parsed.egO??prev.egO??null,arI:parsed.arI??prev.arI??null,arO:parsed.arO??prev.arO??null,foI:parsed.foI??prev.foI??null,foO:parsed.foO??prev.foO??null,egx30:parsed.egx30??prev.egx30??null,turn:parsed.turn??prev.turn??null};
+                arr=arr.filter(x=>x.date!==parsed.date);arr.push(merged);
+                arr.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+                saveFlows(arr);
+                try{localStorage.setItem(FLOW_TS_KEY,String(Date.now()));}catch(_){}
+                const old=document.getElementById('mfV86Flows');if(old)old.remove();
+                injectV86Widgets();
+                if(!silent&&typeof toast==='function')toast('✔ تم جلب جلسة '+parsed.date+' من مقال حابي');
+                return;
+              }
+            }catch(_){}
+          }
         }
       }
     }catch(_){}
