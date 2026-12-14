@@ -1,6 +1,6 @@
-/* محفظتي — Service Worker v251
+/* محفظتي — Service Worker v253
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION = 'v251';
+const VERSION = 'v253';
 const CACHE = 'mahfazati-' + VERSION;
 const MAX_ENTRIES = 50;
 const CORE = [

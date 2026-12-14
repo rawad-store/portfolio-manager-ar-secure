@@ -4620,7 +4620,7 @@ document.addEventListener('click',function(e){
     if(!silent&&typeof toast==='function')toast('جارٍ جلب وتحديث جلسات حركة المستثمرين...');
     const meta=mfCairoMeta();
     const targetDate=(meta.isDay&&meta.m>=880)?meta.today:meta.lastCompleted;
-    const raceProxyText=async(targetUrl)=>{
+    const raceProxyText=async(targetUrl,valFn)=>{
       const enc=encodeURIComponent(targetUrl);
       const list=[
         px+'/?url='+enc,
@@ -4630,7 +4630,7 @@ document.addEventListener('click',function(e){
         targetUrl
       ];
       if(typeof window.__mfRaceText==='function'){
-        return await window.__mfRaceText(list,txt=>txt&&txt.trim().length>80?txt:null,6500);
+        return await window.__mfRaceText(list,valFn||(txt=>txt&&txt.trim().length>80?txt:null),11000);
       }
       const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),8000);
       try{const r=await fetch(list[0],{signal:ctrl.signal,cache:'no-store'});return r.ok?await r.text():null;}finally{clearTimeout(tm);}
@@ -4640,14 +4640,14 @@ document.addEventListener('click',function(e){
     try{
       const cb=Date.now();
       const hapiQueries=[
-        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=35&_fields=id,date,date_gmt,title,content&_cb='+cb,
+        'https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&_fields=id,date,date_gmt,title,content&_cb='+cb,
         'https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&search=EGX30&_fields=id,date,date_gmt,title,content&_cb='+cb,
         'https://hapijournal.com/wp-json/wp/v2/posts?per_page=8&search='+encodeURIComponent('مؤشر البورصة الرئيسي')+'&_fields=id,date,date_gmt,title,content&_cb='+cb,
         'https://hapijournal.com/wp-json/wp/v2/posts?per_page=8&search='+encodeURIComponent('تعاملات المستثمرين المصريين')+'&_fields=id,date,date_gmt,title,content&_cb='+cb
       ];
       const fetchMfHapi=u=>Promise.any([
         fetch(u,{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error(r.status);const t=await r.text();if(!t||t.trim()[0]!=='[')throw Error('bad');return t;}),
-        raceProxyText(u)
+        raceProxyText(u,txt=>{const t=(txt||'').trim();return t[0]==='['?t:null;})
       ]);
       const settled=await Promise.allSettled(hapiQueries.map(q=>fetchMfHapi(q)));
       let arr=loadFlows(),cnt=0;
