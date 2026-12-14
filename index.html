@@ -1386,8 +1386,8 @@ try{const s=localStorage.getItem(K);if(s){const j=JSON.parse(s);if(j&&typeof j==
 const $=s=>document.querySelector(s),E=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])),num=x=>Number.isFinite(Number(x))?Number(x):0,LT=s=>'\u2066\u200E'+s+'\u2069',N=(x,d=0)=>{let v=num(x);if(Math.abs(v)<Math.pow(10,-d)/2)v=0;return LT(v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}))},P=(x,f='—')=>Number.isFinite(Number(x))?LT((Number(x)*100).toFixed(1)+'%'):f,sg=x=>LT((num(x)>0?'+':'')+N(x)),cl=x=>num(x)>0?'up':num(x)<0?'dn':'mu';
 const TY={Crypto:'كريبتو',Gold:'ذهب',Stocks:'بورصة',Fee:'رسوم',Tathir:'تطهير',Profit:'أرباح',Cert:'شهادة فيصل',Other:'أخرى',Library:'مكتبة',RealEstate:'عقار'};
 function FX(u){return{USD:u,QAR:u/3.64,SAR:u/3.75,EGP:1}}
-let _stT;window._mfBootTs=window._mfBootTs||Date.now();function st(t,keep){if(t==='حُفظ على الجهاز'&&Date.now()-window._mfBootTs<1800)return;const e=$('#st');if(!e)return;e.textContent=t;e.classList.toggle('wn',/^⚠/.test(t));clearTimeout(_stT);if(t&&!keep&&!/^⚠/.test(t))_stT=setTimeout(()=>{if(e.textContent===t)e.textContent=''},2400)}
-window.toast=window.toast||((m,isErr)=>st((isErr&&!/^⚠/.test(m)?'⚠ ':'')+m));
+let _stT;window._mfBootTs=window._mfBootTs||Date.now();function st(t,keep){if(t==='حُفظ على الجهاز'&&(Date.now()-window._mfBootTs<1800||window.__mfFlowsBusy))return;const e=$('#st');if(!e)return;e.textContent=t;e.classList.toggle('wn',/^⚠/.test(t));clearTimeout(_stT);if(t&&!keep&&!/^⚠/.test(t))_stT=setTimeout(()=>{if(e.textContent===t)e.textContent=''},4200)}
+window.toast=(m,isErr,keep)=>st((isErr&&!/^⚠/.test(m)?'⚠ ':'')+m,keep);
 window.mfErrLog=window.mfErrLog||function(w,e){try{const k='mf_err_log_v1';let a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),w:String(w||'').slice(0,40),m:String((e&&e.message)||e||'unknown').slice(0,180)});if(a.length>30)a=a.slice(-30);localStorage.setItem(k,JSON.stringify(a))}catch(_){}};
 function save(){let ok=true;try{zkSync()}catch(e){mfErrLog('save:zkSync',e)}if(S&&S.egx&&!window.__mfSyncingBasira&&!window.__mfRestoringBackup){try{const curRaw=localStorage.getItem(K);if(curRaw&&curRaw[0]==='{'){const cur=JSON.parse(curRaw);if(cur&&cur.egx&&Number(cur.egx.lastSaveAt)>Number(S.egx.lastSaveAt||0)){S.egx=cur.egx;if(cur.man&&S.man){['sm','cb','sc'].forEach(k=>{if(Number.isFinite(Number(cur.man[k])))S.man[k]=Number(cur.man[k])})}}}}catch(e){mfErrLog('save:mergeEgx',e)}S.egx.lastSaveAt=Date.now()}const payload=JSON.stringify(S);try{localStorage.setItem(K,payload)}catch(e){mfErrLog('save:setItem',e);try{if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)){const rh=localStorage.getItem('mf_egx_hist_v1');if(rh){const ho=JSON.parse(rh);if(ho&&typeof ho==='object'){Object.keys(ho).forEach(k=>{if(ho[k]&&Array.isArray(ho[k].bars)&&ho[k].bars.length>60)ho[k].bars=ho[k].bars.slice(-60)});localStorage.setItem('mf_egx_hist_v1',JSON.stringify(ho))}}localStorage.setItem(K,payload)}else ok=false}catch(e2){mfErrLog('save:retry',e2);ok=false}}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
 function C(){const ia=(k,f='')=>S.im.reduce((a,m)=>m.d>=f?a+(m.a[k]||0):a,0),inc={bors:ia('Stocks'),gold:ia('Gold'),crypto:ia('Crypto'),lib:ia('Library'),re:ia('RealEstate'),cash:ia('Cash')},t=S.tx,sum=(ty,k,f)=>t.filter(x=>x[0]==ty&&(!f||f(x))).reduce((a,x)=>a+(x[k]||0),0);
@@ -4366,7 +4366,7 @@ document.addEventListener('click',function(e){
             <div id="mfFlowTitleMeta" style="font-size:11.5px;opacity:.72">${E(latest.source||'البورصة المصرية')}${latest.egx30?` · EGX30: <bdi dir="ltr">${Number(latest.egx30).toLocaleString('en-US')}</bdi>`:''}${latest.turn?` · سيولة: ${Number(latest.turn).toFixed(2)} مليار`:''}${(()=>{try{const t=+localStorage.getItem(FLOW_TS_KEY)||0;return t&&typeof fmtExactTs==='function'?' · آخر تحديث: '+fmtExactTs(t):''}catch(_){return''}})()}</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" id="mfFetchFlowsBtn" class="ghost" style="min-height:32px;padding:4px 11px;font-size:11.5px">↻ تحديث التدفقات</button><button type="button" id="mfFlowPdfBtn" class="ghost" style="min-height:32px;padding:4px 11px;font-size:11.5px">📄 استيراد PDF</button><input type="file" id="mfFlowPdfInp" accept="application/pdf,.pdf" style="display:none">
+            <button type="button" id="mfFetchFlowsBtn" class="ghost" ${flowsBusy?'disabled':''} style="min-height:32px;padding:4px 11px;font-size:11.5px;${flowsBusy?'opacity:.65':''}">${flowsBusy?'⏳ جارٍ الجلب...':'↻ تحديث التدفقات'}</button><button type="button" id="mfFlowPdfBtn" class="ghost" style="min-height:32px;padding:4px 11px;font-size:11.5px">📄 استيراد PDF</button><input type="file" id="mfFlowPdfInp" accept="application/pdf,.pdf" style="display:none">
             <button type="button" id="mfToggleTradeBtn" class="p" style="min-height:32px;padding:4px 12px;font-size:11.5px">⚡ تسجيل صفقة</button>
           </div>
         </div>
@@ -4631,13 +4631,25 @@ document.addEventListener('click',function(e){
       source:'جريدة حابي (تلقائي)'
     };
   }
-  let flowsBusy=false;
+  let flowsBusy=false,pendingManualToast=false;
+  function setFlowBtnBusy(busy){
+    const b=document.getElementById('mfFetchFlowsBtn');
+    if(!b)return;
+    b.disabled=!!busy;
+    b.style.opacity=busy?'.65':'';
+    b.textContent=busy?'⏳ جارٍ الجلب...':'↻ تحديث التدفقات';
+  }
   async function fetchMfFlows(silent){
-    if(flowsBusy){if(!silent&&typeof toast==='function')toast('جارٍ جلب حركة المستثمرين بالفعل — لحظة...');return;}
-    flowsBusy=true;
+    if(flowsBusy){
+      if(!silent){pendingManualToast=true;setFlowBtnBusy(true);if(typeof toast==='function')toast('⏳ جارٍ جلب حركة المستثمرين بالفعل — لحظة...',false,true);}
+      return;
+    }
+    flowsBusy=true;window.__mfFlowsBusy=true;
+    if(!silent){pendingManualToast=true;setFlowBtnBusy(true);}
     try{
+    const cb=Date.now();
     const px=(typeof S!=='undefined'&&S.egx&&S.egx.px?S.egx.px:'https://yahoo-proxy.tarek500500.workers.dev/').replace(/\/+$/,'');
-    if(!silent&&typeof toast==='function')toast('جارٍ جلب وتحديث جلسات حركة المستثمرين...');
+    if(!silent&&typeof toast==='function')toast('⏳ جارٍ جلب وتحديث جلسات حركة المستثمرين...',false,true);
     const meta=mfCairoMeta();
     const targetDate=(meta.isDay&&meta.m>=880)?meta.today:meta.lastCompleted;
     const raceProxyText=async(targetUrl,valFn)=>{
@@ -4658,7 +4670,6 @@ document.addEventListener('click',function(e){
     let maxFetchedDate='';
     // 1) Hapi WP-JSON parallel multi-query backfill
     try{
-      const cb=Date.now();
       const hapiQueries=[
         'https://hapijournal.com/wp-json/wp/v2/posts?per_page=20&_fields=id,date,date_gmt,title,content&_cb='+cb,
         'https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&search=EGX30&_fields=id,date,date_gmt,title,content&_cb='+cb,
@@ -4699,13 +4710,14 @@ document.addEventListener('click',function(e){
         const old=document.getElementById('mfV86Flows');if(old)old.remove();
         injectV86Widgets();
         if(maxFetchedDate>=targetDate){
-          if(!silent&&typeof toast==='function')toast('✔ تم تحديث '+cnt+' جلسات (الأحدث: '+maxFetchedDate+')');
+          if((!silent||pendingManualToast)&&typeof toast==='function')toast('✔ تم تحديث '+cnt+' جلسات (الأحدث: '+maxFetchedDate+')');
           return;
         }
       }
     }catch(_){}
     // 1b) Hapi RSS Feed + Homepage Article Fallback (if wp-json is blocked/throttled)
     try{
+      let arr=loadFlows(),cntRss=0;
       const rssUrls=['https://hapijournal.com/feed/?_cb='+cb,'https://hapijournal.com/category/'+encodeURIComponent('سوق-مال')+'/feed/?_cb='+cb,'https://alborsaanews.com/feed/?_cb='+cb];
       const rssJsonUrls=rssUrls.map(u=>'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u));
       const [rssRes,rssJsonRes]=await Promise.all([
@@ -4726,7 +4738,6 @@ document.addEventListener('click',function(e){
           }
         }
       }
-      let arr=loadFlows(),cntRss=0;
       const parseRss=(xml)=>{
         const items=[];
         const doc=new DOMParser().parseFromString(xml,'text/xml');
@@ -4760,18 +4771,21 @@ document.addEventListener('click',function(e){
         const old=document.getElementById('mfV86Flows');if(old)old.remove();
         injectV86Widgets();
         if(maxFetchedDate>=targetDate){
-          if(!silent&&typeof toast==='function')toast('✔ تم تحديث '+cntRss+' جلسات عبر خلاصة حابي (الأحدث: '+maxFetchedDate+')');
+          if((!silent||pendingManualToast)&&typeof toast==='function')toast('✔ تم تحديث '+cntRss+' جلسات عبر خلاصة حابي (الأحدث: '+maxFetchedDate+')');
           return;
         }
       }
       // 1c) Scrape today's Hapi article URL from homepage if still missing targetDate
       if(!maxFetchedDate||maxFetchedDate<targetDate){
-        const homeHtml=await raceProxyText('https://hapijournal.com/',txt=>(txt&&txt.includes('hapijournal.com'))?txt:null);
+        const homeHtml=await Promise.any([
+            raceProxyText('https://hapijournal.com/',txt=>(txt&&txt.includes('hapijournal.com'))?txt:null),
+            fetch('https://r.jina.ai/https://hapijournal.com/category/'+encodeURIComponent('سوق-مال')+'/',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error(r.status);const t=await r.text();if(!t.includes('hapijournal.com'))throw Error('bad');return t;})
+          ]);
         if(homeHtml){
           const dSlash=targetDate.replace(/-/g,'/');
           const linkRe=new RegExp('https?:\\/\\/hapijournal\\.com\\/'+dSlash+'\\/[^"\'<>\\s]+','gi');
           const links=Array.from(new Set(homeHtml.match(linkRe)||[])).slice(0,4);
-          const arts=await Promise.allSettled(links.map(lnk=>raceProxyText(lnk,txt=>(txt&&txt.includes('المستثمرين'))?txt:null)));
+          const arts=await Promise.allSettled(links.map(lnk=>Promise.any([raceProxyText(lnk,txt=>(txt&&txt.includes('المستثمرين'))?txt:null),fetch('https://r.jina.ai/'+lnk,{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error(r.status);const t=await r.text();if(!t.includes('المستثمرين'))throw Error('no');return t;})])));
           for(const ar of arts){
             try{
               const artHtml=ar.status==='fulfilled'?ar.value:null;
@@ -4789,7 +4803,7 @@ document.addEventListener('click',function(e){
                 try{localStorage.setItem(FLOW_TS_KEY,String(Date.now()));}catch(_){}
                 const old=document.getElementById('mfV86Flows');if(old)old.remove();
                 injectV86Widgets();
-                if(!silent&&typeof toast==='function')toast('✔ تم جلب جلسة '+parsed.date+' من مقال حابي');
+                if((!silent||pendingManualToast)&&typeof toast==='function')toast('✔ تم جلب جلسة '+parsed.date+' من مقال حابي');
                 return;
               }
             }catch(_){}
@@ -4847,7 +4861,7 @@ document.addEventListener('click',function(e){
             try{localStorage.setItem(FLOW_TS_KEY,String(Date.now()));}catch(_){}
             const old=document.getElementById('mfV86Flows');if(old)old.remove();
             injectV86Widgets();
-            if(!silent&&typeof toast==='function')toast('✔ تم تحديث حركة المستثمرين من البورصة المصرية ('+tblRow.date+')');
+            if((!silent||pendingManualToast)&&typeof toast==='function')toast('✔ تم تحديث حركة المستثمرين من البورصة المصرية ('+tblRow.date+')');
             return;
           }
           let s=raw.replace(/<[^>]+>/g,' ').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
@@ -4872,14 +4886,17 @@ document.addEventListener('click',function(e){
             try{localStorage.setItem(FLOW_TS_KEY,String(Date.now()));}catch(_){}
             const old=document.getElementById('mfV86Flows');if(old)old.remove();
             injectV86Widgets();
-            if(!silent&&typeof toast==='function')toast('✔ تم تحديث حركة المستثمرين');
+            if((!silent||pendingManualToast)&&typeof toast==='function')toast('✔ تم تحديث حركة المستثمرين');
             return;
           }
         }catch(_){}
       }
     }
-    if(!silent&&typeof toast==='function')toast(maxFetchedDate?'تم فحص المصادر (أحدث جلسة متاحة: '+maxFetchedDate+')':'⚠ تعذّر الوصول لمصادر حابي عبر البروكسي — جرّب اللصق اليدوي');
-    }finally{flowsBusy=false;}
+    if((!silent||pendingManualToast)&&typeof toast==='function'){
+      if(maxFetchedDate)toast('✔ أحدث الجلسات معروضة بالفعل ('+maxFetchedDate+')');
+      else toast('تعذّر جلب جلسة جديدة من المصادر — جرّب اللصق اليدوي أو استيراد PDF',true);
+    }
+    }finally{flowsBusy=false;window.__mfFlowsBusy=false;pendingManualToast=false;setFlowBtnBusy(false);}
   }
   try{
     const meta=mfCairoMeta();
@@ -7494,7 +7511,7 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
 }
 [dir="ltr"],bdi{unicode-bidi:isolate}
 .mf-ov-pill b[dir="ltr"]{display:inline-block;direction:ltr;unicode-bidi:isolate}
-#st{inset-inline-start:16px !important;inset-inline-end:auto !important;bottom:calc(18px + env(safe-area-inset-bottom,0px)) !important;max-width:min(340px,calc(100vw - 96px)) !important;width:fit-content !important;margin:0 !important;padding:8px 13px !important;border-radius:12px !important;font-size:12.5px !important}
+#st{inset-inline-start:16px !important;inset-inline-end:auto !important;bottom:calc(18px + env(safe-area-inset-bottom,0px)) !important;max-width:min(380px,calc(100vw - 32px)) !important;width:fit-content !important;margin:0 !important;padding:9px 14px !important;border-radius:12px !important;font-size:12.5px !important;z-index:9999 !important;box-shadow:0 10px 28px rgba(0,0,0,.28) !important}
 .mf-lab-box{max-width:640px !important;padding:16px !important}
 .mf-lab-head{position:sticky;top:-16px;z-index:2;padding:4px 0 10px;margin:-4px 0 10px;border-bottom:1px solid;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .mf-lab-tabs{display:flex;gap:8px;margin-bottom:12px}
@@ -13531,9 +13548,9 @@ h1, h2, h3, .c > h2, .c > summary > b {
   };
 })();
 </script>
-<script id="mf-v261-version-badge">
+<script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v261';
+  const APP_VER = 'v263';
   window.__mfAppVersion = APP_VER;
   function paintVer(){
     const actions = document.querySelector('.hdr-actions') || document.querySelector('header, .hdr, #hdr');
