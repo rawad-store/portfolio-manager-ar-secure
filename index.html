@@ -620,7 +620,7 @@ button:active,.jump a:active,.chips button:active,#fab:active{transform:scale(.9
 
 
 <style>.zdr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.zdr>label{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;flex:1 1 100%;min-width:0;overflow-wrap:anywhere}.zdr>input:not([type=checkbox]){flex:1 1 120px;min-width:0;width:auto;font-size:16px}.zdr input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:0}.zdr button{min-height:44px}@media(pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}@media(max-height:500px){header,nav{position:static!important}}</style><style id="mahfazati-v86-polish">
-.toast,.t{bottom:18px !important;top:auto !important;max-width:92vw;font-size:12.5px !important;padding:9px 14px !important;z-index:9999}
+.toast,.t{bottom:calc(78px + env(safe-area-inset-bottom,0px)) !important;top:auto !important;max-width:92vw;font-size:12.5px !important;padding:10px 15px !important;z-index:99999 !important;background:rgba(9,20,34,.96) !important;color:#f8fafc !important;border:1px solid rgba(45,212,191,.35) !important;box-shadow:0 12px 30px rgba(0,0,0,.55) !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .mf-v86-card{margin-top:12px;padding:14px;border-radius:16px;border:1px solid}
 .mf-v86-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 @media(min-width:720px){.mf-v86-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -4142,7 +4142,7 @@ document.addEventListener('click',function(e){
             egI:netOf(v.egI),egO:netOf(v.egO),arI:netOf(v.arI),arO:netOf(v.arO),foI:netOf(v.foI),foO:netOf(v.foO),
             inst:['egO','arO','foO'].map(k=>netOf(v[k])).reduce((a,b)=>a+(b||0),0),
             ind:['egI','arI','foI'].map(k=>netOf(v[k])).reduce((a,b)=>a+(b||0),0),
-            egx30:r.egx30??null,turn:r.turn??null,source:r.src||'مستورد تلقائيًا'
+            egx30:r.egx30??null,turn:r.turn??r.turnoverB??null,source:r.src||'مستورد تلقائيًا'
           });
         });
       }
@@ -4972,18 +4972,21 @@ document.addEventListener('click',function(e){
   try{
     const meta=mfCairoMeta();
     const cur=loadFlows();
-    const latestD=cur.length?cur[cur.length-1].date:'';
-    if((latestD<meta.lastCompleted||(meta.isDay&&meta.m>=880&&latestD!==meta.today))&&navigator.onLine!==false&&!document.body.classList.contains('lk')){
+    const latestRow=cur.length?cur[cur.length-1]:null;
+    const latestD=latestRow?latestRow.date:'';
+    const latestMissingTurn=latestRow&&!(Number(latestRow.turnoverB??latestRow.turn)>0);
+    if((latestD<meta.lastCompleted||latestMissingTurn||(meta.isDay&&meta.m>=880&&latestD!==meta.today))&&navigator.onLine!==false&&!document.body.classList.contains('lk')){
       setTimeout(()=>fetchMfFlows(true),500);
     }
     window.__mfFetchFlows=fetchMfFlows;
-    let _lastFlowAutoTry=0;
+    let _lastFlowAutoTry=0,_triedTurnFill='';
     const maybeSyncFlows=()=>{
       try{
         if(document.hidden||navigator.onLine===false||document.body.classList.contains('lk'))return;
         const now=Date.now();if(now-_lastFlowAutoTry<60000)return;
-        const mt=mfCairoMeta(),fl=loadFlows(),ld=fl.length?fl[fl.length-1].date:'';
-        if(ld<mt.lastCompleted||(mt.isDay&&mt.m>=880&&ld!==mt.today)){_lastFlowAutoTry=now;fetchMfFlows(true);}
+        const mt=mfCairoMeta(),fl=loadFlows(),lr=fl.length?fl[fl.length-1]:null,ld=lr?lr.date:'';
+        const missTurn=lr&&!(Number(lr.turnoverB??lr.turn)>0)&&_triedTurnFill!==ld;
+        if(ld<mt.lastCompleted||missTurn||(mt.isDay&&mt.m>=880&&ld!==mt.today)){if(missTurn)_triedTurnFill=ld;_lastFlowAutoTry=now;fetchMfFlows(true);}
       }catch(_){}
     };
     if(typeof RENDER_HOOKS!=='undefined'&&Array.isArray(RENDER_HOOKS))RENDER_HOOKS.push(maybeSyncFlows);
@@ -6638,7 +6641,7 @@ document.addEventListener('click',function(e){
       const foBuyD=last10.filter(r=>(+r.fo||0)>0).length;
       const idxR=last10.filter(r=>+r.egx30>0);
       const exS=idxR.length?+idxR[0].egx30:null,exE=idxR.length?+idxR[idxR.length-1].egx30:null;
-      const turns=last10.map(r=>+r.turn||0).filter(v=>v>0);
+      const turns=last10.map(r=>+(r.turn??r.turnoverB)||0).filter(v=>v>0);
       const avgT=turns.length?turns.reduce((a,b)=>a+b,0)/turns.length:null;
       const lastT=turns.length?turns[turns.length-1]:null;
       const sg=v=>`<bdi dir="ltr" style="font-weight:700">${v>=0?'+':'-'}${Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})}</bdi> م`;
@@ -7597,7 +7600,7 @@ header .brand small{display:block;white-space:nowrap;overflow:hidden;text-overfl
 }
 [dir="ltr"],bdi{unicode-bidi:isolate}
 .mf-ov-pill b[dir="ltr"]{display:inline-block;direction:ltr;unicode-bidi:isolate}
-#st{inset-inline-start:16px !important;inset-inline-end:auto !important;bottom:calc(18px + env(safe-area-inset-bottom,0px)) !important;max-width:min(380px,calc(100vw - 32px)) !important;width:fit-content !important;margin:0 !important;padding:9px 14px !important;border-radius:12px !important;font-size:12.5px !important;z-index:9999 !important;box-shadow:0 10px 28px rgba(0,0,0,.28) !important}
+#st{inset-inline-start:82px !important;inset-inline-end:auto !important;bottom:calc(82px + env(safe-area-inset-bottom,0px)) !important;max-width:min(360px,calc(100vw - 98px)) !important;width:fit-content !important;margin:0 !important;padding:10px 15px !important;border-radius:12px !important;font-size:12.5px !important;z-index:99999 !important;background:rgba(9,20,34,.96) !important;color:#f8fafc !important;border:1px solid rgba(45,212,191,.42) !important;box-shadow:0 12px 32px rgba(0,0,0,.58) !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}#st.wn{background:rgba(48,14,22,.96) !important;border-color:rgba(244,63,94,.55) !important;color:#ffe4e6 !important}
 .mf-lab-box{max-width:640px !important;padding:16px !important}
 .mf-lab-head{position:sticky;top:-16px;z-index:2;padding:4px 0 10px;margin:-4px 0 10px;border-bottom:1px solid;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .mf-lab-tabs{display:flex;gap:8px;margin-bottom:12px}
@@ -8790,7 +8793,7 @@ details.egx-fold[open]>summary{margin-bottom:8px}
         const out=[];
         const hits=enriched.filter(r=>r.alertHit).map(r=>r.sym);
         if(hits.length)out.push(`<button type="button" class="egx-ai-chip" data-egx-flt="alert">🎯 هدف محقق: ${hits.map(esc).join('، ')}</button>`);
-        if(alpha!=null)out.push(`<span class="egx-ai-chip" style="cursor:default">${alpha>=0?'▲ تفوق على EGX30':'▼ دون EGX30'}: <b dir="ltr" class="${cls(alpha)}">${sg(alpha,2)}% (${sg(alpha*100,0)} bps)</b></span>`);
+        if(alpha!=null)out.push(`<span class="egx-ai-chip" style="cursor:default">${alpha>=0?'▲ تفوق على EGX30':'▼ دون EGX30'}: <b dir="ltr" class="${cls(alpha)}">${sg(alpha,2)}%</b></span>`);
         if(d.top&&d.top.w>lim)out.push(`<button type="button" class="egx-ai-chip" data-egx-flt="alert">⚠ تركّز ${esc(d.top.sym)}: ${f(d.top.w,1)}%</button>`);
         if(strongCnt>0)out.push(`<button type="button" class="egx-ai-chip" data-egx-flt="ai">✦ ${strongCnt} أسهم بدرجة AI ≥ 60</button>`);
         if(cashW<5)out.push(`<span class="egx-ai-chip" style="cursor:default">كاش الوساطة: <b class="dn" dir="ltr">${f(cashW,1)}%</b></span>`);
@@ -8815,7 +8818,7 @@ details.egx-fold[open]>summary{margin-bottom:8px}
               <div class="egx-kval" dir="ltr">${idxVal!=null?f(idxVal,idx30?2:0):'—'}</div>
               ${idxSeries.length>=2?`<div class="egx-idx-spark">${buildSparkSvg(idxSeries,78,28,'EGX30','نقطة')}</div>`:''}
             </div>
-            <div class="egx-ksub">${idxPts!=null?`<span class="${cls(idxPts)}" dir="ltr">${sg(idxPts,1)} نقطة</span>`:(lastFl?`<span>جلسة ${esc(lastFl.date)}</span>`:'<span>اضغط تحديث للجلب الحي</span>')}${lastFl&&lastFl.turn?`<span>· سيولة <b dir="ltr">${f(lastFl.turn,2)}B</b></span>`:''}</div>
+            <div class="egx-ksub">${idxPts!=null?`<span class="${cls(idxPts)}" dir="ltr">${sg(idxPts,1)} نقطة</span>`:(lastFl?`<span>جلسة ${esc(lastFl.date)}</span>`:'<span>اضغط تحديث للجلب الحي</span>')}${lastFl&&(lastFl.turn??lastFl.turnoverB)?`<span>· سيولة <b dir="ltr">${f(lastFl.turn??lastFl.turnoverB,2)}B</b></span>`:''}</div>
             ${idxRng!=null?`<div class="egx-rng" dir="ltr" title="مدى الجلسة: ${f(idx30.low,0)} – ${f(idx30.high,0)} (${Math.round(idxRng)}%)"><span class="egx-rng-fill" style="width:${idxRng.toFixed(1)}%"></span><i style="left:${idxRng.toFixed(1)}%"></i></div>`:''}
           </div>
           <div class="egx-kcard">
@@ -8824,7 +8827,7 @@ details.egx-fold[open]>summary{margin-bottom:8px}
             <div class="egx-ksub"><span>كاش الوسيط: <b>${f(scCash)}</b> (${f(cashW,1)}%)</span><span>· الكلي: <b>${f(totWithCash)}</b></span></div>
           </div>
           <div class="egx-kcard">
-            <div class="egx-klbl"><span>العائد اليومي والألفا</span>${alpha!=null?`<span class="egx-badge ${cls(alpha)}" dir="ltr">α ${sg(alpha,2)}%</span>`:''}</div>
+            <div class="egx-klbl"><span>العائد اليومي ومقابل المؤشر</span>${alpha!=null?`<span class="egx-badge ${cls(alpha)}" dir="ltr" title="الفرق عن EGX30">${sg(alpha,2)}%</span>`:''}</div>
             <div class="egx-kval ${cls(d.chg)}" dir="ltr">${d.pct==null?'—':`${sg(d.pct,2)}%`}</div>
             <div class="egx-ksub"><span class="${cls(d.chg)}" dir="ltr">${sg(d.chg)} ج.م</span><span>· <b class="up">${d.dayUp}</b> صاعد / <b class="dn">${d.dayDn}</b> هابط</span></div>
           </div>
@@ -8835,7 +8838,7 @@ details.egx-fold[open]>summary{margin-bottom:8px}
           </div>
           <div class="egx-kcard">
             <div class="egx-klbl"><span>أكبر محرّك اليوم والتدفقات</span></div>
-            <div class="egx-kval" style="font-size:13px;line-height:1.45">${bestR&&bestR.dChg>0?`<span class="up">▲ ${esc(bestR.sym)} <b dir="ltr">${sg(bestR.contribBps||0,0)}bps</b></span>`:'—'}${worstR&&worstR.dChg<0?` <span class="dn">▼ ${esc(worstR.sym)} <b dir="ltr">${sg(worstR.contribBps||0,0)}bps</b></span>`:''}</div>
+            <div class="egx-kval" style="font-size:13px;line-height:1.45">${bestR&&bestR.dChg>0?`<span class="up">▲ ${esc(bestR.sym)} <b dir="ltr">${sg((bestR.contribBps||0)/100,2)}%</b></span>`:'—'}${worstR&&worstR.dChg<0?` <span class="dn">▼ ${esc(worstR.sym)} <b dir="ltr">${sg((worstR.contribBps||0)/100,2)}%</b></span>`:''}</div>
             <div class="egx-ksub">${lastFl?`<span>أجانب: <b class="${cls(lastFl.fo)}" dir="ltr">${sg(lastFl.fo,1)}م</b></span><span>· مؤسسات: <b class="${cls(lastFl.inst)}" dir="ltr">${sg(lastFl.inst,1)}م</b></span>`:'<span>لا توجد تدفقات</span>'}</div>
           </div>
         </div>
@@ -8857,7 +8860,7 @@ details.egx-fold[open]>summary{margin-bottom:8px}
           <th>${sortBtn('sym','السهم والقطاع')}</th>
           ${showSpark?`<th>${sortBtn('spark','الاتجاه (20ج)')}</th>`:''}
           ${showPx?`<th>${sortBtn('px','السعر ومدى الجلسة')}</th>`:''}
-          ${showDay?`<th>${sortBtn('dChg','اليوم والأثر (bps)')}</th>`:''}
+          ${showDay?`<th>${sortBtn('dChg','اليوم والأثر (%)')}</th>`:''}
           ${showVal?`<th>${sortBtn('val','القيمة والوزن')}</th>`:''}
           ${showUpl?`<th>${sortBtn('upl','الربح / التكلفة')}</th>`:''}
           ${showAi?`<th>${sortBtn('aiScore','تقييم AI')}</th>`:''}
@@ -8871,7 +8874,7 @@ details.egx-fold[open]>summary{margin-bottom:8px}
               <td><div class="egx-sym-cell"><span class="egx-tkr" style="--tk:${tkrColor(r.sym)}">${esc(r.sym.slice(0,5))}</span><div class="egx-sym-meta"><div class="egx-sym-top"><b>${esc(r.sym)}</b><span class="egx-sec-pill">${esc(r.sec)}</span>${r.nt&&r.nt.alert>0?`<small class="${r.alertHit?'up':'mu'}" title="تنبيه عند ${f(r.nt.alert,2)}">🎯</small>`:''}${r.nt&&r.nt.note?`<small class="mu" title="${esc(r.nt.note)}">📝</small>`:''}</div><small class="mu" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px">${esc(r.name)}</small></div></div></td>
               ${showSpark?`<td><div class="egx-spark-wrap">${buildSparkSvg(r.sparkVals,84,28,r.sym,'ج.م')}${r.sparkRet!=null?`<small class="${cls(r.sparkRet)}" dir="ltr" style="font-size:10px;font-weight:700">${sg(r.sparkRet,1)}%</small>`:''}</div></td>`:''}
               ${showPx?`<td><b dir="ltr">${r.px>0?f(r.px,2):'—'}</b>${q.source==='ذاكرة محلية'?' <small class="au" title="سعر محفوظ محلياً">◷</small>':''}${hasRng?`<div class="egx-rng" dir="ltr" title="المدى: ${f(q.low,2)} – ${f(q.high,2)} (${Math.round(rngPos)}%)"><span class="egx-rng-fill" style="width:${rngPos.toFixed(1)}%"></span><i style="left:${rngPos.toFixed(1)}%"></i></div><small class="mu" dir="ltr" style="font-size:10px">${f(q.low,2)}–${f(q.high,2)}</small>`:''}</td>`:''}
-              ${showDay?`<td class="${cls(r.dPct)}"><span class="egx-badge ${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</span>${r.dChg!=null?`<br><small dir="ltr">${sg(r.dChg)} ج.م${r.contribBps!=null?` · ${sg(r.contribBps,0)}bps`:''}</small>`:''}</td>`:''}
+              ${showDay?`<td class="${cls(r.dPct)}"><span class="egx-badge ${cls(r.dPct)}" dir="ltr">${r.dPct==null?'—':sg(r.dPct,2)+'%'}</span>${r.dChg!=null?`<br><small dir="ltr">${sg(r.dChg)} ج.م${r.contribBps!=null?` · ${sg(r.contribBps/100,2)}%`:''}</small>`:''}</td>`:''}
               ${showVal?`<td><b dir="ltr">${r.px>0?f(r.val):'—'}</b><br><small class="${overLim?'dn':'mu'}" dir="ltr">${f(r.w,1)}%${overLim?' ⚠':''} · ${f(r.qty)} س</small><div class="egx-wmini${overLim?' over':''}"><i style="width:${Math.min(100,r.w).toFixed(1)}%"></i></div></td>`:''}
               ${showUpl?`<td class="${r.upl==null?'mu':cls(r.upl)}"><b dir="ltr">${r.upl==null?'—':sg(r.upl)}</b>${r.uplPct!=null?`<br><small dir="ltr">${sg(r.uplPct*100,1)}%</small>`:''}${r.avg>0?`<br><small class="mu" dir="ltr">م: ${f(r.avg,2)}</small>`:''}</td>`:''}
               ${showAi?`<td><div class="egx-ring-cell">${buildScoreRing(r.aiScore)}<div>${r.aiScore!=null?`<b dir="ltr">${r.aiScore}</b><br>`:''}<span class="egx-badge ${sgInfo.cls}" style="font-size:10px;padding:1px 6px">${sgInfo.lbl}</span></div></div></td>`:''}
@@ -8881,7 +8884,7 @@ details.egx-fold[open]>summary{margin-bottom:8px}
           <td>الإجمالي المعروض (${fltRows.length})</td>
           ${showSpark?'<td>—</td>':''}
           ${showPx?'<td>—</td>':''}
-          ${showDay?`<td class="${cls(fltTotDChg)}" dir="ltr">${sg(fltTotDChg)} ج.م · ${sg(fltTotBps,0)}bps</td>`:''}
+          ${showDay?`<td class="${cls(fltTotDChg)}" dir="ltr">${sg(fltTotDChg)} ج.م · ${sg(fltTotBps/100,2)}%</td>`:''}
           ${showVal?`<td dir="ltr">${f(fltTotVal)} (${f(fltTotW,1)}%)</td>`:''}
           ${showUpl?`<td class="${cls(fltTotUpl)}" dir="ltr">${sg(fltTotUpl)}${fltUplPct!=null?` (${sg(fltUplPct,1)}%)`:''}</td>`:''}
           ${showAi?'<td>—</td>':''}
@@ -11420,15 +11423,19 @@ table tfoot td{
     });
     return { med: med, mad: mad, mz: mz };
   }
+  function turnVal(r){
+    var v = (r && r.turnoverB != null && r.turnoverB !== '') ? Number(r.turnoverB) : (r && r.turn != null && r.turn !== '' ? Number(r.turn) : NaN);
+    return (Number.isFinite(v) && v > 0) ? v : NaN;
+  }
   function evalEngine(flows){
     var win = flows.slice(-10);
     if (!win.length) return null;
-    var turns = win.map(function(r){ return Number(r.turnoverB ?? r.turn ?? NaN); });
-    var insts = win.map(function(r){ return Number(r.inst ?? NaN); });
+    var turns = win.map(turnVal);
+    var insts = win.map(function(r){ return (r && r.inst != null && r.inst !== '') ? Number(r.inst) : NaN; });
     var tStat = robustStats(turns.filter(Number.isFinite));
     var iStat = robustStats(insts.filter(Number.isFinite));
     var last = win[win.length - 1];
-    var lastTurn = Number(last.turnoverB ?? last.turn ?? NaN);
+    var lastTurn = turnVal(last);
     var vsMedPct = (Number.isFinite(lastTurn) && tStat.med > 0) ? ((lastTurn - tStat.med) / tStat.med * 100) : null;
 
     var foSum = win.reduce(function(a, r){ return a + (Number(r.fo) || 0); }, 0);
@@ -11447,7 +11454,7 @@ table tfoot td{
 
     var rawAlerts = [];
     win.forEach(function(r){
-      var tv = Number(r.turnoverB ?? r.turn ?? NaN);
+      var tv = turnVal(r);
       if (Number.isFinite(tv) && tStat.mad > 0) {
         var tz = 0.6745 * (tv - tStat.med) / tStat.mad;
         if (Math.abs(tz) > 3.5) {
@@ -11457,7 +11464,7 @@ table tfoot td{
           });
         }
       }
-      var iv = Number(r.inst ?? NaN);
+      var iv = (r && r.inst != null && r.inst !== '') ? Number(r.inst) : NaN;
       if (Number.isFinite(iv) && iStat.mad > 0) {
         var iz = 0.6745 * (iv - iStat.med) / iStat.mad;
         if (Math.abs(iz) > 3.5) {
@@ -13636,7 +13643,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 </script>
 <script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v264';
+  const APP_VER = 'v268';
   window.__mfAppVersion = APP_VER;
   function paintVer(){
     const actions = document.querySelector('.hdr-actions') || document.querySelector('header, .hdr, #hdr');
