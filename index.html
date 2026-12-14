@@ -4,9 +4,11 @@
 <meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#EEF4F3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#070D1C" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="محفظتي"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://yahoo-proxy.tarek500500.workers.dev https://scanner.tradingview.com https://cdn.jsdelivr.net https://open.er-api.com https://api.gold-api.com https://www.imf.org https://api.worldbank.org https://query1.finance.yahoo.com https://www.egx.com.eg https://www.mubasher.info https://hapijournal.com https://api.allorigins.win https://corsproxy.io https://api.codetabs.com">
 <meta name="format-detection" content="telephone=no"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="لوحة تحكم مالية شخصية: الثروة والاستثمارات والدخل والزكاة">
 <title>محفظتي الاحترافية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script id="mf-chartjs-inline">
 /*!
  * Chart.js v4.4.1
@@ -1386,7 +1388,7 @@ function FX(u){return{USD:u,QAR:u/3.64,SAR:u/3.75,EGP:1}}
 let _stT;window._mfBootTs=window._mfBootTs||Date.now();function st(t,keep){if(t==='حُفظ على الجهاز'&&Date.now()-window._mfBootTs<1800)return;const e=$('#st');if(!e)return;e.textContent=t;e.classList.toggle('wn',/^⚠/.test(t));clearTimeout(_stT);if(t&&!keep&&!/^⚠/.test(t))_stT=setTimeout(()=>{if(e.textContent===t)e.textContent=''},2400)}
 window.toast=window.toast||((m,isErr)=>st((isErr&&!/^⚠/.test(m)?'⚠ ':'')+m));
 window.mfErrLog=window.mfErrLog||function(w,e){try{const k='mf_err_log_v1';let a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),w:String(w||'').slice(0,40),m:String((e&&e.message)||e||'unknown').slice(0,180)});if(a.length>30)a=a.slice(-30);localStorage.setItem(k,JSON.stringify(a))}catch(_){}};
-function save(){let ok=true;try{zkSync()}catch(e){mfErrLog('save:zkSync',e)}if(S&&S.egx&&!window.__mfSyncingBasira){try{const curRaw=localStorage.getItem(K);if(curRaw&&curRaw[0]==='{'){const cur=JSON.parse(curRaw);if(cur&&cur.egx&&Number(cur.egx.lastSaveAt)>Number(S.egx.lastSaveAt||0)){S.egx=cur.egx;if(cur.man&&S.man){['sm','cb','sc'].forEach(k=>{if(Number.isFinite(Number(cur.man[k])))S.man[k]=Number(cur.man[k])})}}}}catch(e){mfErrLog('save:mergeEgx',e)}S.egx.lastSaveAt=Date.now()}const payload=JSON.stringify(S);try{localStorage.setItem(K,payload)}catch(e){mfErrLog('save:setItem',e);try{if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)){const rh=localStorage.getItem('mf_egx_hist_v1');if(rh){const ho=JSON.parse(rh);if(ho&&typeof ho==='object'){Object.keys(ho).forEach(k=>{if(ho[k]&&Array.isArray(ho[k].bars)&&ho[k].bars.length>60)ho[k].bars=ho[k].bars.slice(-60)});localStorage.setItem('mf_egx_hist_v1',JSON.stringify(ho))}}localStorage.setItem(K,payload)}else ok=false}catch(e2){mfErrLog('save:retry',e2);ok=false}}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
+function save(){let ok=true;try{zkSync()}catch(e){mfErrLog('save:zkSync',e)}if(S&&S.egx&&!window.__mfSyncingBasira&&!window.__mfRestoringBackup){try{const curRaw=localStorage.getItem(K);if(curRaw&&curRaw[0]==='{'){const cur=JSON.parse(curRaw);if(cur&&cur.egx&&Number(cur.egx.lastSaveAt)>Number(S.egx.lastSaveAt||0)){S.egx=cur.egx;if(cur.man&&S.man){['sm','cb','sc'].forEach(k=>{if(Number.isFinite(Number(cur.man[k])))S.man[k]=Number(cur.man[k])})}}}}catch(e){mfErrLog('save:mergeEgx',e)}S.egx.lastSaveAt=Date.now()}const payload=JSON.stringify(S);try{localStorage.setItem(K,payload)}catch(e){mfErrLog('save:setItem',e);try{if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)){const rh=localStorage.getItem('mf_egx_hist_v1');if(rh){const ho=JSON.parse(rh);if(ho&&typeof ho==='object'){Object.keys(ho).forEach(k=>{if(ho[k]&&Array.isArray(ho[k].bars)&&ho[k].bars.length>60)ho[k].bars=ho[k].bars.slice(-60)});localStorage.setItem('mf_egx_hist_v1',JSON.stringify(ho))}}localStorage.setItem(K,payload)}else ok=false}catch(e2){mfErrLog('save:retry',e2);ok=false}}st(ok?'حُفظ على الجهاز':'⚠ تعذّر الحفظ على الجهاز — نزّل نسخة احتياطية الآن');return ok}
 function C(){const ia=(k,f='')=>S.im.reduce((a,m)=>m.d>=f?a+(m.a[k]||0):a,0),inc={bors:ia('Stocks'),gold:ia('Gold'),crypto:ia('Crypto'),lib:ia('Library'),re:ia('RealEstate'),cash:ia('Cash')},t=S.tx,sum=(ty,k,f)=>t.filter(x=>x[0]==ty&&(!f||f(x))).reduce((a,x)=>a+(x[k]||0),0);
 const u=S.usd,gp=S.oz/31.1034768*u,g=sum('Gold',4),goldV=g*gp,gB=sum('Gold',5,x=>x[5]>0)+inc.gold,gG=sum('Gold',4,x=>x[4]>0),gS=-sum('Gold',4,x=>x[4]<0),goldC=Math.max(0,gB-(gG>0?gB/gG*gS:0))+sum('Gold',5,x=>x[5]<=0&&x[4]>=0);
 const cm=new Set(t.filter(x=>x[0]=='Crypto'&&(x[3]||0)>0).map(x=>String(x[1]).slice(0,7))),crDup=S.im.reduce((a,m)=>cm.has(String(m.d).slice(0,7))?a+(m.a.Crypto||0):a,0),cap=sum('Crypto',3)+(inc.crypto-crDup)/u,crV=S.man.cr*u;
@@ -2263,7 +2265,7 @@ return`<p><button data-t="inv">‹ الاستثمارات</button></p>${k=='Stoc
 const ms=t=>{const e=$('#ms');if(e)e.textContent=t};
 function bkSum(j){const L=a=>Array.isArray(a)?a:[],ld=(a,f)=>L(a).reduce((m,x)=>{const d=String(x?f(x):'');return d>m?d:m},''),tx=L(j.tx).length,im=L(j.im).length,t='الملف: '+tx+' عملية (آخر '+(ld(j.tx,x=>x[1])||'—')+') و'+im+' شهر دخل (آخر '+(ld(j.im,x=>x.d)||'—')+').\nالحالي: '+S.tx.length+' عملية و'+S.im.length+' شهر دخل.';return t+((tx<S.tx.length||im<S.im.length)?'\n⚠ الملف يحتوي بيانات أقل من الحالية؛ قد تفقد سجلات أحدث.':'')+'\n\nسيتم استبدال البيانات الحالية (ويمكنك التراجع بعدها). متابعة؟'}
 function validBackup(j){if(!(j&&typeof j==='object'&&!Array.isArray(j)&&Array.isArray(j.tx)&&j.man&&typeof j.man==='object'&&!Array.isArray(j.man)&&Array.isArray(j.im)&&j.cert&&typeof j.cert==='object'&&j.zk&&typeof j.zk==='object'))return false;if(j.schemaVersion!==undefined&&(!Number.isInteger(+j.schemaVersion)||+j.schemaVersion<1||+j.schemaVersion>10))return false;return true}
-function restoreObject(j){if(!validBackup(j))throw Error('invalid');try{localStorage.setItem(K+'_prev',JSON.stringify(S))}catch(e){mfErrLog('restore:prev',e)}const _old=S;try{S=j;mig();ensureZakatCycle();try{const bRaw=localStorage.getItem('basira_egx_state_v1');if(bRaw&&bRaw[0]==='{'){const bObj=JSON.parse(bRaw);if(bObj&&Array.isArray(bObj.holdings)&&bObj.holdings.length&&typeof window.syncFromBasiraQuiet==='function'){localStorage.removeItem('mf_basira_sync_ts');window.syncFromBasiraQuiet(false)}}}catch(_){}if(!save())throw Error('persist')}catch(e){mfErrLog('restore:apply',e);S=_old;throw e}tab='ov';render();st('تمت الاستعادة بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''),1)}
+function restoreObject(j){if(!validBackup(j))throw Error('invalid');try{localStorage.setItem(K+'_prev',JSON.stringify(S))}catch(e){mfErrLog('restore:prev',e)}const _old=S;window.__mfRestoringBackup=true;try{S=j;mig();ensureZakatCycle();const jEgxTs=Number(S&&S.egx&&S.egx.lastSaveAt||0);if(S&&S.egx)S.egx.lastSaveAt=Date.now();try{const bRaw=localStorage.getItem('basira_egx_state_v1');if(bRaw&&bRaw[0]==='{'){const bObj=JSON.parse(bRaw);const bTs=Number(bObj&&bObj.updatedAt||0);const hasOwnH=S&&S.egx&&Array.isArray(S.egx.h)&&S.egx.h.length>0;if(bObj&&Array.isArray(bObj.holdings)&&bObj.holdings.length&&(!hasOwnH||bTs>jEgxTs)&&typeof window.syncFromBasiraQuiet==='function'){localStorage.removeItem('mf_basira_sync_ts');window.syncFromBasiraQuiet(false)}}}catch(_){}if(!save())throw Error('persist')}catch(e){mfErrLog('restore:apply',e);S=_old;throw e}finally{window.__mfRestoringBackup=false}tab='ov';render();st('تمت الاستعادة بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''),1)}
 let droppedBackup=null;async function restoreFile(file){file=file||droppedBackup;if(!file){ms('اختر ملف JSON أولًا');return}if(file.size>10*1024*1024){ms('الملف أكبر من 10 ميجابايت');return}try{let j=JSON.parse((await file.text()).replace(/^\uFEFF/,'').trim());if(isEnc(j))j=await decUI(j);if(!validBackup(j))throw Error('invalid');if(!(await mfModal.confirm(bkSum(j),{title:'تأكيد استعادة النسخة الاحتياطية',confirmText:'استعادة البيانات'})))return;restoreObject(j);ms('تمت استعادة الملف بنجاح'+(DROP?' · تم تجاهل '+DROP+' سجلًا غير صالح':''))}catch(e){ms(encMsg(e,'الملف غير صالح أو تالف؛ لم يتم تغيير البيانات'))}}
 
 
@@ -2280,7 +2282,7 @@ function rk(){setTimeout(()=>{const a=document.activeElement,d=a&&a.dataset||{},
 document.addEventListener('change',async e=>{if(e.target.id==='backupFile'){const f=e.target.files?.[0],m=$('#fileMeta');if(m)m.textContent=f?`${f.name} — ${(f.size/1024).toFixed(1)} ك.ب`:'اختر ملف JSON من الهاتف أو الكمبيوتر'}const t=e.target;if(t.dataset.certI!==undefined){const i=+t.dataset.certI;if(S.cert.rates[i])S.cert.rates[i][1]=Math.max(0,Math.min(100,pv(t.value)))/100;save();rk();return}const f=t.dataset.f;if(f){if(f==='txType')flt=t.value;else if(f==='txFrom')txFrom=t.value;else if(f==='txTo')txTo=t.value;else if(f==='txQ')txQ=t.value.trim();else if(f==='inYear')inYear=t.value;else if(f==='stFrom')stFrom=t.value;else if(f==='stTo')stTo=t.value;else if(f==='zkView')zkView=t.value;return rk()}const pth=t.dataset.p;if(!pth)return;const k=pth.split('.');let o=S;while(k.length>1)o=o[k.shift()];let val=t.value;if(t.dataset.num){val=pz(t.value);if(!Number.isFinite(val)){st('⚠ أدخل رقمًا صحيحًا');return rk()}}if((pth==='usd'||pth==='oz')&&!(val>0)){st('⚠ السعر يجب أن يكون أكبر من صفر');return rk()}if(t.dataset.num&&val<0&&!/^cash\./.test(pth)){st('⚠ لا يُسمح بقيمة سالبة في هذا الحقل');return rk()}if(/^(alloc|plan)\./.test(pth)&&val>100){st('⚠ النسبة لا تتجاوز 100%');return rk()}if(pth==='cert.bd'&&!DRE.test(String(val))){st('⚠ تاريخ غير صالح');return rk()}if((pth==='usd'||pth==='oz')&&num(o[k[0]])>0&&Math.abs(val/num(o[k[0]])-1)>.25&&!(await mfModal.confirm('السعر الجديد ('+val+') يختلف أكثر من 25% عن الحالي ('+num(o[k[0]])+'). هل هو صحيح؟',{title:'تنبيه تغيّر سعر كبير',confirmText:'اعتماد السعر'})))return rk();o[k[0]]=val;if(pth==='zk.base')S.zk.manual=true;if(pth==='usd'||pth==='oz'){S.pd=td();S.pdt=Date.now();S.pds='تعديل يدوي';try{localStorage.setItem('mf_fx_tv_ts_v1',String(S.pdt));localStorage.setItem('mf_fx_tv_src_v1',S.pds)}catch(_){}}if(pth==='man.cr')S.man.cd=td();save();rk()});
 document.addEventListener('dragover',e=>{const u=e.target.closest?.('.backupUpload');if(u){e.preventDefault();u.classList.add('drag')}});document.addEventListener('dragleave',e=>{const u=e.target.closest?.('.backupUpload');if(u)u.classList.remove('drag')});document.addEventListener('drop',e=>{const u=e.target.closest?.('.backupUpload');if(u){e.preventDefault();u.classList.remove('drag');const f=e.dataTransfer?.files?.[0];if(f){droppedBackup=f;const m=$('#fileMeta');if(m)m.textContent=`${f.name} — ${(f.size/1024).toFixed(1)} ك.ب`}}});
 document.addEventListener('click',e=>{const fb=e.target.closest&&e.target.closest('form button');if(fb&&(!fb.type||fb.type==='submit'))e.preventDefault()},true);
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-t],[data-a],[data-st],[data-qi],[data-qk],[data-qs]');if(!b)return;const d=b.dataset;if(d.qs){const z=d.qs.split(':');Q.i=z[0];Q.k=z[1];Q.on=true;sheet();document.querySelector('#qf [name=d]')?.focus();return}if(d.qi){snapQ();Q.i=d.qi;Q.k=QK[Q.i][0][0];sheet();document.querySelector('[data-qi="'+d.qi+'"]')?.focus();return}if(d.qk){snapQ();Q.k=d.qk;sheet();document.querySelector('[data-qk="'+d.qk+'"]')?.focus();return}if(d.st){cur=d.st;tab='st';render();return scrollTo(0,0)}if(d.t){closeSheet();tab=d.t;render();scrollTo(0,0);const nb=document.querySelector('nav button.on');if(nb){try{nb.scrollIntoView({inline:'center',block:'nearest'})}catch(x){}if(b.closest('nav'))nb.focus({preventScroll:true})}return}const a=b.dataset.a;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-t],[data-a],[data-st],[data-qi],[data-qk],[data-qs]');if(!b)return;const d=b.dataset;if(d.qs){const z=d.qs.split(':');Q.i=z[0];Q.k=z[1];Q.on=true;sheet();document.querySelector('#qf [name=d]')?.focus();return}if(d.qi){snapQ();Q.i=d.qi;Q.k=QK[Q.i][0][0];sheet();document.querySelector('[data-qi="'+d.qi+'"]')?.focus();return}if(d.qk){snapQ();Q.k=d.qk;sheet();document.querySelector('[data-qk="'+d.qk+'"]')?.focus();return}if(d.st){cur=d.st;tab='st';render();try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(_){scrollTo(0,0)}return}if(d.t){closeSheet();tab=d.t;render();try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(_){scrollTo(0,0)}const nb=document.querySelector('nav button.on');if(nb){if(window.__mfCenterNavBtn)window.__mfCenterNavBtn(nb);if(b.closest('nav'))nb.focus({preventScroll:true})}return}const a=b.dataset.a;
 if(a=='add'){const f=$('#tf'),n=k=>pq(f[k].value),dtv=f.dt.value||td(),desc=f.ds.value.trim();if(['us','gm','eg'].some(k=>!Number.isFinite(n(k)))){st('⚠ تحقق من الأرقام (يُسمح بإشارة − للسحب)');return}if(!RD(dtv)||!desc||(!n('us')&&!n('gm')&&!n('eg'))){st('تحقق من التاريخ والوصف والمبلغ');return}snap();S.tx.push([f.ty.value,dtv,desc,n('us'),n('gm'),n('eg')]);save();render();st('أُضيفت العملية — يمكنك التراجع من الزر ↶')}
 else if(a=='ed'){openEd(b.dataset.k,+b.dataset.i)}else if(a=='edsave'){saveEd()}else if(a=='eddel'){if(!arm(b))return;delEd()}else if(a=='ub'){undoLast(b)}else if(a=='del'){if(!arm(b))return;snap();S.tx.splice(+b.dataset.i,1);save();render()}
 else if(a=='bk'){await backup()}else if(a=='bke'){await backupEnc()}
@@ -2938,7 +2940,7 @@ addEventListener('touchend',function(e){if(ptrOk&&ptrArmed){resetPtr();if(naviga
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.jump a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1),tg=document.getElementById(id);if(tg){tg.classList.remove('sec-pulse');void tg.offsetWidth;tg.classList.add('sec-pulse');setTimeout(function(){tg.classList.remove('sec-pulse')},700)}},true)})();
 </script>
 <script>
-(function(){function cn(){var b=document.querySelector('nav button.on');if(b&&b.scrollIntoView)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
+(function(){function cn(){var b=document.querySelector('nav button.on');if(b&&window.__mfCenterNavBtn){window.__mfCenterNavBtn(b);}else if(b&&b.offsetParent!==null){var nav=b.closest('nav');if(nav)try{nav.scrollTo({left:b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2,behavior:'auto'})}catch(e){}}}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('nav button'))setTimeout(cn,80)},true);addEventListener('load',function(){setTimeout(cn,200)})})();
 </script>
 <script>
@@ -4057,7 +4059,7 @@ document.addEventListener('click',function(e){
   }
   document.addEventListener('input',e=>{
     const id=e.target&&e.target.id;
-    if(id==='egxSearch'){egxQ=e.target.value||'';const pos=e.target.selectionStart;render();const el=document.getElementById('egxSearch');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}return}
+    if(id==='egxSearch'){egxQ=e.target.value||'';const pos=e.target.selectionStart;render();const el=document.getElementById(id);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}return}
     if(id==='egxSym'||id==='egxQty'||id==='egxAvg')updateEgxPrev();
   });
   document.addEventListener('change',e=>{
@@ -4260,6 +4262,21 @@ document.addEventListener('click',function(e){
         if(b.proxy&&typeof b.proxy==='string'&&/^https:\/\/[a-zA-Z0-9.-]+/.test(b.proxy)&&S.egx.px!==b.proxy){
           S.egx.px=b.proxy;
           changed=true;
+        }
+        if(Array.isArray(b.tradeLog)&&b.tradeLog.length){
+          S.egx.trades=Array.isArray(S.egx.trades)?S.egx.trades:[];
+          const seenT=new Set(S.egx.trades.map(t=>`${t.time||''}|${t.sym||''}|${t.side||''}|${t.qty||0}|${t.price||0}`));
+          b.tradeLog.forEach(bt=>{
+            if(!bt||!bt.sym||!bt.qty)return;
+            const sym=String(bt.sym).toUpperCase().replace(/\.CA$/,'');
+            const key=`${bt.time||''}|${sym}|${bt.side||'buy'}|${bt.qty||0}|${bt.price||0}`;
+            if(!seenT.has(key)){
+              seenT.add(key);
+              S.egx.trades.push({side:bt.side||'buy',sym,qty:+bt.qty||0,price:+bt.price||0,pnl:bt.realizedPnl!=null?+bt.realizedPnl:null,time:bt.time||new Date().toISOString()});
+              changed=true;
+            }
+          });
+          if(S.egx.trades.length>100)S.egx.trades=S.egx.trades.slice(-100);
         }
       }
 
@@ -7423,17 +7440,23 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
 (()=>{
   'use strict';
 
+  function centerNavBtn(nb){
+    if(!nb || nb.offsetParent === null) return;
+    const nav = nb.closest('nav');
+    if(!nav) return;
+    const target = nb.offsetLeft - (nav.clientWidth - nb.offsetWidth) / 2;
+    try{ nav.scrollTo({ left: target, behavior: 'auto' }); }catch(_){ nav.scrollLeft = target; }
+  }
+  window.__mfCenterNavBtn = centerNavBtn;
+
   window.go = function(t, skipScrollTop){
     if(!t || typeof tab === 'undefined') return;
     tab = t;
     if(typeof closeSheet === 'function') try{ closeSheet(); }catch(_){}
     if(typeof render === 'function') render();
-    try{
-      const nb = document.querySelector('nav button.on');
-      if(nb) nb.scrollIntoView({inline:'center', block:'nearest'});
-    }catch(_){}
+    try{ centerNavBtn(document.querySelector('nav button.on')); }catch(_){}
     if(!skipScrollTop){
-      try{ window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }catch(_){}
+      try{ window.scrollTo({top:0, left:0, behavior:'instant'}); }catch(_){ window.scrollTo(0,0); }
     }
   };
 
@@ -9627,12 +9650,12 @@ new MutationObserver(function(){if(document.documentElement.classList.contains('
     const k=b.dataset.mnav;
     if(k==='more'){openMore(true);return;}
     openMore(false);
-    if(typeof go==='function'){go(k);window.scrollTo({top:0,behavior:'smooth'});}
+    if(typeof go==='function'){go(k);}
   });
   document.getElementById('mfMoreSheet')?.addEventListener('click',e=>{
     if(e.target.id==='mfMoreSheet'||e.target.closest('#mfMoreClose')){openMore(false);return;}
     const gb=e.target.closest('[data-mgo]');
-    if(gb){openMore(false);if(typeof go==='function'){go(gb.dataset.mgo);window.scrollTo({top:0,behavior:'smooth'});}return;}
+    if(gb){openMore(false);if(typeof go==='function'){go(gb.dataset.mgo);}return;}
   });
   document.getElementById('mfMsPriv')?.addEventListener('click',()=>{openMore(false);document.getElementById('pbtn')?.click();});
   document.getElementById('mfMsTheme')?.addEventListener('click',()=>{openMore(false);document.getElementById('tbtn')?.click();});
@@ -9669,7 +9692,7 @@ new MutationObserver(function(){if(document.documentElement.classList.contains('
         }catch(_){}
       }
     }
-    const manual=window.prompt('أدخل رابط تطبيق «بصيرة» على نفس النطاق (سيُحفظ تلقائياً للمرات القادمة):',saved[0]||(location.origin+'/'));
+    const manual=await (window.__mfPromptUrlModal?window.__mfPromptUrlModal('رابط تطبيق «بصيرة»','أدخل رابط تطبيق «بصيرة» على نفس النطاق (سيُحفظ تلقائياً للمرات القادمة):',saved[0]||(location.origin+'/')):Promise.resolve(''));
     if(manual&&manual.trim()){
       try{
         const full=new URL(manual.trim(),location.href).href;
@@ -12382,6 +12405,8 @@ body.mf-quiet-render #app *::after {
     let deferredTimer = 0;
     let quietTimer = 0;
     let anchorSettleTimer = 0;
+    let _lastRenderedTab = typeof tab !== 'undefined' ? tab : null;
+    let _lastRenderedCur = typeof cur !== 'undefined' ? cur : null;
 
     const scheduleDeferred = () => {
       if (deferredTimer) return;
@@ -12399,21 +12424,25 @@ body.mf-quiet-render #app *::after {
     };
 
     window.render = function () {
+      const curTabBefore = typeof tab !== 'undefined' ? tab : null;
+      const curSubBefore = typeof cur !== 'undefined' ? cur : null;
+      const isSameView = _lastRenderedTab !== null && curTabBefore === _lastRenderedTab && (curTabBefore !== 'st' || curSubBefore === _lastRenderedCur);
+
       const ae = document.activeElement;
       const isUserClick = (Date.now() - _lastClickTs) < 450;
       const isTyping = ae && ae.closest && ae.closest('#app, .mo') && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
       const isScrolling = (Date.now() - _lastActiveTouchOrWheelTs) < 900;
 
-      if (!isUserClick && (isTyping || isScrolling)) {
+      if (isSameView && !isUserClick && (isTyping || isScrolling)) {
         scheduleDeferred();
         return;
       }
 
       const appEl = document.getElementById('app');
-      const prevTab = typeof tab !== 'undefined' ? tab : null;
-      const prevY = window.scrollY;
-      const prevH = appEl ? appEl.offsetHeight : 0;
-      const anchor = prevY > 20 ? findViewportAnchor() : null;
+      const prevTab = _lastRenderedTab;
+      const prevY = isSameView ? window.scrollY : 0;
+      const prevH = isSameView && appEl ? appEl.offsetHeight : 0;
+      const anchor = isSameView && prevY > 20 ? findViewportAnchor() : null;
       _userInteractedSinceRender = false;
       clearTimeout(anchorSettleTimer);
 
@@ -12437,10 +12466,12 @@ body.mf-quiet-render #app *::after {
         if (tbl) expSnap.add(getTableKey(tbl, tb));
       });
 
-      if (appEl && prevY > 0 && prevH > 0) {
+      if (isSameView && appEl && prevY > 0 && prevH > 0) {
         appEl.style.minHeight = prevH + 'px';
+      } else if (appEl) {
+        appEl.style.minHeight = '';
       }
-      if (prevTab) {
+      if (isSameView && prevTab) {
         document.body.classList.add('mf-quiet-render');
         clearTimeout(quietTimer);
         quietTimer = setTimeout(() => document.body.classList.remove('mf-quiet-render'), 260);
@@ -12449,7 +12480,11 @@ body.mf-quiet-render #app *::after {
       const res = origRender.apply(this, arguments);
 
       const curTab = typeof tab !== 'undefined' ? tab : null;
-      if (prevTab && curTab === prevTab) {
+      const curSub = typeof cur !== 'undefined' ? cur : null;
+      _lastRenderedTab = curTab;
+      _lastRenderedCur = curSub;
+
+      if (isSameView && prevTab && curTab === prevTab) {
         openDetails.forEach(id => {
           const d = document.querySelector(`#app section[id="${id}"] details`);
           if (d) d.open = true;
@@ -12502,6 +12537,9 @@ body.mf-quiet-render #app *::after {
       } else {
         if (appEl) appEl.style.minHeight = '';
         document.body.classList.remove('mf-quiet-render');
+        try {
+          try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (_) { window.scrollTo(0, 0); }
+        } catch (_) {}
       }
       return res;
     };
@@ -12558,5 +12596,663 @@ body.mf-quiet-render #app *::after {
 })();
 </script>
 
+
+<style id="mf-v245-kinetic-polish">
+/* v245 — ترقية بصرية وحركية وتفاعلية شاملة (GPU-accelerated, RTL-native, A11y-first) */
+:root {
+  --mf-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --mf-spotlight: rgba(45, 212, 191, 0.085);
+}
+:root[data-theme=light] {
+  --mf-spotlight: rgba(13, 148, 136, 0.065);
+}
+
+/* شريط تقدم التمرير العلوي */
+#mfScrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 9999;
+  pointer-events: none;
+  background: linear-gradient(90deg, #14b8a6, #34d399, #f59e0b);
+  transform-origin: right center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+#mfScrollProgress.active {
+  opacity: 0.95;
+}
+
+/* توهج تتبع المؤشر التفاعلي على البطاقات */
+@media (hover: hover) and (pointer: fine) {
+  .c, .mf-v3-card, .k {
+    position: relative;
+  }
+  .c::after, .k::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(360px circle at var(--mf-mx, 50%) var(--mf-my, 50%), var(--mf-spotlight), transparent 65%);
+    transition: opacity 0.3s ease;
+    z-index: 0;
+  }
+  .c:hover::after, .k:hover::after {
+    opacity: 1;
+  }
+  .c > *, .k > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* حركة دخول متدرجة للبطاقات عند التبديل أو التحميل */
+@keyframes mfStaggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.mf-anim-enter {
+  animation: mfStaggerIn 0.42s var(--mf-ease-spring) both;
+}
+
+/* تحسين الترويسة عند التمرير */
+header.mf-scrolled {
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.45);
+}
+:root[data-theme=light] header.mf-scrolled {
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.14);
+}
+
+/* تفاعل زر الإضافة العائم */
+#fab {
+  transition: transform 0.28s var(--mf-ease-spring), box-shadow 0.28s var(--mf-ease-spring);
+}
+#fab:hover {
+  transform: translateY(-2px) scale(1.06);
+}
+#fab:active {
+  transform: scale(0.94);
+}
+
+/* نافذة إدخال رابط بصيرة المدمجة (بديل window.prompt) */
+#mfUrlModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+#mfUrlModalBackdrop.open {
+  opacity: 1;
+}
+#mfUrlModalCard {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg2, #0f172a);
+  color: var(--ink, #f8fafc);
+  border: 1px solid var(--ln-strong, rgba(148, 163, 184, 0.25));
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.65);
+  transform: translateY(10px) scale(0.97);
+  transition: transform 0.26s var(--mf-ease-spring);
+}
+#mfUrlModalBackdrop.open #mfUrlModalCard {
+  transform: translateY(0) scale(1);
+}
+#mfUrlModalCard h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+#mfUrlModalCard p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  opacity: 0.85;
+  line-height: 1.55;
+}
+#mfUrlModalInput {
+  width: 100%;
+  direction: ltr;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+#mfUrlModalErr {
+  color: var(--dn, #f43f5e);
+  font-size: 12px;
+  margin: -8px 0 10px;
+  min-height: 16px;
+}
+.mf-url-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mfScrollProgress, .mf-anim-enter, #mfUrlModalBackdrop, #mfUrlModalCard, #fab {
+    animation: none !important;
+    transition: none !important;
+  }
+  .c::after, .k::after {
+    display: none !important;
+  }
+}
+</style>
+<script id="mf-v245-kinetic-polish-js">
+(function () {
+  if (window.__mfKineticV245) return;
+  window.__mfKineticV245 = true;
+
+  const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. نافذة مدمجة أنيقة لإدخال الروابط بدلاً من window.prompt
+  window.__mfPromptUrlModal = function (title, message, defaultVal) {
+    return new Promise((resolve) => {
+      const existing = document.getElementById('mfUrlModalBackdrop');
+      if (existing) existing.remove();
+
+      const bd = document.createElement('div');
+      bd.id = 'mfUrlModalBackdrop';
+      bd.setAttribute('role', 'dialog');
+      bd.setAttribute('aria-modal', 'true');
+      bd.setAttribute('aria-labelledby', 'mfUrlModalTitle');
+
+      const card = document.createElement('div');
+      card.id = 'mfUrlModalCard';
+
+      const h3 = document.createElement('h3');
+      h3.id = 'mfUrlModalTitle';
+      h3.textContent = title || 'إدخال الرابط';
+
+      const p = document.createElement('p');
+      p.textContent = message || '';
+
+      const inp = document.createElement('input');
+      inp.id = 'mfUrlModalInput';
+      inp.type = 'url';
+      inp.value = defaultVal || '';
+      inp.placeholder = 'https://...';
+
+      const err = document.createElement('div');
+      err.id = 'mfUrlModalErr';
+
+      const actions = document.createElement('div');
+      actions.className = 'mf-url-actions';
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.textContent = 'إلغاء';
+
+      const okBtn = document.createElement('button');
+      okBtn.type = 'button';
+      okBtn.className = 'p pri';
+      okBtn.textContent = 'حفظ وفتح';
+
+      actions.append(cancelBtn, okBtn);
+      card.append(h3, p, inp, err, actions);
+      bd.appendChild(card);
+      document.body.appendChild(bd);
+
+      const close = (val) => {
+        bd.classList.remove('open');
+        setTimeout(() => bd.remove(), 200);
+        resolve(val);
+      };
+
+      cancelBtn.addEventListener('click', () => close(''));
+      bd.addEventListener('click', (e) => { if (e.target === bd) close(''); });
+      bd.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { e.preventDefault(); close(''); }
+        if (e.key === 'Enter') { e.preventDefault(); okBtn.click(); }
+      });
+
+      okBtn.addEventListener('click', () => {
+        const v = (inp.value || '').trim();
+        if (!v) { err.textContent = 'يرجى إدخال رابط صحيح'; inp.focus(); return; }
+        try {
+          new URL(v, location.href);
+          close(v);
+        } catch (_) {
+          err.textContent = 'صيغة الرابط غير صالحة';
+          inp.focus();
+        }
+      });
+
+      requestAnimationFrame(() => {
+        bd.classList.add('open');
+        inp.focus();
+        inp.select();
+      });
+    });
+  };
+
+  // 2. شريط تقدم التمرير العلوي + ظل الترويسة الذكي
+  function initScrollProgress() {
+    if (document.getElementById('mfScrollProgress')) return;
+    const bar = document.createElement('div');
+    bar.id = 'mfScrollProgress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop || 0;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+      bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      bar.classList.toggle('active', scrollTop > 12);
+      const hd = document.querySelector('header');
+      if (hd) hd.classList.toggle('mf-scrolled', scrollTop > 16);
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+
+  // 3. توهج تتبع المؤشر التفاعلي على البطاقات
+  function initPointerSpotlight() {
+    if (prefersReduced()) return;
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    let raf = 0;
+    let lastTarget = null;
+    let lx = 0, ly = 0;
+
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target && e.target.closest ? e.target.closest('.c, .k') : null;
+      if (!card) return;
+      lastTarget = card;
+      lx = e.clientX;
+      ly = e.clientY;
+      if (!raf) {
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          if (!lastTarget) return;
+          const r = lastTarget.getBoundingClientRect();
+          lastTarget.style.setProperty('--mf-mx', (lx - r.left) + 'px');
+          lastTarget.style.setProperty('--mf-my', (ly - r.top) + 'px');
+        });
+      }
+    }, { passive: true });
+  }
+
+  // 4. دخول متدرج ناعم للبطاقات عند التبديل بين التبويبات
+  function animateVisibleCards() {
+    if (prefersReduced()) return;
+    const cards = document.querySelectorAll('#app .c, #app .hero');
+    let delay = 0;
+    cards.forEach((el) => {
+      if (el.dataset.mfAnim === '1') return;
+      el.dataset.mfAnim = '1';
+      el.style.animationDelay = Math.min(delay, 240) + 'ms';
+      el.classList.add('mf-anim-enter');
+      delay += 38;
+    });
+  }
+
+  if (typeof RENDER_HOOKS !== 'undefined' && Array.isArray(RENDER_HOOKS)) {
+    RENDER_HOOKS.push(() => requestAnimationFrame(animateVisibleCards));
+  }
+
+  const boot = () => {
+    initScrollProgress();
+    initPointerSpotlight();
+    animateVisibleCards();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
+<style id="mf-v246-theme-harmony">
+:root {
+  --mf-font-sans: 'IBM Plex Sans Arabic', 'Inter', "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+html, body {
+  font-family: var(--mf-font-sans) !important;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea {
+  font-family: var(--mf-font-sans);
+}
+h1, h2, h3, .c > h2, .c > summary > b {
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+:root[data-theme="dark"] {
+  --ac: #14b8a6;
+  --ac2: #2dd4bf;
+  --up: #10b981;
+  --dn: #f43f5e;
+  --wa: #f59e0b;
+  --au: #f59e0b;
+}
+:root[data-theme="light"] {
+  --bg: #f4f7fb;
+  --sf: #ffffff;
+  --sf2: #f8fafc;
+  --ink: #0f172a;
+  --ink2: #334155;
+  --mu: #64748b;
+  --ac: #0d9488;
+  --ac2: #14b8a6;
+  --up: #059669;
+  --dn: #e11d48;
+  --wa: #d97706;
+  --au: #d97706;
+}
+.k b, .mf-ov-m b, td.num, th.num, td[dir="ltr"], bdi, [dir="ltr"], .sensitive-num {
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: "tnum" 1, "cv02" 1;
+}
+#app .c, #app .hero {
+  border-radius: 18px;
+}
+#app input:not([type="checkbox"]):not([type="radio"]), #app select, #app textarea {
+  border-radius: 12px;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+#app input:not([type="checkbox"]):not([type="radio"]):focus, #app select:focus, #app textarea:focus {
+  border-color: var(--ac);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 18%, transparent);
+}
+</style>
+<script id="mf-v247-pro-enhancements">
+(function(){
+  if (window.__mfV247Pro) return;
+  window.__mfV247Pro = true;
+
+  function cairoNowParts() {
+    try {
+      const p = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Africa/Cairo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date());
+      const g = k => (p.find(x => x.type === k) || {}).value || '';
+      return { wd: g('weekday'), hm: (+g('hour') || 0) * 60 + (+g('minute') || 0) };
+    } catch (_) { return { wd: 'Mon', hm: 720 }; }
+  }
+
+  function isMarketOpen() {
+    const { wd, hm } = cairoNowParts();
+    return ['Sun','Mon','Tue','Wed','Thu'].includes(wd) && hm >= 600 && hm <= 870;
+  }
+
+  function formatAgo(ts) {
+    if (!ts) return 'غير محدّث';
+    const diffMin = Math.max(0, Math.round((Date.now() - ts) / 60000));
+    if (diffMin < 1) return 'الآن';
+    if (diffMin < 60) return 'منذ ' + diffMin + ' د';
+    const h = Math.floor(diffMin / 60);
+    if (h < 24) return 'منذ ' + h + ' س';
+    return 'منذ ' + Math.floor(h / 24) + ' ي';
+  }
+
+  function computeFreshness() {
+    const online = navigator.onLine !== false;
+    const ts = Number(typeof S !== 'undefined' && S.egx && (S.egx.lastFetch || S.egx.lastSaveAt)) || 0;
+    const ageMin = ts ? (Date.now() - ts) / 60000 : 9999;
+    const open = isMarketOpen();
+    if (!online) return { icon: '⚪', text: 'أوفلاين — مخزّن مؤقتًا (' + formatAgo(ts) + ')', cls: 'color:var(--mu)' };
+    if (open && ageMin <= 5) return { icon: '🟢', text: 'مباشر الآن (' + formatAgo(ts) + ')', cls: 'color:var(--up)' };
+    if (open && ageMin > 15) return { icon: '🟡', text: 'سعر متأخر (' + formatAgo(ts) + ')', cls: 'color:var(--wa)' };
+    if (open) return { icon: '🟢', text: 'جلسة مفتوحة (' + formatAgo(ts) + ')', cls: 'color:var(--up)' };
+    return { icon: '🔵', text: 'آخر إغلاق (' + formatAgo(ts) + ')', cls: 'color:var(--ac2)' };
+  }
+
+  function renderEnhancements() {
+    if (typeof S === 'undefined' || !S.egx) return;
+    const curTab = typeof tab !== 'undefined' ? tab : 'ov';
+
+    // #5 Freshness badge in #egxBar
+    const egxBar = document.getElementById('egxBar');
+    if (egxBar) {
+      let badge = document.getElementById('mfLiveFreshBadge');
+      if (!badge) {
+        badge = document.createElement('div');
+        badge.id = 'mfLiveFreshBadge';
+        badge.style.cssText = 'display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--ln-strong);background:var(--sf2);margin-bottom:8px';
+        egxBar.prepend(badge);
+      }
+      const st = computeFreshness();
+      badge.innerHTML = '<span>' + st.icon + '</span><span style="' + st.cls + '">' + st.text + '</span>';
+    }
+
+    // #3 De-concentration Assistant in egx tab
+    if (curTab === 'egx') {
+      const lim = Number(S.egx.lim) || 30;
+      const h = Array.isArray(S.egx.h) ? S.egx.h : [];
+      const q = S.egx.q || {};
+      let totalMv = 0;
+      const rows = h.map(r => {
+        const mv = (+r[2] || 0) * (+(q[r[0]] && q[r[0]].price) || +r[4] || 0);
+        totalMv += mv;
+        return { sym: r[0], name: r[1], mv };
+      });
+      const over = totalMv > 0 ? rows.filter(r => (r.mv / totalMv * 100) > lim) : [];
+      const host = document.getElementById('egx-lab') || document.getElementById('egx-ana');
+      if (host && over.length) {
+        let card = document.getElementById('mfDeconcCard');
+        if (!card) {
+          card = document.createElement('div');
+          card.id = 'mfDeconcCard';
+          card.style.cssText = 'margin:10px 0;padding:12px 14px;border-radius:14px;border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.06);font-size:12.5px;line-height:1.65';
+          host.appendChild(card);
+        }
+        const itemsHtml = over.map(o => {
+          const wt = (o.mv / totalMv) * 100;
+          const trimEgp = Math.max(0, o.mv - totalMv * (lim / 100));
+          const neededDeposit = Math.max(0, Math.ceil((o.mv / (lim / 100)) - totalMv));
+          return '<div style="margin-top:4px">• <b>' + o.sym + '</b> (<bdi dir="ltr">' + wt.toFixed(1) + '%</bdi> &gt; <bdi dir="ltr">' + lim + '%</bdi>): ' +
+            'إيداع <bdi dir="ltr" style="color:var(--up)">' + neededDeposit.toLocaleString('en-US') + ' ج.م</bdi> في الأسهم الأخرى يخفض وزنه تلقائيًا دون بيع أو عمولات، أو تقليص بـ <bdi dir="ltr" style="color:var(--wa)">' + Math.round(trimEgp).toLocaleString('en-US') + ' ج.م</bdi>.</div>';
+        }).join('');
+        card.innerHTML = '<b>⚖️ مساعد خفض التركّز التلقائي (بدون بيع)</b>' + itemsHtml;
+      }
+    }
+
+    // #4 Alpha vs EGX30 & Max Drawdown in an/egx
+    if (curTab === 'an' || curTab === 'egx') {
+      const target = document.getElementById(curTab === 'an' ? 'app' : 'egx-kpi');
+      if (target) {
+        let flows = [];
+        try { flows = JSON.parse(localStorage.getItem('mf_egx_flows_v1') || '[]'); } catch (_) {}
+        const egxPts = flows.filter(f => Number(f && f.egx30) > 0).map(f => ({ d: f.date, v: Number(f.egx30) }));
+        const mh = Array.isArray(S.mh) ? S.mh.filter(x => Number(x && x.sm) > 0) : [];
+        let egxRet = null, portRet = null, maxDd = null;
+        if (egxPts.length >= 2) {
+          egxRet = ((egxPts[egxPts.length - 1].v / egxPts[0].v) - 1) * 100;
+        }
+        if (mh.length >= 2) {
+          portRet = ((mh[mh.length - 1].sm / mh[0].sm) - 1) * 100;
+          let peak = mh[0].sm, dd = 0;
+          mh.forEach(x => { if (x.sm > peak) peak = x.sm; const curDd = peak > 0 ? ((peak - x.sm) / peak) * 100 : 0; if (curDd > dd) dd = curDd; });
+          maxDd = dd;
+        } else if (Array.isArray(S.q) && S.q.length >= 2) {
+          let peak = Number(S.q[0][1]) || 0, dd = 0;
+          S.q.forEach(r => { const v = Number(r[1]) || 0; if (v > peak) peak = v; const curDd = peak > 0 ? ((peak - v) / peak) * 100 : 0; if (curDd > dd) dd = curDd; });
+          maxDd = dd;
+        }
+        if (egxRet !== null || maxDd !== null) {
+          let box = document.getElementById('mfAlphaDdCard');
+          if (!box) {
+            box = document.createElement('section');
+            box.id = 'mfAlphaDdCard';
+            box.className = 'c';
+            if (curTab === 'egx') target.after(box);
+            else target.prepend(box);
+          }
+          const alpha = (portRet !== null && egxRet !== null) ? (portRet - egxRet) : null;
+          box.innerHTML = '<h2>📐 قياس الأداء والمخاطر مقابل EGX30</h2><div class="ks">' +
+            '<div class="k"><span>عائد EGX30 (الفترة المسجلة)</span><b class="' + (egxRet >= 0 ? 'up' : 'dn') + '"><bdi dir="ltr">' + (egxRet !== null ? (egxRet >= 0 ? '+' : '') + egxRet.toFixed(2) + '%' : '—') + '</bdi></b><i>' + (egxPts.length ? egxPts[0].d + ' → ' + egxPts[egxPts.length-1].d : '') + '</i></div>' +
+            '<div class="k"><span>ألفا المحفظة (Alpha)</span><b class="' + (alpha !== null ? (alpha >= 0 ? 'up' : 'dn') : '') + '"><bdi dir="ltr">' + (alpha !== null ? (alpha >= 0 ? '+' : '') + alpha.toFixed(2) + '%' : '—') + '</bdi></b><i>' + (portRet !== null ? 'المحفظة ' + (portRet >= 0 ? '+' : '') + portRet.toFixed(2) + '%' : 'سجّل لقطتين على الأقل') + '</i></div>' +
+            '<div class="k"><span>أقصى تراجع تاريخي (Max DD)</span><b class="dn"><bdi dir="ltr">' + (maxDd !== null ? '-' + maxDd.toFixed(2) + '%' : '—') + '</bdi></b><i>من أعلى قمة مسجلة</i></div>' +
+            '</div>';
+        }
+      }
+    }
+  }
+
+  if (typeof RENDER_HOOKS !== 'undefined' && Array.isArray(RENDER_HOOKS)) {
+    RENDER_HOOKS.push(() => { setTimeout(renderEnhancements, 40); setTimeout(renderEnhancements, 260); setTimeout(renderEnhancements, 600); });
+  }
+  const appEl = document.getElementById('app');
+  if (appEl && 'MutationObserver' in window) {
+    let moTimer = 0;
+    new MutationObserver(() => {
+      if (moTimer) return;
+      moTimer = requestAnimationFrame(() => { moTimer = 0; renderEnhancements(); });
+    }).observe(appEl, { childList: true });
+  }
+  window.addEventListener('online', renderEnhancements);
+  window.addEventListener('offline', renderEnhancements);
+  setTimeout(renderEnhancements, 300);
+})();
+</script>
+<script id="mf-v248-smart-alerts">
+(function(){
+  if (window.__mfV248Alerts) return;
+  window.__mfV248Alerts = true;
+
+  function computeAlerts() {
+    if (typeof S === 'undefined') return [];
+    const alerts = [];
+    // 1. Zakat due reminder (<= 30 days)
+    const dueStr = (S.zk && S.zk.due) || S.due || '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dueStr)) {
+      const now = new Date();
+      const todayIso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+      const days = Math.round((new Date(dueStr + 'T00:00:00Z') - new Date(todayIso + 'T00:00:00Z')) / 86400000);
+      if (days >= 0 && days <= 30) {
+        const base = Number(S.zk && S.zk.base) || 0;
+        const paid = Number(S.zk && S.zk.paid) || 0;
+        const rem = Math.max(0, Math.round(base * 0.025 - paid));
+        alerts.push({
+          id: 'zakat-' + dueStr,
+          tone: days <= 7 ? 'warn' : 'teal',
+          icon: '🕌',
+          text: 'موعد حول الزكاة بعد <b>' + days + ' يومًا</b> (<bdi dir="ltr">' + dueStr + '</bdi>)' + (rem > 0 ? ' — المتبقي التقريبي <bdi dir="ltr">' + rem.toLocaleString('en-US') + ' ج.م</bdi>' : ''),
+          actionTab: 'zk',
+          actionLabel: 'فتح الزكاة'
+        });
+      }
+    }
+
+    // 2. Price target alerts from S.egx.notes
+    const notes = (S.egx && S.egx.notes) || {};
+    const q = (S.egx && S.egx.q) || {};
+    const held = new Set((S.egx && Array.isArray(S.egx.h) ? S.egx.h : []).map(r => r[0]));
+    Object.keys(notes).forEach(sym => {
+      if (!held.has(sym)) return;
+      const n = notes[sym] || {};
+      const noteNum = /^\d+(\.\d+)?$/.test(String(n.note || '').trim()) ? Number(String(n.note).trim()) : 0;
+      const target = Number(n.alert) > 0 ? Number(n.alert) : noteNum;
+      const price = Number(q[sym] && q[sym].price) || 0;
+      if (target > 0 && price > 0) {
+        if (price >= target) {
+          alerts.push({
+            id: 'pt-' + sym + '-' + target,
+            tone: 'up',
+            icon: '🎯',
+            text: 'سهم <b>' + sym + '</b> وصل/تجاوز الهدف المسجّل (<bdi dir="ltr">' + price.toFixed(2) + ' ≥ ' + target.toFixed(2) + '</bdi>)',
+            actionTab: 'egx',
+            actionLabel: 'مراجعة السهم'
+          });
+        } else if (price >= target * 0.95) {
+          const gap = ((target / price - 1) * 100).toFixed(1);
+          alerts.push({
+            id: 'pt-' + sym + '-' + target,
+            tone: 'teal',
+            icon: '⚡',
+            text: 'سهم <b>' + sym + '</b> على بُعد <bdi dir="ltr">' + gap + '%</bdi> من هدفه (<bdi dir="ltr">' + price.toFixed(2) + ' / ' + target.toFixed(2) + '</bdi>)',
+            actionTab: 'egx',
+            actionLabel: 'فتح البورصة'
+          });
+        }
+      }
+    });
+    return alerts;
+  }
+
+  function renderSmartAlerts() {
+    const app = document.getElementById('app');
+    if (!app) return;
+    const curTab = typeof tab !== 'undefined' ? tab : 'ov';
+    if (!['ov', 'egx', 'zk'].includes(curTab)) return;
+    const dismissed = sessionStorage.getItem('mf_dismissed_alerts') || '';
+    const list = computeAlerts().filter(a => !dismissed.includes(a.id));
+    let banner = document.getElementById('mfSmartAlertsBanner');
+    if (!list.length) { if (banner) banner.remove(); return; }
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'mfSmartAlertsBanner';
+      banner.style.cssText = 'display:grid;gap:6px;margin:0 0 10px';
+      app.prepend(banner);
+    }
+    banner.innerHTML = list.map(a => {
+      const bg = a.tone === 'warn' ? 'rgba(245,158,11,.10);border-color:rgba(245,158,11,.35)'
+        : a.tone === 'up' ? 'rgba(16,185,129,.10);border-color:rgba(16,185,129,.35)'
+        : 'rgba(20,184,166,.08);border-color:rgba(20,184,166,.30)';
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:14px;border:1px solid;background:' + bg + ';font-size:12.5px">' +
+        '<span>' + a.icon + ' ' + a.text + '</span>' +
+        '<div style="display:flex;align-items:center;gap:6px">' +
+        '<button type="button" class="ghost" data-alert-go="' + a.actionTab + '" style="min-height:28px;padding:2px 10px;font-size:11.5px">' + a.actionLabel + '</button>' +
+        '<button type="button" class="ghost" data-alert-dismiss="' + a.id + '" aria-label="إخفاء التنبيه" style="min-height:28px;padding:2px 8px;font-size:11.5px">✕</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  document.addEventListener('click', e => {
+    const goBtn = e.target.closest && e.target.closest('[data-alert-go]');
+    if (goBtn && typeof window.go === 'function') {
+      window.go(goBtn.dataset.alertGo);
+      return;
+    }
+    const disBtn = e.target.closest && e.target.closest('[data-alert-dismiss]');
+    if (disBtn) {
+      const prev = sessionStorage.getItem('mf_dismissed_alerts') || '';
+      sessionStorage.setItem('mf_dismissed_alerts', prev + '|' + disBtn.dataset.alertDismiss);
+      renderSmartAlerts();
+    }
+  });
+
+  if (typeof RENDER_HOOKS !== 'undefined' && Array.isArray(RENDER_HOOKS)) {
+    RENDER_HOOKS.push(() => setTimeout(renderSmartAlerts, 50));
+  }
+  setTimeout(renderSmartAlerts, 320);
+})();
+</script>
 </body>
 </html>
