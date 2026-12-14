@@ -1,3 +1,4 @@
+```text
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,6 +23,7 @@ const browser = await chromium.launch({ headless: true });
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
+  await page.route('**/*', route => /^https?:/i.test(route.request().url()) ? route.abort() : route.continue());
   const pageErrors = [];
   page.on('pageerror', err => pageErrors.push(err.message));
 
