@@ -3365,7 +3365,7 @@ try{new MutationObserver(function(){requestAnimationFrame(add)}).observe(app,{ch
     navigator.serviceWorker.addEventListener('controllerchange',function(){
       if(!had){had=true;return}
       if(shown)return;shown=true;
-      try{if(!sessionStorage.getItem('mf_sw_reloaded')){sessionStorage.setItem('mf_sw_reloaded','1');location.reload();return}}catch(_){}var s=document.getElementById('st');if(s){s.textContent='✓ تم تحديث التطبيق — أعد فتحه لتفعيل الإصدار الجديد';s.classList.remove('wn')}
+      /* v240: إظهار إشعار التحديث فقط دون إعادة تحميل قسرية أثناء العمل */var s=document.getElementById('st');if(s){s.textContent='✓ تم تحديث التطبيق — أعد فتحه لتفعيل الإصدار الجديد';s.classList.remove('wn')}
     })
   }
 })();
@@ -8596,7 +8596,7 @@ details.egx-fold[open]>summary{margin-bottom:8px}
             const bodyHtml=barLens==='live'
               ?`<div class="egx-mcard-mid">
                   <span>السعر اللحظي<b dir="ltr">${r.px>0?f(r.px,2):'—'}</b></span>
-                  <span>التغير / الأثر<b class="${cls(r.dChg)}" dir="ltr">${r.dChg==null?'—':sg(r.dChg)}${r.contribBps!=null?` (${sg(r.contribBps,0)}bps)`:''}</b></span>
+                  <span>التغير / الأثر<b class="${cls(r.dChg)}" dir="ltr">${r.dChg==null?'—':sg(r.dChg)}${r.contribBps!=null?`<small dir="rtl">الأثر <bdi dir="ltr">${sg(r.contribBps/100,2)}%</bdi></small>`:''}</b></span>
                   <span>الوزن (${overLim?'تجاوز':'سليم'})<b class="${overLim?'dn':''}" dir="ltr">${f(r.w,1)}%</b></span>
                 </div>
                 <div class="egx-mcard-bot" style="gap:10px">
@@ -8614,13 +8614,13 @@ details.egx-fold[open]>summary{margin-bottom:8px}
                   ${buildSparkSvg(r.sparkVals,92,26,'mai_'+r.sym,'ج.م')}
                 </div>`
               :`<div class="egx-mcard-mid">
-                  <span>اليوم / الأثر<b class="${cls(r.dChg)}" dir="ltr">${r.dChg==null?'—':sg(r.dChg)}${r.contribBps!=null?` <small>(${sg(r.contribBps,0)}bps)</small>`:''}</b></span>
+                  <span>اليوم / الأثر<b class="${cls(r.dChg)}" dir="ltr">${r.dChg==null?'—':sg(r.dChg)}${r.contribBps!=null?`<small dir="rtl">الأثر <bdi dir="ltr">${sg(r.contribBps/100,2)}%</bdi></small>`:''}</b></span>
                   <span>القيمة (${f(r.w,1)}%)<b dir="ltr">${r.px>0?f(r.val):'—'}</b></span>
                   <span>الربح/الخسارة<b class="${r.upl==null?'mu':cls(r.upl)}" dir="ltr">${r.upl==null?'—':sg(r.upl)}${r.uplPct!=null?' ('+sg(r.uplPct*100,1)+'%)':''}</b></span>
                 </div>
-                <div class="egx-mcard-bot">
-                  ${buildSparkSvg(r.sparkVals,76,24,'m_'+r.sym,'ج.م')}
-                  ${hasRng?`<div style="flex:1;min-width:86px"><div class="egx-rng" dir="ltr"><span class="egx-rng-fill" style="width:${rngPos.toFixed(1)}%"></span><i style="left:${rngPos.toFixed(1)}%"></i></div></div>`:''}
+                <div class="egx-mcard-bot" style="gap:10px">
+                  ${(Array.isArray(r.sparkVals)&&r.sparkVals.length>=2)?buildSparkSvg(r.sparkVals,76,24,'m_'+r.sym,'ج.م'):''}
+                  ${hasRng?`<div style="flex:1;min-width:110px"><div style="display:flex;justify-content:space-between;font-size:10px;opacity:.82;margin-bottom:3px;font-variant-numeric:tabular-nums" dir="ltr"><span>${f(q.low,2)}</span><span dir="rtl">مدى <bdi dir="ltr">${Math.round(rngPos)}%</bdi></span><span>${f(q.high,2)}</span></div><div class="egx-rng" dir="ltr"><span class="egx-rng-fill" style="width:${rngPos.toFixed(1)}%"></span><i style="left:${rngPos.toFixed(1)}%"></i></div></div>`:''}
                   <span class="egx-badge ${sgInfo.cls}">${r.aiScore!=null?'AI '+r.aiScore+' · ':''}${sgInfo.lbl}</span>
                 </div>`;
             return`<div class="egx-mcard${isOpen?' open':''}" data-egx="tile" data-sym="${esc(r.sym)}">
@@ -11265,5 +11265,1298 @@ table tfoot td{
   setInterval(render, 2500);
 })();
 </script>
+
+<style id="mf-tables-pro-v240">
+/* ===== v240 Pro: منظومة الجداول المتجاوبة للهاتف (بطاقات + بحث فوري + فرز + ثبات تام بدون اهتزاز) ===== */
+.tb, .tw, .tblwrap, .tbl-wrap, .table-wrap {
+  position: relative;
+  background: var(--sf) !important;
+  border: 1px solid var(--ln-strong) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--sh-card) !important;
+  overflow-x: auto !important;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  max-width: 100%;
+  margin-top: 8px;
+}
+.tb.sc {
+  max-height: 58vh;
+}
+
+/* Scroll edge affordance shadows */
+.tb.can-scroll-left:not([data-mf-view="cards"]) {
+  box-shadow: inset 20px 0 18px -16px rgba(15, 23, 42, 0.45), var(--sh-card) !important;
+}
+.tb.can-scroll-right:not([data-mf-view="cards"]) {
+  box-shadow: inset -20px 0 18px -16px rgba(15, 23, 42, 0.45), var(--sh-card) !important;
+}
+.tb.can-scroll-left.can-scroll-right:not([data-mf-view="cards"]) {
+  box-shadow: inset 20px 0 18px -16px rgba(15, 23, 42, 0.45), inset -20px 0 18px -16px rgba(15, 23, 42, 0.45), var(--sh-card) !important;
+}
+:root:not([data-theme="light"]) .tb.can-scroll-left:not([data-mf-view="cards"]) {
+  box-shadow: inset 22px 0 20px -16px rgba(45, 212, 191, 0.30), var(--sh-card) !important;
+}
+:root:not([data-theme="light"]) .tb.can-scroll-right:not([data-mf-view="cards"]) {
+  box-shadow: inset -22px 0 20px -16px rgba(45, 212, 191, 0.30), var(--sh-card) !important;
+}
+:root:not([data-theme="light"]) .tb.can-scroll-left.can-scroll-right:not([data-mf-view="cards"]) {
+  box-shadow: inset 22px 0 20px -16px rgba(45, 212, 191, 0.30), inset -22px 0 20px -16px rgba(45, 212, 191, 0.30), var(--sh-card) !important;
+}
+
+.tb > table {
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.tb > table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: color-mix(in srgb, var(--sf2) 88%, var(--sf)) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--mu) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  padding: 10px 12px !important;
+  border-bottom: 1.5px solid var(--ln-strong) !important;
+  border-inline-end: 1px solid color-mix(in srgb, var(--ln) 60%, transparent) !important;
+  white-space: nowrap;
+  text-align: start;
+  vertical-align: middle;
+}
+.tb > table thead th:last-child {
+  border-inline-end: 0 !important;
+}
+.tb > table tbody td {
+  padding: 10px 12px !important;
+  border-bottom: 1px solid var(--ln) !important;
+  border-inline-end: 1px solid color-mix(in srgb, var(--ln) 45%, transparent) !important;
+  color: var(--ink2);
+  vertical-align: middle;
+  background: transparent !important;
+}
+.tb > table tbody td:last-child {
+  border-inline-end: 0 !important;
+}
+.tb > table tbody tr:nth-child(even):not(.mf-grp-row) td {
+  background: color-mix(in srgb, var(--sf2) 34%, var(--sf)) !important;
+}
+.tb > table tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+@media (hover: hover) {
+  .tb > table tbody tr:not(.mf-grp-row):hover td {
+    background: var(--ac-soft) !important;
+  }
+  .tb > table tbody tr:not(.mf-grp-row):hover td:first-child {
+    box-shadow: inset -3px 0 0 var(--ac) !important;
+  }
+}
+.tb > table tbody tr.hl td {
+  background: color-mix(in srgb, var(--ac-soft) 80%, var(--sf)) !important;
+}
+.tb > table tfoot td {
+  background: color-mix(in srgb, var(--sf2) 82%, var(--sf)) !important;
+  border-top: 1.5px solid var(--ln-strong) !important;
+  border-bottom: 0 !important;
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+  padding: 10px 12px !important;
+}
+.tb > table td.mf-num-cell {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.tb > table td.mf-act-cell {
+  white-space: nowrap;
+}
+.tb > table td.mf-act-cell button,
+.tb > table td.mf-act-cell a {
+  min-height: 34px;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 9px;
+}
+
+/* Refined weight bar (.mf-wb) */
+.mf-wb {
+  height: 5px !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--ink) 12%, transparent) !important;
+  overflow: hidden !important;
+}
+.mf-wb > i {
+  border-radius: 999px !important;
+}
+
+/* Adaptive sticky first column ONLY when table actually overflows horizontally */
+.tb.is-overflow:not([data-mf-view="cards"]) > table th:first-child,
+.tb.is-overflow:not([data-mf-view="cards"]) > table tbody tr:not(.mf-grp-row) > td:first-child,
+.tb.is-overflow:not([data-mf-view="cards"]) > table tfoot td:first-child {
+  position: sticky !important;
+  inset-inline-start: 0 !important;
+  z-index: 2 !important;
+  min-width: 108px;
+  max-width: min(42vw, 170px);
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  background: var(--sf) !important;
+  box-shadow: -4px 0 10px -6px rgba(0, 0, 0, 0.28) !important;
+}
+.tb.is-overflow:not([data-mf-view="cards"]) > table tbody tr:nth-child(even):not(.mf-grp-row) > td:first-child {
+  background: color-mix(in srgb, var(--sf2) 34%, var(--sf)) !important;
+}
+.tb.is-overflow:not([data-mf-view="cards"]) > table thead th:first-child {
+  z-index: 4 !important;
+  background: color-mix(in srgb, var(--sf2) 94%, var(--sf)) !important;
+}
+.tb.is-overflow:not([data-mf-view="cards"]) > table tfoot td:first-child {
+  background: color-mix(in srgb, var(--sf2) 86%, var(--sf)) !important;
+}
+
+/* Table Control Toolbar (above dense tables) */
+.mf-tbl-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 7px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--sf2) 72%, var(--sf));
+  border: 1px solid var(--ln-strong);
+  font-size: 11.5px;
+}
+.mf-tbl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mf-tbl-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mu);
+  font-weight: 600;
+  min-width: 0;
+}
+.mf-tbl-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ac-soft);
+  color: var(--ac);
+  border: 1px solid color-mix(in srgb, var(--ac) 30%, transparent);
+  font-weight: 800;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.mf-tbl-hint {
+  display: none;
+  font-size: 11px;
+  color: var(--mu);
+}
+.mf-tbl-seg {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 11px;
+  background: var(--sf);
+  border: 1px solid var(--ln-strong);
+}
+.mf-tbl-seg button {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--mu) !important;
+  padding: 5px 11px !important;
+  min-height: 30px !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mf-tbl-seg button[aria-pressed="true"] {
+  background: var(--ac) !important;
+  color: var(--ac-ink) !important;
+  -webkit-text-fill-color: var(--ac-ink) !important;
+  box-shadow: 0 3px 10px -3px color-mix(in srgb, var(--ac) 55%, transparent);
+}
+.mf-tbl-search {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: start !important;
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--ln-strong) !important;
+  background: var(--sf) !important;
+  color: var(--ink) !important;
+  font-size: 12px !important;
+}
+.mf-tbl-search:focus {
+  outline: none;
+  border-color: var(--ac) !important;
+  box-shadow: 0 0 0 3px var(--ac-soft) !important;
+}
+.mf-tbl-sort-strip {
+  display: none;
+  width: 100%;
+  overflow-x: auto;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 2px 2px 18px;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to left, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 88%, transparent 100%);
+}
+.mf-tbl-sort-strip::-webkit-scrollbar { display: none; }
+.mf-tbl-sort-pill {
+  flex: 0 0 auto;
+  padding: 4px 10px !important;
+  min-height: 29px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--ln-strong) !important;
+  background: var(--sf) !important;
+  color: var(--ink2) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mf-tbl-sort-pill.is-active {
+  background: var(--ac-soft) !important;
+  color: var(--ac) !important;
+  border-color: var(--ac) !important;
+}
+.mf-tbl-more-btn {
+  display: none;
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 9px 14px !important;
+  min-height: 40px !important;
+  border-radius: 12px !important;
+  border: 1px dashed var(--ac) !important;
+  background: color-mix(in srgb, var(--ac-soft) 55%, var(--sf)) !important;
+  color: var(--ac) !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+
+tr.mf-row-hidden {
+  display: none !important;
+}
+
+/* ===== Mobile Responsive Experience (<= 640px) ===== */
+@media (max-width: 640px) {
+  .mf-tbl-seg {
+    display: inline-flex;
+  }
+  .mf-tbl-bar.is-table-overflow .mf-tbl-hint {
+    display: inline-flex;
+  }
+  .tb > table thead th {
+    padding: 9px 9px !important;
+    font-size: 11px !important;
+  }
+  .tb > table tbody td,
+  .tb > table tfoot td {
+    padding: 9px 9px !important;
+    font-size: 12.5px !important;
+  }  /* Mobile Card Mode — Flagship Inner-Tile Design */
+  .tb[data-mf-view="cards"] {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    max-height: none !important;
+    margin-top: 4px;
+  }
+  .mf-tbl-bar.is-cards-mode .mf-tbl-sort-strip {
+    display: flex;
+  }
+  .tb[data-mf-view="cards"] + .mf-tbl-more-btn {
+    display: block;
+  }
+  .tb[data-mf-view="cards"] > table,
+  .tb[data-mf-view="cards"] > table > tbody,
+  .tb[data-mf-view="cards"] > table > tfoot {
+    display: block !important;
+    width: 100% !important;
+  }
+  .tb[data-mf-view="cards"] > table > thead {
+    display: none !important;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row),
+  .tb[data-mf-view="cards"] > table > tfoot > tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0 12px 12px;
+    margin-bottom: 12px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--sf2) 20%, var(--sf)) 0%, var(--sf) 100%) !important;
+    border: 1px solid var(--ln-strong) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--sh-card) !important;
+    overflow: hidden;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr.hl:not(.mf-grp-row) {
+    border-color: var(--ac) !important;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ac-soft) 65%, var(--sf)) 0%, var(--sf) 100%) !important;
+    box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--ac) 55%, transparent) !important;
+  }
+  .tb[data-mf-view="cards"] > table > tfoot > tr {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ac-soft) 55%, var(--sf)) 0%, var(--sf) 100%) !important;
+    border: 1.5px solid color-mix(in srgb, var(--ac) 65%, var(--ln-strong)) !important;
+  }
+  /* Inner KPI Tile for each data cell */
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:not(:first-child):not(.mf-act-cell),
+  .tb[data-mf-view="cards"] > table > tfoot > tr > td:not(:first-child) {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 9px 11px !important;
+    border: 1px solid color-mix(in srgb, var(--ln) 75%, transparent) !important;
+    border-radius: 12px !important;
+    background: color-mix(in srgb, var(--sf2) 44%, transparent) !important;
+    text-align: start !important;
+    white-space: normal !important;
+    word-break: break-word;
+    min-width: 0;
+    font-size: 13.5px !important;
+    font-weight: 700;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:empty,
+  .tb[data-mf-view="cards"] > table > tfoot > tr > td:empty {
+    display: none !important;
+  }
+  /* Elevated Card Header Band */
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:first-child,
+  .tb[data-mf-view="cards"] > table > tfoot > tr > td:first-child {
+    grid-column: 1 / -1;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 -12px 4px;
+    padding: 11px 14px !important;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--ac-soft) 42%, transparent), color-mix(in srgb, var(--sf2) 60%, transparent)) !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--ln-strong) !important;
+    font-size: 14px !important;
+    font-weight: 800;
+    color: var(--ink);
+    direction: inherit;
+    white-space: normal !important;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr[data-st]:not(.mf-grp-row) > td:first-child::after,
+  .tb[data-mf-view="cards"] > table.mf-dt > tbody > tr > td:first-child::after {
+    content: "‹";
+    margin-inline-start: auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--sf) 75%, transparent);
+    border: 1px solid var(--ln-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ac);
+    line-height: 1;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr > td:first-child s,
+  .tb[data-mf-view="cards"] > table > tbody > tr > td:first-child .dot {
+    box-shadow: 0 0 8px currentColor;
+    flex: none;
+    margin-inline-end: 0 !important;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:not(:first-child):not(.mf-act-cell)::before,
+  .tb[data-mf-view="cards"] > table > tfoot > tr > td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--mu);
+    margin-bottom: 1px;
+    line-height: 1.3;
+    direction: rtl;
+    text-align: start;
+    width: 100%;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td.mf-num-cell:not(:first-child) {
+    direction: ltr;
+    align-items: flex-end;
+    text-align: end !important;
+    font-weight: 800;
+  }
+  /* Full-width highlight footer pill when the last metric cell sits alone in a 2-col row */
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:last-child:nth-child(even):not(:first-child):not(.mf-act-cell),
+  .tb[data-mf-view="cards"] > table > tfoot > tr > td:last-child:nth-child(even):not(:first-child) {
+    grid-column: 1 / -1;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px;
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+    border: 1px solid color-mix(in srgb, var(--ac) 28%, var(--ln-strong)) !important;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--ac-soft) 45%, transparent), color-mix(in srgb, var(--sf2) 55%, transparent)) !important;
+    direction: rtl !important;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:last-child:nth-child(even):not(:first-child):not(.mf-act-cell)::before,
+  .tb[data-mf-view="cards"] > table > tfoot > tr > td:last-child:nth-child(even):not(:first-child)::before {
+    width: auto;
+    margin-bottom: 0;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td.mf-act-cell {
+    grid-column: 1 / -1;
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 0 0 !important;
+    margin-top: 2px;
+    border: 0 !important;
+    border-top: 1px dashed var(--ln) !important;
+    background: transparent !important;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr.mf-grp-row {
+    display: block !important;
+    margin: 12px 0 8px;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr.mf-grp-row > td {
+    display: block !important;
+    width: 100% !important;
+    border-radius: 12px !important;
+    padding: 8px 12px !important;
+    white-space: normal !important;
+  }
+  .tb > table[data-cols="2"] tbody td:first-child {
+    white-space: normal;
+  }
+}
+
+
+/* ===== v240 Pro: توحيد محاذاة مربعات المؤشرات (.ks .k) وتحسين الألوان في الثيمين ===== */
+.ks {
+  gap: 9px !important;
+}
+.ks .k {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: center !important;
+  gap: 5px !important;
+  padding: 12px 11px !important;
+  border-radius: 15px !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-top-width: 2.5px !important;
+}
+.ks .k > span {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--mu) !important;
+  line-height: 1.35;
+}
+.ks .k > b {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+  font-size: 17.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  font-variant-numeric: tabular-nums !important;
+  margin-top: 1px !important;
+}
+.ks .k > i,
+.ks .k > small {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+  font-style: normal !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  color: var(--ink2) !important;
+  opacity: 0.9;
+  direction: rtl !important;
+  unicode-bidi: plaintext;
+}
+
+/* Dark Theme Semantic KPI Surfaces & Glows */
+:root:not([data-theme="light"]) .ks .k {
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.08) 0%, rgba(10, 20, 38, 0.72) 100%) !important;
+  border-color: rgba(45, 212, 191, 0.24) !important;
+  border-top-color: rgba(45, 212, 191, 0.65) !important;
+}
+:root:not([data-theme="light"]) .ks .k.k-up,
+:root:not([data-theme="light"]) .ks .k:has(> b.up) {
+  background: linear-gradient(180deg, rgba(52, 211, 153, 0.14) 0%, rgba(10, 22, 34, 0.76) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.36) !important;
+  border-top-color: #34d399 !important;
+  box-shadow: 0 8px 22px -14px rgba(52, 211, 153, 0.55) !important;
+}
+:root:not([data-theme="light"]) .ks .k.k-dn,
+:root:not([data-theme="light"]) .ks .k:has(> b.dn) {
+  background: linear-gradient(180deg, rgba(251, 113, 133, 0.14) 0%, rgba(24, 14, 28, 0.76) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.38) !important;
+  border-top-color: #fb7185 !important;
+  box-shadow: 0 8px 22px -14px rgba(251, 113, 133, 0.55) !important;
+}
+:root:not([data-theme="light"]) .ks .k.k-au,
+:root:not([data-theme="light"]) .ks .k:has(> b.au) {
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.14) 0%, rgba(24, 20, 14, 0.76) 100%) !important;
+  border-color: rgba(251, 191, 36, 0.38) !important;
+  border-top-color: #fbbf24 !important;
+  box-shadow: 0 8px 22px -14px rgba(251, 191, 36, 0.5) !important;
+}
+
+/* Light Theme Semantic KPI Surfaces */
+:root[data-theme="light"] .ks .k {
+  background: linear-gradient(180deg, rgba(13, 148, 136, 0.06) 0%, #ffffff 100%) !important;
+  border-color: rgba(13, 148, 136, 0.22) !important;
+  border-top-color: #0d9488 !important;
+}
+:root[data-theme="light"] .ks .k.k-up,
+:root[data-theme="light"] .ks .k:has(> b.up) {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.10) 0%, #ffffff 100%) !important;
+  border-color: rgba(16, 185, 129, 0.32) !important;
+  border-top-color: #059669 !important;
+}
+:root[data-theme="light"] .ks .k.k-dn,
+:root[data-theme="light"] .ks .k:has(> b.dn) {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.09) 0%, #ffffff 100%) !important;
+  border-color: rgba(244, 63, 94, 0.32) !important;
+  border-top-color: #e11d48 !important;
+}
+:root[data-theme="light"] .ks .k.k-au,
+:root[data-theme="light"] .ks .k:has(> b.au) {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.11) 0%, #ffffff 100%) !important;
+  border-color: rgba(245, 158, 11, 0.36) !important;
+  border-top-color: #d97706 !important;
+}
+
+
+/* ===== v240 Pro: تعمق وتحسين تبويب «نظرة عامة» ===== */
+.mf-quick-strip,
+.mf-ov-layers {
+  -webkit-mask-image: linear-gradient(to left, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 90%, transparent 100%);
+  padding-inline-end: 18px !important;
+}
+#mfOvExec .mf-ov-m {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 4px !important;
+  border-radius: 12px !important;
+  padding: 9px 8px !important;
+  border: 1px solid color-mix(in srgb, var(--ln) 75%, transparent) !important;
+}
+#mfOvExec .mf-ov-m small,
+#mfOvExec .mf-ov-m b {
+  text-align: center !important;
+  width: 100%;
+}
+.mf-ov-kpis .k[role="button"]:active {
+  transform: scale(0.975) !important;
+}
+.tb > table[data-cols="3"] tbody td:first-child {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+
+/* Fold redundant asset contribution table inside #ovs (since #mfOvTbl already shows all assets interactively) */
+details.mf-ovs-fold {
+  margin: 10px 0 6px;
+  border: 1px solid var(--ln-strong);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--sf2) 48%, var(--sf));
+  padding: 2px 10px;
+}
+details.mf-ovs-fold > summary {
+  cursor: pointer;
+  padding: 9px 4px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink2);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  line-height: 1.4;
+}
+details.mf-ovs-fold > summary::-webkit-details-marker { display: none; }
+details.mf-ovs-fold > summary::after {
+  content: "عرض ⌄";
+  font-size: 11px;
+  color: var(--ac);
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+details.mf-ovs-fold[open] > summary::after {
+  content: "إخفاء ⌃";
+}
+details.mf-ovs-fold:not([open]) > :not(summary) {
+  display: none !important;
+}
+
+/* EGX Mobile Card Pro Polish */
+#egxBar .egx-mcard.open {
+  border-color: var(--ac) !important;
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--ac) 50%, transparent) !important;
+}
+#egxBar .egx-mcard-mid {
+  gap: 7px !important;
+}
+#egxBar .egx-mcard-mid > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  text-align: center;
+  background: color-mix(in srgb, var(--sf2) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ln) 75%, transparent);
+  border-radius: 11px;
+  padding: 8px 6px;
+}
+#egxBar .egx-mcard-mid > span b {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+  width: 100%;
+  gap: 2px;
+}
+#egxBar .egx-mcard-mid > span b small {
+  display: block;
+  text-align: center;
+  width: 100%;
+  color: inherit !important;
+  opacity: 0.85;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+
+body.mf-quiet-render #app *,
+body.mf-quiet-render #app *::before,
+body.mf-quiet-render #app *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Print */
+@media print {
+  .mf-tbl-bar, .mf-tbl-more-btn { display: none !important; }
+  tr.mf-row-hidden { display: table-row !important; }
+  .tb, .tb[data-mf-view="cards"] {
+    overflow: visible !important;
+    max-height: none !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+  .tb[data-mf-view="cards"] > table { display: table !important; }
+  .tb[data-mf-view="cards"] > table > thead { display: table-header-group !important; }
+  .tb[data-mf-view="cards"] > table > tbody { display: table-row-group !important; }
+  .tb[data-mf-view="cards"] > table > tfoot { display: table-footer-group !important; }
+  .tb[data-mf-view="cards"] > table > tbody > tr,
+  .tb[data-mf-view="cards"] > table > tfoot > tr { display: table-row !important; }
+  .tb[data-mf-view="cards"] > table > tbody > tr > td,
+  .tb[data-mf-view="cards"] > table > tfoot > tr > td { display: table-cell !important; }
+  .tb[data-mf-view="cards"] > table td::before,
+  .tb[data-mf-view="cards"] > table td::after { display: none !important; }
+}
+</style>
+
+
+<script id="mf-tables-pro-js-v240">
+(() => {
+  'use strict';
+  const PREF_KEY = 'mf_tbl_mode_v240';
+  const PAGE_LIMIT = 12;
+  const isMobile = () => window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+
+  function loadPrefs() {
+    try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}') || {}; }
+    catch (_) { return {}; }
+  }
+  function savePref(key, mode) {
+    try {
+      const p = loadPrefs();
+      p[key] = mode;
+      localStorage.setItem(PREF_KEY, JSON.stringify(p));
+    } catch (_) {}
+  }
+
+  function getTableKey(tbl, wrap) {
+    const sec = wrap.closest('section[id], div[id]');
+    const secId = sec ? sec.id : 'root';
+    const h = sec ? sec.querySelector('h2, h3, summary') : null;
+    const hTxt = h ? h.textContent.trim().slice(0, 24) : '';
+    const ths = Array.from(tbl.querySelectorAll('thead th')).map(x => x.textContent.trim()).slice(0, 3).join('|');
+    return `${secId}:${hTxt}:${ths}`;
+  }
+
+  function normalizeTableStructure(tbl) {
+    if (!tbl || tbl.classList.contains('egx-tbl') || tbl.closest('#egxBar')) return null;
+
+    let wrap = tbl.closest('.tb, .tw, .tblwrap, .tbl-wrap, .table-wrap');
+    if (!wrap && tbl.closest('#app')) {
+      wrap = document.createElement('div');
+      wrap.className = 'tb';
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    }
+    if (!wrap) return null;
+
+    if (!tbl.querySelector('thead')) {
+      const firstTr = tbl.querySelector('tr');
+      if (firstTr && firstTr.querySelector('th') && !firstTr.querySelector('td')) {
+        const thead = document.createElement('thead');
+        const oldParent = firstTr.parentElement;
+        thead.appendChild(firstTr);
+        tbl.insertBefore(thead, tbl.firstChild);
+        if (oldParent && oldParent.tagName === 'TBODY' && !oldParent.children.length) {
+          oldParent.remove();
+        }
+      }
+    }
+
+    const headCells = Array.from(tbl.querySelectorAll('thead th'));
+    const labels = headCells.map(th => {
+      const clone = th.cloneNode(true);
+      const sr = clone.querySelector('.sr');
+      const txt = clone.textContent.replace(/[▲▼⇅]/g, '').trim();
+      if (txt) return txt;
+      return sr ? sr.textContent.trim() : '';
+    });
+
+    const colCount = headCells.length || (tbl.querySelector('tr') ? tbl.querySelector('tr').children.length : 0);
+    tbl.dataset.cols = String(colCount);
+
+    const rows = Array.from(tbl.querySelectorAll('tbody tr'));
+    rows.forEach(tr => {
+      const tds = Array.from(tr.children).filter(el => el.tagName === 'TD' || el.tagName === 'TH');
+      if (tds.length === 1 && tds[0].hasAttribute('colspan')) {
+        tr.classList.add('mf-grp-row');
+        return;
+      }
+      tds.forEach((td, idx) => {
+        if (labels[idx] && !td.hasAttribute('data-label')) {
+          td.setAttribute('data-label', labels[idx]);
+        }
+        const hasAction = !!td.querySelector('button, a[data-a], [data-a]');
+        if (hasAction) {
+          td.classList.add('mf-act-cell');
+          if (!td.getAttribute('data-label')) td.setAttribute('data-label', 'إجراءات');
+        } else if (idx > 0) {
+          const raw = td.textContent.trim();
+          const isNum = td.classList.contains('pvn') ||
+            td.getAttribute('dir') === 'ltr' ||
+            (raw.length > 0 && raw.length <= 28 && /^[+\-−≈~]?\s*[\d,.\s/%×x]+(?:\s*(?:ج\.م|ر\.س|USD|EGP|SAR|%|سهم|جم|ريال|دولار|أشهر|يوم))?$/i.test(raw));
+          if (isNum) td.classList.add('mf-num-cell');
+        }
+      });
+    });
+
+    Array.from(tbl.querySelectorAll('tfoot tr')).forEach(tr => {
+      Array.from(tr.children).forEach((td, idx) => {
+        if (labels[idx] && !td.hasAttribute('data-label')) {
+          td.setAttribute('data-label', labels[idx]);
+        }
+      });
+    });
+
+    tbl.dataset.mfDone = '1';
+    const dataRows = rows.filter(r => !r.classList.contains('mf-grp-row'));
+    return { wrap, tbl, colCount, rowCount: dataRows.length, dataRows, headCells };
+  }
+
+  function updateScrollShadows(wrap, tbl, bar) {
+    if (!wrap || !tbl) return;
+    if (wrap.getAttribute('data-mf-view') === 'cards') {
+      wrap.classList.remove('is-overflow', 'can-scroll-left', 'can-scroll-right');
+      if (bar) bar.classList.remove('is-table-overflow');
+      return;
+    }
+    const overflow = wrap.scrollWidth > wrap.clientWidth + 3;
+    wrap.classList.toggle('is-overflow', overflow);
+    if (bar) bar.classList.toggle('is-table-overflow', overflow);
+    if (!overflow) {
+      wrap.classList.remove('can-scroll-left', 'can-scroll-right');
+      return;
+    }
+    const wRect = wrap.getBoundingClientRect();
+    const tRect = tbl.getBoundingClientRect();
+    wrap.classList.toggle('can-scroll-left', tRect.left < wRect.left - 2);
+    wrap.classList.toggle('can-scroll-right', tRect.right > wRect.right + 2);
+  }
+
+  function applyFilterAndLimit(info, bar, moreBtn) {
+    const { wrap, dataRows, rowCount } = info;
+    const qInput = bar.querySelector('.mf-tbl-search');
+    const q = qInput ? qInput.value.trim().toLowerCase() : '';
+    const isCards = isMobile() && wrap.getAttribute('data-mf-view') === 'cards';
+    const expanded = wrap.dataset.mfExpanded === '1';
+
+    let matched = 0;
+    dataRows.forEach(tr => {
+      const ok = !q || tr.textContent.toLowerCase().includes(q);
+      if (ok) matched++;
+      const overLimit = isCards && !q && !expanded && matched > PAGE_LIMIT;
+      tr.classList.toggle('mf-row-hidden', !ok || overLimit);
+    });
+
+    const cntEl = bar.querySelector('.mf-tbl-count');
+    if (cntEl) {
+      cntEl.textContent = q ? `${matched} من ${rowCount} صف` : `${rowCount} صف`;
+    }
+    if (moreBtn) {
+      if (isCards && !q && rowCount > PAGE_LIMIT) {
+        moreBtn.style.display = 'block';
+        moreBtn.textContent = expanded ? `طي القائمة (${rowCount} صف)` : `عرض باقي الصفوف (${rowCount - PAGE_LIMIT} إضافي)`;
+      } else {
+        moreBtn.style.display = 'none';
+      }
+    }
+  }
+
+  function ensureToolbar(info) {
+    const { wrap, tbl, colCount, rowCount, headCells } = info;
+    const isDense = headCells.length >= 3 && (colCount >= 4 || (colCount >= 3 && rowCount >= 4));
+
+    if (!wrap.dataset.mfScrollBound) {
+      wrap.dataset.mfScrollBound = '1';
+      let raf = 0;
+      const onScroll = () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const b = wrap.previousElementSibling && wrap.previousElementSibling.classList.contains('mf-tbl-bar')
+            ? wrap.previousElementSibling : null;
+          updateScrollShadows(wrap, tbl, b);
+        });
+      };
+      wrap.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    if (!isDense || rowCount === 0) {
+      wrap.removeAttribute('data-mf-view');
+      updateScrollShadows(wrap, tbl, null);
+      return;
+    }
+
+    const key = getTableKey(tbl, wrap);
+    const prefs = loadPrefs();
+    const defaultMode = isMobile() ? 'cards' : 'table';
+    const mode = prefs[key] || defaultMode;
+
+    let bar = wrap.previousElementSibling;
+    if (!bar || !bar.classList.contains('mf-tbl-bar')) {
+      bar = document.createElement('div');
+      bar.className = 'mf-tbl-bar';
+      wrap.parentNode.insertBefore(bar, wrap);
+    }
+
+    let moreBtn = wrap.nextElementSibling;
+    if (rowCount > PAGE_LIMIT) {
+      if (!moreBtn || !moreBtn.classList.contains('mf-tbl-more-btn')) {
+        moreBtn = document.createElement('button');
+        moreBtn.type = 'button';
+        moreBtn.className = 'mf-tbl-more-btn';
+        wrap.parentNode.insertBefore(moreBtn, wrap.nextSibling);
+      }
+    } else if (moreBtn && moreBtn.classList.contains('mf-tbl-more-btn')) {
+      moreBtn.remove();
+      moreBtn = null;
+    }
+
+    const sortButtons = headCells.map((th, i) => {
+      const btn = th.querySelector('.mf-th');
+      if (!btn) return null;
+      const active = /[▲▼]/.test(btn.textContent);
+      return { idx: i, active, origBtn: btn };
+    }).filter(Boolean);
+
+    const sortSig = sortButtons.map(s => s.origBtn.textContent.trim()).join('|');
+    const showSearch = rowCount >= 8;
+    const sig = `${rowCount}:${showSearch ? 1 : 0}:${sortSig}`;
+
+    const applyMode = (m) => {
+      if (isMobile()) {
+        wrap.setAttribute('data-mf-view', m);
+        bar.classList.toggle('is-cards-mode', m === 'cards');
+      } else {
+        wrap.removeAttribute('data-mf-view');
+        bar.classList.remove('is-cards-mode');
+      }
+      bar.querySelectorAll('.mf-tbl-seg button').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.mode === m ? 'true' : 'false');
+      });
+      applyFilterAndLimit(info, bar, moreBtn);
+      updateScrollShadows(wrap, tbl, bar);
+    };
+
+    if (bar.dataset.mfSig !== sig) {
+      bar.dataset.mfSig = sig;
+      const prevQuery = bar.querySelector('.mf-tbl-search') ? bar.querySelector('.mf-tbl-search').value : '';
+      bar.innerHTML = `
+        <div class="mf-tbl-top">
+          <div class="mf-tbl-meta">
+            <span class="mf-tbl-count">${rowCount} صف</span>
+            <span class="mf-tbl-hint">اسحب الجدول أفقياً ⇄</span>
+          </div>
+          <div class="mf-tbl-seg" role="group" aria-label="طريقة عرض الجدول">
+            <button type="button" data-mode="cards" aria-pressed="${mode === 'cards' ? 'true' : 'false'}">بطاقات</button>
+            <button type="button" data-mode="table" aria-pressed="${mode === 'table' ? 'true' : 'false'}">جدول</button>
+          </div>
+        </div>
+        ${showSearch ? `<input type="search" class="mf-tbl-search" placeholder="🔍 تصفية سريعة في الجدول..." aria-label="تصفية سريعة في الجدول">` : ''}
+        ${sortButtons.length ? `<div class="mf-tbl-sort-strip" aria-label="ترتيب"></div>` : ''}
+      `;
+
+      const qInput = bar.querySelector('.mf-tbl-search');
+      if (qInput) {
+        if (prevQuery) qInput.value = prevQuery;
+        qInput.addEventListener('input', () => applyFilterAndLimit(info, bar, moreBtn));
+      }
+
+      if (sortButtons.length) {
+        const strip = bar.querySelector('.mf-tbl-sort-strip');
+        sortButtons.forEach(sb => {
+          const p = document.createElement('button');
+          p.type = 'button';
+          p.className = 'mf-tbl-sort-pill' + (sb.active ? ' is-active' : '');
+          p.textContent = sb.origBtn.textContent.trim();
+          p.addEventListener('click', () => sb.origBtn.click());
+          strip.appendChild(p);
+        });
+      }
+
+      bar.querySelectorAll('.mf-tbl-seg button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextMode = btn.dataset.mode;
+          savePref(key, nextMode);
+          applyMode(nextMode);
+        });
+      });
+    }
+
+    if (moreBtn && !moreBtn.dataset.mfBound) {
+      moreBtn.dataset.mfBound = '1';
+      moreBtn.addEventListener('click', () => {
+        wrap.dataset.mfExpanded = wrap.dataset.mfExpanded === '1' ? '0' : '1';
+        applyFilterAndLimit(info, bar, moreBtn);
+      });
+    }
+
+    applyMode(mode);
+  }
+
+  let isEnhancing = false;
+  function enhanceAllTables(force) {
+    if (isEnhancing) return;
+    isEnhancing = true;
+    try {
+
+      // Fix RTL bidi on KPI boxes, Executive Pulse, and AI narrative containing Arabic units (e.g. "3.3 شهر", "713,867 ج.م")
+      document.querySelectorAll('#app .ks .k > b, #app .mf-ov-m > b, #app .mf-ai-narr b[dir="ltr"]').forEach(b => {
+        const txt = b.textContent;
+        if (/[\u0600-\u06FF]/.test(txt)) {
+          b.setAttribute('dir', 'rtl');
+        }
+      });
+
+      const tables = document.querySelectorAll('#app table, .mo table');
+      tables.forEach(tbl => {
+        if (!force && tbl.dataset.mfDone === '1') return;
+        const info = normalizeTableStructure(tbl);
+        if (info) ensureToolbar(info);
+      });
+
+      // Deduplicate #ovs asset table on Overview when #mfOvTbl is already present
+      const ovs = document.getElementById('ovs');
+      const hasOvTbl = !!document.getElementById('mfOvTbl');
+      if (ovs && hasOvTbl && !ovs.querySelector('details.mf-ovs-fold')) {
+        const firstTb = ovs.querySelector(':scope > .tb');
+        const firstBar = firstTb && firstTb.previousElementSibling && firstTb.previousElementSibling.classList.contains('mf-tbl-bar')
+          ? firstTb.previousElementSibling : null;
+        const firstMore = firstTb && firstTb.nextElementSibling && firstTb.nextElementSibling.classList.contains('mf-tbl-more-btn')
+          ? firstTb.nextElementSibling : null;
+        if (firstTb && !firstTb.closest('details.mf-ovs-fold')) {
+          const det = document.createElement('details');
+          det.className = 'mf-ovs-fold';
+          const sum = document.createElement('summary');
+          sum.textContent = '📊 تفصيل مساهمة الأصول';
+          det.appendChild(sum);
+          firstTb.parentNode.insertBefore(det, firstBar || firstTb);
+          if (firstBar) det.appendChild(firstBar);
+          det.appendChild(firstTb);
+          if (firstMore) det.appendChild(firstMore);
+        }
+      }
+
+    } finally {
+      isEnhancing = false;
+    }
+  }
+
+  // Rock-solid Viewport-Anchor + Active-Scroll/Typing Deferral + Zero-Transition on same-tab re-renders
+  let _lastClickTs = 0;
+  let _lastActiveTouchOrWheelTs = 0;
+  let _userInteractedSinceRender = false;
+
+  ['pointerdown', 'click', 'submit', 'change'].forEach(ev => {
+    document.addEventListener(ev, () => { _lastClickTs = Date.now(); }, { capture: true, passive: true });
+  });
+  ['touchstart', 'touchmove', 'wheel'].forEach(ev => {
+    document.addEventListener(ev, () => {
+      _lastActiveTouchOrWheelTs = Date.now();
+      _userInteractedSinceRender = true;
+    }, { capture: true, passive: true });
+  });
+
+  function findViewportAnchor() {
+    const cands = document.querySelectorAll('#app .egx-mcard[data-sym], #app section[id], #app .c');
+    for (const el of cands) {
+      const r = el.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > 40 && r.top < window.innerHeight * 0.75) {
+        let sel = '';
+        if (el.matches('.egx-mcard[data-sym]')) {
+          sel = `#app .egx-mcard[data-sym="${el.dataset.sym.replace(/"/g, '')}"]`;
+        } else if (el.id) {
+          sel = `#app section[id="${el.id.replace(/"/g, '')}"]`;
+        } else {
+          const allC = Array.from(document.querySelectorAll('#app .c'));
+          const idx = allC.indexOf(el);
+          if (idx >= 0) sel = `__c_idx_${idx}`;
+        }
+        if (sel) return { sel, top: r.top };
+      }
+    }
+    return null;
+  }
+
+  function resolveAnchor(sel) {
+    if (!sel) return null;
+    if (sel.startsWith('__c_idx_')) {
+      const idx = parseInt(sel.slice(8), 10);
+      return document.querySelectorAll('#app .c')[idx] || null;
+    }
+    return document.querySelector(sel);
+  }
+
+  if (typeof window.render === 'function' && !window.render._mfSafeV240) {
+    const origRender = window.render;
+    let deferredTimer = 0;
+    let quietTimer = 0;
+    let anchorSettleTimer = 0;
+
+    const scheduleDeferred = () => {
+      if (deferredTimer) return;
+      deferredTimer = setTimeout(() => {
+        deferredTimer = 0;
+        const ae = document.activeElement;
+        const stillTyping = ae && ae.closest && ae.closest('#app, .mo') && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+        const stillScrolling = (Date.now() - _lastActiveTouchOrWheelTs) < 900;
+        if (stillTyping || stillScrolling) {
+          scheduleDeferred();
+        } else {
+          try { window.render(); } catch (_) {}
+        }
+      }, 950);
+    };
+
+    window.render = function () {
+      const ae = document.activeElement;
+      const isUserClick = (Date.now() - _lastClickTs) < 450;
+      const isTyping = ae && ae.closest && ae.closest('#app, .mo') && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+      const isScrolling = (Date.now() - _lastActiveTouchOrWheelTs) < 900;
+
+      if (!isUserClick && (isTyping || isScrolling)) {
+        scheduleDeferred();
+        return;
+      }
+
+      const appEl = document.getElementById('app');
+      const prevTab = typeof tab !== 'undefined' ? tab : null;
+      const prevY = window.scrollY;
+      const prevH = appEl ? appEl.offsetHeight : 0;
+      const anchor = prevY > 20 ? findViewportAnchor() : null;
+      _userInteractedSinceRender = false;
+      clearTimeout(anchorSettleTimer);
+
+      const openDetails = new Set();
+      document.querySelectorAll('#app section[id] details[open]').forEach(d => {
+        const s = d.closest('section[id]');
+        if (s) openDetails.add(s.id);
+      });
+      const searchSnap = {};
+      document.querySelectorAll('#app .mf-tbl-bar').forEach(b => {
+        const inp = b.querySelector('.mf-tbl-search');
+        const tb = b.nextElementSibling;
+        if (inp && inp.value && tb) {
+          const tbl = tb.querySelector('table');
+          if (tbl) searchSnap[getTableKey(tbl, tb)] = inp.value;
+        }
+      });
+      const expSnap = new Set();
+      document.querySelectorAll('#app .tb[data-mf-expanded="1"]').forEach(tb => {
+        const tbl = tb.querySelector('table');
+        if (tbl) expSnap.add(getTableKey(tbl, tb));
+      });
+
+      if (appEl && prevY > 0 && prevH > 0) {
+        appEl.style.minHeight = prevH + 'px';
+      }
+      if (prevTab) {
+        document.body.classList.add('mf-quiet-render');
+        clearTimeout(quietTimer);
+        quietTimer = setTimeout(() => document.body.classList.remove('mf-quiet-render'), 260);
+      }
+
+      const res = origRender.apply(this, arguments);
+
+      const curTab = typeof tab !== 'undefined' ? tab : null;
+      if (prevTab && curTab === prevTab) {
+        openDetails.forEach(id => {
+          const d = document.querySelector(`#app section[id="${id}"] details`);
+          if (d) d.open = true;
+        });
+
+        enhanceAllTables(true);
+
+        document.querySelectorAll('#app .tb').forEach(tb => {
+          const tbl = tb.querySelector('table');
+          if (!tbl) return;
+          const k = getTableKey(tbl, tb);
+          if (expSnap.has(k)) tb.dataset.mfExpanded = '1';
+          const bar = tb.previousElementSibling;
+          if (searchSnap[k] && bar && bar.classList.contains('mf-tbl-bar')) {
+            const inp = bar.querySelector('.mf-tbl-search');
+            if (inp) {
+              inp.value = searchSnap[k];
+              inp.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+          }
+        });
+
+        const alignAnchor = () => {
+          if (_userInteractedSinceRender) return;
+          const root = document.documentElement;
+          const prevBeh = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          if (anchor) {
+            const el = resolveAnchor(anchor.sel);
+            if (el) {
+              const delta = el.getBoundingClientRect().top - anchor.top;
+              if (Math.abs(delta) > 1) {
+                window.scrollBy(0, delta);
+              }
+              root.style.scrollBehavior = prevBeh;
+              return;
+            }
+          }
+          if (prevY > 0 && Math.abs(window.scrollY - prevY) > 1) {
+            window.scrollTo({ top: prevY, behavior: 'instant' });
+          }
+          root.style.scrollBehavior = prevBeh;
+        };
+
+        alignAnchor();
+        anchorSettleTimer = setTimeout(() => {
+          if (appEl) appEl.style.minHeight = '';
+          alignAnchor();
+        }, 90);
+      } else {
+        if (appEl) appEl.style.minHeight = '';
+        document.body.classList.remove('mf-quiet-render');
+      }
+      return res;
+    };
+    window.render._mfSafeV240 = true;
+  }
+
+  let scheduled = 0;
+  function scheduleEnhance(force) {
+    if (isEnhancing || scheduled) return;
+    scheduled = requestAnimationFrame(() => {
+      scheduled = 0;
+      enhanceAllTables(!!force);
+    });
+  }
+
+  if (typeof RENDER_HOOKS !== 'undefined' && Array.isArray(RENDER_HOOKS)) {
+    RENDER_HOOKS.push(() => { enhanceAllTables(false); setTimeout(() => { document.querySelectorAll('#app .ks .k > b, #app .mf-ov-m > b, #app .mf-ai-narr b[dir="ltr"]').forEach(b => { if (/[\u0600-\u06FF]/.test(b.textContent)) b.setAttribute('dir', 'rtl'); }); }, 60); });
+  }
+  let lastMobile = isMobile();
+  window.addEventListener('resize', () => {
+    const m = isMobile();
+    if (m !== lastMobile) {
+      lastMobile = m;
+      scheduleEnhance(true);
+    }
+  }, { passive: true });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => enhanceAllTables(true));
+  } else {
+    enhanceAllTables(true);
+  }
+
+  // Only react when a NEW un-enhanced <table> is added (ignore unrelated updates like #mfV86Flows)
+  const appEl = document.getElementById('app');
+  if (appEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver((muts) => {
+      if (isEnhancing) return;
+      for (const m of muts) {
+        for (const node of m.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (node.tagName === 'TABLE' && node.dataset.mfDone !== '1') {
+            scheduleEnhance(false);
+            return;
+          }
+          if (node.querySelector && node.querySelector('table:not([data-mf-done="1"])')) {
+            scheduleEnhance(false);
+            return;
+          }
+        }
+      }
+    }).observe(appEl, { childList: true, subtree: true });
+  }
+})();
+</script>
+
 </body>
 </html>

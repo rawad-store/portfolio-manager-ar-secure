@@ -1,6 +1,6 @@
 /* محفظتي — Service Worker
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION='v239';
+const VERSION='v240';
 const CACHE='mahfazati-'+VERSION;
 const MAX_ENTRIES=40;
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
