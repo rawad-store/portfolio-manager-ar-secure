@@ -11265,5 +11265,869 @@ table tfoot td{
   setInterval(render, 2500);
 })();
 </script>
+
+
+<style id="mf-basira-cards-v240">
+  .mf-bcard-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 10px;
+    flex-wrap: wrap;
+  }
+  .mf-bcard-mode-grp {
+    display: inline-flex;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(45, 212, 191, 0.24);
+    background: rgba(7, 17, 34, 0.78);
+  }
+  body.light .mf-bcard-mode-grp,
+  html[data-theme="light"] .mf-bcard-mode-grp {
+    background: #eef4f3;
+    border-color: rgba(15, 23, 42, 0.14);
+  }
+  .mf-bcard-mode-btn {
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  .mf-bcard-mode-btn.on {
+    background: linear-gradient(135deg, #10b981, #14b8a6);
+    color: #04131c;
+  }
+  .mf-bcards-deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: 12px;
+    margin: 6px 0 12px;
+  }
+  .mf-bcard {
+    border-radius: 18px;
+    padding: 13px 14px;
+    border: 1px solid rgba(45, 212, 191, 0.24);
+    background: linear-gradient(180deg, #09182e 0%, #071224 100%);
+    color: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 8px 22px rgba(2, 6, 23, 0.28);
+  }
+  body.light .mf-bcard,
+  html[data-theme="light"] .mf-bcard {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  }
+  .mf-bcard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .mf-bcard-id {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  .mf-bcard-mono {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    color: #5eead4;
+  }
+  body.light .mf-bcard-mono,
+  html[data-theme="light"] .mf-bcard-mono {
+    background: #e6f7f3;
+    color: #0f766e;
+  }
+  .mf-bcard-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mf-bcard-sym {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+  }
+  .mf-bcard-dpill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .mf-bcard-dpill.up { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+  .mf-bcard-dpill.dn { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+  .mf-bcard-sub {
+    font-size: 11.5px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+  }
+  body.light .mf-bcard-sub,
+  html[data-theme="light"] .mf-bcard-sub {
+    color: #475569;
+  }
+  .mf-bcard-pxbox {
+    text-align: left;
+    flex-shrink: 0;
+  }
+  .mf-bcard-px {
+    font-size: 16px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .mf-bcard-ret {
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 2px;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .mf-bcard-ret.up { color: #34d399; }
+  .mf-bcard-ret.dn { color: #fb7185; }
+  .mf-bcard-well {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: 13px;
+    padding: 9px 6px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(5, 13, 26, 0.62);
+    text-align: center;
+  }
+  body.light .mf-bcard-well,
+  html[data-theme="light"] .mf-bcard-well {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.10);
+  }
+  .mf-bcard-col {
+    padding: 0 6px;
+    min-width: 0;
+  }
+  .mf-bcard-col + .mf-bcard-col {
+    border-right: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .mf-bcard-col small {
+    display: block;
+    font-size: 10.5px;
+    color: #94a3b8;
+    margin-bottom: 3px;
+  }
+  body.light .mf-bcard-col small,
+  html[data-theme="light"] .mf-bcard-col small {
+    color: #475569;
+  }
+  .mf-bcard-col b {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .mf-bcard-col span {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 1px;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .mf-bcard-track {
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    overflow: hidden;
+  }
+  .mf-bcard-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #10b981, #2dd4bf);
+  }
+  .mf-bcard-fill.over {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  }
+  .mf-bcard-acts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .mf-bcard-btn {
+    border-radius: 999px;
+    padding: 7px 6px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    background: rgba(12, 26, 48, 0.86);
+    color: #5eead4;
+    transition: transform 0.12s ease, background-color 0.15s ease;
+  }
+  .mf-bcard-btn:active { transform: scale(0.96); }
+  .mf-bcard-btn[data-bact="trade"] { color: #a5b4fc; border-color: rgba(129, 140, 248, 0.34); }
+  .mf-bcard-btn[data-bact="edit"] { color: #e2e8f0; border-color: rgba(148, 163, 184, 0.28); }
+  .mf-bcard-btn[data-bact="del"] { color: #fb7185; border-color: rgba(244, 63, 94, 0.32); background: rgba(76, 5, 25, 0.36); }
+  body.light .mf-bcard-btn,
+  html[data-theme="light"] .mf-bcard-btn {
+    background: #f1f5f9;
+    color: #0f766e;
+  }
+  body.light .mf-bcard-btn[data-bact="edit"],
+  html[data-theme="light"] .mf-bcard-btn[data-bact="edit"] { color: #0f172a; }
+  body.light .mf-bcard-btn[data-bact="del"],
+  html[data-theme="light"] .mf-bcard-btn[data-bact="del"] { color: #be123c; background: #fff1f2; }
+  .mf-bcard-delconfirm {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: rgba(127, 29, 29, 0.35);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    font-size: 11.5px;
+  }
+  html body .egx-twrap.mf-twrap-hidden,
+  html body div.egx-twrap.mf-twrap-hidden {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .mf-bcard-empty {
+    border-radius: 16px;
+    padding: 18px 14px;
+    text-align: center;
+    border: 1px dashed rgba(45, 212, 191, 0.30);
+    background: rgba(9, 24, 46, 0.72);
+    color: #cbd5e1;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  body.light .mf-bcard-empty,
+  html[data-theme="light"] .mf-bcard-empty {
+    background: #f8fafc;
+    color: #334155;
+    border-color: rgba(15, 23, 42, 0.18);
+  }
+</style>
+
+<script id="mf-basira-cards-js-v240">
+(function(){
+  'use strict';
+  var viewMode = 'cards';
+  try {
+    var saved = localStorage.getItem('mf_egx_view_mode_v1');
+    if (saved === 'table' || saved === 'cards') viewMode = saved;
+  } catch (_) {}
+  var pendingDel = '';
+  var lastSig = '';
+
+  function fmtInt(n){
+    return Math.round(Number(n) || 0).toLocaleString('en-US');
+  }
+  function fmtDec(n, d){
+    return (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function buildCard(sym, totalVal, lim){
+    var hList = (typeof S !== 'undefined' && S.egx && Array.isArray(S.egx.h)) ? S.egx.h : [];
+    var rec = hList.find(function(x){ return x[0] === sym; });
+    if (!rec) return null;
+    var name = rec[1] || sym;
+    var qty = Number(rec[2]) || 0;
+    var sec = rec[3] || '';
+    var cost = Number(rec[4]) || 0;
+    var q = (S.egx && S.egx.q && S.egx.q[sym]) || {};
+    var px = Number(q.price) || cost;
+    var prev = Number(q.prev) || 0;
+    var mv = qty * px;
+    var costTot = qty * cost;
+    var upl = mv - costTot;
+    var uplPct = costTot > 0 ? (upl / costTot * 100) : 0;
+    var dayPct = q.chgPct != null ? Number(q.chgPct) : (prev > 0 ? ((px - prev) / prev * 100) : 0);
+    var dayVal = prev > 0 ? (px - prev) * qty : (mv * dayPct / 100);
+    var weight = totalVal > 0 ? (mv / totalVal * 100) : 0;
+    var isOver = weight >= lim;
+
+    var card = document.createElement('article');
+    card.className = 'mf-bcard';
+    card.setAttribute('data-bcard-sym', sym);
+
+    // Top row
+    var top = document.createElement('div');
+    top.className = 'mf-bcard-top';
+
+    var idWrap = document.createElement('div');
+    idWrap.className = 'mf-bcard-id';
+    var mono = document.createElement('div');
+    mono.className = 'mf-bcard-mono';
+    mono.textContent = sym.slice(0, 2).toUpperCase();
+
+    var info = document.createElement('div');
+    info.style.minWidth = '0';
+    var tRow = document.createElement('div');
+    tRow.className = 'mf-bcard-title';
+    var symEl = document.createElement('span');
+    symEl.className = 'mf-bcard-sym';
+    symEl.textContent = sym;
+    var dPill = document.createElement('span');
+    dPill.className = 'mf-bcard-dpill ' + (dayPct >= 0 ? 'up' : 'dn');
+    dPill.textContent = (dayPct >= 0 ? '+' : '') + fmtDec(dayPct, 2) + '% (' + (dayVal >= 0 ? '+' : '') + fmtInt(dayVal) + ' ج.م)';
+    tRow.append(symEl, dPill);
+
+    var sub = document.createElement('div');
+    sub.className = 'mf-bcard-sub';
+    sub.textContent = name + (sec ? ' • ' + sec : '');
+    info.append(tRow, sub);
+    idWrap.append(mono, info);
+
+    var pxBox = document.createElement('div');
+    pxBox.className = 'mf-bcard-pxbox';
+    var pxEl = document.createElement('div');
+    pxEl.className = 'mf-bcard-px';
+    pxEl.textContent = fmtDec(px, 2) + ' ج.م';
+    var retEl = document.createElement('div');
+    retEl.className = 'mf-bcard-ret ' + (upl >= 0 ? 'up' : 'dn');
+    retEl.textContent = (uplPct >= 0 ? '+' : '') + fmtDec(uplPct, 2) + '%';
+    pxBox.append(pxEl, retEl);
+
+    top.append(idWrap, pxBox);
+    card.appendChild(top);
+
+    // Middle 3-column metric well
+    var well = document.createElement('div');
+    well.className = 'mf-bcard-well';
+    [
+      ['الكمية / التكلفة', fmtInt(qty), '@' + fmtDec(cost, 2), ''],
+      ['القيمة السوقية', fmtInt(mv), 'ج.م', ''],
+      ['الربح / الوزن', (upl >= 0 ? '+' : '') + fmtInt(upl), fmtDec(weight, 1) + '%', upl >= 0 ? '#34d399' : '#fb7185']
+    ].forEach(function(spec, idx){
+      var col = document.createElement('div');
+      col.className = 'mf-bcard-col';
+      var sm = document.createElement('small');
+      sm.textContent = spec[0];
+      var bv = document.createElement('b');
+      if (spec[3]) bv.style.color = spec[3];
+      bv.textContent = spec[1];
+      var sp = document.createElement('span');
+      if (idx === 2 && isOver) sp.style.color = '#fbbf24';
+      sp.textContent = spec[2];
+      col.append(sm, bv, sp);
+      well.appendChild(col);
+    });
+    card.appendChild(well);
+
+    // Proportional weight bar
+    var track = document.createElement('div');
+    track.className = 'mf-bcard-track';
+    var fill = document.createElement('div');
+    fill.className = 'mf-bcard-fill' + (isOver ? ' over' : '');
+    fill.style.width = Math.max(4, Math.min(100, weight)).toFixed(1) + '%';
+    track.appendChild(fill);
+    card.appendChild(track);
+
+    // 4-button action bar matching Basira
+    var acts = document.createElement('div');
+    acts.className = 'mf-bcard-acts';
+    [
+      ['analyze', 'تحليل'],
+      ['trade', 'صفقة'],
+      ['edit', 'تعديل'],
+      ['del', 'حذف']
+    ].forEach(function(pair){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mf-bcard-btn';
+      b.setAttribute('data-bact', pair[0]);
+      b.setAttribute('data-bsym', sym);
+      b.textContent = pair[1];
+      acts.appendChild(b);
+    });
+    card.appendChild(acts);
+
+    if (pendingDel === sym) {
+      var dc = document.createElement('div');
+      dc.className = 'mf-bcard-delconfirm';
+      var msg = document.createElement('span');
+      msg.textContent = 'تأكيد حذف ' + sym + ' من المحفظة؟';
+      var btnWrap = document.createElement('span');
+      btnWrap.style.cssText = 'display:inline-flex;gap:6px';
+      var yes = document.createElement('button');
+      yes.type = 'button';
+      yes.className = 'mf-bcard-btn';
+      yes.setAttribute('data-bact', 'del-yes');
+      yes.setAttribute('data-bsym', sym);
+      yes.textContent = 'نعم';
+      var no = document.createElement('button');
+      no.type = 'button';
+      no.className = 'mf-bcard-btn';
+      no.setAttribute('data-bact', 'del-no');
+      no.setAttribute('data-bsym', sym);
+      no.textContent = 'إلغاء';
+      btnWrap.append(yes, no);
+      dc.append(msg, btnWrap);
+      card.appendChild(dc);
+    }
+    return card;
+  }
+
+  function syncCards(force){
+    var wraps = Array.from(document.querySelectorAll('.egx-twrap'));
+    if (!wraps.length) return;
+    var hList = (typeof S !== 'undefined' && S.egx && Array.isArray(S.egx.h)) ? S.egx.h : [];
+    var lim = (typeof S !== 'undefined' && S.egx && Number(S.egx.lim) > 0) ? Number(S.egx.lim) : 30;
+    var totalVal = hList.reduce(function(a, r){
+      var q = (S.egx && S.egx.q && S.egx.q[r[0]]) || {};
+      return a + (Number(r[2]) || 0) * (Number(q.price) || Number(r[4]) || 0);
+    }, 0);
+
+    wraps.forEach(function(twrap, wIdx){
+      var tbl = twrap.querySelector('.egx-tbl');
+      if (!tbl) return;
+      var syms = Array.from(tbl.querySelectorAll('tbody tr.egx-srow[data-sym]')).map(function(tr){
+        return tr.getAttribute('data-sym');
+      }).filter(Boolean);
+
+      var sig = wIdx + '|' + viewMode + '|' + pendingDel + '|' + Math.round(totalVal) + '|' + syms.join(',');
+      var barId = 'mfBcardToolbar_' + wIdx;
+      var deckId = 'mfBcardDeck_' + wIdx;
+      var existingDeck = document.getElementById(deckId);
+      if (!force && existingDeck && sig === lastSig && wIdx === 0) return;
+      if (wIdx === 0) lastSig = sig;
+
+      var bar = document.getElementById(barId);
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = barId;
+        bar.className = 'mf-bcard-toolbar';
+        twrap.parentNode.insertBefore(bar, twrap);
+      }
+      bar.textContent = '';
+      var lbl = document.createElement('span');
+      lbl.style.cssText = 'font-size:12px;font-weight:800;opacity:.85';
+      lbl.textContent = 'الأسهم والصفقات (' + syms.length + ')';
+
+      var grp = document.createElement('div');
+      grp.className = 'mf-bcard-mode-grp';
+      [['cards', 'بطاقات بصيرة'], ['table', 'جدول']].forEach(function(pair){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mf-bcard-mode-btn' + (viewMode === pair[0] ? ' on' : '');
+        b.setAttribute('data-vmode', pair[0]);
+        b.textContent = pair[1];
+        grp.appendChild(b);
+      });
+      bar.append(lbl, grp);
+
+      if (!existingDeck) {
+        existingDeck = document.createElement('div');
+        existingDeck.id = deckId;
+        existingDeck.className = 'mf-bcards-deck';
+        twrap.parentNode.insertBefore(existingDeck, twrap);
+      }
+      existingDeck.textContent = '';
+      if (viewMode === 'cards') {
+        var built = 0;
+        syms.forEach(function(sym){
+          try {
+            var c = buildCard(sym, totalVal, lim);
+            if (c) { existingDeck.appendChild(c); built++; }
+          } catch (_) {}
+        });
+        if (!built) {
+          var emp = document.createElement('div');
+          emp.className = 'mf-bcard-empty';
+          emp.textContent = 'لا توجد أسهم معروضة حالياً — استعد نسختك الاحتياطية من تبويب «المزيد» أو أضف سهماً من زر (+).';
+          existingDeck.appendChild(emp);
+        }
+        existingDeck.style.display = '';
+        twrap.classList.add('mf-twrap-hidden');
+        twrap.style.setProperty('display', 'none', 'important');
+      } else {
+        existingDeck.style.display = 'none';
+        twrap.classList.remove('mf-twrap-hidden');
+        twrap.style.removeProperty('display');
+      }
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var vm = e.target.closest && e.target.closest('[data-vmode]');
+    if (vm) {
+      viewMode = vm.getAttribute('data-vmode');
+      try { localStorage.setItem('mf_egx_view_mode_v1', viewMode); } catch (_) {}
+      syncCards(true);
+      return;
+    }
+    var ab = e.target.closest && e.target.closest('[data-bact]');
+    if (!ab) return;
+    var act = ab.getAttribute('data-bact');
+    var sym = ab.getAttribute('data-bsym');
+    if (act === 'analyze' || act === 'edit') {
+      var row = document.querySelector('.egx-srow[data-sym="' + sym + '"]');
+      if (row) row.click();
+    } else if (act === 'trade') {
+      var tb = document.getElementById('mfToggleTradeBtn');
+      var box = document.getElementById('mfTradeBox');
+      if (tb && (!box || box.style.display === 'none')) tb.click();
+      setTimeout(function(){
+        var sel = document.querySelector('#mfTradeBox select');
+        if (sel) {
+          sel.value = sym;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }, 60);
+    } else if (act === 'del') {
+      pendingDel = sym;
+      syncCards(true);
+    } else if (act === 'del-no') {
+      pendingDel = '';
+      syncCards(true);
+    } else if (act === 'del-yes') {
+      pendingDel = '';
+      if (typeof S !== 'undefined' && S.egx && Array.isArray(S.egx.h)) {
+        S.egx.h = S.egx.h.filter(function(r){ return r[0] !== sym; });
+        try { if (typeof save === 'function') save(); } catch (_) {}
+        try { if (typeof render === 'function') render(); } catch (_) {}
+      }
+      syncCards(true);
+    }
+  });
+
+  window.__mfBasiraCards = { sync: syncCards };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ syncCards(true); }, 250); });
+  else setTimeout(function(){ syncCards(true); }, 250);
+  setInterval(function(){ syncCards(false); }, 900);
+})();
+</script>
+
+
+
+<style id="mf-universal-table-cards-v242">
+  .mf-utbl-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 6px 0 6px;
+  }
+  .mf-utbl-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 2px 0 10px;
+  }
+  .mf-ucard {
+    border-radius: 16px;
+    padding: 11px 13px;
+    border: 1px solid rgba(45, 212, 191, 0.22);
+    background: linear-gradient(180deg, #09182e 0%, #071224 100%);
+    color: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .mf-ucard.is-total {
+    border-color: rgba(45, 212, 191, 0.48);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(8, 22, 42, 0.96));
+  }
+  body.light .mf-ucard,
+  html[data-theme="light"] .mf-ucard {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+  }
+  body.light .mf-ucard.is-total,
+  html[data-theme="light"] .mf-ucard.is-total {
+    background: #ecfdf5;
+    border-color: rgba(16, 185, 129, 0.36);
+  }
+  .mf-ucard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .mf-ucard-title {
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .mf-ucard-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+  .mf-ucard-sub {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+  body.light .mf-ucard-sub,
+  html[data-theme="light"] .mf-ucard-sub {
+    color: #475569;
+  }
+  .mf-ucard-val {
+    font-size: 14px;
+    font-weight: 900;
+    direction: ltr;
+    unicode-bidi: isolate;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .mf-ucard-well {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 6px;
+    border-radius: 12px;
+    padding: 8px 6px;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    background: rgba(5, 13, 26, 0.58);
+    text-align: center;
+  }
+  body.light .mf-ucard-well,
+  html[data-theme="light"] .mf-ucard-well {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.10);
+  }
+  .mf-ucard-cell {
+    padding: 0 4px;
+    min-width: 0;
+  }
+  .mf-ucard-cell + .mf-ucard-cell {
+    border-right: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .mf-ucard-cell small {
+    display: block;
+    font-size: 10px;
+    color: #94a3b8;
+    margin-bottom: 2px;
+  }
+  body.light .mf-ucard-cell small,
+  html[data-theme="light"] .mf-ucard-cell small {
+    color: #475569;
+  }
+  .mf-ucard-cell b {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    direction: ltr;
+    unicode-bidi: isolate;
+    word-break: break-word;
+  }
+  html body .mf-utbl-host-hidden {
+    display: none !important;
+  }
+</style>
+
+<script id="mf-universal-table-cards-js-v242">
+(function(){
+  'use strict';
+  var pref = 'cards';
+  try {
+    var saved = localStorage.getItem('mf_utbl_mode_v1');
+    if (saved === 'table' || saved === 'cards') pref = saved;
+  } catch (_) {}
+  var tableSeq = 0;
+
+  function colorOf(el){
+    if (!el) return '';
+    try {
+      var st = window.getComputedStyle(el);
+      if (st && st.color) return st.color;
+    } catch (_) {}
+    return '';
+  }
+  function findDotColor(cell){
+    if (!cell) return '';
+    var dot = cell.querySelector('span[style*="background"], i[style*="background"], b[style*="background"]');
+    if (!dot) return '';
+    try {
+      var bg = window.getComputedStyle(dot).backgroundColor;
+      if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return bg;
+    } catch (_) {}
+    return '';
+  }
+  function transformAllTables(){
+    var tables = Array.from(document.querySelectorAll('table'));
+    tables.forEach(function(tbl){
+      try {
+        if (tbl.classList.contains('egx-tbl')) return;
+        if (tbl.closest('.egx-twrap, .mf-bcards-deck, .mf-utbl-deck')) return;
+        var tbody = tbl.tBodies && tbl.tBodies[0];
+        if (!tbody) return;
+        var rows = Array.from(tbody.rows || []).filter(function(tr){
+          return tr.cells && tr.cells.length >= 2;
+        });
+        if (!rows.length) return;
+
+        var headers = [];
+        if (tbl.tHead && tbl.tHead.rows && tbl.tHead.rows[0]) {
+          headers = Array.from(tbl.tHead.rows[0].cells).map(function(th){
+            return (th.textContent || '').replace(/\s+/g, ' ').trim();
+          });
+        }
+        if (headers.length < 2) {
+          headers = rows[0].cells.length === 2 ? ['البند', 'المبلغ'] : Array.from(rows[0].cells).map(function(_, i){ return 'عمود ' + (i + 1); });
+        }
+
+        if (!tbl.dataset.utblId) tbl.dataset.utblId = 'utbl_' + (++tableSeq);
+        var uid = tbl.dataset.utblId;
+        var sig = pref + '|' + headers.join('~') + '|' + rows.map(function(r){ return (r.textContent || '').replace(/\s+/g, ' ').trim(); }).join('||');
+        if (tbl.dataset.utblSig === sig && document.getElementById('mfUdeck_' + uid)) return;
+        tbl.dataset.utblSig = sig;
+
+        var host = tbl.closest('.tw, .table-wrap, .sc, .tbl-wrap') || tbl;
+        var bar = document.getElementById('mfUbar_' + uid);
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.id = 'mfUbar_' + uid;
+          bar.className = 'mf-utbl-bar';
+          host.parentNode.insertBefore(bar, host);
+        }
+        bar.textContent = '';
+        var grp = document.createElement('div');
+        grp.className = 'mf-bcard-mode-grp';
+        [['cards', 'بطاقات'], ['table', 'جدول']].forEach(function(pair){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mf-bcard-mode-btn' + (pref === pair[0] ? ' on' : '');
+          b.setAttribute('data-umode', pair[0]);
+          b.textContent = pair[1];
+          grp.appendChild(b);
+        });
+        bar.appendChild(grp);
+
+        var deck = document.getElementById('mfUdeck_' + uid);
+        if (!deck) {
+          deck = document.createElement('div');
+          deck.id = 'mfUdeck_' + uid;
+          deck.className = 'mf-utbl-deck';
+          host.parentNode.insertBefore(deck, host);
+        }
+        deck.textContent = '';
+
+        if (pref === 'cards') {
+          rows.forEach(function(tr){
+            var card = document.createElement('div');
+            var raw0 = (tr.cells[0].textContent || '').replace(/\s+/g, ' ').trim();
+            var isTotal = /الأصول ذات التكلفة|الإجمالي|المجموع|الربح التقديري|الصافي/.test(raw0) || tr.classList.contains('tot') || tr.classList.contains('total');
+            card.className = 'mf-ucard' + (isTotal ? ' is-total' : '');
+
+            var head = document.createElement('div');
+            head.className = 'mf-ucard-head';
+
+            var titleWrap = document.createElement('div');
+            titleWrap.style.minWidth = '0';
+            var titleRow = document.createElement('div');
+            titleRow.className = 'mf-ucard-title';
+            var dotCol = findDotColor(tr.cells[0]);
+            if (dotCol) {
+              var dot = document.createElement('span');
+              dot.className = 'mf-ucard-dot';
+              dot.style.background = dotCol;
+              titleRow.appendChild(dot);
+            }
+            var lines = (tr.cells[0].innerText || raw0).split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+            var tTxt = document.createElement('span');
+            tTxt.textContent = lines[0] || raw0;
+            titleRow.appendChild(tTxt);
+            titleWrap.appendChild(titleRow);
+            if (lines.length > 1) {
+              var sub = document.createElement('div');
+              sub.className = 'mf-ucard-sub';
+              sub.textContent = lines.slice(1).join(' • ');
+              titleWrap.appendChild(sub);
+            }
+
+            var val1 = document.createElement('div');
+            val1.className = 'mf-ucard-val';
+            var c1Col = colorOf(tr.cells[1].querySelector('b, span') || tr.cells[1]);
+            if (c1Col) val1.style.color = c1Col;
+            val1.textContent = (tr.cells[1].textContent || '').replace(/\s+/g, ' ').trim() || '—';
+
+            head.append(titleWrap, val1);
+            card.appendChild(head);
+
+            if (tr.cells.length > 2) {
+              var well = document.createElement('div');
+              well.className = 'mf-ucard-well';
+              for (var k = 2; k < tr.cells.length; k++) {
+                var cell = document.createElement('div');
+                cell.className = 'mf-ucard-cell';
+                var sm = document.createElement('small');
+                sm.textContent = headers[k] || ('عمود ' + (k + 1));
+                var bv = document.createElement('b');
+                var ckCol = colorOf(tr.cells[k].querySelector('b, span') || tr.cells[k]);
+                if (ckCol) bv.style.color = ckCol;
+                bv.textContent = (tr.cells[k].textContent || '').replace(/\s+/g, ' ').trim() || '—';
+                cell.append(sm, bv);
+                well.appendChild(cell);
+              }
+              card.appendChild(well);
+            }
+            deck.appendChild(card);
+          });
+          deck.style.display = '';
+          host.classList.add('mf-utbl-host-hidden');
+        } else {
+          deck.style.display = 'none';
+          host.classList.remove('mf-utbl-host-hidden');
+        }
+      } catch (_) {}
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-umode]');
+    if (!b) return;
+    pref = b.getAttribute('data-umode');
+    try { localStorage.setItem('mf_utbl_mode_v1', pref); } catch (_) {}
+    document.querySelectorAll('table[data-utbl-sig]').forEach(function(t){ delete t.dataset.utblSig; });
+    transformAllTables();
+  });
+
+  window.__mfUniversalTableCards = { refresh: transformAllTables };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(transformAllTables, 280); });
+  else setTimeout(transformAllTables, 280);
+  setInterval(transformAllTables, 1100);
+})();
+</script>
+
 </body>
 </html>
