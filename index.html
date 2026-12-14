@@ -4581,43 +4581,47 @@ document.addEventListener('click',function(e){
     }
     return{wd,m,today,isDay,lastCompleted};
   }
+  try{window.__mfParseHapiPost=mfParseHapiPost;}catch(_){}
   function mfParseHapiPost(post){
     const decodeEnt=s=>String(s||'').replace(/&nbsp;|&#160;/gi,' ').replace(/&#8211;|&#8212;|&ndash;|&mdash;/gi,'-').replace(/&amp;/gi,'&').replace(/&laquo;|&raquo;|&#8220;|&#8221;/gi,'"');
     const title=decodeEnt((post.title&&post.title.rendered?post.title.rendered:'').replace(/<[^>]+>/g,' '));
     const plain=decodeEnt((post.content&&post.content.rendered?post.content.rendered:'').replace(/<\/?(?:p|div|li|br|tr|h[1-6]|blockquote)[^>]*>/gi,'\n').replace(/<[^>]+>/g,' '));
     const full=title+'\n'+plain;
-    if(!/(أنهت|اختتم|اختتمت|ختام تعاملات|ختام|أغلقت|تنهي)/.test(full))return null;
-    if(/(السوق الثانوية|أذون الخزانة|سندات الخزانة|منتصف تعاملات|بمستهل|التعاملات الصباحية)/.test(title))return null;
+    if(!/(أنهت|اختتم|اختتمت|ختام تعاملات|ختام|أغلقت|تنهي|نهاية تعاملات|بنهاية تعاملات|بنهاية جلسة|نهاية جلسة)/.test(full))return null;
+    if(/(السوق الثانوية|أذون الخزانة|سندات الخزانة|منتصف تعاملات|بمستهل|مستهل تعاملات|اول ساعة|أول ساعة|التعاملات الصباحية)/.test(title))return null;
     const AR='٠١٢٣٤٥٦٧٨٩';
-    const norm=full.replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
+    const norm=full.replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
     const mul=u=>u==='مليار'?1000:u==='الف'?0.001:1;
     const sub=(seg,roleWord,defSell)=>{
       const mc=seg.match(new RegExp(roleWord+'\\s+(?:الذين|التي)\\s+(?:حققوا|حققت|سجلوا|سجلت)\\s+صافي\\s*(شراء|مشتريات|بيع|مبيعات)?\\s*(?:بقيمة|قدره|قدرها|بنحو|نحو)?\\s*(\\d+(?:\\.\\d+)?)\\s*(مليار|مليون|الف)?'));
       if(mc){const s=/بيع|مبيعات/.test(mc[1]||'')?-1:/شراء|مشتريات/.test(mc[1]||'')?1:(defSell?-1:1);return +(parseFloat(mc[2])*mul(mc[3])*s).toFixed(3);}
-      const mo=seg.match(new RegExp('(\\d+(?:\\.\\d+)?)\\s*(مليار|مليون|الف)?\\s*(?:جنيه\\s*)?صافي\\s*(شراء|مشتريات|بيع|مبيعات)\\s*(?:من|ل)\\s*'+roleWord));
+      const mo=seg.match(new RegExp('(\\d+(?:\\.\\d+)?)\\s*(مليار|مليون|الف)?\\s*(?:جنيه\\s*)?صافي\\s*(شراء|مشتريات|بيع|مبيعات)\\s*(?:من|ل)?\\s*(?:'+roleWord+'|'+roleWord.replace(/^ال/,'لل')+')'));
       if(mo){const s=/بيع|مبيعات/.test(mo[3])?-1:1;return +(parseFloat(mo[1])*mul(mo[2])*s).toFixed(3);}
       const mf=seg.match(new RegExp('(\\d+(?:\\.\\d+)?)\\s*(مليار|مليون|الف)?\\s*(?:جنيه\\s*)?'+roleWord.replace(/^ال/,'لل')));
       if(mf){return +(parseFloat(mf[1])*mul(mf[2])*(defSell?-1:1)).toFixed(3);}
       return null;
     };
     const grp=rx=>{
+      const rxM=/صافي\s*(?:شراء|مشتريات|بيع|مبيعات)?\s*(?:اجمالي(?:ة|ا)?\s*)?(?:بقيمة|قيمة|قدره|قدرها|بنحو|نحو|حوالي|بلغ|بلغت|سجل|سجلت|مسجلا|مسجلة|وصل|وصلت|الي|بـ)?\s*(?:اجمالي(?:ة|ا)?\s*)?(\d+(?:\.\d+)?)\s*(مليار|مليون|الف)?/;
       for(const seg of norm.split(/\n|\.(?=\s|$)/)){
-        if(!rx.test(seg))continue;
-        const mm=seg.match(/صافي\s*(?:شراء|مشتريات|بيع|مبيعات)?\s*(?:اجمالي(?:ة|ا)?\s*)?(?:بقيمة|قدره|قدرها|بنحو|نحو|حوالي|بلغ|بلغت|سجل|سجلت|مسجلا|مسجلة|وصل|وصلت|الي|بـ)?\s*(?:اجمالي(?:ة|ا)?\s*)?(\d+(?:\.\d+)?)\s*(مليار|مليون|الف)?/);
+        const mg=seg.match(rx);
+        if(!mg)continue;
+        const gIdx=mg.index||0,tail=seg.slice(gIdx),mt=tail.match(rxM),mm=mt||seg.match(rxM);
         if(!mm)continue;
-        const head=seg.slice(0,(mm.index||0)+mm[0].length);
-        const isSell=/اتجاه البيعي|صافي بيع|صافي مبيعات|نحو البيع|مال [^\n]{0,20} للبيع/.test(head);
+        const mEnd=mt?gIdx+(mt.index||0)+mt[0].length:(mm.index||0)+mm[0].length;
+        const head=seg.slice(Math.max(0,gIdx-40),mEnd);
+        const isSell=/اتجاه البيعي|صافي بيع|صافي مبيعات|نحو البيع|مال [^\n]{0,45} للبيع/.test(head);
         const total=+(parseFloat(mm[1])*mul(mm[2])*(isSell?-1:1)).toFixed(3);
-        const ind=sub(seg,'الافراد',isSell);
-        const inst=sub(seg,'المؤسسات',isSell);
+        const ind=sub(tail,'الافراد',isSell);
+        const inst=sub(tail,'المؤسسات',isSell);
         return{total,ind,inst};
       }
       return null;
     };
     const egG=grp(/(?:المستثمرين\s+)?المصري(?:ين|ون)/),arG=grp(/(?:المستثمرين\s+)?العرب/),foG=grp(/(?:المستثمرين\s+)?الاجانب/);
     if([egG,arG,foG].filter(Boolean).length<2)return null;
-    const mIdx=norm.match(/EGX30[\s\S]{0,120}?عند\s*مستوى\s*(\d{4,6}(?:\.\d+)?)\s*نقط/i)||norm.match(/EGX30[^\d]{0,40}(\d{4,6}(?:\.\d+)?)/i);
-    const mTurn=norm.match(/تداولات البورصة المصرية\s*(\d+(?:\.\d+)?)\s*(مليار|مليون)/);
+    const mIdx=norm.match(/EGX30[\s\S]{0,120}?عند\s*مستو[ىي]\s*(\d{4,6}(?:\.\d+)?)\s*نقط/i)||norm.match(/EGX30[^\d]{0,40}(\d{4,6}(?:\.\d+)?)/i);
+    const mTurn=norm.match(/(?:تداولات البورصة المصرية|التداولات|تداولات الاسهم|قيم التداول|اجمالي التداول|السيولة)[^\d\n]{0,30}(\d+(?:\.\d+)?)\s*(مليار|مليون)/);
     return{
       date:(post.date||'').slice(0,10)||mfCairoDate(),
       eg:egG?egG.total:+(-((arG?.total||0)+(foG?.total||0))).toFixed(3),
@@ -4675,12 +4679,16 @@ document.addEventListener('click',function(e){
         'https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&search=EGX30&_fields=id,date,date_gmt,title,content&_cb='+cb,
         'https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&search='+encodeURIComponent('مؤشر البورصة الرئيسي')+'&_fields=id,date,date_gmt,title,content&_cb='+cb,
         'https://hapijournal.com/wp-json/wp/v2/posts?per_page=10&search='+encodeURIComponent('تعاملات المستثمرين المصريين')+'&_fields=id,date,date_gmt,title,content&_cb='+cb,
-        'https://alborsaanews.com/wp-json/wp/v2/posts?per_page=15&_fields=id,date,date_gmt,title,content&_cb='+cb
+        'https://alborsaanews.com/wp-json/wp/v2/posts?per_page=15&_fields=id,date,date_gmt,title,content&_cb='+cb,
+        'https://alborsaanews.com/wp-json/wp/v2/posts?per_page=10&search='+encodeURIComponent('المستثمرين')+'&_fields=id,date,date_gmt,title,content&_cb='+cb
       ];
-      const fetchMfHapi=u=>Promise.any([
-        fetch(u,{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error(r.status);const t=await r.text();if(!t||t.trim()[0]!=='[')throw Error('bad');return t;}),
-        raceProxyText(u,txt=>{const t=(txt||'').trim();return t[0]==='['?t:null;})
-      ]);
+      const fetchMfHapi=u=>{
+        const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),6500);
+        return Promise.any([
+          fetch(u,{signal:ctrl.signal,cache:'no-store'}).then(async r=>{if(!r.ok)throw Error(r.status);const t=await r.text();if(!t||t.trim()[0]!=='[')throw Error('bad');return t;}).finally(()=>clearTimeout(tm)),
+          raceProxyText(u,txt=>{const t=(txt||'').trim();return t[0]==='['?t:null;})
+        ]);
+      };
       const settled=await Promise.allSettled(hapiQueries.map(q=>fetchMfHapi(q)));
       let arr=loadFlows(),cnt=0;
       const seen=new Set();
@@ -4718,8 +4726,9 @@ document.addEventListener('click',function(e){
     // 1b) Hapi RSS Feed + Homepage Article Fallback (if wp-json is blocked/throttled)
     try{
       let arr=loadFlows(),cntRss=0;
-      const rssUrls=['https://hapijournal.com/feed/?_cb='+cb,'https://hapijournal.com/category/'+encodeURIComponent('سوق-مال')+'/feed/?_cb='+cb,'https://alborsaanews.com/feed/?_cb='+cb];
-      const rssJsonUrls=rssUrls.map(u=>'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u));
+      const rssBase=['https://hapijournal.com/feed/','https://hapijournal.com/category/'+encodeURIComponent('سوق-مال')+'/feed/','https://alborsaanews.com/feed/'];
+      const rssUrls=rssBase.map(u=>u+'?_cb='+cb);
+      const rssJsonUrls=rssBase.map(u=>'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u));
       const [rssRes,rssJsonRes]=await Promise.all([
         Promise.allSettled(rssUrls.map(u=>raceProxyText(u,txt=>(txt&&/<(rss|feed|channel|item)\b/i.test(txt))?txt:null))),
         Promise.allSettled(rssJsonUrls.map(u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null)))
@@ -4728,7 +4737,7 @@ document.addEventListener('click',function(e){
         if(rj.status!=='fulfilled'||!rj.value||rj.value.status!=='ok'||!Array.isArray(rj.value.items))continue;
         for(const it of rj.value.items){
           let iso='';
-          if(it.pubDate){const dt=new Date(String(it.pubDate).replace(' ','T')+'Z');if(!isNaN(dt))iso=mfCairoDate(dt)+'T15:00:00';}
+          if(it.pubDate){const ps=String(it.pubDate).trim();const dt=new Date(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(ps)?ps.replace(' ','T')+'Z':ps);if(!isNaN(dt))iso=mfCairoDate(dt)+'T15:00:00';}
           const parsed=mfParseHapiPost({date:iso,title:{rendered:it.title||''},content:{rendered:it.content||it.description||''}});
           if(parsed){
             const prev=arr.find(x=>x.date===parsed.date)||{};
@@ -4777,36 +4786,98 @@ document.addEventListener('click',function(e){
       }
       // 1c) Scrape today's Hapi article URL from homepage if still missing targetDate
       if(!maxFetchedDate||maxFetchedDate<targetDate){
-        const homeHtml=await Promise.any([
-            raceProxyText('https://hapijournal.com/',txt=>(txt&&txt.includes('hapijournal.com'))?txt:null),
-            fetch('https://r.jina.ai/https://hapijournal.com/category/'+encodeURIComponent('سوق-مال')+'/',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error(r.status);const t=await r.text();if(!t.includes('hapijournal.com'))throw Error('bad');return t;})
-          ]);
-        if(homeHtml){
+        const jinaFetch=(u,chk='hapijournal.com')=>{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),8000);return fetch('https://r.jina.ai/'+u,{cache:'no-store',signal:ac.signal}).then(async r=>{clearTimeout(tm);if(!r.ok)throw Error(r.status);const t=await r.text();if(!t.includes(chk))throw Error('bad');return t;}).catch(e=>{clearTimeout(tm);throw e;});};
+        const homePages=await Promise.allSettled([
+          raceProxyText('https://hapijournal.com/',txt=>(txt&&txt.includes('hapijournal.com'))?txt:null),
+          jinaFetch('https://hapijournal.com/category/'+encodeURIComponent('سوق-مال')+'/'),
+          jinaFetch('https://hapijournal.com/')
+        ]);
+        const homeCombined=homePages.filter(x=>x.status==='fulfilled'&&x.value).map(x=>x.value).join('\n');
+        if(homeCombined){
           const dSlash=targetDate.replace(/-/g,'/');
-          const linkRe=new RegExp('https?:\\/\\/hapijournal\\.com\\/'+dSlash+'\\/[^"\'<>\\s]+','gi');
-          const links=Array.from(new Set(homeHtml.match(linkRe)||[])).slice(0,4);
-          const arts=await Promise.allSettled(links.map(lnk=>Promise.any([raceProxyText(lnk,txt=>(txt&&txt.includes('المستثمرين'))?txt:null),fetch('https://r.jina.ai/'+lnk,{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error(r.status);const t=await r.text();if(!t.includes('المستثمرين'))throw Error('no');return t;})])));
-          for(const ar of arts){
-            try{
-              const artHtml=ar.status==='fulfilled'?ar.value:null;
-              if(!artHtml)continue;
-              const doc=new DOMParser().parseFromString(artHtml,'text/html');
-              const h1=(doc.querySelector('h1')?.textContent||doc.title||'').trim();
-              const bodyHtml=(doc.querySelector('article,.entry-content,.post-content')?.innerHTML||doc.body?.innerHTML||'');
-              const parsed=mfParseHapiPost({date:targetDate+'T15:00:00',title:{rendered:h1},content:{rendered:bodyHtml}});
-              if(parsed){
-                const prev=arr.find(x=>x.date===parsed.date)||{};
-                const merged={...prev,...parsed,egI:parsed.egI??prev.egI??null,egO:parsed.egO??prev.egO??null,arI:parsed.arI??prev.arI??null,arO:parsed.arO??prev.arO??null,foI:parsed.foI??prev.foI??null,foO:parsed.foO??prev.foO??null,egx30:parsed.egx30??prev.egx30??null,turn:parsed.turn??prev.turn??null};
-                arr=arr.filter(x=>x.date!==parsed.date);arr.push(merged);
-                arr.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
-                saveFlows(arr);
-                try{localStorage.setItem(FLOW_TS_KEY,String(Date.now()));}catch(_){}
-                const old=document.getElementById('mfV86Flows');if(old)old.remove();
-                injectV86Widgets();
-                if((!silent||pendingManualToast)&&typeof toast==='function')toast('✔ تم جلب جلسة '+parsed.date+' من مقال حابي');
-                return;
+          const linkRe=new RegExp('https?:\\/\\/hapijournal\\.com\\/'+dSlash+'\\/[^"\'<>\\s)\\]]+','gi');
+          const rawLinks=(homeCombined.match(linkRe)||[]).map(u=>u.replace(/[).,;\]]+$/,''));
+          const scoreLnk=u=>{let d=u;try{d=decodeURIComponent(u);}catch(_){}let sc=0;if(/(مؤشر|البورصة|الثلاثيني|اختتمت|أنهت|EGX|تراجع|صعود|ارتفاع|انخفاض|أداء|تعاملات)/.test(d))sc+=10;if(/(الصباحية|مستهل|منتصف)/.test(d))sc-=15;return sc;};
+          const links=Array.from(new Set(rawLinks)).sort((a,b)=>scoreLnk(b)-scoreLnk(a)).slice(0,12);
+          const extractArt=(raw)=>{
+            if(!raw)return null;
+            if(/^Title:\s/m.test(raw)||!/<(html|body|article|div|p)\b/i.test(raw)){
+              const tm=raw.match(/^Title:\s*(.+)$/m);
+              const h1=tm?tm[1].replace(/\s*-\s*جريدة حابي.*$/,'').trim():'';
+              const idxMc=raw.indexOf('Markdown Content:');
+              const md=(idxMc>=0?raw.slice(idxMc+17):raw).replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*_#`>]/g,' ');
+              return{h1,bodyHtml:md.split(/\r?\n/).map(l=>'<p>'+l+'</p>').join('')};
+            }
+            const doc=new DOMParser().parseFromString(raw,'text/html');
+            const h1=(doc.querySelector('h1')?.textContent||doc.title||'').trim();
+            const bodyHtml=(doc.querySelector('article,.entry-content,.post-content')?.innerHTML||doc.body?.innerHTML||'');
+            return{h1,bodyHtml};
+          };
+          for(let i=0;i<links.length;i+=4){
+            const batch=links.slice(i,i+4);
+            const arts=await Promise.allSettled(batch.map(lnk=>Promise.any([
+              raceProxyText(lnk,txt=>(txt&&txt.includes('المستثمرين'))?txt:null),
+              jinaFetch(lnk,'المستثمرين')
+            ])));
+            for(const ar of arts){
+              try{
+                const artHtml=ar.status==='fulfilled'?ar.value:null;
+                const ext=extractArt(artHtml);
+                if(!ext)continue;
+                const parsed=mfParseHapiPost({date:targetDate+'T15:00:00',title:{rendered:ext.h1},content:{rendered:ext.bodyHtml}});
+                if(parsed){
+                  const prev=arr.find(x=>x.date===parsed.date)||{};
+                  const merged={...prev,...parsed,egI:parsed.egI??prev.egI??null,egO:parsed.egO??prev.egO??null,arI:parsed.arI??prev.arI??null,arO:parsed.arO??prev.arO??null,foI:parsed.foI??prev.foI??null,foO:parsed.foO??prev.foO??null,egx30:parsed.egx30??prev.egx30??null,turn:parsed.turn??prev.turn??null};
+                  arr=arr.filter(x=>x.date!==parsed.date);arr.push(merged);
+                  arr.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+                  saveFlows(arr);
+                  try{localStorage.setItem(FLOW_TS_KEY,String(Date.now()));}catch(_){}
+                  const old=document.getElementById('mfV86Flows');if(old)old.remove();
+                  injectV86Widgets();
+                  if((!silent||pendingManualToast)&&typeof toast==='function')toast('✔ تم جلب جلسة '+parsed.date+' من مقال حابي');
+                  return;
+                }
+              }catch(_){}
+            }
+          }
+          // 1d) Fallback: Al-Borsa homepage / Jina scrape for today's closing flow report
+          const borsaPages=await Promise.allSettled([
+            raceProxyText('https://alborsaanews.com/',txt=>(txt&&txt.includes('alborsaanews.com'))?txt:null),
+            jinaFetch('https://alborsaanews.com/','alborsaanews.com')
+          ]);
+          const borsaCombined=borsaPages.filter(x=>x.status==='fulfilled'&&x.value).map(x=>x.value).join('\n');
+          if(borsaCombined){
+            const bRe=new RegExp('https?:\\/\\/alborsaanews\\.com\\/'+dSlash+'\\/[^"\'<>\\s)\\]]+','gi');
+            const bRaw=(borsaCombined.match(bRe)||[]).map(u=>u.replace(/[).,;\]]+$/,''));
+            const bLinks=Array.from(new Set(bRaw)).sort((a,b)=>scoreLnk(b)-scoreLnk(a)).slice(0,10);
+            for(let i=0;i<bLinks.length;i+=4){
+              const batch=bLinks.slice(i,i+4);
+              const arts=await Promise.allSettled(batch.map(lnk=>Promise.any([
+                raceProxyText(lnk,txt=>(txt&&txt.includes('المستثمرين'))?txt:null),
+                jinaFetch(lnk,'المستثمرين')
+              ])));
+              for(const ar of arts){
+                try{
+                  const artHtml=ar.status==='fulfilled'?ar.value:null;
+                  const ext=extractArt(artHtml);
+                  if(!ext)continue;
+                  const parsed=mfParseHapiPost({date:targetDate+'T15:00:00',title:{rendered:ext.h1},content:{rendered:ext.bodyHtml}});
+                  if(parsed){
+                    parsed.source='جريدة البورصة (تلقائي)';
+                    const prev=arr.find(x=>x.date===parsed.date)||{};
+                    const merged={...prev,...parsed,egI:parsed.egI??prev.egI??null,egO:parsed.egO??prev.egO??null,arI:parsed.arI??prev.arI??null,arO:parsed.arO??prev.arO??null,foI:parsed.foI??prev.foI??null,foO:parsed.foO??prev.foO??null,egx30:parsed.egx30??prev.egx30??null,turn:parsed.turn??prev.turn??null};
+                    arr=arr.filter(x=>x.date!==parsed.date);arr.push(merged);
+                    arr.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+                    saveFlows(arr);
+                    try{localStorage.setItem(FLOW_TS_KEY,String(Date.now()));}catch(_){}
+                    const old=document.getElementById('mfV86Flows');if(old)old.remove();
+                    injectV86Widgets();
+                    if((!silent||pendingManualToast)&&typeof toast==='function')toast('✔ تم جلب جلسة '+parsed.date+' من جريدة البورصة');
+                    return;
+                  }
+                }catch(_){}
               }
-            }catch(_){}
+            }
           }
         }
       }
@@ -4822,7 +4893,7 @@ document.addEventListener('click',function(e){
             return cells.map(c=>c.replace(/[,،]+/g,'').trim()).filter(Boolean);
           }).filter(r=>r.length>=1);
         }
-        const numOf=s=>{const m=String(s||'').replace(/\s+/g,'').match(/-?\d+(?:\.\d+)?/);return m?parseFloat(m[0])/1e6:null;};
+        const numOf=s=>{const c=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬,]/g,'').replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/\((\d+(?:\.\d+)?)\)/g,'-$1');const m=c.match(/-?\d+(?:\.\d+)?/);return m?parseFloat(m[0])/1e6:null;};
         let eg=null,ar=null,fo=null,egI=null,arI=null,foI=null,egO=null,arO=null,foO=null,sec=0;
         for(const r of rows){
           const line=r.join(' ');
@@ -4864,7 +4935,7 @@ document.addEventListener('click',function(e){
             if((!silent||pendingManualToast)&&typeof toast==='function')toast('✔ تم تحديث حركة المستثمرين من البورصة المصرية ('+tblRow.date+')');
             return;
           }
-          let s=raw.replace(/<[^>]+>/g,' ').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
+          let s=raw.replace(/<[^>]+>/g,' ').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
           let eg=null,ar=null,fo=null,inst=null,ind=null;
           s.split(/\n|[؛;،]|\.(?!\d)|\bبينما\b|\bفيما\b/).forEach(c=>{
             const mm=c.match(/صافي\s*(شراء|مشتريات|بيع|مبيعات)?\s*(?:قدره|بنحو|بقيمة)?\s*(-?\d+(?:\.\d+)?)\s*(مليار|مليون)?/);
@@ -4906,13 +4977,16 @@ document.addEventListener('click',function(e){
       setTimeout(()=>fetchMfFlows(true),500);
     }
     window.__mfFetchFlows=fetchMfFlows;
+    let _lastFlowAutoTry=0;
     const maybeSyncFlows=()=>{
       try{
         if(document.hidden||navigator.onLine===false||document.body.classList.contains('lk'))return;
+        const now=Date.now();if(now-_lastFlowAutoTry<60000)return;
         const mt=mfCairoMeta(),fl=loadFlows(),ld=fl.length?fl[fl.length-1].date:'';
-        if(ld<mt.lastCompleted||(mt.isDay&&mt.m>=880&&ld!==mt.today))fetchMfFlows(true);
+        if(ld<mt.lastCompleted||(mt.isDay&&mt.m>=880&&ld!==mt.today)){_lastFlowAutoTry=now;fetchMfFlows(true);}
       }catch(_){}
     };
+    if(typeof RENDER_HOOKS!=='undefined'&&Array.isArray(RENDER_HOOKS))RENDER_HOOKS.push(maybeSyncFlows);
     addEventListener('pageshow',e=>{if(e&&e.persisted)maybeSyncFlows()});addEventListener('online',maybeSyncFlows);
     document.addEventListener('visibilitychange',maybeSyncFlows);
     setInterval(maybeSyncFlows,600000);
@@ -6635,30 +6709,42 @@ document.addEventListener('click',function(e){
     document.getElementById('mfFlowParseBtn').onclick=()=>{
       const raw=document.getElementById('mfFlowPasteTxt')?.value||'';
       const dt=document.getElementById('mfFlowDateInp')?.value||(typeof td==='function'?td():new Date().toISOString().slice(0,10));
-      const AR='٠١٢٣٤٥٦٧٨٩';
-      const s=raw.replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
-      let eg=null,ar=null,fo=null,inst=null,ind=null;
-      s.split(/\n|[؛;،]|\.(?!\d)|\bبينما\b|\bفيما\b/).forEach(c=>{
-        const m=c.match(/صافي\s*(شراء|مشتريات|بيع|مبيعات)?\s*(?:قدره|بنحو|بقيمة)?\s*(-?\d+(?:\.\d+)?)\s*(مليار|مليون|الف)?/);
-        if(!m)return;
-        const v=+(parseFloat(m[2])*(m[3]==='مليار'?1000:m[3]==='الف'?0.001:1)*(/بيع|مبيعات/.test(m[1]||'')?-1:1)).toFixed(3);
-        if(/مصري/.test(c)&&!/عرب|اجنب/.test(c))eg=v;
-        else if(/عرب/.test(c)&&!/مصري|اجنب/.test(c))ar=v;
-        else if(/اجنب/.test(c)&&!/مصري|عرب/.test(c))fo=v;
-        else if(/مؤسس/.test(c)&&!/افراد/.test(c))inst=v;
-        else if(/افراد/.test(c)&&!/مؤسس/.test(c))ind=v;
-      });
-      if([eg,ar,fo].filter(x=>x!=null).length<2){
-        if(typeof toast==='function')toast('تعذّر استخراج الأرقام — تأكد من وجود صافي شراء/بيع المصريين والعرب والأجانب',true);
-        return;
+      let parsedRow=null;
+      if(typeof window.__mfParseHapiPost==='function'){
+        try{
+          const p=window.__mfParseHapiPost({date:dt+'T15:00:00',title:{rendered:''},content:{rendered:raw}});
+          if(p){parsedRow={...p,date:dt,source:'إدخال يدوي ذكي'};}
+        }catch(_){}
+      }
+      if(!parsedRow){
+        const AR='٠١٢٣٤٥٦٧٨٩';
+        const s=raw.replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٬/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
+        let eg=null,ar=null,fo=null,inst=null,ind=null;
+        s.split(/\n|[؛;،]|\.(?!\d)|\bبينما\b|\bفيما\b/).forEach(c=>{
+          const m=c.match(/صافي\s*(شراء|مشتريات|بيع|مبيعات)?\s*(?:قدره|بنحو|بقيمة)?\s*(-?\d+(?:\.\d+)?)\s*(مليار|مليون|الف)?/);
+          if(!m)return;
+          const isSell=/بيع|مبيعات/.test(m[1]||'')||(!m[1]&&/(?:اتجاه\s*البيع|نحو\s*البيع|اتجاه\s*بيعي|مال\s*[^\n]{0,30}\s*للبيع)/.test(c));
+          const v=+(parseFloat(m[2])*(m[3]==='مليار'?1000:m[3]==='الف'?0.001:1)*(isSell?-1:1)).toFixed(3);
+          if(/مصري/.test(c)&&!/عرب|اجنب/.test(c))eg=v;
+          else if(/عرب/.test(c)&&!/مصري|اجنب/.test(c))ar=v;
+          else if(/اجنب/.test(c)&&!/مصري|عرب/.test(c))fo=v;
+          else if(/مؤسس/.test(c)&&!/افراد/.test(c))inst=v;
+          else if(/افراد/.test(c)&&!/مؤسس/.test(c))ind=v;
+        });
+        if([eg,ar,fo].filter(x=>x!=null).length<2){
+          if(typeof toast==='function')toast('تعذّر استخراج الأرقام — تأكد من وجود صافي شراء/بيع المصريين والعرب والأجانب',true);
+          return;
+        }
+        if(eg==null)eg=+(-((ar||0)+(fo||0))).toFixed(3);
+        else if(ar==null)ar=+(-((eg||0)+(fo||0))).toFixed(3);
+        else if(fo==null)fo=+(-((eg||0)+(ar||0))).toFixed(3);
+        parsedRow={date:dt,eg,ar,fo,inst,ind,source:'إدخال يدوي ذكي'};
       }
       let arr=[];
       try{arr=JSON.parse(localStorage.getItem(FLOW_KEY)||'[]')}catch(_){}
+      const prev=arr.find(x=>x.date===dt)||{};
       arr=arr.filter(x=>x.date!==dt);
-      if(eg==null)eg=+(-((ar||0)+(fo||0))).toFixed(3);
-      else if(ar==null)ar=+(-((eg||0)+(fo||0))).toFixed(3);
-      else if(fo==null)fo=+(-((eg||0)+(ar||0))).toFixed(3);
-      arr.push({date:dt,eg,ar,fo,inst,ind,source:'إدخال يدوي ذكي'});
+      arr.push({...prev,...parsedRow});
       arr.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
       try{localStorage.setItem(FLOW_KEY,JSON.stringify(arr.slice(-30)));}catch(_){}
       try{localStorage.setItem('mf_egx_flows_ts_v1',String(Date.now()));}catch(_){}
@@ -13550,7 +13636,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 </script>
 <script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v263';
+  const APP_VER = 'v264';
   window.__mfAppVersion = APP_VER;
   function paintVer(){
     const actions = document.querySelector('.hdr-actions') || document.querySelector('header, .hdr, #hdr');
