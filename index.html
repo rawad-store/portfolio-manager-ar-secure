@@ -3704,7 +3704,8 @@ document.addEventListener('click',function(e){
     if(!S.egx.h.length){if(!silent&&typeof st==='function')st('قائمة الأسهم فارغة');return}
     if(navigator.onLine===false){if(!silent&&typeof st==='function')st('لا يوجد اتصال — تُعرض الأسعار المحفوظة');return}
     egxBusy=true;egxDone=0;egxTotal=S.egx.h.length;egxLastErr='';
-    if(tab==='egx')render();
+    if(tab==='egx'&&!silent)render();
+    else if(tab==='egx'&&silent){const p=document.querySelector('#egxBar .egx-pill');if(p){p.className='egx-pill busy';p.textContent='جاري التحديث...';}}
     const queue=S.egx.h.map(r=>r[0]),px=S.egx.px;
     let liveOk=0;
     const worker=async()=>{
@@ -3744,7 +3745,15 @@ document.addEventListener('click',function(e){
       if(!silent&&typeof st==='function')st('⚠ تعذّر تحديث الأسعار');
     }finally{
       egxBusy=false;
-      const ae=document.activeElement;const typing=ae&&ae.closest&&ae.closest('#app input,#app textarea,#app select');if(!typing&&typeof render==='function')render();
+      const ae=document.activeElement;const typing=ae&&ae.closest&&ae.closest('#app input,#app textarea,#app select');
+      if(silent&&liveOk===0){
+        const p=document.querySelector('#egxBar .egx-pill');
+        if(p){
+          const ageMin=S.egx.lastFetch?Math.round((Date.now()-S.egx.lastFetch)/60000):null;
+          p.className='egx-pill '+(navigator.onLine===false?'warn':(ageMin!==null&&ageMin<=15?'live':'warn'));
+          p.textContent=navigator.onLine===false?'دون اتصال (محفوظة)':ageMin===null?'بانتظار التحديث':ageMin<=1?'محدّث الآن':'منذ '+N(ageMin)+' د';
+        }
+      }else if(!typing&&typeof render==='function')render();
     }
   }
 
@@ -11283,6 +11292,7 @@ table tfoot td{
     }
   }
   window.__quantSignalEngine = { robustStats: robustStats, evalEngine: evalEngine, render: render };
+  if (typeof RENDER_HOOKS !== 'undefined' && Array.isArray(RENDER_HOOKS)) { RENDER_HOOKS.push(function(){ requestAnimationFrame(render); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(render, 260); });
   else setTimeout(render, 260);
   setInterval(render, 2500);
@@ -11992,6 +12002,10 @@ details.mf-ovs-fold:not([open]) > :not(summary) {
 }
 
 
+body.mf-quiet-render,
+body.mf-quiet-render * {
+  overflow-anchor: none !important;
+}
 body.mf-quiet-render #app *,
 body.mf-quiet-render #app *::before,
 body.mf-quiet-render #app *::after {
@@ -12371,15 +12385,15 @@ body.mf-quiet-render #app *::after {
   });
 
   function findViewportAnchor() {
-    const cands = document.querySelectorAll('#app .egx-mcard[data-sym], #app section[id], #app .c');
+    const cands = document.querySelectorAll('#app .egx-mcard[data-sym], #app [id], #app .c');
     for (const el of cands) {
       const r = el.getBoundingClientRect();
       if (r.height > 0 && r.bottom > 40 && r.top < window.innerHeight * 0.75) {
         let sel = '';
         if (el.matches('.egx-mcard[data-sym]')) {
           sel = `#app .egx-mcard[data-sym="${el.dataset.sym.replace(/"/g, '')}"]`;
-        } else if (el.id) {
-          sel = `#app section[id="${el.id.replace(/"/g, '')}"]`;
+        } else if (el.id && /^[A-Za-z0-9_-]+$/.test(el.id)) {
+          sel = `#${el.id}`;
         } else {
           const allC = Array.from(document.querySelectorAll('#app .c'));
           const idx = allC.indexOf(el);
@@ -12447,9 +12461,11 @@ body.mf-quiet-render #app *::after {
       clearTimeout(anchorSettleTimer);
 
       const openDetails = new Set();
-      document.querySelectorAll('#app section[id] details[open]').forEach(d => {
-        const s = d.closest('section[id]');
-        if (s) openDetails.add(s.id);
+      document.querySelectorAll('#app details').forEach((d, idx) => {
+        if (!d.open) return;
+        const s = d.closest('[id]');
+        if (s && s.id) openDetails.add('id:' + s.id);
+        else openDetails.add('idx:' + idx);
       });
       const searchSnap = {};
       document.querySelectorAll('#app .mf-tbl-bar').forEach(b => {
@@ -12474,7 +12490,7 @@ body.mf-quiet-render #app *::after {
       if (isSameView && prevTab) {
         document.body.classList.add('mf-quiet-render');
         clearTimeout(quietTimer);
-        quietTimer = setTimeout(() => document.body.classList.remove('mf-quiet-render'), 260);
+        quietTimer = setTimeout(() => document.body.classList.remove('mf-quiet-render'), 420);
       }
 
       const res = origRender.apply(this, arguments);
@@ -12485,9 +12501,16 @@ body.mf-quiet-render #app *::after {
       _lastRenderedCur = curSub;
 
       if (isSameView && prevTab && curTab === prevTab) {
-        openDetails.forEach(id => {
-          const d = document.querySelector(`#app section[id="${id}"] details`);
-          if (d) d.open = true;
+        const allDet = document.querySelectorAll('#app details');
+        openDetails.forEach(k => {
+          if (k.startsWith('id:')) {
+            const s = document.getElementById(k.slice(3));
+            const d = s ? (s.tagName === 'DETAILS' ? s : s.querySelector('details')) : null;
+            if (d) d.open = true;
+          } else if (k.startsWith('idx:')) {
+            const d = allDet[parseInt(k.slice(4), 10)];
+            if (d) d.open = true;
+          }
         });
 
         enhanceAllTables(true);
@@ -12529,11 +12552,17 @@ body.mf-quiet-render #app *::after {
           root.style.scrollBehavior = prevBeh;
         };
 
-        alignAnchor();
+        if (prevY > 0 && Math.abs(window.scrollY - prevY) > 1) {
+          const root = document.documentElement;
+          const prevBeh = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          window.scrollTo({ top: prevY, behavior: 'instant' });
+          root.style.scrollBehavior = prevBeh;
+        }
         anchorSettleTimer = setTimeout(() => {
           if (appEl) appEl.style.minHeight = '';
           alignAnchor();
-        }, 90);
+        }, 230);
       } else {
         if (appEl) appEl.style.minHeight = '';
         document.body.classList.remove('mf-quiet-render');
@@ -12907,7 +12936,7 @@ header.mf-scrolled {
 
   // 4. دخول متدرج ناعم للبطاقات عند التبديل بين التبويبات
   function animateVisibleCards() {
-    if (prefersReduced()) return;
+    if (prefersReduced() || document.body.classList.contains('mf-quiet-render')) return;
     const cards = document.querySelectorAll('#app .c, #app .hero');
     let delay = 0;
     cards.forEach((el) => {
@@ -13126,7 +13155,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
   }
 
   if (typeof RENDER_HOOKS !== 'undefined' && Array.isArray(RENDER_HOOKS)) {
-    RENDER_HOOKS.push(() => { setTimeout(renderEnhancements, 40); setTimeout(renderEnhancements, 260); setTimeout(renderEnhancements, 600); });
+    RENDER_HOOKS.push(() => { try { renderEnhancements(); } catch (_) {} });
   }
   const appEl = document.getElementById('app');
   if (appEl && 'MutationObserver' in window) {
@@ -13249,7 +13278,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
   });
 
   if (typeof RENDER_HOOKS !== 'undefined' && Array.isArray(RENDER_HOOKS)) {
-    RENDER_HOOKS.push(() => setTimeout(renderSmartAlerts, 50));
+    RENDER_HOOKS.push(() => { try { renderSmartAlerts(); } catch (_) {} });
   }
   setTimeout(renderSmartAlerts, 320);
 })();
