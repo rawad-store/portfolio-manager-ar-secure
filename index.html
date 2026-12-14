@@ -4704,7 +4704,9 @@ document.addEventListener('click',function(e){
             else if(/افراد/.test(c)&&!/مؤسس/.test(c))ind=v;
           });
           if([eg,ar,fo].filter(x=>x!=null).length>=2){
-            const d=mfCairoDate();
+            const dm=s.match(/(\d{4}-\d{2}-\d{2})/)||s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+            let d=targetDate;
+            if(dm){d=dm[1].length===4?dm[1]:`${dm[3]}-${String(dm[2]).padStart(2,'0')}-${String(dm[1]).padStart(2,'0')}`;}
             const arr=loadFlows().filter(x=>x.date!==d);
             arr.push({date:d,eg:eg||0,ar:ar||0,fo:fo||0,inst,ind,source:u.includes('mubasher')?'مباشر':'البورصة المصرية'});
             saveFlows(arr);
