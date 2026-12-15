@@ -8867,8 +8867,8 @@ details.egx-fold[open]>summary{margin-bottom:8px}
             <div class="egx-ksub"><span>التكلفة: ${d.cost>0?f(d.cost):'—'}</span><span>· تنوّع فعّال <b dir="ltr">${f(effN,1)}</b></span></div>
           </div>
           <div class="egx-kcard">
-            <div class="egx-klbl"><span>أكبر محرّك اليوم والتدفقات</span></div>
-            <div class="egx-kval" style="font-size:13px;line-height:1.45">${bestR&&bestR.dChg>0?`<span class="up">▲ ${esc(bestR.sym)} <b dir="ltr">${sg((bestR.contribBps||0)/100,2)}%</b></span>`:'—'}${worstR&&worstR.dChg<0?` <span class="dn">▼ ${esc(worstR.sym)} <b dir="ltr">${sg((worstR.contribBps||0)/100,2)}%</b></span>`:''}</div>
+            <div class="egx-klbl"><span>أكبر محرّك اليوم (مساهمة في المحفظة) والتدفقات</span></div>
+            <div class="egx-kval" style="font-size:13px;line-height:1.45">${bestR&&bestR.dChg>0?`<span class="up">▲ ${esc(bestR.sym)} <b dir="ltr">${bestR.dPct!=null?sg(bestR.dPct,2)+'%':'—'}</b> <small style="opacity:.75;font-weight:600">مساهمة <bdi dir="ltr">${sg((bestR.contribBps||0)/100,2)}%</bdi></small></span>`:'—'}${worstR&&worstR.dChg<0?` <span class="dn">▼ ${esc(worstR.sym)} <b dir="ltr">${worstR.dPct!=null?sg(worstR.dPct,2)+'%':'—'}</b> <small style="opacity:.75;font-weight:600">مساهمة <bdi dir="ltr">${sg((worstR.contribBps||0)/100,2)}%</bdi></small></span>`:''}</div>
             <div class="egx-ksub">${lastFl?`<span>أجانب: <b class="${cls(lastFl.fo)}" dir="ltr">${sg(lastFl.fo,1)}م</b></span><span>· مؤسسات: <b class="${cls(lastFl.inst)}" dir="ltr">${sg(lastFl.inst,1)}م</b></span>`:'<span>لا توجد تدفقات</span>'}</div>
           </div>
         </div>
@@ -13805,7 +13805,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 </script>
 <script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v285';
+  const APP_VER = 'v286';
   window.__mfAppVersion = APP_VER;
   function paintVer(){
     const actions = document.querySelector('.hdr-actions') || document.querySelector('header, .hdr, #hdr');
@@ -13839,5 +13839,37 @@ html body button,html body [data-a],html body [data-t],html body nav button,html
 /* أنيميشن الدخول كانت تُعاد مع كل إعادة رسم (حتى التحديث التلقائي للأسعار) */
 html body .k,html body .bar>i,html body .dv svg,html body .ic svg,html body .c,html body .hero,html body .bx{animation:none!important}
 </style>
+<style id="mf-v286-polish-css">
+/* v286 — صقل: أرقام منتظمة، ضغطة مرئية، زر صعود لا يحجب المحتوى */
+:root{--mf-ease:cubic-bezier(.22,1,.36,1)}
+html{-webkit-tap-highlight-color:transparent}
+td,th,[dir="ltr"],.egx-kval,.egx-ksub b{font-variant-numeric:tabular-nums lining-nums}
+:where(button,[role="button"]){touch-action:manipulation}
+:where(button,[role="button"]):active{transform:scale(.97)}
+#mfTopBtn{transition:opacity .25s var(--mf-ease),transform .3s var(--mf-ease)!important}
+#mfTopBtn.mf-away{opacity:0!important;transform:translateY(12px) scale(.9)!important;pointer-events:none}
+.egx-kval small{font-size:10px}
+@media (prefers-reduced-motion:reduce){#mfTopBtn{transition:none!important}:where(button,[role="button"]):active{transform:none}}
+</style>
+<script id="mf-v286-polish-js">
+(function(){
+  if (window.__mfV286) return; window.__mfV286 = true;
+  /* زر الصعود يختفي أثناء النزول ويظهر عند الرجوع للأعلى، فلا يغطي الأزرار */
+  var lastY = window.scrollY || 0, raf = 0, idle = 0;
+  addEventListener('scroll', function(){
+    if (raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = 0;
+      var btn = document.getElementById('mfTopBtn'); if (!btn) return;
+      var y = window.scrollY || 0, dy = y - lastY;
+      if (dy > 6) btn.classList.add('mf-away');
+      else if (dy < -6) btn.classList.remove('mf-away');
+      lastY = y;
+      clearTimeout(idle);
+      idle = setTimeout(function(){ btn.classList.remove('mf-away'); }, 1400);
+    });
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
