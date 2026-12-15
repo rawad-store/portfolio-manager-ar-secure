@@ -3708,14 +3708,16 @@ document.addEventListener('click',function(e){
     if(tab==='egx'&&!silent)render();
     else if(tab==='egx'&&silent){const p=document.querySelector('#egxBar .egx-pill');if(p){p.className='egx-pill busy';p.textContent='جاري التحديث...';}}
     const queue=S.egx.h.map(r=>r[0]),px=S.egx.px;
-    let liveOk=0;
+    let liveOk=0,dataChanged=false;
     const worker=async()=>{
       while(queue.length){
         const sym=queue.shift();
         const q=await fetchEgxQuote(sym,px);
         if(q&&!q.err&&q.price>0){
-          const prevDiv=S.egx.q[sym]&&S.egx.q[sym].div1Y;
+          const prevQ=S.egx.q[sym];
+          const prevDiv=prevQ&&prevQ.div1Y;
           if(!(q.div1Y>0)&&prevDiv>0)q.div1Y=prevDiv;
+          if(!prevQ||prevQ.price!==q.price||prevQ.prev!==q.prev||prevQ.chgPct!==q.chgPct||prevQ.status!==q.status)dataChanged=true;
           S.egx.q[sym]=q;
           if(q.source!=='ذاكرة محلية')liveOk++;
         }
@@ -3733,6 +3735,7 @@ document.addEventListener('click',function(e){
         const j=await r.json(),d=j&&j.data&&j.data[0]&&j.data[0].d;
         if(Array.isArray(d)&&d[0]>0&&isFinite(+d[0])){
           const price=+d[0],chgPct=d[1]!=null&&isFinite(+d[1])?+d[1]:null,prev=d[5]!=null&&isFinite(+d[5])&&+d[5]>0?+d[5]:(chgPct!=null&&1+chgPct/100>0?price/(1+chgPct/100):null);
+          const prevIdx=S.egx.idx30;if(!prevIdx||prevIdx.price!==price||prevIdx.chgPct!==chgPct)dataChanged=true;
           S.egx.idx30={price,chgPct,chgPts:prev!=null?price-prev:null,vol:d[2]!=null&&isFinite(+d[2])?+d[2]:null,high:d[3]!=null&&isFinite(+d[3])?+d[3]:null,low:d[4]!=null&&isFinite(+d[4])?+d[4]:null,prev,time:Date.now(),source:'TradingView'};
         }
       }catch(_){}
@@ -3747,14 +3750,14 @@ document.addEventListener('click',function(e){
     }finally{
       egxBusy=false;
       const ae=document.activeElement;const typing=ae&&ae.closest&&ae.closest('#app input,#app textarea,#app select');
-      if(silent&&liveOk===0){
+      if(silent&&(liveOk===0||!dataChanged)){
         const p=document.querySelector('#egxBar .egx-pill');
         if(p){
           const ageMin=S.egx.lastFetch?Math.round((Date.now()-S.egx.lastFetch)/60000):null;
           p.className='egx-pill '+(navigator.onLine===false?'warn':(ageMin!==null&&ageMin<=15?'live':'warn'));
           p.textContent=navigator.onLine===false?'دون اتصال (محفوظة)':ageMin===null?'بانتظار التحديث':ageMin<=1?'محدّث الآن':'منذ '+N(ageMin)+' د';
         }
-      }else if(!typing&&typeof render==='function')render();
+      }else if(!typing&&(changed||manual)&&typeof render==='function')render();
     }
   }
 
@@ -12289,6 +12292,23 @@ body.mf-quiet-render #app *::after {
   animation: none !important;
   transition: none !important;
 }
+#app.mf-same-view,
+#app.mf-same-view > .c,
+#app.mf-same-view > .hero,
+#app.mf-same-view > .bx,
+#app.mf-same-view > details.c,
+#app.mf-same-view > section,
+#app.mf-same-view > div,
+#app.mf-same-view > details,
+#app.mf-same-view .k,
+#app.mf-same-view .bar > i,
+#app.mf-same-view .dv svg,
+#app.mf-same-view .ic svg,
+#app.mf-same-view .mf-anim-enter,
+#app.mf-same-view .egx-lens-anim,
+#app.mf-same-view #egxFocus {
+  animation: none !important;
+}
 
 /* Print */
 @media print {
@@ -12765,9 +12785,12 @@ body.mf-quiet-render #app *::after {
         appEl.style.minHeight = '';
       }
       if (isSameView && prevTab) {
+        if (appEl) appEl.classList.add('mf-same-view');
         document.body.classList.add('mf-quiet-render');
         clearTimeout(quietTimer);
-        quietTimer = setTimeout(() => document.body.classList.remove('mf-quiet-render'), 420);
+        quietTimer = setTimeout(() => document.body.classList.remove('mf-quiet-render'), 90);
+      } else if (appEl) {
+        appEl.classList.remove('mf-same-view');
       }
 
       const res = origRender.apply(this, arguments);
@@ -13213,7 +13236,7 @@ header.mf-scrolled {
 
   // 4. دخول متدرج ناعم للبطاقات عند التبديل بين التبويبات
   function animateVisibleCards() {
-    if (prefersReduced() || document.body.classList.contains('mf-quiet-render')) return;
+    const appNode = document.getElementById('app'); if (prefersReduced() || document.body.classList.contains('mf-quiet-render') || (appNode && appNode.classList.contains('mf-same-view'))) return;
     const cards = document.querySelectorAll('#app .c, #app .hero');
     let delay = 0;
     cards.forEach((el) => {
@@ -13295,6 +13318,60 @@ h1, h2, h3, .c > h2, .c > summary > b {
 #app input:not([type="checkbox"]):not([type="radio"]):focus, #app select:focus, #app textarea:focus {
   border-color: var(--ac);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 18%, transparent);
+}
+
+.egx-pill, #egxBar .egx-badge {
+  background: var(--sf2);
+  color: var(--ink2, var(--ink));
+  border-color: var(--ln);
+}
+.egx-pill.live {
+  background: var(--up-bg, rgba(5,150,105,.10));
+  color: var(--up);
+  border-color: color-mix(in srgb, var(--up) 35%, transparent);
+}
+.egx-pill.warn {
+  background: var(--au-bg, rgba(217,119,6,.10));
+  color: var(--au);
+  border-color: color-mix(in srgb, var(--au) 35%, transparent);
+}
+.egx-pill.busy {
+  background: var(--ac-soft, rgba(13,148,136,.10));
+  color: var(--ac);
+  border-color: color-mix(in srgb, var(--ac) 35%, transparent);
+}
+#egxBar .egx-badge.up {
+  background: var(--up-bg, rgba(5,150,105,.10));
+  color: var(--up);
+  border-color: color-mix(in srgb, var(--up) 35%, transparent);
+}
+#egxBar .egx-badge.dn {
+  background: var(--dn-bg, rgba(225,29,72,.10));
+  color: var(--dn);
+  border-color: color-mix(in srgb, var(--dn) 35%, transparent);
+}
+#egxBar .egx-badge.au {
+  background: var(--au-bg, rgba(217,119,6,.10));
+  color: var(--au);
+  border-color: color-mix(in srgb, var(--au) 35%, transparent);
+}
+
+#lkp, #mfTopBtn, #ov-jump, #ptr, .an-pil, .an-score-badge, .backupUpload, .bc, .bleg span, .br, .br>i, .brand h1 span, .car, .ch, .cxs, .egx-bar, .egx-fh, .egx-focus, .egx-prev, .egx-sec-row, .egx-sec-tag, .egx-tile, .fbar, .fsx, .gapn, .gcd, .gf, .gst, .hms, .ir, .lvb, .lvr, .mf-ai-act, .mf-ai-badge, .mf-ai-btn, .mf-ai-copy, .mf-ai-narr, .mf-ai-panel, .mf-btn, .mf-chart-card, .mf-chart-fallback, .mf-cmd-head, .mf-cmd-kbd, .mf-deploy-box, .mf-deploy-inp input, .mf-deploy-presets button, .mf-deploy-row, .mf-dialog-input, .mf-flow-seg, .mf-health-subgrid span, .mf-hero-chip, .mf-ins li, .mf-intel-act, .mf-intel-card, .mf-intel-pill, .mf-lab-auto-bar, .mf-lab-ctrl, .mf-lab-ins, .mf-lab-kpi, .mf-lab-preset, .mf-lbtn, .mf-li, .mf-ms-acts, .mf-ms-item, .mf-ov-alert, .mf-ov-intel, .mf-ov-pill, .mf-ov-pulse, .mf-paste-box, .mf-pil, .mf-pil-tip, .mf-qbtn, .mf-sig-pill, .mf-tech-pill, .mf-trade-box, .mf-trade-item, .mf-v86-box, .mf-v86-card, .miniBars, .rpt-h, .sab, .tx-top li, .wif, .wir {
+  border-color: var(--ln);
+}
+.mf-range-bar>i {
+  border-color: var(--sf);
+}
+.an-pil {
+  background: var(--sf2);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.an-pil-bar {
+  background: var(--sf3);
+}
+.an-pil-bar > i {
+  background: linear-gradient(90deg, var(--ac), var(--ac2));
 }
 </style>
 <script id="mf-v247-pro-enhancements">
@@ -13648,7 +13725,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 </script>
 <script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v271';
+  const APP_VER = 'v279';
   window.__mfAppVersion = APP_VER;
   function paintVer(){
     const actions = document.querySelector('.hdr-actions') || document.querySelector('header, .hdr, #hdr');
