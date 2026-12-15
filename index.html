@@ -13256,6 +13256,7 @@ header.mf-scrolled {
     let lx = 0, ly = 0;
 
     document.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
       const card = e.target && e.target.closest ? e.target.closest('.c, .k') : null;
       if (!card) return;
       lastTarget = card;
@@ -13805,7 +13806,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 </script>
 <script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v286';
+  const APP_VER = 'v288';
   window.__mfAppVersion = APP_VER;
   function paintVer(){
     const actions = document.querySelector('.hdr-actions') || document.querySelector('header, .hdr, #hdr');
@@ -13824,6 +13825,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 })();
 </script>
 <style id="mf-perf-v282">
+button, a, input, select, textarea, [role="button"] { touch-action: manipulation; }
 /* v282 — أداء الجوال: إيقاف الأنيميشن اللانهائية وطبقات الضبابية (كانت تُعيد الرسم 60 مرة/ثانية حتى والتطبيق ساكن) */
 html body .hero.mf-v3-rim,html body .hero:after,html body .mf-v3-card::before,html body .mf-v3-card .mf-v3-main b,
 html body .mf-v3-card .mf-v3-badge i,html body .mf-dot-live,html body header,html body section.c{animation:none!important}
