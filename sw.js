@@ -1,4 +1,4 @@
-/* محفظتي — Service Worker v299
+/* محفظتي — Service Worker v306
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين.
 
    v286 — توضيح نسبة «أكبر محرّك» (السهم مقابل المساهمة) وزر صعود لا يحجب المحتوى.
@@ -13,7 +13,7 @@
    • فتح التطبيق فورًا من الذاكرة المؤقتة (stale-while-revalidate) بدل انتظار تحميل ملف ~1.3MB من الشبكة في كل مرة.
      يُجلب التحديث في الخلفية ويظهر عند الفتح التالي.
    • العمل دون اتصال كما كان سابقًا. */
-const VERSION = 'v299';
+const VERSION = 'v310';
 const CACHE = 'mahfazati-' + VERSION;
 const MAX_ENTRIES = 50;
 const CORE = [
@@ -66,13 +66,15 @@ self.addEventListener('activate', (event) => {
 
 async function trimCache(cache) {
   const keys = await cache.keys();
-  if (keys.length <= MAX_ENTRIES) return;
+  let remaining = keys.length;
+  if (remaining <= MAX_ENTRIES) return;
   const corePaths = CORE.map((p) => p.replace('./', ''));
   for (const key of keys) {
-    if (keys.length <= MAX_ENTRIES) break;
+    if (remaining <= MAX_ENTRIES) break;
     const isCore = key.url === SHELL || corePaths.some((p) => (p ? key.url.endsWith(p) : key.url.endsWith('/')));
     if (!isCore) {
       await cache.delete(key);
+      remaining--;
     }
   }
 }
