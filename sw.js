@@ -1,6 +1,6 @@
-/* محفظتي — Service Worker v268
+/* محفظتي — Service Worker v271
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين. */
-const VERSION = 'v268';
+const VERSION = 'v271';
 const CACHE = 'mahfazati-' + VERSION;
 const MAX_ENTRIES = 50;
 const CORE = [
@@ -32,7 +32,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('mahfazati-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -65,7 +65,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((m) => m || caches.match('./index.html') || caches.match('./')))
+        .catch(async () => (await caches.match(req)) || (await caches.match('./index.html')) || (await caches.match('./')) || Response.error())
     );
     return;
   }
@@ -96,7 +96,7 @@ self.addEventListener('fetch', (event) => {
             });
           }
           return res;
-        }).catch(() => caches.match('./index.html'));
+        }).catch(async () => (await caches.match('./index.html')) || Response.error());
       })
     );
   }

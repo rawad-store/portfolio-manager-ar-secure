@@ -4215,7 +4215,8 @@ document.addEventListener('click',function(e){
       // 2. Sync fresher live prices & holdings/cash from Basira
       S.egx.q=S.egx.q||{};
       const basiraNewerThanSync=bTs>0&&bTs>lastSyncTs;
-      if(Array.isArray(b.holdings)&&b.holdings.length){
+      const bStocksInit=b.stocksInit===true||(Array.isArray(b.holdings)&&b.holdings.length>0)||(Array.isArray(b.tradeLog)&&b.tradeLog.length>0);
+      if(Array.isArray(b.holdings)&&bStocksInit){
         if(basiraNewerThanSync){
           const bSyms=new Set(b.holdings.map(x=>String(x?.sym||'').trim().toUpperCase().replace(/\.CA$/,'')).filter(Boolean));
           const prevLen=S.egx.h.length;
@@ -4229,12 +4230,13 @@ document.addEventListener('click',function(e){
           const price=sNum(bh.price,0,1e7),prevP=sNum(bh.prev,0,1e7),qty=sNum(bh.qty,0,1e10),cost=sNum(bh.cost,0,1e7);
           const curQ=S.egx.q[sym]||{};
           const qTs=Number(curQ.cachedAt||0);
-          if(price!==null&&price>0&&(!curQ.price||(bTs>0&&bTs>qTs))){
+          const bPriceTs=sNum(bh.priceTs,0,1e15)||bTs;
+          if(price!==null&&price>0&&(!curQ.price||(bPriceTs>0&&bPriceTs>qTs))){
             S.egx.q[sym]={
               ...curQ,
               price:price,
               prev:(prevP!==null&&prevP>0)?prevP:(curQ.prev||price),
-              cachedAt:bTs||Date.now(),
+              cachedAt:bPriceTs||Date.now(),
               source:'بصيرة (تلقائي)'
             };
             changed=true;
@@ -4306,8 +4308,11 @@ document.addEventListener('click',function(e){
   }
   window.syncFromBasiraQuiet=syncFromBasiraQuiet;
 
+  let _lastBasiraRaw='';
   window.addEventListener('storage',e=>{
     if(e.key==='basira_egx_state_v1'&&e.newValue){
+      if(e.newValue===_lastBasiraRaw)return;
+      _lastBasiraRaw=e.newValue;
       syncFromBasiraQuiet(true);
     }
   });
@@ -13643,7 +13648,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 </script>
 <script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v268';
+  const APP_VER = 'v271';
   window.__mfAppVersion = APP_VER;
   function paintVer(){
     const actions = document.querySelector('.hdr-actions') || document.querySelector('header, .hdr, #hdr');
