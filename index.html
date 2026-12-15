@@ -13385,6 +13385,36 @@ h1, h2, h3, .c > h2, .c > summary > b {
     white-space: nowrap !important;
   }
 }
+
+.sh .chips {
+  position: static !important;
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  gap: 6px !important;
+  padding: 2px 0 !important;
+  margin: 0 0 8px !important;
+}
+.sh .chips button {
+  flex: 1 1 auto !important;
+  min-height: 38px !important;
+  padding: 6px 10px !important;
+  font-size: 13px !important;
+  white-space: nowrap !important;
+}
+#qf .g > label:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+#qf > p:last-of-type {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  margin: 12px 0 0 !important;
+}
+#qf > p:last-of-type button {
+  width: 100% !important;
+  margin: 0 !important;
+  justify-content: center !important;
+}
 </style>
 <script id="mf-v247-pro-enhancements">
 (function(){
@@ -13480,7 +13510,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 
     // #4 Alpha vs EGX30 & Max Drawdown in an/egx
     if (curTab === 'an' || curTab === 'egx') {
-      const target = document.getElementById(curTab === 'an' ? 'app' : 'egx-kpi');
+      const target = document.getElementById(curTab === 'an' ? 'an-hero' : 'egx-kpi');
       if (target) {
         let flows = [];
         try { flows = JSON.parse(localStorage.getItem('mf_egx_flows_v1') || '[]'); } catch (_) {}
@@ -13506,8 +13536,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
             box = document.createElement('section');
             box.id = 'mfAlphaDdCard';
             box.className = 'c';
-            if (curTab === 'egx') target.after(box);
-            else target.prepend(box);
+            target.after(box);
           }
           const alpha = (portRet !== null && egxRet !== null) ? (portRet - egxRet) : null;
           box.innerHTML = '<h2>📐 قياس الأداء والمخاطر مقابل EGX30</h2><div class="ks">' +
@@ -13737,7 +13766,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 </script>
 <script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v280';
+  const APP_VER = 'v281';
   window.__mfAppVersion = APP_VER;
   function paintVer(){
     const actions = document.querySelector('.hdr-actions') || document.querySelector('header, .hdr, #hdr');
