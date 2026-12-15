@@ -10665,7 +10665,9 @@ section.c{animation:mfIn linear both;animation-timeline:view();animation-range:e
 :root,:root[data-theme=dark]{--h-bg:linear-gradient(160deg,#124a37 0%,#0b2f24 48%,#07201a 100%);--h-sheen:#c9fbe6;--h-a1:rgba(52,211,153,.30);--h-a2:rgba(229,190,103,.20);--h-a3:rgba(56,189,248,.14);--h-gl:rgba(52,211,153,.24)}
 :root[data-theme=light]{--h-bg:linear-gradient(160deg,#fbfffc 0%,#e8f7ee 48%,#dbf0e4 100%);--h-sheen:#0f9a6a;--h-a1:rgba(16,185,129,.26);--h-a2:rgba(217,160,40,.22);--h-a3:rgba(56,189,248,.16);--h-gl:rgba(16,185,129,.20)}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]):not([data-theme=light]){--h-bg:linear-gradient(160deg,#fbfffc,#dbf0e4);--h-sheen:#0f9a6a;--h-a1:rgba(16,185,129,.26);--h-a2:rgba(217,160,40,.22);--h-a3:rgba(56,189,248,.16);--h-gl:rgba(16,185,129,.20)}}
-.hero.mf-v3-rim .mf-v3-card{isolation:isolate;background:radial-gradient(240px circle at var(--mx,88%) var(--my,6%),var(--h-gl),transparent 62%),var(--h-bg)!important}
+.hero.mf-v3-rim .mf-v3-card{isolation:isolate;background:radial-gradient(240px circle at 88% 6%,var(--h-gl),transparent 62%),var(--h-bg)!important}
+@media(hover:hover) and (pointer:fine){.hero.mf-v3-rim .mf-v3-card{background:radial-gradient(240px circle at var(--mx,88%) var(--my,6%),var(--h-gl),transparent 62%),var(--h-bg)!important}}
+@media(hover:none),(pointer:coarse){body{background-attachment:scroll!important}}
 .mf-v3-card::before{content:"";position:absolute;inset:-35%;z-index:-1;pointer-events:none;filter:blur(30px);opacity:.85;background:radial-gradient(38% 30% at 22% 28%,var(--h-a1),transparent 70%),radial-gradient(34% 28% at 82% 70%,var(--h-a2),transparent 70%),radial-gradient(30% 26% at 70% 12%,var(--h-a3),transparent 70%);animation:mfAurora 16s ease-in-out infinite alternate}
 @keyframes mfAurora{to{transform:translate(7%,-5%) rotate(8deg) scale(1.08)}}
 .mf-v3-card .mf-v3-main b{background:linear-gradient(100deg,var(--h-ink) 42%,var(--h-sheen) 50%,var(--h-ink) 58%) 100%/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;animation:mfSheen 8s ease-in-out infinite}
@@ -10681,7 +10683,7 @@ section.c{animation:mfIn linear both;animation-timeline:view();animation-range:e
 @media(forced-colors:active){.mf-v3-card .mf-v3-main b{-webkit-text-fill-color:CanvasText;background:none}.mf-v3-card::before{display:none}}
 </style>
 <script id="mf-hero-glow">
-(()=>{let t=0;const h=e=>{const c=e.target.closest&&e.target.closest('.mf-v3-card');if(!c||t)return;t=requestAnimationFrame(()=>{t=0;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})};document.addEventListener('pointermove',h,{passive:true});document.addEventListener('pointerdown',h,{passive:true})})();
+(()=>{if(!window.matchMedia||!window.matchMedia('(hover: hover) and (pointer: fine)').matches)return;let t=0;const h=e=>{if(e.pointerType&&e.pointerType!=='mouse')return;const c=e.target&&e.target.closest&&e.target.closest('.mf-v3-card');if(!c||t)return;t=requestAnimationFrame(()=>{t=0;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})};document.addEventListener('pointermove',h,{passive:true})})();
 </script>
 <style id="mf-v196-fix">
 /* v196 — إصلاح: اللمعان كان يُخفي أجزاء من الرقم؛ وأرقام تفصيل المعادلة كانت تضخَّم بقاعدة .hero b القديمة؛ ألوان فاتحة غير مقروءة في الوضع الفاتح */
@@ -14006,7 +14008,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 </script>
 <script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v298';
+  const APP_VER = 'v299';
   window.__mfAppVersion = APP_VER;
   function paintVer(){
     const actions = document.querySelector('.hdr-actions') || document.querySelector('header, .hdr, #hdr');
