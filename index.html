@@ -13373,6 +13373,18 @@ h1, h2, h3, .c > h2, .c > summary > b {
 .an-pil-bar > i {
   background: linear-gradient(90deg, var(--ac), var(--ac2));
 }
+
+@media (min-width: 640px) {
+  header button.ib.mf-cmd-trigger,
+  header button.ib.mf-lab-trigger {
+    width: auto !important;
+    min-width: 38px !important;
+    padding: 0 11px !important;
+    flex: 0 0 auto !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+  }
+}
 </style>
 <script id="mf-v247-pro-enhancements">
 (function(){
@@ -13725,7 +13737,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 </script>
 <script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v279';
+  const APP_VER = 'v280';
   window.__mfAppVersion = APP_VER;
   function paintVer(){
     const actions = document.querySelector('.hdr-actions') || document.querySelector('header, .hdr, #hdr');
