@@ -595,7 +595,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.2</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.3</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -725,11 +725,10 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         <div class="card-sub">يعمل تلقائيًا فور فتح اللوحة (بالمحرك الكمي المحلي، ويتحول تلقائيًا إلى Google Gemini API عند حفظ مفتاحك محليًا على جهازك). يقرأ تلقائيًا جميع تقارير اللوحة (الثروة، السيولة والزكاة، توزيع الأصول، جميع الأسهم الفردية، حركة المستثمرين، أداء الفترات، والتغيرات اليومية) لإصدار قرارات وتوصيات رقمية دقيقة.</div>
         <div class="ai-row">
           <select id="aiModel" class="ai-sel" aria-label="نموذج الذكاء الاصطناعي">
-            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (سريع وموصى به)</option>
-            <option value="gemini-3-flash-preview">Gemini 3 Flash Preview (جيل حديث سريع)</option>
-            <option value="gemini-3-pro-preview">Gemini 3 Pro Preview (تحليل استراتيجي متقدم)</option>
-            <option value="gemini-2.5-pro">Gemini 2.5 Pro (تحليل عميق)</option>
-            <option value="gemini-2.5-flash">Gemini 2.5 Flash (للحسابات القديمة)</option>
+            <option value="gemini-3-pro-preview">Gemini 3 Pro Preview (أقصى دقة وعمق استراتيجي)</option>
+            <option value="gemini-3-flash-preview">Gemini 3 Flash Preview (دقة عالية وسرعة ممتازة)</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (تحليل كمّي عميق)</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (فائق السرعة ومستقر)</option>
           </select>
           <input id="aiKey" class="ai-inp" type="password" dir="ltr" autocomplete="off" placeholder="أدخل مفتاح Gemini API (AIza...)">
         </div>
@@ -749,7 +748,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.2</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.3</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -2936,8 +2935,8 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         systemInstruction: { parts: [{ text: sysText }] },
         contents: [{ parts: [{ text: userJsonText }] }],
         generationConfig: {
-          temperature: 0.1,
-          maxOutputTokens: 4096,
+          temperature: 0,
+          maxOutputTokens: 6144,
           responseMimeType: 'application/json',
           responseSchema: schema
         }
@@ -3055,24 +3054,30 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         '4) أعطِ الأولوية القصوى لحماية الزكاة المتبقية وغطاء 3 أقساط عقار قبل اقتراح أي استثمار أو ضخ للفائض.',
         '5) في stockByStockActions قيّم الأسهم المتجاوزة للسقف أو التي ضربت تنبيه السعر أو تحركت بحدة مع تحديد السعر/الكمية.',
         '6) في marketPulseVerdict اربط اتجاه EGX30 وزخم الأجانب/العرب/المصريين بأداء محفظتك مقابل المؤشر (Alpha).',
-        '7) إذا احتوت dataQuality.warnings على تحذيرات، اعكس ذلك في confidenceLevel ونبّه لعدم البناء على أسعار قديمة.'
+        '7) إذا احتوت dataQuality.warnings على تحذيرات، اعكس ذلك في confidenceLevel ونبّه لعدم البناء على أسعار قديمة.',
+        '8) اكتب بالعربية الفصحى الخالصة فقط دون إدخال كلمات إنجليزية (باستثناء رموز الأسهم مثل AMOC أو مؤشر EGX30)، وبيّن الترابط بين السيولة والادخار الشهري وتوازن الفئات.'
       ].join('\n');
 
-      let usedModel = aiModelEl.value || 'gemini-3.5-flash-lite';
-      let structured;
-      try {
-        structured = await callGeminiStructured(usedModel, key, sysText, JSON.stringify(snapshot));
-      } catch (e1) {
-        const msg = String((e1 && e1.message) || '').toLowerCase();
-        const canFallback = usedModel !== 'gemini-3.5-flash-lite' && (e1.status === 404 || e1.status === 400 || msg.includes('no longer available') || msg.includes('not found'));
-        if (canFallback) {
-          usedModel = 'gemini-3.5-flash-lite';
-          aiModelEl.value = usedModel;
-          try { localStorage.setItem(AI_MODEL_STORE, usedModel); } catch (_) {}
+      const chosen = aiModelEl.value || 'gemini-3-pro-preview';
+      const chain = [chosen, 'gemini-3-flash-preview', 'gemini-3.5-flash-lite'].filter((v, i, a) => v && a.indexOf(v) === i);
+      let usedModel = chain[0];
+      let structured = null;
+      let lastErr = null;
+      for (let i = 0; i < chain.length; i++) {
+        usedModel = chain[i];
+        try {
           structured = await callGeminiStructured(usedModel, key, sysText, JSON.stringify(snapshot));
-          toast('تم التحويل تلقائياً إلى Gemini 3.5 Flash-Lite');
-        } else {
-          throw e1;
+          if (i > 0) {
+            aiModelEl.value = usedModel;
+            try { localStorage.setItem(AI_MODEL_STORE, usedModel); } catch (_) {}
+            toast(`تم التحويل تلقائياً إلى ${usedModel}`);
+          }
+          break;
+        } catch (errTry) {
+          lastErr = errTry;
+          const msg = String((errTry && errTry.message) || '').toLowerCase();
+          const retryable = errTry.status === 404 || errTry.status === 400 || errTry.status === 429 || msg.includes('no longer available') || msg.includes('not found') || msg.includes('quota') || msg.includes('overloaded');
+          if (!retryable || i === chain.length - 1) throw errTry;
         }
       }
       const nowTime = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }).format(new Date());
