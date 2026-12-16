@@ -1,5 +1,33 @@
-/* محفظتي — Service Worker v306
+/* محفظتي — Service Worker v333
+
+   v333 — استقبال أرصدة رأس المال والرسوم والتوزيعات من بصيرة وحفظ رابط العودة السريع.
+
+   v332 — مواءمة تواريخ جدول سداد العقار (أول قسط 2026-11-14 ومواعيد الصيانة والتشطيب والضريبة) تلقائيًا مع العقد.
+
+   v331 — تحصين المزامنة الصامتة مع بصيرة (stocksInit) وتحسين عرض الالتزامات الصفرية في المركز المالي.
+
+   v330 — التخزين «من الذاكرة أولًا» صار لملفات محفظتي الأساسية فقط، ومن ذاكرتها وحدها.
+
+   v329 — موازنة الشبكات ذات العمودين عند وجود عنصر أخير فردي (.mf-pillars و .g و .ks) في جميع التبويبات.
+
+   v328 — تحسين ترتيب خلية العائد (Dietz + خام) وتنسيق اتجاه التاريخ في بطاقات الفترات وموازنة الصف الأخير.
+
+   v327 — إضافة قاعدة .sr-only لإخفاء النص الوصفي المكرر لقارئات الشاشة أعلى شلال الفترات.
+
+   v326 — ضبط اتجاه الأرقام والنسب المئوية (خام، / 100، نسبة الانحراف، تحسّن التوازن) وإضافة وحدة ج.م لمبلغ التطهير.
+
+   v325 — منع قص نص عائد السوق في بطاقة حول الزكاة وإظهاره في سطر مستقل واضح.
+
+   v324 — توحيد إشارة نسبة حول الزكاة مع صافي النمو وإظهار عائد السوق بوضوح، ومنع قص «رجب 1448 هـ» و«شهادة فيصل» على الشاشات الضيقة.
+
+   v323 — تمرير زر استعادة البداية مباشرة إلى قسم النسخ الاحتياطية، ومنع إرجاع HTML لطلبات الأصول غير المستندية دون اتصال.
+
+   v322 — كارت «استعادة نسخة احتياطية» في شاشة البداية عندما يكون التطبيق فارغًا.
+
    غيّر رقم VERSION عند كل تحديث للتطبيق ليُحدَّث عند المستخدمين.
+   يجب أن يكون اسم الملف على الخادم sw.js (حروف صغيرة) لأن التطبيق يسجّله بهذا الاسم.
+
+   v321 — معالجة طلبات الخطوط دون اتصال بلا خطأ (Response.error بدل undefined)، وتقليم ذاكرة الخطوط، وتوافق رقم الإصدار مع رقم التطبيق.
 
    v286 — توضيح نسبة «أكبر محرّك» (السهم مقابل المساهمة) وزر صعود لا يحجب المحتوى.
 
@@ -13,7 +41,7 @@
    • فتح التطبيق فورًا من الذاكرة المؤقتة (stale-while-revalidate) بدل انتظار تحميل ملف ~1.3MB من الشبكة في كل مرة.
      يُجلب التحديث في الخلفية ويظهر عند الفتح التالي.
    • العمل دون اتصال كما كان سابقًا. */
-const VERSION = 'v310';
+const VERSION = 'v333';
 const CACHE = 'mahfazati-' + VERSION;
 const MAX_ENTRIES = 50;
 const CORE = [
@@ -134,18 +162,23 @@ self.addEventListener('fetch', (event) => {
       const cache = await caches.open(CACHE);
       const cached = await cache.match(req);
       const net = fetch(req).then(async (res) => {
-        if (res && (res.status === 200 || res.type === 'opaque')) await cache.put(req, res.clone());
+        if (res && (res.status === 200 || res.type === 'opaque')) {
+          await cache.put(req, res.clone());
+          await trimCache(cache);
+        }
         return res;
-      }).catch(() => cached);
-      if (cached) event.waitUntil(net);
-      return cached || net;
+      }).catch(() => null);
+      if (cached) { event.waitUntil(net); return cached; }
+      /* دون اتصال وبلا نسخة مخزنة: خطأ شبكة صريح بدل قيمة undefined التي تُسقط respondWith */
+      return (await net) || Response.error();
     })());
     return;
   }
 
-  if (url.origin === self.location.origin) {
+  const isCoreAsset = CORE.some((p) => new URL(p, self.registration.scope).pathname === url.pathname);
+  if (url.origin === self.location.origin && isCoreAsset) {
     event.respondWith(
-      caches.match(req).then((cached) => {
+      caches.open(CACHE).then((c) => c.match(req)).then((cached) => {
         if (cached) return cached;
         return fetch(req).then((res) => {
           if (res && res.status === 200) {
@@ -158,7 +191,7 @@ self.addEventListener('fetch', (event) => {
             );
           }
           return res;
-        }).catch(async () => (await caches.match(SHELL)) || (await caches.match('./index.html')) || Response.error());
+        }).catch(() => Response.error());
       })
     );
   }

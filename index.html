@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap"></noscript>
+<script>function mfAge(m){return m<60?'منذ '+m+' د':m<1440?'منذ '+Math.floor(m/60)+' س':'منذ '+Math.floor(m/1440)+' يوم'}</script>
 <script id="mf-chartjs-inline">
 /*!
  * Chart.js v4.4.1
@@ -179,8 +180,8 @@ body.pv .bx b,body.pv .bx i,body.pv .bx input,body.pv input[type=number],body.pv
 .br.in input:focus{outline:3px solid;outline-offset:-3px}
 .br.in input.bad{}
 .br>i:empty{visibility:hidden}
-.tagY{display:inline-block;font-size:10px;font-weight:600;border:1px solid;border-radius:999px;padding:0 7px;margin-inline-start:6px;vertical-align:middle}
-.tagA{display:inline-block;font-size:10px;border:1px solid;border-radius:999px;padding:0 7px;margin-inline-start:6px;vertical-align:middle}
+.tagY{display:inline-block;font-size:10.5px;font-weight:600;border:1px solid;border-radius:999px;padding:0 7px;margin-inline-start:6px;vertical-align:middle}
+.tagA{display:inline-block;font-size:10.5px;border:1px solid;border-radius:999px;padding:0 7px;margin-inline-start:6px;vertical-align:middle}
 .bsec{font-weight:600;font-size:13px;padding:6px 12px;border-top:1px solid}
 .qa{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .qa button{font-size:13px;padding:5px 11px}
@@ -198,7 +199,7 @@ label,input,select,textarea{min-width:0;max-width:100%}input[type=date]{min-widt
 .ib{width:40px;height:40px}body.lock{overflow:hidden}
 .ov{overscroll-behavior:contain}
 /* ===== رسوم تفاعلية ===== */
-.ic svg{width:100%;height:auto;display:block;direction:ltr;overflow:visible;touch-action:pan-y}.ic .gl{stroke:var(--ln);stroke-width:1}.ic .gt{fill:var(--mu);font-size:10px}.ic .lb{fill:var(--mu);font-size:10px;text-anchor:middle}
+.ic svg{width:100%;height:auto;display:block;direction:ltr;overflow:visible;touch-action:pan-y}.ic .gl{stroke:var(--ln);stroke-width:1}.ic .gt{fill:var(--mu);font-size:10.5px}.ic .lb{fill:var(--mu);font-size:10.5px;text-anchor:middle}
 .ic .ln{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.ic .pt rect{fill:transparent;cursor:pointer}.ic .pt circle{fill:var(--sf);stroke:var(--ac);stroke-width:2.5;opacity:0;pointer-events:none}.ic .pt line{stroke:var(--ac2);stroke-dasharray:3 3;opacity:0;pointer-events:none}.ic .pt:hover circle,.ic .pt.on circle{opacity:1}.ic .pt:hover line,.ic .pt.on line{opacity:.7}
 #tt{position:fixed;z-index:9;pointer-events:none;padding:6px 11px;border-radius:9px;font-size:12px;line-height:1.6;max-width:230px;opacity:0;transition:opacity .12s;white-space:pre-line;top:0;left:0}
 .dv circle[data-tip]{cursor:pointer;transition:stroke-width .15s}.dv circle[data-tip]:hover{stroke-width:20}.miniBars i,.bar i{cursor:pointer}
@@ -721,7 +722,7 @@ nav button,.jump a{scroll-snap-align:start}
   .hero>small{font-size:12px !important;line-height:1.55 !important}
   .hero .hrow{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important;margin-top:10px !important}
   .hero .hrow>span{padding:7px 6px !important;min-width:0 !important;border-radius:11px !important;grid-column:auto !important;text-align:center}
-  .hero .hrow>span i{font-size:10px !important;line-height:1.25 !important;margin-bottom:2px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero .hrow>span i{font-size:10.5px !important;line-height:1.25 !important;margin-bottom:2px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hero .hrow>span b{font-size:11.5px !important;line-height:1.25 !important;margin-top:1px;display:block;direction:ltr;unicode-bidi:isolate;white-space:normal !important;word-break:break-word}
   .hero .hnote{font-size:10.5px !important;line-height:1.45 !important;margin-top:7px !important}
   .mf-ov-pulse{gap:5px !important;margin-top:9px !important;padding-top:9px !important}
@@ -749,7 +750,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .mf-gauge svg{width:78px;height:78px;transform:rotate(-90deg)}
 .mf-gauge-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
 .mf-gauge-val b{font-size:20px;font-weight:900;direction:ltr}
-.mf-gauge-val small{font-size:10px}
+.mf-gauge-val small{font-size:10.5px}
 .mf-pillars{flex:1;min-width:200px;display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}
 .mf-pil{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 9px;border-radius:11px;border:1px solid;cursor:pointer;text-align:start;transition:all .15s ease}
 .mf-pil:hover,.mf-pil.on{}
@@ -1205,6 +1206,8 @@ body.lk #mfMobNav,body.lk #mfMoreSheet,body:has(.ov) #mfMobNav,body:has(.ov) #fa
 </style>
 
 <style id="mf-bottom-dock-pro-v231">
+@media (min-width: 769px) { #mfMobNav, #mfMoreSheet { display: none !important; } }
+@media (max-width: 768px) {
   #mfMobNav {
     display: grid !important;
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
@@ -1265,6 +1268,7 @@ body.lk #mfMobNav,body.lk #mfMoreSheet,body:has(.ov) #mfMobNav,body:has(.ov) #fa
     border: 1px solid rgba(13, 148, 136, 0.36) !important;
     color: #0f766e !important;
   }
+}
 </style>
 
 <style id="mf-vault-motion-pro-v232">
@@ -1454,7 +1458,7 @@ ${row('tot','صافي الأرباح المحققة','توزيعات + إغلا�
 <div class="bmsg" id="bmsg" role="status" aria-live="polite"><span data-bv="sd">${BF.sd(b)}</span></div>
 <div class="qa"><button class="p" data-qs="Stocks:dep">+ إيداع</button><button data-qs="Stocks:div">+ توزيعات</button><button data-qs="Stocks:close">+ إغلاق صفقة</button><button data-qs="Stocks:th">+ تطهير</button><button data-qs="Stocks:fee">+ رسوم</button><button data-qs="Stocks:wd">+ سحب</button></div>
 <p class="mu" style="font-size:12px">كل الأرقام أعلاه إجمالية منذ البداية ولا تتأثر بفلتر التاريخ أسفل الصفحة. أي عملية تُسجَّلها (من زر + أو من تبويب العمليات) أو دخل شهري تُوجّهه للبورصة يُحدِّث الأرقام فورًا.</p>`}
-function bkNotice(){let t=null;try{t=+localStorage.getItem('lastBackup')||null}catch(e){}const d=t?Math.round((Date.now()-t)/864e5):null;if(d!==null&&d<=14)return'';return`<div class="notice" role="note"><span>${d===null?'لم تُنزَّل نسخة احتياطية من هذا الجهاز بعد':'آخر نسخة احتياطية منذ '+N(d)+' يومًا'} — بياناتك محفوظة على هذا الجهاز فقط.</span> <button type="button" data-a="bk">⬇ تنزيل نسخة الآن</button> <button type="button" class="ghost" data-t="hl">إدارة النسخ</button></div>`}
+function bkNotice(){let t=null;try{t=+localStorage.getItem('lastBackup')||null}catch(e){}const d=t?Math.round((Date.now()-t)/864e5):null;if(d!==null&&d<=14)return'';if(d===null&&!S.tx.length&&!S.im.length&&!(C().total>0))return'';return`<div class="notice" role="note"><span>${d===null?'لم تُنزَّل نسخة احتياطية من هذا الجهاز بعد':'آخر نسخة احتياطية منذ '+N(d)+' يومًا'} — بياناتك محفوظة على هذا الجهاز فقط.</span> <button type="button" data-a="bk">⬇ تنزيل نسخة الآن</button> <button type="button" class="ghost" data-t="hl">إدارة النسخ</button></div>`}
 function spark(qs){const v=qs.map(x=>num(x[1])).filter(x=>x>0);if(v.length<2)return'';const mx=Math.max(...v),mn=Math.min(...v),pt=v.map((y,i)=>(i/(v.length-1)*120).toFixed(1)+','+(32-(y-mn)/(mx-mn||1)*28).toFixed(1));return`<svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,36 ${pt.join(' ')} 120,36"/><polyline points="${pt.join(' ')}"/></svg>`}
 // النواة الحسابية النقية لفترات الثروة (Modified Dietz + تفكيك الضخ والسوق والصرف + فترات هجرية وزكوية)
 function mfAddDays(iso,n){const p=String(iso).split('-').map(Number);const d=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));return d.toISOString().slice(0,10);}
@@ -1496,7 +1500,7 @@ function wealthPeriods(snaps, flows, nowIso, curComp, curUsd, curOz){
     const firstInWin=arr.find(x=>x.d>=def.target&&x.d<nowIso);
     const startSnap=prevOrAt||firstInWin||null;
     if(!startSnap||startSnap.d>=endSnap.d){
-      return{...def,has:false,quality:'فجوة',qType:'gap',gapDays:0,startVal:0,endVal:endSnap.t,inflow:0,market:0,fx:0,delta:0,dietzPct:null,rawPct:null,topComp:null,waterfall:[],reconciled:true,startUsd:endSnap.usd||curUsd,endUsd:endSnap.usd||curUsd};
+      return{...def,has:false,quality:'قيد التجميع',qType:'wait',gapDays:0,startVal:0,endVal:endSnap.t,inflow:0,market:0,fx:0,delta:0,dietzPct:null,rawPct:null,topComp:null,waterfall:[],reconciled:true,startUsd:endSnap.usd||curUsd,endUsd:endSnap.usd||curUsd};
     }
     const gapDays=prevOrAt?Math.max(0,dayDiff(prevOrAt.d,def.target)):Math.max(0,dayDiff(def.target,startSnap.d));
     const totalDays=Math.max(1,dayDiff(startSnap.d,endSnap.d));
@@ -1509,8 +1513,10 @@ function wealthPeriods(snaps, flows, nowIso, curComp, curUsd, curOz){
     // أثر الصرف = Δدولار × الأصول المقومة بالدولار (الذهب + الكريبتو + النقد الأجنبي)
     const fxRatesNow=FX(curUsd);
     const fxCashEgpNow=(S.cash||[]).filter(x=>x[1]!=='EGP').reduce((a,x)=>a+num(x[2])*(fxRatesNow[x[1]]||0),0);
-    const usdAssetsUsd=(curComp?(curComp.gold+curComp.crypto+fxCashEgpNow):(endVal*0.45))/Math.max(1,endUsd);
-    const fx=r2((endUsd-startUsd)*usdAssetsUsd);
+    const _sc=startSnap.comp,usdAssetsUsd=(_sc?(num(_sc.gold)+num(_sc.crypto)+fxCashEgpNow):(curComp?(curComp.gold+curComp.crypto+fxCashEgpNow):(endVal*0.45)))/Math.max(1,startUsd);
+    const inB={};winFlows.forEach(f=>{const k=f[2]||'x';inB[k]=(inB[k]||0)+num(f[1])});
+    const fxKnown=!!(_sc&&startSnap.src!=='est'&&startSnap.usd>0&&endSnap.usd>0),_rr=endUsd/Math.max(1e-9,startUsd)-1,fxBy=fxKnown?{gold:num(_sc.gold)*_rr,crypto:num(_sc.crypto)*_rr,cash:Math.min(fxCashEgpNow,num(_sc.cash))*_rr}:{};
+    const fx=fxKnown?r2(Object.values(fxBy).reduce((a,b)=>a+b,0)):0;
     const market=r2(delta-inflow-fx);
     const denom=startVal+wFlows;
     const dietzPct=denom>0?((delta-inflow)/denom*100):null;
@@ -1520,27 +1526,22 @@ function wealthPeriods(snaps, flows, nowIso, curComp, curUsd, curOz){
     if(startSnap.comp&&endSnap.comp){
       Object.keys(compNames).forEach(k=>{
         const dv=r2(num(endSnap.comp[k])-num(startSnap.comp[k]));
-        compDiffs.push({k,name:compNames[k],col:compCols[k],dv,val:num(endSnap.comp[k])});
+        compDiffs.push({k,name:compNames[k],col:compCols[k],dv,val:num(endSnap.comp[k]),inf:r2(inB[k]||0),fxk:r2(fxBy[k]||0),mk:r2(dv-(inB[k]||0)-(fxBy[k]||0))});
       });
-      compDiffs.sort((a,b)=>Math.abs(b.dv)-Math.abs(a.dv));
-      if(compDiffs.length&&Math.abs(compDiffs[0].dv)>=1)topComp=compDiffs[0];
+      compDiffs.sort((a,b)=>Math.abs(b.mk)-Math.abs(a.mk));
+      if(compDiffs.length&&Math.abs(compDiffs[0].mk)>=1)topComp=compDiffs[0];
     }
-    const isEst=startSnap.src==='est'||endSnap.src==='est';
-    const quality=isEst?'تقديري':(gapDays>3?('فجوة '+gapDays+' يومًا'):'فعلي');
-    const qType=isEst?'est':(gapDays>3?'gap':'live');
-    const goldChg=compDiffs.find(x=>x.k==='gold')?.dv||0;
-    const egxChg=compDiffs.find(x=>x.k==='egx')?.dv||0;
-    const otherChg=r2(market-(goldChg+egxChg));
-    const waterfall=[
-      {lbl:'البداية',val:startVal,type:'base'},
-      {lbl:'ضخّ',val:inflow,type:inflow>=0?'up':'dn'},
-      {lbl:'الذهب',val:goldChg,type:goldChg>=0?'up':'dn'},
-      {lbl:'البورصة',val:egxChg,type:egxChg>=0?'up':'dn'},
-      {lbl:'سوق أخرى',val:otherChg,type:otherChg>=0?'up':'dn'},
-      {lbl:'الصرف',val:fx,type:fx>=0?'up':'dn'},
-      {lbl:'النهاية',val:endVal,type:'tot'}
-    ];
-    return{...def,has:true,startD:startSnap.d,endD:endSnap.d,quality,qType,gapDays,startVal,endVal,inflow,market,fx,delta,dietzPct,rawPct,topComp,compDiffs,waterfall,reconciled,startUsd,endUsd};
+    const isAnchor=startSnap.src==='est'&&!startSnap.comp&&endSnap.src!=='est',isEst=!isAnchor&&(startSnap.src==='est'||endSnap.src==='est');
+    const quality=isAnchor?'رصيد ربعي':isEst?'تقديري':(gapDays>3?('فجوة '+gapDays+' يومًا'):'فعلي');
+    const qType=isAnchor||isEst?'est':(gapDays>3?'gap':'live');
+    const _ty=v=>v>=0?'up':'dn',perAsset=!isEst&&compDiffs.length>0;
+    let mkBars=[];
+    if(perAsset){const big=compDiffs.filter(x=>Math.abs(x.mk)>=1),top=big.slice(0,5),rest=big.slice(5).reduce((a,x)=>a+x.mk,0),resid=r2(market-big.reduce((a,x)=>a+x.mk,0));
+      mkBars=top.map(x=>({lbl:'سوق '+x.name,val:x.mk,type:_ty(x.mk)}));
+      const oth=r2(rest+resid);if(Math.abs(oth)>=1)mkBars.push({lbl:'أصول أخرى/التزامات',val:oth,type:_ty(oth)})}
+    else mkBars=[{lbl:'السوق',val:market,type:_ty(market)}];
+    const waterfall=[{lbl:'البداية',val:startVal,type:'base'},{lbl:'ضخّ',val:inflow,type:_ty(inflow)},...mkBars,...(fxKnown?[{lbl:'الصرف',val:fx,type:_ty(fx)}]:[]),{lbl:'النهاية',val:endVal,type:'tot'}];
+    return{...def,has:true,startD:startSnap.d,endD:endSnap.d,quality,qType,gapDays,startVal,endVal,inflow,market,fx,delta,dietzPct,rawPct,topComp,compDiffs,waterfall,reconciled,startUsd,endUsd,fxNA:!fxKnown,anchor:isAnchor};
   });
 }
 
@@ -1596,7 +1597,7 @@ return`${bkNotice()}${(()=>{
     const _lo = _coords.reduce((a,b)=>b.v<a.v?b:a,_coords[0]);
     const _last = _coords[_coords.length-1];
     const _gPct = _pts[0].v>0 ? ((_last.v/_pts[0].v-1)*100) : 0;
-    _sparkGrowth = `<bdi dir="ltr">${_gPct>=0?'+':''}${Math.round(_gPct)}%</bdi> ${_sparkMode==='net'?'صافي':'منذ'} <bdi dir="ltr">${E(_pts[0].l.slice(0,4))}</bdi>`;
+    _sparkGrowth = `<bdi dir="ltr">${_gPct>=0?'+':''}${Math.round(_gPct)}%</bdi> ${_sparkMode==='net'?'بعد الإيداعات منذ':'منذ'} <bdi dir="ltr">${E(_pts[0].l.slice(0,4))}</bdi>`;
     _sparkSvg = `<svg class="mf-v3-spark" viewBox="0 0 ${_W} ${_H}" data-pts="${E(JSON.stringify(_coords.map(pt=>({x:+pt.x.toFixed(1),y:+pt.y.toFixed(1),l:pt.l,v:Math.round(pt.v)}))))}"><defs><linearGradient id="mfV3Sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--up)" stop-opacity="0.34"/><stop offset="100%" stop-color="var(--up)" stop-opacity="0"/></linearGradient></defs><line x1="${_pad}" y1="${_baseY.toFixed(1)}" x2="${_W-_pad}" y2="${_baseY.toFixed(1)}" stroke="rgba(148,163,184,0.4)" stroke-width="0.9" stroke-dasharray="2.5 2"/><path d="${_ad}" fill="url(#mfV3Sg)"/><path d="${_ld}" fill="none" stroke="var(--up)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${_lo.x.toFixed(1)}" cy="${_lo.y.toFixed(1)}" r="2" fill="var(--dn)" opacity="0.85"/><circle cx="${_hi.x.toFixed(1)}" cy="${_hi.y.toFixed(1)}" r="2" fill="var(--au)" opacity="0.9"/><circle id="mfV3SparkDot" cx="${_last.x.toFixed(1)}" cy="${_last.y.toFixed(1)}" r="3.4" fill="var(--up)" stroke="#061712" stroke-width="1.4"/></svg>`;
   }
 
@@ -1682,7 +1683,7 @@ return`${bkNotice()}${(()=>{
       ico: '🏠',
       tag: `التزام ${N(c.liab)} ج.م`,
       title: `أقساط العقار: ${N(_reMo)} ج.م/شهر`,
-      sub: `احتياطي 3 أقساط (${N(_re3)} ج.م) يترك هامش أمان ${N(Math.max(0, _afterAll))} ج.م بعد الزكاة`,
+      sub: _afterAll >= 0 ? `احتياطي 3 أقساط (${N(_re3)} ج.م) يترك هامش أمان ${N(_afterAll)} ج.م بعد الزكاة` : `احتياطي 3 أقساط (${N(_re3)} ج.م) يكشف عجزًا قدره ${N(Math.abs(_afterAll))} ج.م بعد الزكاة`,
       nav: '', st: 'RE'
     });
   }
@@ -1834,7 +1835,7 @@ return`${bkNotice()}${(()=>{
           const mm=String(+m[2]*3).padStart(2,'0'), dd=(+m[2]===1||+m[2]===4)?'31':'30';
           const qd=m[1]+'-'+mm+'-'+dd;
           if(qd<_td0 && !arr.some(x=>x.d===qd)){
-            arr.push({ d: qd, t: r2(qv), comp: null, usd: c.u, oz: S.oz, flows: 0, src: 'est', v: 2 });
+            arr.push({ d: qd, t: r2(qv), comp: null, usd: 0, oz: 0, flows: 0, src: 'est', v: 2 });
           }
         });
       }catch(_){}
@@ -1849,33 +1850,36 @@ return`${bkNotice()}${(()=>{
     return arr;
   })();
 
-  const _allFlows = flowList('0000-00-00', _td0);
+  const _allFlows = flowListK('0000-00-00', _td0);
   const _periods = wealthPeriods(_wSnaps, _allFlows, _td0, _curComp, c.u, S.oz);
   const _prevDayS = [..._wSnaps].reverse().find(x => x.d < _td0 && Math.round((D0(_td0)-D0(x.d))/864e5) <= 4) || null;
   const _pWtd = _periods.find(p => p.id === 'wtd') || {has:false};
   const _pHm = _periods.find(p => p.id === 'hm') || {has:false};
   const _pZk = _periods.find(p => p.id === 'zakat') || {has:false};
-  const _mkVel = (id, lbl, baseVal, sub, isIntraday=false, quality='فعلي', dietz=null) => {
+  const _mkVel = (id, lbl, baseVal, sub, isIntraday=false, quality='فعلي', dietz=null, bu=0) => {
     const has = baseVal > 0 && Number.isFinite(baseVal);
     const dlt = has ? (c.total - baseVal) : null;
-    const pct = dietz !== null ? dietz : (has ? (dlt / baseVal * 100) : null);
-    return { id, lbl, has, baseVal: has ? baseVal : 0, dlt, pct, sub, isIntraday, quality };
+    const rawPct = has ? (dlt / baseVal * 100) : null;
+    const pct = rawPct;
+    return { id, lbl, has, baseVal: has ? baseVal : 0, dlt, pct, dietz, sub, isIntraday, quality, bu };
   };
   const _hb0 = mfHijriBounds(_td0);
   const _velList = [
-    _prevDayS ? _mkVel('daily', 'اليومي', _prevDayS.t, 'مقابل ' + _prevDayS.d, false, _prevDayS.src==='est'?'تقديري':'فعلي')
+    _prevDayS ? _mkVel('daily', 'اليومي', _prevDayS.t, 'مقابل ' + _prevDayS.d, false, _prevDayS.src==='est'?'تقديري':'فعلي', null, _prevDayS.usd)
       : (_egxDay !== 0 ? _mkVel('daily', 'اليومي', c.total - _egxDay, 'حي · اليوم', true, 'حي') : _mkVel('daily', 'اليومي', 0, 'يبدأ من الغد')),
-    _pWtd.has ? _mkVel('wtd', 'الأسبوع', _pWtd.startVal, _pWtd.ref, false, _pWtd.quality, _pWtd.dietzPct) : _mkVel('wtd', 'الأسبوع', 0, _pWtd.ref || 'من الأحد'),
-    _pHm.has ? _mkVel('hm', 'الشهر الهجري', _pHm.startVal, _pHm.ref, false, _pHm.quality, _pHm.dietzPct) : _mkVel('hm', 'الشهر الهجري', 0, _hb0.hmLbl || 'الشهر الحالي'),
-    _pZk.has ? _mkVel('zakat', 'حول الزكاة', _pZk.startVal, _pZk.ref, false, _pZk.quality, _pZk.dietzPct)
+    _pWtd.has ? _mkVel('wtd', 'الأسبوع', _pWtd.startVal, _pWtd.ref, false, _pWtd.quality, _pWtd.dietzPct, _pWtd.startUsd) : _mkVel('wtd', 'الأسبوع', 0, _pWtd.ref || 'من الأحد'),
+    _pHm.has ? _mkVel('hm', 'الشهر الهجري', _pHm.startVal, _pHm.ref, false, _pHm.quality, _pHm.dietzPct, _pHm.startUsd) : _mkVel('hm', 'الشهر الهجري', 0, _hb0.hmLbl || 'الشهر الحالي'),
+    _pZk.has ? _mkVel('zakat', 'حول الزكاة', _pZk.startVal, _pZk.ref, false, _pZk.quality, _pZk.dietzPct, _pZk.startUsd)
       : (base > 0 ? _mkVel('yearly', 'السنوي', base, 'نهاية ' + Y0) : _mkVel('zakat', 'حول الزكاة', 0, 'بانتظار اللقطات'))
   ];
   const _velMaxPct = Math.max(1, ..._velList.filter(x => x.has && Number.isFinite(x.pct)).map(x => Math.abs(x.pct)));
+  const _fmtHD = v => { const rn = _hc==='USD' ? c.u : c.u/3.64, rb = _hc==='USD' ? v.bu : v.bu/3.64, x = c.total/rn - v.baseVal/rb; return (x>0?'+':x<0?'-':'') + Math.round(Math.abs(x)).toLocaleString('en-US'); };
   const _velHtml = _velList.map(v => {
     const clsV = !v.has ? 'nu' : (v.pct > 0.05 ? 'up' : v.pct < -0.05 ? 'dn' : 'nu');
     const arr = !v.has ? '' : (v.pct >= 0 ? '▲ ' : '▼ ');
     const pctTxt = v.has && v.pct !== null ? (arr + (v.pct >= 0 ? '+' : '') + v.pct.toFixed(2) + '%') : '—';
-    const dltTxt = v.has ? ('<bdi dir="ltr">' + _fmtH(v.dlt, true) + '</bdi> ' + _uLbl) : 'تُحتسب من الغد';
+    const _dietzNote = (v.has && v.dietz !== null && Number.isFinite(v.dietz) && Math.abs(v.dietz - v.pct) >= 0.5) ? ('<span style="display:block;opacity:.82;font-size:10px;margin-top:1px">عائد السوق: <bdi dir="ltr">' + (v.dietz >= 0 ? '+' : '') + v.dietz.toFixed(2) + '%</bdi></span>') : '';
+    const dltTxt = v.has ? ('<bdi dir="ltr">' + (v.bu>0 && _hc!=='EGP' ? _fmtHD(v) : _fmtH(v.dlt, true)) + '</bdi> ' + _uLbl + _dietzNote) : 'تُحتسب من الغد';
     const barW = v.has && v.pct !== null ? Math.min(100, Math.max(10, Math.abs(v.pct) / _velMaxPct * 100)) : 0;
     const refShort = (v.quality === 'تقديري' ? '≈ ' : '') + v.sub.replace(/^مقابل\s+/,'').replace(/^من\s+/,'').replace(/^الأحد\s+/,'أحد ').replace(/^\d{4}-(\d{2}-\d{2})$/,'$1').replace(/\s*هـ.*$/,' هـ');
     return `<button type="button" class="mf-v3-vtile ${clsV}" data-v3vel="${v.id}" data-v3vel-base="${v.baseVal}" data-v3vel-sub="${E(v.sub)}" aria-pressed="false" title="${E(v.lbl + ' · ' + v.sub)}">
@@ -1900,8 +1904,8 @@ return`${bkNotice()}${(()=>{
   };
   const _velTableRows = _periods.map(p => {
     const clsP = !p.has ? 'mu' : ((p.dietzPct??0) >= 0 ? 'up' : 'dn');
-    const qCls = p.qType==='live'?'up':(p.qType==='est'?'au':'dn');
-    const topStr = p.topComp ? `${E(p.topComp.name)} <bdi dir="ltr">${p.topComp.dv>=0?'+':''}${Math.round(p.topComp.dv/1000)}K</bdi>` : '—';
+    const qCls = p.qType==='live'?'up':((p.qType==='est'||p.qType==='wait')?'au':'dn');
+    const topStr = p.topComp ? `${E(p.topComp.name)} <bdi dir="ltr">${p.topComp.mk>=0?'+':''}${Math.round(p.topComp.mk/1000)}K</bdi>` : '—';
     const stackBar = p.compDiffs && p.compDiffs.length ? (() => {
       const totAbs = Math.max(1, p.compDiffs.reduce((s,x)=>s+Math.max(0,x.val),0));
       return `<div class="mf-v3-pstack" aria-hidden="true">${p.compDiffs.filter(x=>x.val>0).map(x=>`<i style="width:${(x.val/totAbs*100).toFixed(1)}%;background:${x.col}" title="${E(x.name)}"></i>`).join('')}</div>`;
@@ -1916,28 +1920,32 @@ return`${bkNotice()}${(()=>{
           const col = w.type==='base'?'#64748b':w.type==='tot'?'var(--ac)':w.type==='up'?'var(--up)':'var(--dn)';
           return `<div class="mf-v3-wstep"><span>${E(w.lbl)}</span><div class="mf-v3-wbar"><i style="width:${bw.toFixed(1)}%;background:${col}"></i></div>${_bdiHist(w.val, w.type==='base'?p.startUsd:p.endUsd, !(w.type==='base'||w.type==='tot'), w.type==='up'?'up':w.type==='dn'?'dn':'')}</div>`;
         }).join('')}
+        ${p.fxNA?'<div class="mf-v3-wfoot"><span>'+(p.anchor?'البداية رصيد ربعي أدخلتَه يدويًا':'البداية لقطة تقديرية')+' بلا سعر دولار وتركيبة أصول، لذا لا يُفصل أثر الصرف عن السوق (يظهران معًا).</span></div>':''}
         <div class="mf-v3-wfoot"><span>فحص التطابق: ${p.reconciled?'✔ متطابق':'⚠ فرق'}</span><span>العائد المرجّح (Dietz): <bdi dir="ltr">${p.dietzPct!==null?((p.dietzPct>=0?'+':'')+p.dietzPct.toFixed(2)+'%'):'—'}</bdi> · الخام: <bdi dir="ltr">${p.rawPct!==null?((p.rawPct>=0?'+':'')+p.rawPct.toFixed(2)+'%'):'—'}</bdi></span></div>
       </div>`;
     })() : '';
-    return `<div class="mf-v3-prow${p.has?'':' empty'}" data-v3prow="${p.id}">
-      <button type="button" class="mf-v3-pbtn" aria-expanded="false" ${p.has?'':'disabled'} aria-label="${E(p.lbl + ' — ' + p.quality)}">
+    const _pOp=p.has&&(window.__mfPOpen||{})[p.id];
+    return `<div class="mf-v3-prow${p.has?'':' empty'}${_pOp?' open':''}" data-v3prow="${p.id}">
+      <button type="button" class="mf-v3-pbtn" aria-expanded="${_pOp?'true':'false'}" ${p.has?'':'disabled'} aria-label="${E(p.lbl + ' — ' + p.quality)}">
         <div class="mf-v3-pcell-name">
           <div class="mf-v3-ptitle"><b>${E(p.lbl)}</b><span class="mf-v3-qbadge ${qCls}">${E(p.quality)}</span></div>
-          <small class="mu">${E(p.ref)}${p.has?' · '+E(p.startD.slice(5))+'→'+E(p.endD.slice(5)):''}</small>
+          <small class="mu">${E(p.ref)}${p.has?' · <bdi dir="ltr">'+E(p.startD.slice(5))+' → '+E(p.endD.slice(5))+'</bdi>':' · لا لقطة قبل بداية الفترة'}</small>
           ${stackBar}
         </div>
         <div class="mf-v3-pcell pvn" data-lbl="البداية">${p.has?_bdiHist(p.startVal,p.startUsd,false):'—'}</div>
         <div class="mf-v3-pcell pvn" data-lbl="الضخّ">${p.has?_bdiHist(p.inflow,p.endUsd,true):'—'}</div>
-        <div class="mf-v3-pcell pvn ${p.has?(p.market>=0?'up':'dn'):''}" data-lbl="السوق">${p.has?_bdiHist(p.market,p.endUsd,true):'—'}</div>
-        <div class="mf-v3-pcell pvn ${p.has?(p.fx>=0?'up':'dn'):''}" data-lbl="الصرف">${p.has?_bdiHist(p.fx,p.endUsd,true):'—'}</div>
+        <div class="mf-v3-pcell pvn ${p.has?(p.market>=0?'up':'dn'):''}" data-lbl="${p.fxNA?'سوق+صرف':'السوق'}">${p.has?_bdiHist(p.market,p.endUsd,true):'—'}</div>
+        <div class="mf-v3-pcell pvn ${p.has&&!p.fxNA?(p.fx>=0?'up':'dn'):''}" data-lbl="الصرف">${p.has&&!p.fxNA?_bdiHist(p.fx,p.endUsd,true):'—'}</div>
         <div class="mf-v3-pcell pvn" data-lbl="النهاية">${p.has?_bdiHist(p.endVal,p.endUsd,false):'—'}</div>
         <div class="mf-v3-pcell pvn ${clsP}" data-lbl="العائد (Dietz)">
-          <b><bdi dir="ltr">${p.has&&p.dietzPct!==null?((p.dietzPct>=0?'+':'')+p.dietzPct.toFixed(2)+'%'):'—'}</bdi></b>
-          <small class="mu"><bdi dir="ltr">خام ${p.has&&p.rawPct!==null?((p.rawPct>=0?'+':'')+p.rawPct.toFixed(1)+'%'):'—'}</bdi></small>
+          <span class="mf-v3-pval-stack">
+            <b><bdi dir="ltr">${p.has&&p.dietzPct!==null?((p.dietzPct>=0?'+':'')+p.dietzPct.toFixed(2)+'%'):'—'}</bdi></b>
+            <small class="mu">خام <bdi dir="ltr">${p.has&&p.rawPct!==null?((p.rawPct>=0?'+':'')+p.rawPct.toFixed(1)+'%'):'—'}</bdi></small>
+          </span>
         </div>
         <div class="mf-v3-pcell" data-lbl="أكبر مساهم"><span>${topStr}</span></div>
       </button>
-      <div class="mf-v3-pdrop" hidden>${wfHtml}</div>
+      <div class="mf-v3-pdrop"${_pOp?'':' hidden'}>${wfHtml}</div>
     </div>`;
   }).join('');
 
@@ -1962,9 +1970,9 @@ return`${bkNotice()}${(()=>{
 
       <div class="mf-v3-stage">
         <div style="min-width:0">
-          <button type="button" class="mf-v3-kicker mf-v3-breakbtn" id="mfV3BreakBtn" aria-expanded="false" aria-controls="mfV3Break" title="عرض تفصيل معادلة إجمالي الثروة والصافي الحقيقي"><span>إجمالي الثروة</span><span class="mf-v3-bchev" aria-hidden="true">▾</span><span class="mf-v3-simtag" id="mfV3SimTag" hidden>محاكاة حية</span></button>
+          <button type="button" class="mf-v3-kicker mf-v3-breakbtn" id="mfV3BreakBtn" aria-expanded="${window.__mfBrkOpen?'true':'false'}" aria-controls="mfV3Break" title="عرض تفصيل معادلة إجمالي الثروة والصافي الحقيقي"><span>إجمالي الثروة</span><span class="mf-v3-bchev" aria-hidden="true">▾</span><span class="mf-v3-simtag" id="mfV3SimTag" hidden>محاكاة حية</span></button>
           <div class="mf-v3-main">
-            <b class="mf-hero-big pvn" id="mfHeroVal" dir="ltr">${_fmtH(c.total)}</b>
+            <b class="mf-hero-big pvn mf-cu" id="mfHeroVal" dir="ltr">${_fmtH(c.total)}</b>
             <span class="mf-v3-unit" id="mfV3Unit">${_uLbl}</span>
           </div>
           <div class="mf-v3-eq pvn" id="mfV3Eq">
@@ -1977,7 +1985,7 @@ return`${bkNotice()}${(()=>{
       </div>
       <div class="mf-v3-vel" id="mfV3Vel" role="group" aria-label="نسب تغيّر إجمالي الثروة">${_velHtml}</div>
       <div class="mf-v3-vdet" id="mfV3VelDet" hidden></div>
-      <div class="mf-v3-break" id="mfV3Break" hidden>
+      <div class="mf-v3-break" id="mfV3Break"${window.__mfBrkOpen?'':' hidden'}>
         <div class="mf-v3-break-grid">
           <div><span>مجموع الأصول (${c.rows.length})</span><b id="mfV3BrkTot" dir="ltr">${_fmtH(c.total)} ${_uLbl}</b></div>
           <div><span>الزكاة المتبقية</span><b id="mfV3BrkZk" dir="ltr" style="color:var(--au)">-${_fmtH(rem)} ${_uLbl}</b></div>
@@ -2000,17 +2008,17 @@ return`${bkNotice()}${(()=>{
 
       <div class="mf-v3-kpis">
         <button type="button" class="mf-v3-kpi mf-v3-kpibtn" data-nav="an" data-scroll="an-hero" title="عرض التحليل المالي وصافي الثروة">
-          <span class="mf-v3-klbl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>الصافي الحقيقي</span></span>
+          <span class="mf-v3-klbl"><svg aria-hidden="true" focusable="false" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>الصافي الحقيقي</span></span>
           <b class="mf-v3-kval pvn" id="mfV3Net" dir="ltr">${_fmtH(_netRaw)} ${_uLbl}</b>
           <span class="mf-v3-ksub" id="mfV3NetSub">${c.total>0?((_netRaw/c.total*100).toFixed(1)+'% بعد الزكاة والأقساط'):'بعد الزكاة والأقساط'}</span>
         </button>
         <button type="button" class="mf-v3-kpi mf-v3-kpibtn" data-nav="pf" data-scroll="pf-ca" title="عرض تفاصيل النقدية والسيولة">
-          <span class="mf-v3-klbl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span id="mfV3LiqLbl">${_liqLbl}</span></span>
+          <span class="mf-v3-klbl"><svg aria-hidden="true" focusable="false" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span id="mfV3LiqLbl">${_liqLbl}</span></span>
           <b class="mf-v3-kval pvn" id="mfV3Liq" dir="ltr" style="${_liqOk?'':'color:var(--dn)'}">${_fmtH(_liqRaw)} ${_uLbl}</b>
           <span class="mf-v3-ksub" id="mfV3LiqSub">${rem>0?('من '+_fmtH(c.cash)+' بعد الزكاة'):'متاحة فوراً'}</span>
         </button>
         <button type="button" class="mf-v3-kpi mf-v3-kpibtn" data-nav="zk" title="عرض تفاصيل الزكاة والحول">
-          <span class="mf-v3-klbl" style="color:var(--au)"><svg width="12" height="12" viewBox="0 0 28 28" style="flex-shrink:0;transform:rotate(-90deg)"><circle cx="14" cy="14" r="11" fill="none" stroke="rgba(245,213,133,0.24)" stroke-width="3.4"/><circle cx="14" cy="14" r="11" fill="none" stroke="var(--au)" stroke-width="3.4" stroke-dasharray="${_zkDash}" stroke-dashoffset="${_zkOff}" stroke-linecap="round"/></svg><span>زكاة مستحقة</span></span>
+          <span class="mf-v3-klbl" style="color:var(--au)"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 28 28" style="flex-shrink:0;transform:rotate(-90deg)"><circle cx="14" cy="14" r="11" fill="none" stroke="rgba(245,213,133,0.24)" stroke-width="3.4"/><circle cx="14" cy="14" r="11" fill="none" stroke="var(--au)" stroke-width="3.4" stroke-dasharray="${_zkDash}" stroke-dashoffset="${_zkOff}" stroke-linecap="round"/></svg><span>زكاة مستحقة</span></span>
           <b class="mf-v3-kval pvn" id="mfV3Zk" dir="ltr" style="color:var(--au)">${rem>0?_fmtH(rem)+' '+_uLbl:'مسددة ✓'}</b>
           <span class="mf-v3-ksub">${rem>0?(dy!==null?(dy>=0?`متبقي ${dy} يوم`:`متأخر ${Math.abs(dy)} يوم`):'اضغط للتفاصيل'):'الحول مكتمل'}</span>
         </button>
@@ -2046,7 +2054,7 @@ return`${bkNotice()}${(()=>{
             }).join('');
             return `<div class="mf-v3-alloc-top">
               <div class="mf-v3-donut-wrap">
-                <svg class="mf-v3-donut" id="mfV3Donut" viewBox="0 0 80 80">${_arcs}</svg>
+                <svg class="mf-v3-donut" id="mfV3Donut" viewBox="0 0 80 80" role="img" aria-label="توزيع الثروة حسب الأصول">${_arcs}</svg>
                 <div class="mf-v3-dcenter" id="mfV3DCenter" data-def-pct="${_topPct.toFixed(1)}%" data-def-lbl="${c.rows.length} أصول" data-def-col="#A87813">
                   <b class="mf-ltr-num" id="mfV3DPct" style="color:${_topR[3]}">${_topPct.toFixed(1)}%</b>
                   <span id="mfV3DLbl">${E(_topR[0])}</span>
@@ -2116,9 +2124,9 @@ return`${bkNotice()}${(()=>{
             <button type="button" data-simpreset="usd60">دولار 60</button>
             <button type="button" data-simpreset="egx15">بورصة +15%</button>
           </div>
-          <div class="mf-v3-srow"><div><span>سعر الدولار (ج.م)</span><b class="mf-ltr-num" id="mfV3SimUsdL">${num(c.u,2).toFixed(2)}</b></div><input type="range" id="mfV3SimUsd" min="${Math.max(20,Math.floor(c.u*0.75))}" max="${Math.ceil(c.u*1.4)}" step="0.25" value="${c.u}"></div>
-          <div class="mf-v3-srow"><div><span>أونصة الذهب ($)</span><b class="mf-ltr-num" id="mfV3SimOzL">$${Math.round(S.oz).toLocaleString('en-US')}</b></div><input type="range" id="mfV3SimOz" min="${Math.max(1500,Math.floor(S.oz*0.75/20)*20)}" max="${Math.ceil(S.oz*1.35/20)*20}" step="20" value="${Math.round(S.oz)}"></div>
-          <div class="mf-v3-srow"><div><span>تغير البورصة (%)</span><b class="mf-ltr-num" id="mfV3SimEgxL">0%</b></div><input type="range" id="mfV3SimEgx" min="-25" max="25" step="1" value="0"></div>
+          <div class="mf-v3-srow"><div><span>سعر الدولار (ج.م)</span><b class="mf-ltr-num" id="mfV3SimUsdL">${num(c.u,2).toFixed(2)}</b></div><input type="range" id="mfV3SimUsd" aria-label="سعر الدولار بالجنيه المصري في المحاكاة" min="${Math.max(20,Math.floor(c.u*0.75))}" max="${Math.ceil(c.u*1.4)}" step="0.25" value="${c.u}"></div>
+          <div class="mf-v3-srow"><div><span>أونصة الذهب ($)</span><b class="mf-ltr-num" id="mfV3SimOzL">$${Math.round(S.oz).toLocaleString('en-US')}</b></div><input type="range" id="mfV3SimOz" aria-label="سعر أونصة الذهب بالدولار في المحاكاة" min="${Math.max(1500,Math.floor(S.oz*0.75/20)*20)}" max="${Math.ceil(S.oz*1.35/20)*20}" step="20" value="${Math.round(S.oz)}"></div>
+          <div class="mf-v3-srow"><div><span>تغير البورصة (%)</span><b class="mf-ltr-num" id="mfV3SimEgxL">0%</b></div><input type="range" id="mfV3SimEgx" aria-label="نسبة تغير البورصة في المحاكاة" min="-25" max="25" step="1" value="0"></div>
           <div class="mf-v3-sfoot"><span id="mfV3SimDelta">أثر المحاكاة: <b dir="ltr">0</b></span><button type="button" id="mfV3SimReset">إعادة ضبط</button></div>
         </div>
       </div>
@@ -2228,10 +2236,10 @@ const fxBreakdown=['SAR','QAR','USD'].map(curCode=>{
   return amt>0?`${N(amt,0)} ${curCode} (≈ ${N(amt*(fxR[curCode]||0))} ج.م)`:'';
 }).filter(Boolean).join(' · ');
 const payBtns=rem>0?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center"><span style="font-size:12px;font-weight:700">⚡ تسجيل سداد سريع:</span>${rem>10000?`<button type="button" class="ghost" data-zkpay="10000" style="min-height:32px;padding:4px 10px;font-size:12px">+10,000 ج.م</button>`:''}${rem>200?`<button type="button" class="ghost" data-zkpay="${(rem/2).toFixed(2)}" style="min-height:32px;padding:4px 10px;font-size:12px">نصف المتبقي (${N(rem/2)} ج.م)</button>`:''}<button type="button" class="p" data-zkpay="${rem.toFixed(2)}" style="min-height:32px;padding:4px 12px;font-size:12px">إتمام كامل المتبقي (${N(rem)} ج.م) ✓</button></div>`:'';
-const planHtml=rem>0?`<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 6%,var(--sf));border:1px solid color-mix(in srgb,var(--ac) 26%,var(--ln));font-size:12px;display:grid;gap:5px"><b>💧 خطة التمويل من النقدية (دون المساس بالذهب أو الأسهم)</b><div>• <b>الكاش بالجنيه:</b> ${N(egpCash)} ج.م ${fxNeed>0?`— يتبقى <b>${N(fxNeed)} ج.م</b> تُغطّى بتحويل جزء من العملات الأجنبية (${fxBreakdown||'متاح '+N(fxCash)+' ج.م'})`:'— يكفي بالكامل بدون تحويل عملات ✓'}</div><div>• <b>هامش الأمان بعد الزكاة و3 أقساط عقار (${N(re3)} ج.م):</b> <b class="${bufAfter>=10000?'up':bufAfter>=0?'au':'dn'}">${N(bufAfter)} ج.م</b></div><div class="mu" style="font-size:11px">وعاء الزكاة: إجمالي الثروة (${N(c.total)}) − العقار (${N(c.re)}) − المخصومات (${N(zkDed())}) = <b>${N(S.zk.base)} ج.م</b> × 2.5%</div></div>`:'';
+const planHtml=rem>0?`<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 6%,var(--sf));border:1px solid color-mix(in srgb,var(--ac) 26%,var(--ln));font-size:12px;display:grid;gap:5px"><b>💧 خطة التمويل من النقدية (دون المساس بالذهب أو الأسهم)</b><div>• <b>الكاش بالجنيه:</b> ${N(egpCash)} ج.م ${fxNeed>0?(fxCash>=fxNeed?`— يتبقى <b>${N(fxNeed)} ج.م</b> تُغطّى بتحويل جزء من العملات الأجنبية (${fxBreakdown||'متاح '+N(fxCash)+' ج.م'})`:`— العملات الأجنبية المتاحة (${N(fxCash)} ج.م${fxBreakdown?' · '+fxBreakdown:''}) لا تكفي وحدها، ويبقى عجز <b class="dn">${N(fxNeed-fxCash)} ج.م</b>`):'— يكفي بالكامل بدون تحويل عملات ✓'}</div><div>• <b>هامش الأمان بعد الزكاة و3 أقساط عقار (${N(re3)} ج.م):</b> <b class="${bufAfter>=10000?'up':bufAfter>=0?'au':'dn'}">${N(bufAfter)} ج.م</b></div><div class="mu" style="font-size:11px">وعاء الزكاة: إجمالي الثروة (${N(c.total)}) − العقار (${N(c.re)}) − المخصومات (${N(zkDed())}) = <b>${N(S.zk.base)} ج.م</b> × 2.5%</div></div>`:'';
 return`<section class="c" id="zk-rdy"><h2>جاهزية دفع الزكاة</h2><div class="ks">${kp('المتبقي للدفع (الدورة الحالية)',N(rem),dl===null?'موعد غير محدد':(dl>0?'بعد '+N(dl)+' يوم':dl===0?'الاستحقاق اليوم':'تجاوز الموعد بـ '+N(-dl)+' يوم'),rem>0?(dl!==null&&dl<=30?'dn':'au'):'up')}${ov>0?kp('متأخرات دورات سابقة',N(ov),'مستحقة الآن','dn'):''}${kp('النقدية المتاحة',N(c.cash),need>0?(cov>=1?'تغطي '+P(cov)+' من المستحق خلال 90 يومًا':'تغطي '+P(cov)+' فقط — يلزم تدبير '+N(need-c.cash)):(rem>0?'لا مستحق خلال 90 يومًا':'لا مبلغ مستحق'),need>0&&cov<1?'dn':'up')}${S.zk.manual?'':kp('الزكاة لو تحركت الأسعار ±10%',N(z-d)+' – '+N(z+d),'الذهب والبورصة والكريبتو (الأكثر تقلبًا) قبل الاستحقاق')}</div>${planHtml}${payBtns}${a!==null&&a>7?`<p class="dn">⚠ الأساس يعتمد على أسعار عمرها ${N(a)} يوم؛ حدّثها من «الأرصدة والأسعار» قبل الدفع.</p>`:''}</section>`}
 function vZk(c){ensureZakatCycle();if(zkView!=='all'&&!S.zk.h.some(h=>h[0]===zkView))zkView='all';const z=num(S.zk.base)*.025,ns=85*c.gp,rem=Math.max(0,z-num(S.zk.paid)),cy=zakatCycle(),hist=zkView==='all'?S.zk.h:S.zk.h.filter(h=>h[0]===zkView);
-const jzk=`<nav class="jump" aria-label="أقسام الزكاة"><a href="#zk-cyc">الدورة</a><a href="#zkd">المخصومات</a><a href="#zk-rdy">الجاهزية</a><a href="#zks">الحصيلة</a><a href="#zk-hist">السجل</a><a href="#zk-add">إضافة</a></nav>`;return jzk+`<section class="c" id="zk-cyc"><h2>زكاة الدورة الهجرية</h2><div class="notice">${!cy.startYear?'<b>تعذّر حساب التاريخ الهجري على هذا المتصفح</b> — أدخل الأساس والمدفوع يدويًا.':''}<span${!cy.startYear?' hidden':''}><b>الدورة الحالية: ${E(cy.label)}</b><br>من 3 شعبان ${cy.startYear} هـ إلى 3 شعبان ${cy.startYear+1} هـ — استحقاق الزكاة في <b>3 شعبان ${cy.startYear+1} هـ</b> (يوافق ${E(S.zk.due||cy.due)} م تقريبًا، وقد يختلف يومًا عن الإعلان المحلي)<br><span class="mu">اليوم: ${E(hijriToday())}. الأساس ${S.zk.manual?'<b>يدوي</b> ولن يتحدّث':'<b>تلقائي</b>: يتبع إجمالي ثروتك حتى 3 شعبان ثم يُثبَّت في السجل'}، وتُفتح الدورة التالية تلقائيًا مع حفظ كل الدورات السابقة.</span></span></div>${zkArrNotice()}${(()=>{const pct=z>0?Math.min(100,Math.max(0,num(S.zk.paid)/z*100)):100,dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||"")?Math.max(1,Math.round((D0(S.zk.due)-D0(td()))/864e5)):null,mo=dy&&rem>0?rem/Math.max(1,dy/30.4375):0;return`<div style="margin:8px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>تقدّم سداد الدورة الحالية: <b>${N(pct,1)}%</b></span><span class="mu pvn">${rem>0?"المتبقي "+N(rem)+" ج.م"+(mo?" · ≈ "+N(mo)+" ج.م/شهر":""):"مكتمل السداد ✓"}</span></div>${rem>0?`<div style="font-size:12px;margin:4px 0 8px" class="${c.cash>=rem?'up':'dn'}">💧 تغطية السيولة الفورية (${N(c.cash)} ج.م): <b>${c.cash>=rem?'كافية بالكامل ('+P(rem/Math.max(1,c.cash))+' من النقدية)':'عجز '+N(rem-c.cash)+' ج.م عن النقدية المتاحة'}</b></div>`:''}<div class="pb"><i style="width:${pct.toFixed(1)}%;background:${pct>=100?"var(--up)":"var(--au)"}"></i></div></div>`})()}<div class="ks">${kp('أساس الدورة',N(S.zk.base),'بعد استثناء العقار'+(zkDed()?' وخصم '+N(zkDed()):''))}${kp('الزكاة 2.5%',N(z))}${kp('المدفوع',N(S.zk.paid,2))}${kp('المتبقي',N(rem),S.zk.due?'حتى '+E(S.zk.due):'موعد غير محدد',rem>0?'au':'up')}${kp('النصاب (85 جم ذهب)',N(ns),(c.total-c.re-zkDed())>=ns?'بلغ النصاب':'لم يبلغ')}</div><div class="g">${fl('أساس دورة الزكاة','zk.base',S.zk.base)}${fl('المدفوع في الدورة','zk.paid',S.zk.paid)}</div>${S.zk.manual?'<p><button data-a="zkauto">العودة للأساس التلقائي</button></p>':''}<span class="mu">الأساس التلقائي = إجمالي ثروتك الحالية؛ تعديله يدويًا يجمّده. أضف ديونك في البطاقة التالية لتُخصم تلقائيًا.</span></section>${zkDebtCard(c)}
+const jzk=`<nav class="jump" aria-label="أقسام الزكاة"><a href="#zk-cyc">الدورة</a><a href="#zkd">المخصومات</a><a href="#zk-rdy">الجاهزية</a><a href="#zks">الحصيلة</a><a href="#zk-hist">السجل</a><a href="#zk-add">إضافة</a></nav>`;return jzk+`<section class="c" id="zk-cyc"><h2>زكاة الدورة الهجرية</h2><div class="notice">${!cy.startYear?'<b>تعذّر حساب التاريخ الهجري على هذا المتصفح</b> — أدخل الأساس والمدفوع يدويًا.':''}<span${!cy.startYear?' hidden':''}><b>الدورة الحالية: ${E(cy.label)}</b><br>من 3 شعبان ${cy.startYear} هـ إلى 3 شعبان ${cy.startYear+1} هـ — استحقاق الزكاة في <b>3 شعبان ${cy.startYear+1} هـ</b> (يوافق ${E(S.zk.due||cy.due)} م تقريبًا، وقد يختلف يومًا عن الإعلان المحلي)<br><span class="mu">اليوم: ${E(hijriToday())}. الأساس ${S.zk.manual?'<b>يدوي</b> ولن يتحدّث':'<b>تلقائي</b>: يتبع إجمالي ثروتك حتى 3 شعبان ثم يُثبَّت في السجل'}، وتُفتح الدورة التالية تلقائيًا مع حفظ كل الدورات السابقة.</span></span></div>${zkArrNotice()}${(()=>{const pct=z>0?Math.min(100,Math.max(0,num(S.zk.paid)/z*100)):0,dy=/^\d{4}-\d{2}-\d{2}$/.test(S.zk.due||"")?Math.max(1,Math.round((D0(S.zk.due)-D0(td()))/864e5)):null,mo=dy&&rem>0?rem/Math.max(1,dy/30.4375):0;return`<div style="margin:8px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>تقدّم سداد الدورة الحالية: <b>${N(pct,1)}%</b></span><span class="mu pvn">${rem>0?"المتبقي "+N(rem)+" ج.م"+(mo?" · ≈ "+N(mo)+" ج.م/شهر":""):z>0?"مكتمل السداد ✓":"لا زكاة محسوبة بعد"}</span></div>${rem>0?`<div style="font-size:12px;margin:4px 0 8px" class="${c.cash>=rem?'up':'dn'}">💧 تغطية السيولة الفورية (${N(c.cash)} ج.م): <b>${c.cash>=rem?'كافية بالكامل ('+P(rem/Math.max(1,c.cash))+' من النقدية)':'عجز '+N(rem-c.cash)+' ج.م عن النقدية المتاحة'}</b></div>`:''}<div class="pb"><i style="width:${pct.toFixed(1)}%;background:${pct>=100?"var(--up)":"var(--au)"}"></i></div></div>`})()}<div class="ks">${kp('أساس الدورة',N(S.zk.base),'بعد استثناء العقار'+(zkDed()?' وخصم '+N(zkDed()):''))}${kp('الزكاة 2.5%',N(z))}${kp('المدفوع',N(S.zk.paid,2))}${kp('المتبقي',N(rem),S.zk.due?'حتى '+E(S.zk.due):'موعد غير محدد',rem>0?'au':'up')}${kp('النصاب (85 جم ذهب)',N(ns),(c.total-c.re-zkDed())>=ns?'بلغ النصاب':'لم يبلغ')}</div><div class="g">${fl('أساس دورة الزكاة','zk.base',S.zk.base)}${fl('المدفوع في الدورة','zk.paid',S.zk.paid)}</div>${S.zk.manual?'<p><button data-a="zkauto">العودة للأساس التلقائي</button></p>':''}<span class="mu">الأساس التلقائي = إجمالي ثروتك الحالية؛ تعديله يدويًا يجمّده. أضف ديونك في البطاقة التالية لتُخصم تلقائيًا.</span></section>${zkDebtCard(c)}
 ${zkReady(c,z,rem)}
 ${S.zk.h.length>1?`<section class="c"><h2>تطور أساس الزكاة</h2>${lineChart(S.zk.h.map(h=>[h[0],num(h[1])]),{label:"أساس الزكاة"})}</section>`:''}
 <section class="c" id="zk-hist"><h2>سجل جميع السنوات والدورات</h2><div class="g"><label>عرض الدورة<select data-f="zkView"><option value="all">كل الدورات</option>${S.zk.h.map(h=>`<option value="${E(h[0])}"${zkView===h[0]?' selected':''}>${E(h[0])}</option>`).join('')}</select></label></div><div class="tb"><table><tr><th scope="col">الدورة</th><th scope="col">الأساس</th><th scope="col">نمو الأساس</th><th scope="col">2.5%</th><th scope="col">المدفوع</th><th scope="col">% السداد</th><th scope="col">المتبقي</th><th scope="col"><span class="sr">إجراءات</span></th></tr>${hist.map(h=>{const idx=S.zk.h.indexOf(h),b=num(h[1]),pv=idx>0?num(S.zk.h[idx-1][1]):0,due=b*.025,paid=num(h[2]),d=due-paid;return`<tr><td>${E(h[0])}</td><td>${N(b)}</td><td>${pv>0?`<span class="${cl(b/pv-1)}">${LT(((b/pv-1)>0?'+':'')+((b/pv-1)*100).toFixed(1)+'%')}</span>`:'—'}</td><td>${N(due,2)}</td><td>${N(paid,2)}</td><td>${due>0?P(paid/due):'—'}</td><td class="${Math.abs(d)<.05?'up':'dn'}">${Math.abs(d)<.05?'مسدَّدة':N(d,2)}</td><td><button data-a="ed" data-k="zk" data-i="${idx}">تعديل</button></td></tr>`}).join('')||`<tr><td colspan="8" class="mu">لا توجد دورة محفوظة بهذا الاختيار</td></tr>`}</table></div></section>
@@ -2271,7 +2279,7 @@ ${(()=>{
   const lb=k=>k===K?'بيانات المحفظة الأساسية':(k===K+'_lock'||k==='lk1')?'قفل التطبيق (كلمة السر/البصمة)':k===K+'_auto'?'اللقطات التلقائية':k===K+'_prev'?'لقطة التراجع السابقة':k===K+'_corrupt'?'نسخة تالفة قديمة':k===K+'_dropped'?'سجلات مستبعدة قديمة':k==='basira_egx_state_v1'?'تطبيق بصيرة (نفس النطاق)':k==='mf_egx_hist_v1'?'كاش الشموع التاريخية':k==='mf_egx_flows_v1'?'تدفقات المستثمرين':k;
   const topKeys=keySizes.slice().sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=0.5).slice(0,8);
   const canCleanKb=keySizes.filter(x=>x[0]!==K&&x[0]!==K+'_lock'&&x[0]!=='lk1').reduce((a,x)=>a+x[1],0);
-  return`<section class="c" id="hl-sys"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">🛰️ صحة التخزين والمزامنة التلقائية</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="mfHlSyncAllBtn" class="p" style="font-size:12.5px;padding:5px 12px">🔄 فحص ومزامنة جميع المصادر</button><button type="button" id="mfHlForceUpdBtn" class="ghost" style="font-size:12.5px;padding:5px 12px">⬆ تحديث الواجهة (دون مسح البيانات)</button></div></div><div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>استهلاك التخزين المحلي: <b>${LT(N(totKb,1)+' KB')}</b> من ≈ ${LT('5,120 KB')}</span><span class="${qPct<60?'up':qPct<85?'au':'dn'}"><b>${LT(N(qPct,1)+'%')}</b></span></div><div class="pb"><i style="width:${qPct.toFixed(1)}%;background:${qPct<60?'var(--up)':qPct<85?'var(--au)':'var(--dn)'}"></i></div>${warn70?`<div class="notice" style="margin-top:6px;border-color:var(--au);color:var(--au);font-size:12px">⚠ تجاوز التخزين 70% من الحصة المتاحة — يُنصح بتنظيف الكاش أو تنزيل نسخة احتياطية الآن.</div>`:""}<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11.5px;margin-top:6px" class="mu"><span>حماية المتصفح للتخزين (persist): <b class="${pState===true?'up':pState===false?'au':''}">${pTxt}</b></span><span>سجل الأخطاء الحرجة: <b class="${errCnt?'dn':'up'}">${errCnt?errCnt+' خطأ':'0 ✓'}</b></span></div></div><div class="ks">${kp('البيانات الأساسية',N(mainKb,1)+' KB','سجلاتك وإعداداتك')}${kp('النسخ التلقائية',N(autoKb,1)+' KB','لقطات الاسترداد المحلي')}${kp('الأسعار (دولار وذهب)',`<span style="display:block;font-size:13px;line-height:1.45">${S.pd?(E(S.pd)+(fxTs?' · '+fmtExactTime(fxTs):'')):'—'}</span>`,fxAge!==null?'منذ '+N(fxAge)+' د'+(fxSrc?' · '+E(fxSrc):''):'')}${kp('البورصة والتدفقات',`<span style="display:block;font-size:13px;line-height:1.45">${(S.man.sd?E(S.man.sd):'—')+(egxTs?' · '+fmtExactTime(egxTs):'')}</span>`,'آخر تدفق: '+E(flowLast)+(flowTs?' ('+fmtExactTs(flowTs)+')':''))}${kp('التضخم التلقائي',infObj&&Number.isFinite(+infObj.rate)?N(+infObj.rate,1)+'%':'—',infObj?E(infObj.src||'—')+' ('+E(infObj.year||'—')+')'+(infObj.ts?' · '+fmtExactTs(infObj.ts):''):'لم يُجلب بعد')}</div><div style="margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--sf2,rgba(148,163,184,.06))"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><b style="font-size:12.5px">🧹 تنظيف التخزين المحلي (مع حماية بياناتك الأساسية)</b><span class="mu" style="font-size:11.5px">مساحة غير أساسية: <b dir="ltr" style="white-space:nowrap">${N(canCleanKb,1)} KB</b></span></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button type="button" id="mfHlCleanSafeBtn" class="p" style="font-size:12px;min-height:32px;padding:4px 11px">🧹 تنظيف ذكي آمن</button><button type="button" id="mfHlCleanCacheBtn" class="ghost" style="font-size:12px;min-height:32px;padding:4px 11px">🗑️ مسح كاش الشموع والتدفقات فقط</button><button type="button" id="mfHlAutoCleanTog" class="ghost" style="font-size:11.5px;min-height:32px;padding:4px 10px">${(()=>{try{return localStorage.getItem("mf_auto_clean_v1")==="0"?"⏸ التنظيف التلقائي: متوقف":"⚡ التنظيف التلقائي: مفعّل ✓"}catch(_){return "⚡ التنظيف التلقائي: مفعّل ✓"}})()}</button></div>${topKeys.length?`<div style="display:grid;gap:4px">${topKeys.map(x=>{const isCore=x[0]===K||x[0]===K+'_lock'||x[0]==='lk1';return`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;padding:4px 8px;border-radius:8px;background:rgba(148,163,184,.07)"><span>${E(lb(x[0]))} <small class="mu" dir="ltr">(${E(x[0])})</small></span><span style="display:flex;align-items:center;gap:6px"><b dir="ltr" style="white-space:nowrap">${N(x[1],1)} KB</b>${isCore?'<span class="up" style="font-size:10.5px">محمي</span>':`<button type="button" class="ghost" data-del-ls="${E(x[0])}" style="min-height:22px;padding:1px 7px;font-size:10.5px;color:var(--dn)">حذف</button>`}</span></div>`;}).join('')}</div>`:''}</div></section>`;
+  return`<section class="c" id="hl-sys"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">🛰️ صحة التخزين والمزامنة التلقائية</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="mfHlSyncAllBtn" class="p" style="font-size:12.5px;padding:5px 12px">🔄 فحص ومزامنة جميع المصادر</button><button type="button" id="mfHlForceUpdBtn" class="ghost" style="font-size:12.5px;padding:5px 12px">⬆ تحديث الواجهة (دون مسح البيانات)</button></div></div><div style="margin:4px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>استهلاك التخزين المحلي: <b>${LT(N(totKb,1)+' KB')}</b> من ≈ ${LT('5,120 KB')}</span><span class="${qPct<60?'up':qPct<85?'au':'dn'}"><b>${LT(N(qPct,1)+'%')}</b></span></div><div class="pb"><i style="width:${qPct.toFixed(1)}%;background:${qPct<60?'var(--up)':qPct<85?'var(--au)':'var(--dn)'}"></i></div>${warn70?`<div class="notice" style="margin-top:6px;border-color:var(--au);color:var(--au);font-size:12px">⚠ تجاوز التخزين 70% من الحصة المتاحة — يُنصح بتنظيف الكاش أو تنزيل نسخة احتياطية الآن.</div>`:""}<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11.5px;margin-top:6px" class="mu"><span>حماية المتصفح للتخزين (persist): <b class="${pState===true?'up':pState===false?'au':''}">${pTxt}</b></span><span>سجل الأخطاء الحرجة: <b class="${errCnt?'dn':'up'}">${errCnt?errCnt+' خطأ':'0 ✓'}</b></span></div></div><div class="ks">${kp('البيانات الأساسية',N(mainKb,1)+' KB','سجلاتك وإعداداتك')}${kp('النسخ التلقائية',N(autoKb,1)+' KB','لقطات الاسترداد المحلي')}${kp('الأسعار (دولار وذهب)',`<span style="display:block;font-size:13px;line-height:1.45">${S.pd?(E(S.pd)+(fxTs?' · '+fmtExactTime(fxTs):'')):'—'}</span>`,fxAge!==null?mfAge(fxAge)+(fxSrc?' · '+E(fxSrc):''):'')}${kp('البورصة والتدفقات',`<span style="display:block;font-size:13px;line-height:1.45">${(S.man.sd?E(S.man.sd):'—')+(egxTs?' · '+fmtExactTime(egxTs):'')}</span>`,'آخر تدفق: '+E(flowLast)+(flowTs?' ('+fmtExactTs(flowTs)+')':''))}${kp('التضخم التلقائي',infObj&&Number.isFinite(+infObj.rate)?N(+infObj.rate,1)+'%':'—',infObj?E(infObj.src||'—')+' ('+E(infObj.year||'—')+')'+(infObj.ts?' · '+fmtExactTs(infObj.ts):''):'لم يُجلب بعد')}</div><div style="margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--sf2,rgba(148,163,184,.06))"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><b style="font-size:12.5px">🧹 تنظيف التخزين المحلي (مع حماية بياناتك الأساسية)</b><span class="mu" style="font-size:11.5px">مساحة غير أساسية: <b dir="ltr" style="white-space:nowrap">${N(canCleanKb,1)} KB</b></span></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button type="button" id="mfHlCleanSafeBtn" class="p" style="font-size:12px;min-height:32px;padding:4px 11px">🧹 تنظيف ذكي آمن</button><button type="button" id="mfHlCleanCacheBtn" class="ghost" style="font-size:12px;min-height:32px;padding:4px 11px">🗑️ مسح كاش الشموع والتدفقات فقط</button><button type="button" id="mfHlAutoCleanTog" class="ghost" style="font-size:11.5px;min-height:32px;padding:4px 10px">${(()=>{try{return localStorage.getItem("mf_auto_clean_v1")==="0"?"⏸ التنظيف التلقائي: متوقف":"⚡ التنظيف التلقائي: مفعّل ✓"}catch(_){return "⚡ التنظيف التلقائي: مفعّل ✓"}})()}</button></div>${topKeys.length?`<div style="display:grid;gap:4px">${topKeys.map(x=>{const isCore=x[0]===K||x[0]===K+'_lock'||x[0]==='lk1';return`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;padding:4px 8px;border-radius:8px;background:rgba(148,163,184,.07)"><span>${E(lb(x[0]))} <small class="mu" dir="ltr">(${E(x[0])})</small></span><span style="display:flex;align-items:center;gap:6px"><b dir="ltr" style="white-space:nowrap">${N(x[1],1)} KB</b>${isCore?'<span class="up" style="font-size:10.5px">محمي</span>':`<button type="button" class="ghost" data-del-ls="${E(x[0])}" style="min-height:22px;padding:1px 7px;font-size:10.5px;color:var(--dn)">حذف</button>`}</span></div>`;}).join('')}</div>`:''}</div></section>`;
 })()}<section class="c" id="hl-q"><h2>تثبيت رصيد ربع</h2><div class="g"><label>الوسم<input id="ql" value="${new Date().getFullYear()+'-Q'+Math.ceil((new Date().getMonth()+1)/3)}"></label></div><p><button data-a="qsnap">ثبّت الرصيد الحالي <span class="pvb">(${N(c.total)})</span></button></p>${S.q.length?`<div class="tb"><table><tr><th scope="col">الوسم</th><th scope="col">الرصيد</th><th scope="col">التغيّر عن السابق</th><th scope="col"><span class="sr">إجراءات</span></th></tr>${S.q.map((x,i)=>{const prev=i>0?num(S.q[i-1][1]):0,chg=prev>0?(num(x[1])-prev)/prev:NaN;return`<tr><td>${E(x[0])}</td><td>${N(x[1])}</td><td class="${Number.isFinite(chg)?cl(chg):'mu'}">${Number.isFinite(chg)?PR(chg):'—'}</td><td><button data-a="ed" data-k="q" data-i="${i}">تعديل</button></td></tr>`}).join('')}</table></div>`:''}</section><section class="c" id="hl-bk"><h2>نسخة احتياطية</h2><p><button class="p" data-a="bk">تنزيل نسخة JSON</button> <button data-a="rz" data-s="0">مسح كل البيانات (يمكن التراجع)</button> ${(()=>{try{return localStorage.getItem(K+'_prev')?'<button data-a="undo">تراجع عن آخر استعادة</button>':''}catch(e){return''}})()}</p><div class="notice"><b>🔐 نسخة مشفّرة (AES-GCM)</b><div class="g"><label>كلمة السر<input id="bkPw" type="password" autocomplete="off" dir="ltr"></label><label>تأكيد (إن لم يكن القفل مفعّلًا)<input id="bkPw2" type="password" autocomplete="off" dir="ltr"></label></div><button class="p" data-a="bke">تنزيل نسخة مشفّرة</button><p class="mu" style="font-size:12px;margin:6px 0 0">استخدم كلمة سر القفل نفسها؛ لا يمكن فك النسخة بدونها ولا استرجاعها إن نُسيت. تُستعاد النسخة المشفّرة بالطريقة المعتادة بعد كتابة كلمة سرها في الخانة نفسها.</p></div><div id="bkOut"></div>${autoList()}<div class="backupUpload"><label>إرفاق ملف النسخة الاحتياطية<input id="backupFile" type="file" accept=".json,application/json"></label><p id="fileMeta" class="mu">اختر ملف JSON من الهاتف أو الكمبيوتر</p><button data-a="rf">استعادة الملف المرفق</button></div><label>بديل: الصق محتوى النسخة<textarea id="rs" rows="3"></textarea></label><p><button data-a="rs">استعادة النص</button> <span id="ms" class="mu" role="status" aria-live="polite"></span></p><p class="mu">الاستعادة تستبدل البيانات الحالية بعد التحقق والتأكيد. لا تحذف ملف النسخة الأصلية.</p></section>`}
 const _hf=(()=>{try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});return /islamic-umalqura/.test(f.resolvedOptions().calendar||'')?f:null}catch(e){return null}})();
 function hijriParts(date){if(!_hf)return null;try{const o={};_hf.formatToParts(date).forEach(x=>{if(x.type==='year'||x.type==='month'||x.type==='day')o[x.type]=+x.value});if(o.year>=1300&&o.year<=1700&&o.month>=1&&o.month<=12&&o.day>=1)return o}catch(e){}return null}
@@ -2446,7 +2454,7 @@ function mig(){
  ['cr','sm','sc','cb','lv'].forEach(k=>{if(!fin(+S.man[k]))S.man[k]=SEED.man[k];else S.man[k]=+S.man[k]});
  ['c','p'].forEach(k=>{if(!fin(+S.cert[k]))S.cert[k]=SEED.cert[k];else S.cert[k]=+S.cert[k]});
  ['up','mo','n'].forEach(k=>{if(!fin(+S.re[k])||+S.re[k]<0)S.re[k]=SEED.re[k];else S.re[k]=+S.re[k]});
- S.re.start=SS(S.re.start);S.man.cd=SS(S.man.cd);S.pd=RD(SS(S.pd))?S.pd:'';S.pdt=(fin(+S.pdt)&&+S.pdt>0)?+S.pdt:0;S.pds=SS(S.pds||'');if('base' in S.zk)S.zk.base=safeNum(S.zk.base);S.zk.manual=!!S.zk.manual;S.man.sd=RD(S.man.sd)?String(S.man.sd):'';['sm','sc','cb'].forEach(k=>{if(S.man[k]<0)S.man[k]=0});S.mh=normMh(S.mh);if(!S.mh.length&&S.man.sd&&(safeNum(S.man.sm)||safeNum(S.man.sc)||safeNum(S.man.cb)))S.mh=[{d:S.man.sd,sm:r2(S.man.sm),sc:r2(S.man.sc),cb:r2(S.man.cb)}];if(!Array.isArray(S.cert.rates)){const dts=['2026-03-31','2026-06-30','2026-09-30','2026-12-31'];S.cert.rates=(Array.isArray(S.cert.r)?S.cert.r:[]).map((r,i)=>[dts[i],safeNum(r)]).filter(x=>x[0]&&x[1]>0)}
+ S.re.start=SS(S.re.start);if(S.re.start==='2026-11-01'&&S.re.up===20000&&S.re.mo===1950&&S.re.n===84)S.re.start='2026-11-14';S.re.x.forEach(x=>{if(!x[3]){if(/صيانة|تشطيب/.test(x[0]))x[3]='2028-01-01';else if(/VAT|ضريبة/i.test(x[0]))x[3]='2028-10-01'}});S.man.cd=SS(S.man.cd);S.pd=RD(SS(S.pd))?S.pd:'';S.pdt=(fin(+S.pdt)&&+S.pdt>0)?+S.pdt:0;S.pds=SS(S.pds||'');if('base' in S.zk)S.zk.base=safeNum(S.zk.base);S.zk.manual=!!S.zk.manual;S.man.sd=RD(S.man.sd)?String(S.man.sd):'';['sm','sc','cb'].forEach(k=>{if(S.man[k]<0)S.man[k]=0});S.mh=normMh(S.mh);if(!S.mh.length&&S.man.sd&&(safeNum(S.man.sm)||safeNum(S.man.sc)||safeNum(S.man.cb)))S.mh=[{d:S.man.sd,sm:r2(S.man.sm),sc:r2(S.man.sc),cb:r2(S.man.cb)}];if(!Array.isArray(S.cert.rates)){const dts=['2026-03-31','2026-06-30','2026-09-30','2026-12-31'];S.cert.rates=(Array.isArray(S.cert.r)?S.cert.r:[]).map((r,i)=>[dts[i],safeNum(r)]).filter(x=>x[0]&&x[1]>0)}
 S.cert.rates=S.cert.rates.filter(x=>Array.isArray(x)&&RD(x[0])).map(x=>[String(x[0]),Math.max(0,safeNum(x[1]))]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);S.cert.rates=[...new Map(S.cert.rates.map(r=>[r[0],r])).values()];
 if(!RD(S.cert.bd))S.cert.bd='2025-12-31';delete S.cert.r;delete S.inc;delete S.annual;{const D={Gold:25,Stocks:25,Cert:15,Crypto:5,Cash:18,RE:12,Library:0};if(!S.alloc||typeof S.alloc!=='object')S.alloc={};Object.keys(D).forEach(k=>S.alloc[k]=Number.isFinite(+S.alloc[k])&&+S.alloc[k]>=0&&+S.alloc[k]<=100?+S.alloc[k]:D[k])}
 {let sn=Array.isArray(S.snaps)?S.snaps:[];try{if(!sn.length){const leg=JSON.parse(localStorage.getItem('mf_wealth_snaps_v1')||'[]');if(Array.isArray(leg))sn=leg.map(x=>({d:x.d,t:safeNum(x.t),comp:null,usd:0,oz:0,flows:0,src:x.est?'est':'live'}));}}catch(_){}
@@ -2490,11 +2498,11 @@ return`${yrChips()}${_pBar}<div class="jump" role="navigation" aria-label="أق�
   }
   const _invC=inv(_curM),_un=num(_curM.te)-_invC-num(_curM.hm)-oxS(_curM);
   return `<div style="margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(13,148,136,.05);border:1px solid rgba(13,148,136,.2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px"><div><b>✅ دخل ${_ym} مسجّل (${N(num(_curM.te))} ج.م)</b><div class="mu" style="margin-top:2px">الموزّع: <b>${N(_invC)} ج.م</b>${_un>10?` · <span class="dn">متبقي غير موزّع: ${N(_un)} ج.م</span>`:' · <span class="up">موزّع بالكامل ✓</span>'}${_hbBadge?' · '+_hbBadge:''}</div></div></div>`;
-})()}<div class="ks">${kp('الدخل المفلتر (ريال)',N(sm('q')),inYear==='all'?'كل السنوات':inYear)}${kp('المحوّل (ج.م)',N(sm('te')),N(yy.length)+' شهر')}${kp('الموزَّع (أصول + نقد)',N(iy),'متوسط الشهر '+N(iy/Math.max(1,yy.filter(m=>!m.lv).length))+(yy.some(m=>m.lv)?' (بدون الإجازة)':''))}${kp('نسبة الاستثمار من المحوّل',sm('te')>0?P(iy/sm('te')):'—','المصروفات '+N(sm('hm')+yy.reduce((s,m)=>s+oxS(m),0))+' ج.م',sm('te')>0&&iy/sm('te')>=.35?'up':'au')}</div>${qtCard(yy)}${hmView(yy)}${oxCard(yy)}<section class="c"><h2>تحليل التدفق والاستثمار الشهري</h2><div class="an-chart-box" style="height:220px;margin-bottom:10px"><canvas id="mfChartInFlow"></canvas></div>${miniBars(monthly)}<p class="mu">أعلى استثمار شهري: ${N(Math.max(0,...monthly.map(p=>p[1])))} ج.م · إجمالي السجلات: ${yy.length}</p></section>${typeof planCard==="function"?`<details class="c" id="plan"><summary><b>🧭 مقترح توزيع الدخل القادم</b></summary><div style="margin-top:10px">${planCard().replace(/^<section[^>]*><h2>[^<]*<\/h2>/,"").replace(/<\/section>$/,"")}</div></details>`:""}<section class="c" id="in-add"><h2>إضافة دخل شهر</h2><form id="inf" onsubmit="return false"><div class="fsx"><h3 class="fh"><b>1</b>الدخل والتحويل</h3><div class="chips" aria-label="أدوات إدخال سريعة" style="margin:0 0 8px"><button type="button" data-a="incopy">📋 نسخ آخر شهر</button><button type="button" data-a="inest">💱 تقدير المستلم</button><button type="button" data-a="inbal">⚖️ المتبقي للنقدية</button><button type="button" data-a="inclr">🧹 تفريغ</button></div><div class="g"><label>الشهر<input name="d" type="date" value="${td().slice(0,8)}01"></label><label>الدخل (ريال)${nf('q')}</label><label>المحوّل (ريال)${nf('tq')}</label><label>المستلم (ج.م)${nf('te')}</label><label>مصروفك في قطر (ريال) <span class="tagA">تلقائي</span><input name="ex" readonly tabindex="-1" placeholder="الدخل − المحوّل" style="background:var(--gb);font-weight:600"></label></div><p class="mu qx" id="qx"></p></div><div class="fsx"><h3 class="fh"><b>2</b>مصاريف البيت</h3>${hmSec(lastHm(),lastHm()?'مُعبّأ من آخر شهر — عدّله إن اختلف':'')}</div><div class="fsx"><h3 class="fh"><b>3</b>مصاريف أخرى من المحوّل</h3>${oxSec(oxDef())}<p class="mu fnote" style="margin:8px 0 0;font-size:12px">الشهرية مُعبّأة بالمعتاد؛ اكتب السنوية (أضحية، زكاة، صلة رحم) في شهر صرفها فقط. الزكاة هنا تُضاف تلقائيًا إلى «المدفوع» في تبويب الزكاة.</p></div><div class="fsx"><h3 class="fh"><b>4</b>توزيع الاستثمار <button type="button" class="ghost" data-a="auto">⚡ توزيع تلقائي</button></h3><div class="g">${AL.filter(a=>a[0]!='Cash').map(a=>`<label class="ad" style="--dc:${({Stocks:'#189088',Gold:'#A87813',Crypto:'#9A69DC',Library:'#708398',RealEstate:'#D85A30',Cash:'#598E35'})[a[0]]}"><span><i></i>${a[1]} (ج.م)</span>${nf(a[0])}</label>`).join('')}</div></div><div class="fsx"><h3 class="fh"><b>5</b>النقد وأين استقر</h3><label class="ad cashl" style="--dc:#598E35"><span><i></i>إجمالي النقد المتبقي (ج.م) <span class="tagA">تلقائي</span></span><input name="Cash" readonly tabindex="-1" type="text" dir="ltr" inputmode="decimal" autocomplete="off"></label>${cxSec({ra:defRa(),cx:cxAcc().map(n=>[n,''])})}</div><div class="fbar"><span id="lv" class="mu" role="status"></span><button class="p" data-a="addim">حفظ الشهر</button></div></form></section><section class="c"><h2>نسب التوزيع التلقائي (%)</h2><div class="g">${AL.filter(a=>a[0]!='RealEstate').map(a=>fl(a[1],'plan.'+a[0],S.plan[a[0]])).join('')}</div><span class="${pl==100?'mu':'dn'}">المجموع ${pl}%${pl==100?'':' (يجب 100)'} · يُخصم قسط العقار (${N(S.re.mo)}) أولًا ثم يُوزَّع الباقي</span></section><section class="c" id="in-log"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">السجل (${L.length})</h2><button type="button" id="mfInCsvBtn" class="ghost" style="font-size:12px;padding:4px 10px">↓ تصدير CSV</button></div><div class="tb sc"><table><tr><th scope="col">الشهر</th><th scope="col"><span class="sr">حالة</span></th><th scope="col">دخل ر</th><th scope="col">محوّل ر</th><th scope="col">محوّل ج</th><th scope="col">مستثمر</th><th scope="col">مصاريف البيت</th><th scope="col">أخرى</th><th scope="col">مصروف قطر ر</th></tr>${L.map(z=>{const m=z[0],v=inv(m);return`<tr><td>${E(String(m.d||'').slice(0,7))}${m.lv?' <span title="إجازة / بلا دخل">🌴</span>':''}</td><td><button data-a="ed" data-k="im" data-i="${z[1]}">تعديل</button> <button data-a="delim" data-i="${z[1]}">حذف</button></td><td>${N(m.q)}</td><td>${N(m.tq)}</td><td>${N(m.te)}</td><td>${N(v)}</td><td>${num(m.hm)>0?N(m.hm):N(Math.max(0,num(m.te)-v-oxS(m)))+'*'}</td><td>${N(oxS(m))}</td><td>${N(num(m.q)-num(m.tq))}</td></tr>`}).join('')}</table></div><p class="mu">الإجمالي المفلتر: دخل ${N(sm('q'))} ريال · محوّل ${N(sm('te'))} ج.م · مستثمر ${N(iy)} ج.م · بيت ${N(yy.reduce((a,m)=>a+num(m.hm),0))} ج.م.</p><p><button type="button" data-a="csvim">⬇ تصدير سجل الدخل (CSV)</button></p></section>`}
+})()}<div class="ks">${kp('الدخل المفلتر (ريال)',N(sm('q')),(inFrom||inTo)?((inFrom||'…')+' ← '+(inTo||'…')):(inYear==='all'?'كل السنوات':inYear))}${kp('المحوّل (ج.م)',N(sm('te')),N(yy.length)+' شهر')}${kp('الموزَّع (أصول + نقد)',N(iy),'متوسط الشهر '+N(iy/Math.max(1,yy.filter(m=>!m.lv).length))+(yy.some(m=>m.lv)?' (بدون الإجازة)':''))}${kp('نسبة الاستثمار من المحوّل',sm('te')>0?P(iy/sm('te')):'—','المصروفات '+N(sm('hm')+yy.reduce((s,m)=>s+oxS(m),0))+' ج.م',sm('te')>0&&iy/sm('te')>=.35?'up':'au')}</div>${qtCard(yy)}${hmView(yy)}${oxCard(yy)}<section class="c"><h2>تحليل التدفق والاستثمار الشهري</h2><div class="an-chart-box" style="height:220px;margin-bottom:10px"><canvas id="mfChartInFlow"></canvas></div>${miniBars(monthly)}<p class="mu">أعلى استثمار شهري: ${N(Math.max(0,...monthly.map(p=>p[1])))} ج.م · إجمالي السجلات: ${yy.length}</p></section>${typeof planCard==="function"?`<details class="c" id="plan"><summary><b>🧭 مقترح توزيع الدخل القادم</b></summary><div style="margin-top:10px">${planCard().replace(/^<section[^>]*><h2>[^<]*<\/h2>/,"").replace(/<\/section>$/,"")}</div></details>`:""}<section class="c" id="in-add"><h2>إضافة دخل شهر</h2><form id="inf" onsubmit="return false"><div class="fsx"><h3 class="fh"><b>1</b>الدخل والتحويل</h3><div class="chips" aria-label="أدوات إدخال سريعة" style="margin:0 0 8px"><button type="button" data-a="incopy">📋 نسخ آخر شهر</button><button type="button" data-a="inest">💱 تقدير المستلم</button><button type="button" data-a="inbal">⚖️ المتبقي للنقدية</button><button type="button" data-a="inclr">🧹 تفريغ</button></div><div class="g"><label>الشهر<input name="d" type="date" value="${td().slice(0,8)}01"></label><label>الدخل (ريال)${nf('q')}</label><label>المحوّل (ريال)${nf('tq')}</label><label>المستلم (ج.م)${nf('te')}</label><label>مصروفك في قطر (ريال) <span class="tagA">تلقائي</span><input name="ex" readonly tabindex="-1" placeholder="الدخل − المحوّل" style="background:var(--gb);font-weight:600"></label></div><p class="mu qx" id="qx"></p></div><div class="fsx"><h3 class="fh"><b>2</b>مصاريف البيت</h3>${hmSec(lastHm(),lastHm()?'مُعبّأ من آخر شهر — عدّله إن اختلف':'')}</div><div class="fsx"><h3 class="fh"><b>3</b>مصاريف أخرى من المحوّل</h3>${oxSec(oxDef())}<p class="mu fnote" style="margin:8px 0 0;font-size:12px">الشهرية مُعبّأة بالمعتاد؛ اكتب السنوية (أضحية، زكاة، صلة رحم) في شهر صرفها فقط. الزكاة هنا تُضاف تلقائيًا إلى «المدفوع» في تبويب الزكاة.</p></div><div class="fsx"><h3 class="fh"><b>4</b>توزيع الاستثمار <button type="button" class="ghost" data-a="auto">⚡ توزيع تلقائي</button></h3><div class="g">${AL.filter(a=>a[0]!='Cash').map(a=>`<label class="ad" style="--dc:${({Stocks:'#189088',Gold:'#A87813',Crypto:'#9A69DC',Library:'#708398',RealEstate:'#D85A30',Cash:'#598E35'})[a[0]]}"><span><i></i>${a[1]} (ج.م)</span>${nf(a[0])}</label>`).join('')}</div></div><div class="fsx"><h3 class="fh"><b>5</b>النقد وأين استقر</h3><label class="ad cashl" style="--dc:#598E35"><span><i></i>إجمالي النقد المتبقي (ج.م) <span class="tagA">تلقائي</span></span><input name="Cash" readonly tabindex="-1" type="text" dir="ltr" inputmode="decimal" autocomplete="off"></label>${cxSec({ra:defRa(),cx:cxAcc().map(n=>[n,''])})}</div><div class="fbar"><span id="lv" class="mu" role="status"></span><button class="p" data-a="addim">حفظ الشهر</button></div></form></section><section class="c"><h2>نسب التوزيع التلقائي (%)</h2><div class="g">${AL.filter(a=>a[0]!='RealEstate').map(a=>fl(a[1],'plan.'+a[0],S.plan[a[0]])).join('')}</div><span class="${pl==100?'mu':'dn'}">المجموع ${pl}%${pl==100?'':' (يجب 100)'} · يُخصم قسط العقار (${N(S.re.mo)}) أولًا ثم يُوزَّع الباقي</span></section><section class="c" id="in-log"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">السجل (${L.length})</h2><button type="button" id="mfInCsvBtn" class="ghost" style="font-size:12px;padding:4px 10px">↓ تصدير CSV</button></div><div class="tb sc"><table><tr><th scope="col">الشهر</th><th scope="col"><span class="sr">حالة</span></th><th scope="col">دخل ر</th><th scope="col">محوّل ر</th><th scope="col">محوّل ج</th><th scope="col">مستثمر</th><th scope="col">مصاريف البيت</th><th scope="col">أخرى</th><th scope="col">مصروف قطر ر</th></tr>${L.map(z=>{const m=z[0],v=inv(m);return`<tr><td>${E(String(m.d||'').slice(0,7))}${m.lv?' <span title="إجازة / بلا دخل">🌴</span>':''}</td><td><button data-a="ed" data-k="im" data-i="${z[1]}">تعديل</button> <button data-a="delim" data-i="${z[1]}">حذف</button></td><td>${N(m.q)}</td><td>${N(m.tq)}</td><td>${N(m.te)}</td><td>${N(v)}</td><td>${num(m.hm)>0?N(m.hm):N(Math.max(0,num(m.te)-v-oxS(m)))+'*'}</td><td>${N(oxS(m))}</td><td>${N(num(m.q)-num(m.tq))}</td></tr>`}).join('')}</table></div><p class="mu">الإجمالي المفلتر: دخل ${N(sm('q'))} ريال · محوّل ${N(sm('te'))} ج.م · مستثمر ${N(iy)} ج.م · بيت ${N(yy.reduce((a,m)=>a+num(m.hm),0))} ج.م.</p><p><button type="button" data-a="csvim">⬇ تصدير سجل الدخل (CSV)</button></p></section>`}
 function vRe(c){const R=S.re,T=RT(),xp=R.x.reduce((s,x)=>s+num(x[2]),0),xl=R.x.reduce((s,x)=>s+num(x[1])-num(x[2]),0),il=Math.max(0,num(R.mo)*num(R.n)-Math.max(0,c.re-num(R.up)-xp)),n=R.mo>0?Math.ceil(il/R.mo):0,mk=td().slice(0,7),pd=S.tx.filter(x=>x[0]=='RealEstate'&&x[1].slice(0,7)==mk).reduce((s,x)=>s+x[5],0)+S.im.filter(m=>m.d.slice(0,7)==mk).reduce((s,m)=>s+(m.a.RealEstate||0),0);let b=il;
 const sc=[...Array(6)].map((_,i)=>{const a=Math.min(R.mo,b);b-=a;return`<tr><td>${MN(mk+'-'+(R.start.slice(8)||'01'),i+(pd>=R.mo?1:0))}</td><td>${N(a)}</td><td>${N(b)}</td></tr>`}).join('');
-return`<section class="c"><h2>خطة UBL – فريدة</h2><div class="g">${fl('المقدم + دفعة أكتوبر','re.up',R.up)}${fl('القسط الشهري','re.mo',R.mo)}${fl('عدد الأقساط','re.n',R.n)}${fl('تاريخ أول قسط','re.start',R.start,'date')}</div><div class="tb"><table><tr><th scope="col">البند</th><th scope="col">المبلغ</th><th scope="col">المدفوع منه</th><th scope="col">الموعد التقديري</th></tr><tr><td>المقدم + دفعة أكتوبر 2026</td><td>${N(R.up)}</td><td></td><td></td></tr><tr><td>الأقساط (${R.n} × ${N(R.mo)})</td><td>${N(R.mo*R.n)}</td><td></td><td></td></tr>${R.x.map((x,i)=>`<tr><td>${E(x[0])}</td><td>${N(x[1])}</td><td>${inp('re.x.'+i+'.2',x[2]).replace('<input ','<input aria-label="المدفوع من '+E(x[0])+'" ')}</td><td><input type="date" dir="ltr" data-p="re.x.${i}.3" value="${E(x[3]||'')}" aria-label="الموعد التقديري لـ ${E(x[0])}"></td></tr>`).join('')}<tr><td><b>الإجمالي الكلي</b></td><td><b>${N(T)}</b></td><td></td><td></td></tr></table></div><span class="mu">رسوم المنصة 8,790 مدرجة ضمن الإجمالي وليست إضافية.</span></section>
-<div class="ks">${kp('المدفوع',N(c.re),P(c.re/T)+' من الإجمالي')}${kp('المتبقي (التزام)',N(c.liab),'أقساط '+N(il)+' + إضافية '+N(xl),'au')}${kp('الأقساط المتبقية',N(n),'تنتهي ≈ '+MN(td(),n).slice(0,7))}${kp('هذا الشهر',pd>=R.mo?'✓ مسدَّد':'مستحق '+N(R.mo-pd),'القسط '+N(R.mo),pd>=R.mo?'up':'dn')}</div>
+return`<section class="c"><h2>خطة UBL – فريدة</h2><div class="g">${fl('المقدم + دفعة أكتوبر','re.up',R.up)}${fl('القسط الشهري','re.mo',R.mo)}${fl('عدد الأقساط','re.n',R.n)}${fl('تاريخ أول قسط','re.start',R.start,'date')}</div><div class="tb"><table><tr><th scope="col">البند</th><th scope="col">المبلغ</th><th scope="col">المدفوع منه</th><th scope="col">الموعد التقديري</th></tr><tr><td>المقدم + دفعة أكتوبر 2026</td><td>${N(R.up)}</td><td>${N(Math.min(num(R.up),c.re))}</td><td></td></tr><tr><td>الأقساط (${R.n} × ${N(R.mo)})</td><td>${N(R.mo*R.n)}</td><td>${N(num(R.mo)*num(R.n)-il)}</td><td></td></tr>${R.x.map((x,i)=>`<tr><td>${E(x[0])}</td><td>${N(x[1])}</td><td>${inp('re.x.'+i+'.2',x[2]).replace('<input ','<input aria-label="المدفوع من '+E(x[0])+'" ')}</td><td><input type="date" dir="ltr" data-p="re.x.${i}.3" value="${E(x[3]||'')}" aria-label="الموعد التقديري لـ ${E(x[0])}"></td></tr>`).join('')}<tr><td><b>الإجمالي الكلي</b></td><td><b>${N(T)}</b></td><td><b>${N(c.re)}</b></td><td></td></tr></table></div><span class="mu">رسوم المنصة 8,790 مدرجة ضمن الإجمالي وليست إضافية.</span></section>
+<div class="ks">${kp('المدفوع',N(c.re),P(c.re/T)+' من الإجمالي')}${kp('المتبقي (التزام)',N(c.liab),'أقساط '+N(il)+' + إضافية '+N(xl),'au')}${kp('الأقساط المتبقية',N(n),(il%num(R.mo)?N(n-1)+' كاملة + '+N(il%num(R.mo))+' · ':'من '+N(R.n)+' · ')+'تنتهي ≈ '+MN(td(),n).slice(0,7))}${kp('هذا الشهر',pd>=R.mo?'✓ مسدَّد':'مستحق '+N(R.mo-pd),'القسط '+N(R.mo),pd>=R.mo?'up':'dn')}</div>
 <div class="bar"><i style="width:${T>0?Math.min(100,c.re/T*100):0}%;background:var(--ac)"></i></div>
 <section class="c"><h2>الأقساط القادمة</h2><div class="tb"><table><tr><th scope="col">الموعد</th><th scope="col">القسط</th><th scope="col">المتبقي من الأقساط</th></tr>${sc}</table></div>${(()=>{const upc=R.x.filter(x=>num(x[1])>num(x[2])&&x[3]);return upc.length?`<div class="notice" style="margin:10px 0;font-size:12.5px">📅 <b>دفعات إضافية بمواعيد تقديرية:</b> ${upc.map(x=>`${E(x[0])} (${N(num(x[1])-num(x[2]))} ج.م · <b dir="ltr">${E(x[3])}</b>)`).join('، ')}</div>`:''})()}<p class="mu">الدفعات الإضافية (${N(xl)} متبقية) غير مجدولة هنا لأن مواعيدها حسب عقدك؛ ويمكنك تحديد موعد تقديري لكل دفعة في الجدول أعلاه لمتابعة السيولة. سجّل كل دفعة في الدخل أو العمليات (عقار) وحدّد قيمتها في عمود «المدفوع منه»، فلا تُحتسب من الأقساط. يُحتسب في الثروة ما دُفع فعلًا فقط، والأقساط المستقبلية لا تُخصم من الزكاة تلقائيًا، فاستفتِ في معاملتها.</p></section>`}
 function lv(){const f=$('#inf');if(!f)return;const g=k=>pn(f[k].value)||0,s=AL.reduce((a,x)=>a+g(x[0]),0),rem=r2(g('q')-g('tq'));f.ex.value=(f.q.value||f.tq.value)?rem.toFixed(2):'';f.ex.style.color=rem<0&&!(f.lv&&f.lv.checked)?'var(--dn)':'';$('#lv').textContent=(rem<0?(f.lv&&f.lv.checked?'🌴 تحويل من دخل سابق · ':'⚠ المحوّل أكبر من الدخل · '):'')+'المتبقي للمصروف '+N(rem,2)+' ر'+(g('tq')>0&&g('te')>0?' · سعر التحويل '+N(g('te')/g('tq'),2)+' ج/ر':'')+' · موزَّع '+N(s)+' · غير موزَّع من المستلم '+N(g('te')-s-(pn(f.hm.value)||0)-oxRead(f).sum);cxSum(f);dsSum(f);lvx(f)}
@@ -2583,7 +2591,7 @@ function cfFind(arr,rec,sig){
 function arm(b,t){if(b.dataset.s==='1')return true;const o=b.textContent;b.dataset.s='1';b.textContent=t||'تأكيد؟';clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.s='';b.textContent=o},4000);return false}
 let certOpen=false;document.addEventListener('toggle',e=>{if(e.target.id==='certOpen')certOpen=e.target.open},true);
 function rk(){setTimeout(()=>{const a=document.activeElement,d=a&&a.dataset||{},sel=d.p?'[data-p="'+CSS.escape(d.p)+'"]':d.certI!==undefined?'[data-cert-i="'+d.certI+'"]':d.f?'[data-f="'+d.f+'"]':null;render();if(sel){const n=document.querySelector(sel);if(n){n.focus();try{n.select&&n.select()}catch(x){}}}},0)}
-document.addEventListener('change',async e=>{if(e.target.id==='backupFile'){droppedBackup=null;const f=e.target.files?.[0],m=$('#fileMeta');if(m)m.textContent=f?`${f.name} — ${(f.size/1024).toFixed(1)} ك.ب`:'اختر ملف JSON من الهاتف أو الكمبيوتر'}const t=e.target;if(t.dataset.certI!==undefined){const i=+t.dataset.certI;if(S.cert.rates[i])S.cert.rates[i][1]=Math.max(0,Math.min(100,pv(t.value)))/100;save();rk();return}const f=t.dataset.f;if(f){if(f==='txType')flt=t.value;else if(f==='txFrom')txFrom=t.value;else if(f==='txTo')txTo=t.value;else if(f==='txQ')txQ=t.value.trim();else if(f==='inYear')inYear=t.value;else if(f==='stFrom')stFrom=t.value;else if(f==='stTo')stTo=t.value;else if(f==='zkView')zkView=t.value;return rk()}const pth=t.dataset.p;if(!pth)return;const k=pth.split('.');let o=S;while(k.length>1)o=o[k.shift()];let val=t.value;if(t.dataset.num){val=pz(t.value);if(!Number.isFinite(val)){st('⚠ أدخل رقمًا صحيحًا');return rk()}}if((pth==='usd'||pth==='oz')&&!(val>0)){st('⚠ السعر يجب أن يكون أكبر من صفر');return rk()}if(t.dataset.num&&val<0&&!/^cash\./.test(pth)){st('⚠ لا يُسمح بقيمة سالبة في هذا الحقل');return rk()}if(/^(alloc|plan)\./.test(pth)&&val>100){st('⚠ النسبة لا تتجاوز 100%');return rk()}if(pth==='cert.bd'&&!DRE.test(String(val))){st('⚠ تاريخ غير صالح');return rk()}if((pth==='usd'||pth==='oz')&&num(o[k[0]])>0&&Math.abs(val/num(o[k[0]])-1)>.25&&!(await mfModal.confirm('السعر الجديد ('+val+') يختلف أكثر من 25% عن الحالي ('+num(o[k[0]])+'). هل هو صحيح؟',{title:'تنبيه تغيّر سعر كبير',confirmText:'اعتماد السعر'})))return rk();o[k[0]]=val;if(pth==='zk.base')S.zk.manual=true;if(pth==='usd'||pth==='oz'){S.pd=td();S.pdt=Date.now();S.pds='تعديل يدوي';try{localStorage.setItem('mf_fx_tv_ts_v1',String(S.pdt));localStorage.setItem('mf_fx_tv_src_v1',S.pds)}catch(_){}}if(pth==='man.cr')S.man.cd=td();save();rk()});
+document.addEventListener('change',async e=>{if(e.target.id==='backupFile'){droppedBackup=null;const f=e.target.files?.[0],m=$('#fileMeta');if(m)m.textContent=f?`${f.name} — ${(f.size/1024).toFixed(1)} ك.ب`:'اختر ملف JSON من الهاتف أو الكمبيوتر'}const t=e.target;if(t.dataset.certI!==undefined){const i=+t.dataset.certI;if(S.cert.rates[i])S.cert.rates[i][1]=Math.max(0,Math.min(100,pv(t.value)))/100;save();rk();return}const f=t.dataset.f;if(f){if(f==='txType')flt=t.value;else if(f==='txFrom'||f==='txTo'){if(f==='txFrom')txFrom=t.value;else txTo=t.value;if(txFrom&&txTo&&txFrom>txTo){const _t=txFrom;txFrom=txTo;txTo=_t;}}else if(f==='txQ')txQ=t.value.trim();else if(f==='inYear')inYear=t.value;else if(f==='stFrom'||f==='stTo'){if(f==='stFrom')stFrom=t.value;else stTo=t.value;if(stFrom&&stTo&&stFrom>stTo){const _t=stFrom;stFrom=stTo;stTo=_t;}}else if(f==='zkView')zkView=t.value;return rk()}const pth=t.dataset.p;if(!pth)return;const k=pth.split('.');let o=S;while(k.length>1)o=o[k.shift()];let val=t.value;if(t.dataset.num){val=pz(t.value);if(!Number.isFinite(val)){st('⚠ أدخل رقمًا صحيحًا');return rk()}}if((pth==='usd'||pth==='oz')&&!(val>0)){st('⚠ السعر يجب أن يكون أكبر من صفر');return rk()}if(t.dataset.num&&val<0&&!/^cash\./.test(pth)){st('⚠ لا يُسمح بقيمة سالبة في هذا الحقل');return rk()}if(/^(alloc|plan)\./.test(pth)&&val>100){st('⚠ النسبة لا تتجاوز 100%');return rk()}if(pth==='cert.bd'&&!DRE.test(String(val))){st('⚠ تاريخ غير صالح');return rk()}if((pth==='usd'||pth==='oz')&&num(o[k[0]])>0&&Math.abs(val/num(o[k[0]])-1)>.25&&!(await mfModal.confirm('السعر الجديد ('+val+') يختلف أكثر من 25% عن الحالي ('+num(o[k[0]])+'). هل هو صحيح؟',{title:'تنبيه تغيّر سعر كبير',confirmText:'اعتماد السعر'})))return rk();o[k[0]]=val;if(pth==='zk.base')S.zk.manual=true;if(pth==='usd'||pth==='oz'){S.pd=td();S.pdt=Date.now();S.pds='تعديل يدوي';try{localStorage.setItem('mf_fx_tv_ts_v1',String(S.pdt));localStorage.setItem('mf_fx_tv_src_v1',S.pds)}catch(_){}}if(pth==='man.cr')S.man.cd=td();save();rk()});
 document.addEventListener('dragover',e=>{const u=e.target.closest?.('.backupUpload');if(u){e.preventDefault();u.classList.add('drag')}});document.addEventListener('dragleave',e=>{const u=e.target.closest?.('.backupUpload');if(u)u.classList.remove('drag')});document.addEventListener('drop',e=>{const u=e.target.closest?.('.backupUpload');if(u){e.preventDefault();u.classList.remove('drag');const f=e.dataTransfer?.files?.[0];if(f){droppedBackup=f;const bf=$('#backupFile');if(bf)bf.value='';const m=$('#fileMeta');if(m)m.textContent=`${f.name} — ${(f.size/1024).toFixed(1)} ك.ب`}}});
 document.addEventListener('click',e=>{const fb=e.target.closest&&e.target.closest('form button');if(fb&&(!fb.type||fb.type==='submit'))e.preventDefault()},true);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-t],[data-a],[data-st],[data-qi],[data-qk],[data-qs]');if(!b)return;const d=b.dataset;if(d.qs){const z=d.qs.split(':');Q.i=z[0];Q.k=z[1];Q.on=true;sheet();document.querySelector('#qf [name=d]')?.focus();return}if(d.qi){snapQ();Q.i=d.qi;Q.k=QK[Q.i][0][0];sheet();document.querySelector('[data-qi="'+d.qi+'"]')?.focus();return}if(d.qk){snapQ();Q.k=d.qk;sheet();document.querySelector('[data-qk="'+d.qk+'"]')?.focus();return}if(d.st){cur=d.st;tab='st';render();try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(_){scrollTo(0,0)}return}if(d.t){closeSheet();tab=d.t;render();try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(_){scrollTo(0,0)}const nb=document.querySelector('nav button.on');if(nb){if(window.__mfCenterNavBtn)window.__mfCenterNavBtn(nb);if(b.closest('nav'))nb.focus({preventScroll:true})}return}const a=b.dataset.a;
@@ -2668,6 +2676,15 @@ function flowList(a,b){const u=S.usd,o=[],cm=new Set(S.tx.filter(x=>x[0]=='Crypt
   if(v)o.push([x[1],v])});
  S.im.forEach(m=>{if(m.d>a&&m.d<=b){const s=Object.keys(m.a||{}).reduce((p,k)=>p+(k==='Crypto'&&cm.has(String(m.d).slice(0,7))?0:num(m.a[k])),0);if(s)o.push([m.d,s])}});
  return o}
+// نفس flowList لكن مع مفتاح الأصل (egx/gold/crypto/lib/re/cash/cert) لتوزيع الضخّ على أصوله في الشلال
+function flowListK(a,b){const u=S.usd,o=[],K={Stocks:'egx',Gold:'gold',Crypto:'crypto',Library:'lib',RealEstate:'re',Cash:'cash',Cert:'cert'},cm=new Set(S.tx.filter(x=>x[0]=='Crypto'&&(x[3]||0)>0).map(x=>String(x[1]).slice(0,7)));
+ S.tx.forEach(x=>{if(!(x[1]>a&&x[1]<=b))return;let v=0;
+  if(['Stocks','Gold','Library','RealEstate'].includes(x[0]))v=num(x[5]);
+  else if(x[0]==='Crypto')v=num(x[3])*u;
+  else if(x[0]==='Cert'&&!/^(إضافة )?ربح/.test(x[2]))v=num(x[5]);
+  if(v)o.push([x[1],v,K[x[0]]])});
+ S.im.forEach(m=>{if(m.d>a&&m.d<=b)Object.keys(m.a||{}).forEach(k=>{const v=(k==='Crypto'&&cm.has(String(m.d).slice(0,7)))?0:num(m.a[k]);if(v)o.push([m.d,v,K[k]])})});
+ return o}
 // العائد الداخلي المرجّح بالمال XIRR — التدفق السالب = مال خرج من جيبك، الموجب = مال عاد إليك (آخر تدفق = القيمة الحالية)
 function xirr(fl){const f=fl.filter(x=>DRE.test(String(x[0]))&&Number.isFinite(x[1])&&x[1]!==0);
  if(f.length<2||!f.some(x=>x[1]>0)||!f.some(x=>x[1]<0))return NaN;
@@ -2741,9 +2758,10 @@ function anHealth(A,c){
   const p3=p3Sav+p3Bur;
   const alpha=(Number.isFinite(A.twrYtdAnn)&&Number.isFinite(A.certAnn))?A.twrYtdAnn-A.certAnn:NaN;
   const p4=Number.isFinite(alpha)?(alpha>=.05?25:alpha>=0?20:alpha>=-.05?14:8):Number.isFinite(A.twrYtd)?(A.twrYtd>=0?18:10):12;
-  const score=Math.max(0,Math.min(100,p1+p2+p3+p4));
-  const grade=score>=82?['ممتاز','up']:score>=65?['جيد جدًا','up']:score>=48?['متوازن — يحتاج تحسينًا','au']:['حرج — يتطلب مراجعة','dn'];
-  return{score,grade,pillars:[['السيولة والتغطية',p1,25],['التنويع والعملة',p2,25],['الاستدامة والادخار',p3,25],['العائد مقابل المعيار',p4,25]]};
+  const none=!(c.total>0)&&!S.tx.length&&!S.im.length;
+  const score=none?0:Math.max(0,Math.min(100,p1+p2+p3+p4));
+  const grade=none?['أضف بياناتك أولًا','au']:score>=82?['ممتاز','up']:score>=65?['جيد جدًا','up']:score>=48?['متوازن — يحتاج تحسينًا','au']:['حرج — يتطلب مراجعة','dn'];
+  return{score,grade,pillars:[['السيولة والتغطية',none?0:p1,25],['التنويع والعملة',none?0:p2,25],['الاستدامة والادخار',none?0:p3,25],['العائد مقابل المعيار',none?0:p4,25]]};
 }
 function vAn(c){const cv=x=>Number.isFinite(x)?(x>=2?LT(N(x,1)+'×'):P(x)):'—';const A=AN(c);ALAST=A;const b=A.b,t=A.t,rows=c.rows,cp=certCalc().principal,
  costs=[c.goldC,c.inv,cp,c.cap*c.u,null,null,c.libC],tier=['أيام','1–3 أيام','حسب الشروط','فوري–يوم','فوري','غير سائل','غير سائل'];
@@ -2793,26 +2811,23 @@ function vAn(c){const cv=x=>Number.isFinite(x)?(x>=2?LT(N(x,1)+'×'):P(x)):'—'
   <div class="an-pillars">${H.pillars.map(p=>`<div class="an-pil"><div class="an-pil-h"><span>${p[0]}</span><b dir="ltr">${p[1]}/${p[2]}</b></div><div class="an-pil-bar"><i style="width:${(p[1]/p[2]*100).toFixed(0)}%"></i></div></div>`).join('')}</div>
   <div style="margin-top:12px;border-top:1px solid var(--ln);padding-top:10px"><h3 style="margin:0 0 6px;font-size:14px">الخلاصة التنفيذية</h3>${ins.length?ins.map(i=>`<p class="pvb" style="margin:5px 0"><b class="${i[0]}">●</b> ${i[1]}</p>`).join(''):'<p class="mu">لا توجد ملاحظات حرجة.</p>'}<p class="mu gr">ملاحظات وصفية من أرقامك وليست توصية استثمارية. راجع «المنهجية» في أسفل الصفحة للتفاصيل.</p></div>
 </section>
-<section class="c" id="an-bs"><h2>قائمة المركز المالي</h2><div class="ks">${kp('صافي الثروة',N(c.total),'≈ '+LT('$'+N(c.total/c.u)))}${kp('التزامات تعاقدية متبقية',N(c.liab),c.rn+' قسط + دفعات إضافية','au')}${kp('الأصول بقيمة العقد',N(A.gross),'الثروة + الالتزامات')}${kp('نسبة الالتزام للأصول',P(A.lev),'على قيمة العقد',A.lev>.2?'au':'mu')}</div>
+<section class="c" id="an-bs"><h2>قائمة المركز المالي</h2><div class="ks">${kp('صافي الثروة',N(c.total),'≈ '+LT('$'+N(c.total/c.u)))}${kp('التزامات تعاقدية متبقية',N(c.liab),c.liab>0?('أقساط '+N(Math.max(0,num(S.re.mo)*num(S.re.n)-Math.max(0,c.re-num(S.re.up)-S.re.x.reduce((a,x)=>a+num(x[2]),0))))+' + إضافية '+N(S.re.x.reduce((a,x)=>a+num(x[1])-num(x[2]),0))):'لا توجد التزامات متبقية','au')}${kp('الأصول بقيمة العقد',N(A.gross),'الثروة + الالتزامات')}${kp('نسبة الالتزام للأصول',P(A.lev),'على قيمة العقد',A.lev>.2?'au':'mu')}</div>
 <div class="tb"><table><tr><th scope="col">الأصل</th><th scope="col">القيمة</th><th scope="col">الوزن / المستهدف</th><th scope="col">التكلفة</th><th scope="col">الربح / الخسارة</th><th scope="col">السيولة</th></tr>${KS.map((k,i)=>{const r=rows[i],cs=costs[i],pl=cs===null?null:r[1]-cs;return`<tr><td><s aria-hidden="true" style="background:${r[3]}"></s>${KN[k]}</td><td>${N(r[1])}</td><td>${P(A.w[i])} <small class="mu">/ ${r[2]?P(r[2]):'—'}</small></td><td>${cs===null?'—':N(cs)}</td><td class="${pl===null?'mu':cl(pl)}">${pl===null?'—':sg(pl)+' · '+P(cs?pl/cs:NaN)}</td><td class="mu">${tier[i]}</td></tr>`}).join('')}<tr><td><b>الإجمالي</b></td><td><b>${N(c.total)}</b></td><td><b>100%</b></td><td></td><td></td><td></td></tr></table></div><p class="mu gr">العقار يُسجَّل بما دُفع فعلًا؛ الأقساط المستقبلية التزام تعاقدي لا يُخصم من الثروة مرة ثانية.</p></section>
 <section class="c" id="an-perf"><h2>الأداء المرجّح زمنيًا (منذ بداية ${t.slice(0,4)})</h2><div class="ks">${kp('العائد المرجّح زمنيًا',Number.isFinite(A.twrYtd)?PR(A.twrYtd):'—',A.ytdDays?N(A.ytdDays)+' يومًا':'لا توجد لقطة بداية السنة',cl(A.twrYtd))}${kp('مُسنَّد سنويًا',Number.isFinite(A.twrYtdAnn)?PR(A.twrYtdAnn):'—',A.ytdDays&&A.ytdDays<180?'المدة أقل من 180 يومًا':'مقارنة بالشهادة '+certAnnTxt,cl(A.twrYtdAnn))}${kp('أقصى تراجع',Number.isFinite(A.mdd)?PR(A.mdd):'—','على نهايات الفترات','dn')}${kp('أفضل / أسوأ فترة',Number.isFinite(A.best)?PR(A.best)+' / '+PR(A.worst):'—','')}</div>
 <div class="ks">${kp('قيمة بداية السنة',N(A.baseYtd))}${kp('ضخّ جديد',N(A.flowYtd),'إيداعات ودخل موزَّع')}${kp('ربح / خسارة صافي',Number.isFinite(A.gainYtd)?sg(A.gainYtd):'—','النهاية − البداية − الضخّ',cl(A.gainYtd))}</div>
 ${(Number.isFinite(annVol)||Number.isFinite(sharpe)||Number.isFinite(calmar))?`<div class="ks">${kp('التذبذب السنوي التقديري',Number.isFinite(annVol)?P(annVol):'—','انحراف عوائد الفترات مُسنَّدًا')}${kp('نسبة شارب (معدّلة بالمخاطر)',Number.isFinite(sharpe)?N(sharpe,2):'—','العائد الإضافي ÷ التذبذب',Number.isFinite(sharpe)?(sharpe>=1?'up':sharpe>=0?'au':'dn'):'mu')}${kp('نسبة كالمر (العائد ÷ التراجع)',Number.isFinite(calmar)?N(calmar,2):'—','مقابل أقصى تراجع',Number.isFinite(calmar)?(calmar>=1?'up':'au'):'mu')}</div>`:''}
 ${A.idxPts.length>1?lineChart(A.idxPts,{label:'مؤشر الأداء المرجّح زمنيًا (البداية = 100)',f:v=>N(v,1)}):''}
-<div class="tb"><table><tr><th scope="col">الفترة</th><th scope="col">الأيام</th><th scope="col">البداية</th><th scope="col">الضخّ</th><th scope="col">النهاية</th><th scope="col">الربح الصافي</th><th scope="col">العائد</th></tr>${A.P.slice().reverse().map(p=>`<tr><td>${LT(E(p.a))} ← ${LT(E(p.b))}${p.days>200?' <span class="au" title="فترة طويلة: دقة أقل">⚠</span>':''}</td><td>${N(p.days)}</td><td>${N(p.v0)}</td><td>${N(p.F)}</td><td>${N(p.v1)}</td><td class="${cl(p.gain)}">${sg(p.gain)}</td><td class="${cl(p.R)}"><b>${Number.isFinite(p.R)?PR(p.R):'—'}</b></td></tr>`).join('')||'<tr><td colspan="7" class="mu">ثبّت رصيد ربع من تبويب الصحة لتظهر الفترات</td></tr>'}</table></div>
-<p class="mu gr">العائد = (النهاية − البداية − الضخّ) ÷ (البداية + الضخّ موزونًا بأيام بقائه) — طريقة Modified Dietz، ثم يُربط هندسيًا. ⚠ الفترات الأطول من 200 يوم تعتمد على سجلات قد تكون ناقصة.</p></section>
+<div class="tb"><table><tr><th scope="col">المدة (من ← إلى)</th><th scope="col">عدد الأيام</th><th scope="col">الثروة أول المدة (ج.م)</th><th scope="col">صافي الإيداعات (ج.م)</th><th scope="col">الثروة آخر المدة (ج.م)</th><th scope="col">ربح/خسارة بعد الإيداعات (ج.م)</th><th scope="col">عائد المدة</th></tr>${A.P.slice().reverse().map(p=>`<tr><td>من ${LT(E(p.d0))}<br>إلى ${LT(E(p.d1))}${p.b==='الآن'?' (اليوم)':''}${p.days>200?' <span class="au">⚠</span>':''}${p.F===0?' <span class="au">*</span>':''}</td><td>${N(p.days)}</td><td>${N(p.v0)}</td><td>${N(p.F)}</td><td>${N(p.v1)}</td><td class="${cl(p.gain)}">${sg(p.gain)}</td><td class="${cl(p.R)}"><b>${Number.isFinite(p.R)?PR(p.R):'—'}</b></td></tr>`).join('')||'<tr><td colspan="7" class="mu">ثبّت رصيد ربع من تبويب الصحة لتظهر الفترات</td></tr>'}${A.P.length?(()=>{const P0=A.P,f=P0[0],l=P0[P0.length-1],F=P0.reduce((x,p)=>x+p.F,0),g=l.v1-f.v0-F,R=P0.reduce((x,p)=>Number.isFinite(p.R)?x*(1+p.R):x,1)-1;return `<tr><td><b>الإجمالي</b><br>من ${LT(E(f.d0))}<br>إلى ${LT(E(l.d1))}</td><td>${N(P0.reduce((x,p)=>x+p.days,0))}</td><td>${N(f.v0)}</td><td>${N(F)}</td><td>${N(l.v1)}</td><td class="${cl(g)}">${sg(g)}</td><td class="${cl(R)}"><b>${PR(R)}</b></td></tr>`})():''}</table></div>
+<p class="mu gr">ربح/خسارة المدة = الثروة آخرها − الثروة أولها − صافي الإيداعات. عائد المدة = الربح ÷ (الثروة أولها + الإيداعات موزونة بأيام بقائها) بطريقة Modified Dietz. عائد الإجمالي هو ربط عوائد المدد (وليس جمعها).<br>⚠ مدة أطول من 200 يوم، دقتها أقل. * لا توجد إيداعات مسجّلة في المدة، فإن أضفت مالًا ولم تسجّله سيظهر كأنه ربح. تاريخ كل رصيد محسوب على نهاية ربعه، وإيداعات الكريبتو محوّلة بسعر الدولار الحالي.</p></section>
 <section class="c" id="an-irr"><h2>العائد المرجّح بالمال (سنوي XIRR) مقابل المعيار</h2><div class="tb"><table><tr><th scope="col">الأصل</th><th scope="col">XIRR</th><th scope="col">منذ</th></tr>${fmtX(A.xS,A.xSfrom,['البورصة','كل الإيداعات والرسوم والتطهير حتى تاريخ آخر تحديث للخانات الصفراء. تشمل أرباحًا محققة ومحتجزة.'])}${fmtX(A.xG,A.xGfrom,['الذهب','حسب تواريخ الشراء المسجَّلة؛ الدفعة الافتتاحية المجمّعة تقلّل مدة الاحتفاظ وتُضخّم النسبة.'])}${fmtX(A.xC,A.xCfrom,['الكريبتو (بالدولار)','بالـUSDT قبل أثر سعر الصرف.'])}${fmtX(A.certAnn,'',['شهادة فيصل','عائد الأرباع المعلنة مركّبًا (آخر '+Math.min(4,S.cert.rates.length)+' أرباع) — معيار المقارنة الخالي من المخاطر تقريبًا.'])}</table></div><div class="an-chart-box" style="height:210px"><canvas id="mfChartAnIrr"></canvas></div><p class="mu gr">XIRR لا يُحسب لمدة أقل من 180 يومًا لأن تسنيد المدد القصيرة مضلِّل.</p></section>
 ${(()=>{
-  const qv=[...S.q,['الآن',c.total]].map(x=>[String(x[0]),num(x[1])]).filter(x=>x[1]>0);
-  let pk=0,mdd=0,upQ=0,totQ=0,bestQ=null,worstQ=null;
-  for(let i=0;i<qv.length;i++){
-    if(qv[i][1]>pk)pk=qv[i][1];
-    if(pk>0){const dd=(qv[i][1]-pk)/pk;if(dd<mdd)mdd=dd;}
-    if(i>0&&qv[i-1][1]>0){
-      const r=qv[i][1]/qv[i-1][1]-1;totQ++;if(r>=0)upQ++;
-      if(!bestQ||r>bestQ[1])bestQ=[qv[i][0],r];
-      if(!worstQ||r<worstQ[1])worstQ=[qv[i][0],r];
-    }
+  let idx=1,pk=1,mdd=0,upQ=0,totQ=0,bestQ=null,worstQ=null;
+  for(const p of A.P){
+    const r=p.R;if(!Number.isFinite(r))continue;
+    idx*=1+r;if(idx>pk)pk=idx;mdd=Math.min(mdd,idx/pk-1);
+    totQ++;if(r>=0)upQ++;
+    if(!bestQ||r>bestQ[1])bestQ=[p.b,r];
+    if(!worstQ||r<worstQ[1])worstQ=[p.b,r];
   }
   const alpha=(Number.isFinite(A.twrYtdAnn)&&Number.isFinite(A.certAnn))?A.twrYtdAnn-A.certAnn:NaN;
   const im6=(S.im||[]).slice().sort((a,b)=>a.d<b.d?1:-1).slice(0,6);
@@ -2827,12 +2842,12 @@ ${(()=>{
   const firePct=Number.isFinite(fireCap)&&fireCap>0?c.total/fireCap:NaN;
   return`<section class="c" id="an-cfo"><h2>📊 الاستدامة المالية وعلاوة المخاطرة</h2><div class="ks">`
   +kp('علاوة المخاطرة (مقابل الشهادة)',Number.isFinite(alpha)?PR(alpha):'—',Number.isFinite(alpha)?(alpha>=0?'المحفظة تتفوق على الشهادة':'أقل من عائد الشهادة بـ '+PR(-alpha)):'يحتاج 180+ يوم قياس',Number.isFinite(alpha)?(alpha>=0?'up':'dn'):'mu')
-  +kp('أقصى تراجع ربعي مسجّل',mdd<0?P(mdd):'0.0%',totQ?N(upQ)+' من '+N(totQ)+' أرباع صاعدة':'—',mdd<-.1?'dn':mdd<0?'au':'up')
+  +kp('أقصى تراجع (بعد استبعاد الإيداعات)',mdd<0?P(mdd):'0.0%',totQ?N(upQ)+' من '+N(totQ)+' فترات صاعدة':'—',mdd<-.1?'dn':mdd<0?'au':'up')
   +kp('مدرج البقاء (Runway)',Number.isFinite(runwayMo)?N(runwayMo,1)+' شهر':'—',avgExp>0?'سيولة '+N(liqPool)+' ÷ مصروف '+N(avgExp)+'/شهر':'لا توجد بيانات مصاريف',Number.isFinite(runwayMo)?(runwayMo>=12?'up':'au'):'mu')
   +kp('تغطية الدخل السلبي للمصروف',Number.isFinite(passCov)?P(passCov):'—','شهادة + توزيعات ≈ '+N(passMo)+' ج.م/شهر',Number.isFinite(passCov)?(passCov>=.5?'up':'mu'):'mu')
   +kp('الفائض الشهري الحر',Number.isFinite(freeMo)?sg(freeMo):'—','متوسط دخل − مصروف − قسط عقار',Number.isFinite(freeMo)?cl(freeMo):'mu')
-  +(Number.isFinite(fireCap)?kp('رأس مال الاستقلال المالي',N(fireCap),'تقدّم '+P(firePct)+' لتغطية المصروف بعائد الشهادة',firePct>=1?'up':'mu'):'')
-  +`</div>${bestQ||worstQ?`<p class="mu" style="font-size:12px;margin:4px 0 0">${bestQ?'أفضل ربع: <b>'+E(bestQ[0])+'</b> ('+PR(bestQ[1])+')':''}${bestQ&&worstQ?' · ':''}${worstQ?'أسوأ ربع: <b>'+E(worstQ[0])+'</b> ('+PR(worstQ[1])+')':''}</p>`:''}</section>`;
+  +(Number.isFinite(fireCap)?kp('رأس مال الاستقلال المالي',N(fireCap),'تقدّم '+P(firePct)+' لتغطية المصروف بعائد الشهادة (اسمي قبل التضخم، والعائد متغير)',firePct>=1?'up':'mu'):'')
+  +`</div>${bestQ||worstQ?`<p class="mu" style="font-size:12px;margin:4px 0 0">${bestQ?'أفضل فترة: <b>'+E(bestQ[0])+'</b> ('+PR(bestQ[1])+')':''}${bestQ&&worstQ?' · ':''}${worstQ?'أسوأ فترة: <b>'+E(worstQ[0])+'</b> ('+PR(worstQ[1])+')':''}</p>`:''}</section>`;
 })()}<section class="c" id="an-risk"><h2>التركّز، إعادة التوازن، ودرع العملة</h2><div class="ks">${kp('أكبر أصل',P(A.top1),top?E(top[0]):'',A.top1>.4?'au':'')}${kp('أكبر ثلاثة أصول',P(A.top3),'',A.top3>.8?'au':'')}${kp('العدد الفعلي للأصول',N(A.effN,1),'HHI '+N(A.hhi,3)+' · تنويع '+(A.effN>=4.5?'جيد':A.effN>=3?'متوسط':'منخفض'))}${kp('حجم إعادة التوازن الكلي',N(A.turn),'قيمة التحويل للوصول للمستهدف')}</div>
 <div class="tb" style="margin-top:8px"><table><tr><th scope="col">الأصل</th><th scope="col">الوزن الحالي</th><th scope="col">المستهدف</th><th scope="col">الانحراف</th><th scope="col">التعديل المقترح (ج.م)</th></tr>${KS.map((k,i)=>{const r=rows[i],tg=r[2]||0,df=A.w[i]-tg,amt=(tg*c.total)-r[1];return`<tr><td><s aria-hidden="true" style="background:${r[3]}"></s>${KN[k]}</td><td>${P(A.w[i])}</td><td>${tg?P(tg):'—'}</td><td class="${Math.abs(df)>=.08?'au':'mu'}">${tg?PR(df):'—'}</td><td class="${Math.abs(amt)<500?'mu':amt>0?'up':'dn'}">${tg?(Math.abs(amt)<500?'متوازن':(amt>0?'شراء +':'تخفيف −')+N(Math.abs(amt))):'—'}</td></tr>`}).join('')}</table></div>
 <div style="margin-top:12px">${barRows([['مرتبط بالدولار',c.total>0?A.usdL/c.total:0,'#A87813','ذهب + كريبتو + نقد أجنبي · '+N(A.usdL)+' ج.م'],['مرتبط بالجنيه',c.total>0?A.egpL/c.total:0,'#189088','بورصة + شهادة + نقد جنيه + عقار + مكتبة · '+N(A.egpL)+' ج.م']])}</div>
@@ -2850,7 +2865,7 @@ ${A.profM.some(p=>p[1])?miniBars(A.profM.map(p=>[p[0],Math.max(0,p[1])]),'var(--
 <div class="tb"><table><tr><th scope="col">السهم</th><th scope="col">توزيعات</th><th scope="col">إغلاق</th><th scope="col">الإجمالي</th><th scope="col">الحصة</th></tr>${A.byCo.slice(0,10).map(r=>`<tr><td>${E(r[0])}</td><td>${N(r[1])}</td><td>${N(r[2])}</td><td><b>${N(r[3])}</b></td><td>${P(b.gross?r[3]/b.gross:NaN)}</td></tr>`).join('')||'<tr><td colspan="5" class="mu">لا توجد أرباح مسجَّلة</td></tr>'}</table></div>
 <div class="notice" role="note" style="margin-top:10px"><b>مطابقة الحساب:</b> <span class="pvb">${A.rec.msg}</span>${A.rec.has?`<br><span class="mu pvb">إيداعات ${N(b.dep,2)} + أرباح محققة ${N(b.gross,2)} + غير محقق (مباشر) ${N(b.direct,2)} − رصيد التطبيق ${N(b.bal,2)}.</span>`:''}${A.rec.has&&Math.abs(A.rec.diff)>=1?`<div style="margin-top:6px;font-size:12px">💡 <b>تفسير الفارق:</b> قد يعكس الفارق (<b dir="ltr">${N(Math.abs(A.rec.diff),2)}</b> ج.م) عمولات/رسوم تداول غير مسجلة أو نقدًا تم ضخه/سحبه ولم يُسجّل في العمليات (مما يؤثر على دقة <b dir="ltr">XIRR</b>).<div class="chips" style="margin-top:6px"><button type="button" class="ghost" data-qs="Fee:fee">+ تسجيل رسوم غير مسجلة</button><button type="button" class="ghost" data-qs="Stocks:dep">+ تسجيل ضخ/إيداع</button></div></div>`:''}</div><p class="mu gr">سجل الأرباح يحوي ما سُجّل فقط؛ غياب خسائر لا يعني أن الأداء بلا خسائر (قد لا تُسجَّل). الأرقام الإجمالية كما أدخلتها (قبل/بعد الضريبة حسب ما سجّلت).</p></section>
 <section class="c" id="an-zk"><h2>الزكاة حسب الأصل</h2><div class="tb"><table><tr><th scope="col">الأصل</th><th scope="col">القيمة</th><th scope="col">2.5%</th></tr>${rows.map((r,i)=>KS[i]==='RE'?`<tr><td>${KN[KS[i]]}</td><td>${N(r[1])}</td><td class="mu">مستبعد</td></tr>`:`<tr><td>${KN[KS[i]]}</td><td>${N(r[1])}</td><td>${N(r[1]*.025,2)}</td></tr>`).join('')}<tr><td><b>الأساس الحالي</b></td><td><b>${N(S.zk.base)}</b></td><td><b>${N(num(S.zk.base)*.025,2)}</b></td></tr></table></div><div class="ks">${kp('المتبقي',N(A.zk),c.days===null?'موعد غير محدد':'خلال '+N(c.days)+' يومًا',A.zk>0?'au':'up')}${kp('زكاة العقار المستبعد من الأساس',N(c.re*.025,2),'مجموع الأصول '+N(c.total)+' − الأساس المعتمد '+N(num(S.zk.base))+' = '+N(c.total-num(S.zk.base))+' خارج الأساس · معلومة حسابية، راجع الحكم الشرعي لحالتك','mu')}</div></section>
-<section class="c" id="an-pj"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">إسقاط الثروة (افتراضات قابلة للتعديل)</h2><button type="button" id="mfInfSyncBtn" class="ghost" style="font-size:12px;padding:4px 10px">🔄 جلب التضخم تلقائيًا</button></div><p id="mfInfNote" class="mu" style="font-size:12px;margin:0 0 8px">${(()=>{try{const inf=JSON.parse(localStorage.getItem('mf_inf_auto_v1')||'null');const man=localStorage.getItem('mf_inf_manual_v1');if(man)return'التضخم مضبوط يدويًا ('+E(PJ.pi)+'%) — اضغط «جلب التضخم تلقائيًا» للعودة للمصدر الحي.';if(inf&&Number.isFinite(+inf.rate))return'التضخم المجلوب تلقائيًا: <b>'+N(+inf.rate,1)+'%</b> ('+E(inf.src||'—')+' · سنة '+E(inf.year||'—')+')';}catch(_){}return'جاري تهيئة الجلب التلقائي لمعدل التضخم لمصر...';})()}</p><div class="g">${[['r','عائد سنوي متوقع %'],['pi','التضخم السنوي %'],['c','مساهمة شهرية (ج.م)'],['y','المدة (سنوات)']].map(a=>`<label>${a[1]}<input data-pj="${a[0]}" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${E(PJ[a[0]])}"></label>`).join('')}</div><div id="pjOut">${pjHtml(c.total,PJ)}</div><div class="an-chart-box" style="height:230px"><canvas id="mfChartAnPj"></canvas></div><p class="mu gr">الافتراض الأولي للعائد = عائد الشهادة المركّب، وللمساهمة = متوسط الضخّ الشهري هذه السنة. هذا حساب رياضي مبسّط وليس تنبؤًا.</p></section>
+<section class="c" id="an-pj"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">إسقاط الثروة (افتراضات قابلة للتعديل)</h2><button type="button" id="mfInfSyncBtn" class="ghost" style="font-size:12px;padding:4px 10px">🔄 جلب التضخم تلقائيًا</button></div><p id="mfInfNote" class="mu" style="font-size:12px;margin:0 0 8px">${(()=>{try{const inf=JSON.parse(localStorage.getItem('mf_inf_auto_v1')||'null');const man=localStorage.getItem('mf_inf_manual_v1');if(man)return'التضخم مضبوط يدويًا ('+E(PJ.pi)+'%) — اضغط «جلب التضخم تلقائيًا» للعودة للمصدر الحي.';if(inf&&Number.isFinite(+inf.rate))return'التضخم المجلوب تلقائيًا: <b>'+N(+inf.rate,1)+'%</b> ('+E(inf.src||'—')+' · سنة '+E(inf.year||'—')+')';}catch(_){}return(typeof navigator!=='undefined'&&navigator.onLine===false)?'غير متصل بالإنترنت — أدخل نسبة التضخم السنوي % يدويًا أدناه':'جاري تهيئة الجلب التلقائي لمعدل التضخم لمصر...';})()}</p><div class="g">${[['r','عائد سنوي متوقع %'],['pi','التضخم السنوي %'],['c','مساهمة شهرية (ج.م)'],['y','المدة (سنوات)']].map(a=>`<label>${a[1]}<input data-pj="${a[0]}" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${E(PJ[a[0]])}"></label>`).join('')}</div><div id="pjOut">${pjHtml(c.total,PJ)}</div><div class="an-chart-box" style="height:230px"><canvas id="mfChartAnPj"></canvas></div><p class="mu gr">الافتراض الأولي للعائد = عائد الشهادة المركّب، وللمساهمة = متوسط الضخّ الشهري هذه السنة. هذا حساب رياضي مبسّط وليس تنبؤًا.</p></section>
 ${carCard(c)}<section class="c" id="an-goal"><h2>الأهداف المالية</h2><div id="goalOut">${goalHtml(A,num(pz(PJ.r))/100)}</div>${(()=>{
   const _g0=(Array.isArray(S.goals)&&S.goals[0])?S.goals[0]:null;
   if(!_g0)return'';
@@ -2899,8 +2914,8 @@ function wiCalc(){const w=$('#wif'),o=$('#wiO');if(!w||!o)return;const W=+w.data
 function reviewCard(c){const it=[],L=[...S.im].sort((a,b)=>a.d<b.d?1:-1),last=L[0];if(last&&!last.lv&&num(last.te)>0&&!(num(last.hm)>0))it.push(['🏠','لم تُسجَّل مصاريف البيت لشهر '+last.d.slice(0,7),'in']);if(!it.length)return'';return`<section class="c rvw mf-ov-sec" id="mfOvRvwCard"><h2>✅ إجراءات إضافية للشهر</h2>${it.map(x=>`<button type="button" class="rvi" data-a="gotab" data-t="${x[2]}"><span>${x[0]}</span><span>${E(x[1])}</span><span aria-hidden="true">‹</span></button>`).join('')}</section>`}
 document.addEventListener('change',e=>{
   if(!e.target)return;
-  if(e.target.id==='mfInFrom'){inFrom=e.target.value||'';inYear='all';render();}
-  else if(e.target.id==='mfInTo'){inTo=e.target.value||'';inYear='all';render();}
+  if(e.target.id==='mfInFrom'){inFrom=e.target.value||'';if(inFrom&&inTo&&inFrom>inTo){const _t=inFrom;inFrom=inTo;inTo=_t;}inYear='all';render();}
+  else if(e.target.id==='mfInTo'){inTo=e.target.value||'';if(inFrom&&inTo&&inFrom>inTo){const _t=inFrom;inFrom=inTo;inTo=_t;}inYear='all';render();}
 });
 document.addEventListener('click',e=>{
   const rb=e.target.closest&&e.target.closest('[data-inrng]');
@@ -2965,6 +2980,8 @@ document.addEventListener('click',e=>{
   if(!zb)return;
   const addAmt=num(zb.dataset.zkpay);
   if(!(addAmt>0))return;
+  if(typeof snap==='function')snap();
+  S.zk=S.zk||{};
   S.zk.paid=+(num(S.zk.paid)+addAmt).toFixed(2);
   if(typeof save==='function')save();
   if(typeof render==='function')render();
@@ -3567,7 +3584,7 @@ inE=sum(x=>asset(x)&&num(x[5])>0,5),outE=-sum(x=>asset(x)&&num(x[5])<0,5),cu=A.f
 dv=sum(x=>x[0]==='Profit'&&/توزيع/.test(x[2]||'')&&num(x[5])>0,5),cl_=sum(x=>x[0]==='Profit'&&!/توزيع/.test(x[2]||'')&&num(x[5])>0,5),ls=-sum(x=>x[0]==='Profit'&&num(x[5])<0,5),
 fee=sum(x=>x[0]==='Fee',5),th=sum(x=>x[0]==='Tathir',5),pr=dv+cl_-ls,cost=fee+th,u=c.u,
 r=(a,b,d,e,f)=>`<tr><td>${a}</td><td>${b}</td><td>${d}</td><td>${e}</td><td>${f}</td></tr>`;
-return`<section class="c" id="txc"><h2>🧾 حصيلة العمليات حسب الفئة</h2><div class="ks">${kp('صافي ما وُضع في الأصول',N(inE-outE),'مشتريات وإيداعات − سحوبات (بدون الكريبتو)')}${kp('أرباح محققة',N(pr),'توزيعات '+N(dv)+' + إغلاق '+N(cl_)+(ls?' − خسائر '+N(ls):''),'up')}${kp('تكاليف',N(cost),'رسوم '+N(fee)+' + تطهير '+N(th),'dn')}${kp('الأرباح بعد التكاليف',sg(pr-cost),'أرباح محققة − رسوم − تطهير',cl(pr-cost))}</div><div class="tb"><table><tr><th scope="col">الفئة</th><th scope="col">عدد</th><th scope="col">داخل</th><th scope="col">خارج</th><th scope="col">صافي</th></tr>
+return`<section class="c" id="txc"><h2>🧾 حصيلة العمليات حسب الفئة</h2><div class="ks">${kp('صافي ما وُضع في الأصول',N(inE-outE),'مشتريات وإيداعات − سحوبات (بدون الكريبتو)')}${kp('أرباح محققة',N(pr),'توزيعات '+N(dv,2)+' + إغلاق '+N(cl_,2)+(ls?' − خسائر '+N(ls,2):''),'up')}${kp('تكاليف',N(cost),'رسوم '+N(fee)+' + تطهير '+N(th),'dn')}${kp('الأرباح بعد التكاليف',sg(pr-cost),'أرباح محققة − رسوم − تطهير',cl(pr-cost))}</div><div class="tb"><table><tr><th scope="col">الفئة</th><th scope="col">عدد</th><th scope="col">داخل</th><th scope="col">خارج</th><th scope="col">صافي</th></tr>
 ${r('الأصول (ج.م)',N(A.filter(asset).length),N(inE),N(outE),N(inE-outE))}${r('الكريبتو (USDT)',N(cu.length),N(cin,2),N(cout,2),N(cin-cout,2))}${r('أرباح (ج.م)',N(A.filter(x=>x[0]==='Profit').length),N(dv+cl_),N(ls),N(pr))}${r('رسوم وتطهير (ج.م)',N(A.filter(x=>x[0]==='Fee'||x[0]==='Tathir').length),'—',N(cost),N(-cost))}</table></div><p class="mu" style="font-size:12px">الكريبتو بالدولار: صافي ${N(cin-cout,2)} USDT ≈ ${N((cin-cout)*u)} ج.م بسعر اليوم. التوزيعات تُميَّز من الوصف (كلمة «توزيع»)، وغيرها من الأرباح يُعدّ إغلاق صفقات. الأرقام تتبع الفلاتر الحالية.</p></section>`}
 function quality(c){const T=S.tx,td0=td(),key=x=>[x[0],x[1],x[2],x[3],x[4],x[5]].join('|'),seen={},dup=[];T.forEach(x=>{const k=key(x);if(seen[k])dup.push(x);seen[k]=1});
 const fut=T.filter(x=>String(x[1])>td0),cm=new Set(T.filter(x=>x[0]=='Crypto'&&num(x[3])>0).map(x=>String(x[1]).slice(0,7))),both=[...new Set(S.im.filter(m=>num((m.a||{}).Crypto)>0&&cm.has(String(m.d).slice(0,7))).map(m=>String(m.d).slice(0,7)))],
@@ -4084,7 +4101,7 @@ document.addEventListener('click',function(e){
         if(p){
           const ageMin=S.egx.lastFetch?Math.round((Date.now()-S.egx.lastFetch)/60000):null;
           p.className='egx-pill '+(navigator.onLine===false?'warn':(ageMin!==null&&ageMin<=15?'live':'warn'));
-          p.textContent=navigator.onLine===false?'دون اتصال (محفوظة)':ageMin===null?'بانتظار التحديث':ageMin<=1?'محدّث الآن':'منذ '+N(ageMin)+' د';
+          p.textContent=navigator.onLine===false?'دون اتصال (محفوظة)':ageMin===null?'بانتظار التحديث':ageMin<=1?'محدّث الآن':mfAge(ageMin);
         }
       }else if(!typing&&(dataChanged||!silent)&&typeof render==='function')render();
     }
@@ -4095,7 +4112,7 @@ document.addEventListener('click',function(e){
     const d=calcEgx(),lim=S.egx.lim||30,ss=egxSession();
     const ageMin=S.egx.lastFetch?Math.round((Date.now()-S.egx.lastFetch)/60000):null;
     const pillCls=egxBusy?'busy':navigator.onLine===false?'warn':(ageMin!==null&&ageMin<=15?'live':'warn');
-    const pillTxt=egxBusy?'جاري التحديث...':navigator.onLine===false?'دون اتصال (محفوظة)':ageMin===null?'بانتظار التحديث':ageMin<=1?'محدّث الآن':'منذ '+N(ageMin)+' د';
+    const pillTxt=egxBusy?'جاري التحديث...':navigator.onLine===false?'دون اتصال (محفوظة)':ageMin===null?'بانتظار التحديث':ageMin<=1?'محدّث الآن':mfAge(ageMin);
     const sessBadge=ss.open?'<span class="egx-pill live">● جلسة البورصة مفتوحة</span>':`<span class="egx-pill">السوق مغلق · جلسة ${E(ss.sessionDate)}</span>`;
     const jbar=`<nav class="jump" aria-label="أقسام البورصة الحية"><a href="#egx-kpi">الملخص</a><a href="#mfV86Flows">التدفقات</a><a href="#egx-tech">التحليل الفني</a><a href="#egx-ana">القطاعات</a><a href="#egx-lab">مختبر القرار</a><a href="#egx-list">الأسهم (${d.n})</a><a href="#egx-trade">شراء / بيع</a><a href="#egx-cfg">الربط</a></nav>`;
 
@@ -4492,6 +4509,7 @@ document.addEventListener('click',function(e){
       if(!bRaw)return;
       const bState=JSON.parse(bRaw);
       if(!bState||typeof bState!=='object')return;
+      if(bState.stocksInit)return;
       if(Array.isArray(bState.holdings)&&bState.holdings.length>0)return;
       bState.holdings=S.egx.h.map(r=>{
         const q=(S.egx.q&&S.egx.q[r[0]])||{};
@@ -5584,7 +5602,7 @@ document.addEventListener('click',function(e){
         const hLbl=health>=75?'صحة ممتازة':health>=55?'جيدة وتحتاج متابعة':'تتطلب إعادة توازن';
 
         const alerts=[];
-        if(zkRem>0&&cObj&&cObj.days!==null&&cObj.days<=60)alerts.push({txt:`زكاة مستحقة <b dir="ltr">${Math.round(zkRem).toLocaleString('en-US')}</b> ج.م خلال <b dir="ltr">${cObj.days}</b> يومًا${purif>0?` · تطهير <b dir="ltr">${Math.round(purif).toLocaleString('en-US')}</b>`:''}`,btn:'تبويب الزكاة ‹',tab:'zk',scroll:''});
+        if(zkRem>0&&cObj&&cObj.days!==null&&cObj.days<=60)alerts.push({txt:`زكاة مستحقة <b dir="ltr">${Math.round(zkRem).toLocaleString('en-US')}</b> ج.م خلال <b dir="ltr">${cObj.days}</b> يومًا${purif>0?` · تطهير <b dir="ltr">${Math.round(purif).toLocaleString('en-US')}</b> ج.م`:''}`,btn:'تبويب الزكاة ‹',tab:'zk',scroll:''});
         if(topPct>lim)alerts.push({txt:`تركّز <b>${E(topSym)}</b> عند <b dir="ltr">${topPct.toFixed(1)}%</b> يتجاوز سقف <b dir="ltr">${lim}%</b>`,btn:'مختبر القرار ‹',tab:'egx',scroll:'egx-lab'});
         if(cashInApp>=1000)alerts.push({txt:`كاش بورصة متاح <b dir="ltr">${Math.round(cashInApp).toLocaleString('en-US')}</b> ج.م جاهز للتوزيع الذكي`,btn:'التوزيع الذكي ‹',tab:'egx',scroll:'egx-smart'});
         if(oversold.length)alerts.push({txt:`إشارة تشبع بيعي (RSI&lt;35) على: <b>${oversold.map(E).join('، ')}</b>`,btn:'التحليل الفني ‹',tab:'egx',scroll:'egx-tech'});
@@ -5602,7 +5620,7 @@ document.addEventListener('click',function(e){
         const copyTxt=`📊 موجز محفظتي (${typeof td==='function'?td():''})\n• إجمالي الثروة: ${totStr} ج.م\n• مؤشر الصحة: ${health}/100 (${hLbl})\n• التحوط الصلب: ${hardPct.toFixed(1)}%\n• البورصة: ${Math.round(egxVal+cashInApp).toLocaleString('en-US')} ج.م (الأقوى: ${bestSym})\n• الزكاة المتبقية: ${Math.round(zkRem).toLocaleString('en-US')} ج.م`;
 
         const pillars=[
-          {k:'bal',n:'التوازن',sc:balSc,tip:`انحراف الأوزان عن الخطة الاستراتيجية ${(drift*100).toFixed(1)}%.`,btn:'ضبط الأهداف ‹',tab:'pf',scroll:'pf-al'},
+          {k:'bal',n:'التوازن',sc:balSc,tip:`انحراف الأوزان عن الخطة الاستراتيجية <bdi dir="ltr">${(drift*100).toFixed(1)}%</bdi>.`,btn:'ضبط الأهداف ‹',tab:'pf',scroll:'pf-al'},
           {k:'div',n:'التنويع',sc:divSc,tip:`أكبر سهم (${E(topSym)}) يمثّل ${topPct.toFixed(1)}% مقابل سقف ${lim}%.`,btn:'مختبر القرار ‹',tab:'egx',scroll:'egx-lab'},
           {k:'liq',n:'السيولة',sc:liqSc,tip:liqMonths!=null?`تغطي السيولة الفورية ${liqMonths.toFixed(1)} شهرًا من المصاريف.`:`كاش البورصة المتاح ${Math.round(cashInApp).toLocaleString('en-US')} ج.م.`,btn:'إدارة السيولة ‹',tab:'pf',scroll:'pf-ca'},
           {k:'frsh',n:'الحداثة',sc:freshSc,tip:`تحديث الأسعار منذ ${paAge??'؟'} يوم · الكريبتو منذ ${caAge??'؟'} يوم.`,btn:'تحديث الأسعار ‹',tab:'pf',scroll:'pf-pr'},
@@ -5628,12 +5646,12 @@ document.addEventListener('click',function(e){
             <span style="font-size:12px;font-weight:800;color:${hCol}">${hLbl}</span>
           </div>
           <div class="mf-health-wrap">
-            <div class="mf-gauge" aria-label="درجة صحة المحفظة ${health} من 100">
-              <svg viewBox="0 0 78 78">
+            <div class="mf-gauge" role="img" aria-label="درجة صحة المحفظة ${health} من 100">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 78 78">
                 <circle cx="39" cy="39" r="${rG}" fill="none" stroke="rgba(148,163,184,.2)" stroke-width="7"/>
                 <circle cx="39" cy="39" r="${rG}" fill="none" stroke="${hCol}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${circG.toFixed(1)}" stroke-dashoffset="${offG}"/>
               </svg>
-              <div class="mf-gauge-val"><b style="color:${hCol}">${health}</b><small>/ 100</small></div>
+              <div class="mf-gauge-val"><b style="color:${hCol}">${health}</b><small dir="ltr">/ 100</small></div>
             </div>
             <div class="mf-pillars" role="group" aria-label="أبعاد صحة المحفظة">
               ${pillars.map(p=>`<button type="button" class="mf-pil${p.k===weakestPil.k?' on':''}" data-pil="${p.k}"><span>${p.n}</span><b style="color:${p.sc>=15?'var(--up)':p.sc>=10?'var(--au)':'var(--dn)'}">${p.sc}/20</b></button>`).join('')}
@@ -5741,7 +5759,7 @@ document.addEventListener('click',function(e){
             const newTot=cObj.total+rem;
             const newDrift=typeof KS!=='undefined'?KS.reduce((a,k,idx)=>{const curV=(cObj.rows[idx]?cObj.rows[idx][1]:0)+(addMap[k]||0);const tgtP=cObj.rows[idx]?cObj.rows[idx][2]:0;return a+Math.abs((newTot>0?curV/newTot:0)-tgtP);},0)/2:drift;
             const impPct=Math.max(0,(drift-newDrift)*100);
-            if(impPct>=0.1){impEl.hidden=false;impEl.textContent=`تحسّن التوازن −${impPct.toFixed(1)}% انحراف`;}
+            if(impPct>=0.1){impEl.hidden=false;impEl.innerHTML=`تحسّن التوازن <bdi dir="ltr">−${impPct.toFixed(1)}%</bdi> انحراف`;}
             else{impEl.hidden=true;}
           }
           const bar=plan.map(p=>`<i title="${E(p.name)}: ${Math.round(p.amt).toLocaleString('en-US')} ج.م" style="width:${(p.amt/totalIn*100).toFixed(1)}%;background:${p.col}"></i>`).join('');
@@ -8812,13 +8830,13 @@ body.pv .mf-lab-kpi strong,body.pv #mfLabTelemetry,body.pv #mfLabInsights b,body
 #egxBar .egx-tbl tbody tr.egx-srow.open{}
 #egxBar .egx-tbl tfoot td{border-top:1.5px solid;border-bottom:0;font-weight:700;padding:10px;font-size:12px}
 #egxBar .egx-sym-cell{display:flex;align-items:center;gap:9px;min-width:140px}
-#egxBar .egx-tkr{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:.02em;direction:ltr;border:1px solid}
+#egxBar .egx-tkr{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:10.5px;font-weight:800;letter-spacing:.02em;direction:ltr;border:1px solid}
 #egxBar .egx-sym-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
 #egxBar .egx-sym-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-#egxBar .egx-sec-pill{font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#egxBar .egx-sec-pill{font-size:10.5px;padding:1px 6px;border-radius:999px;border:1px solid;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #egxBar .egx-spark-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:84px}
 #egxBar .egx-spark{width:84px;height:28px;display:block;overflow:visible}
-#egxBar .egx-spark-empty{width:84px;height:24px;border-radius:6px;border:1px dashed;display:grid;place-items:center;font-size:10px}
+#egxBar .egx-spark-empty{width:84px;height:24px;border-radius:6px;border:1px dashed;display:grid;place-items:center;font-size:10.5px}
 #egxBar .egx-wmini{height:4.5px;border-radius:999px;overflow:hidden;margin-top:3px;max-width:74px}
 #egxBar .egx-wmini i{display:block;height:100%;border-radius:999px}
 #egxBar .egx-wmini.over i{}
@@ -9561,7 +9579,7 @@ details.egx-fold>summary{font-size:15px!important;font-weight:800!important;padd
 .mf-v3-breakbtn:hover{}
 .mf-v3-bchev{font-size:11px;transition:transform .18s}
 .mf-v3-breakbtn[aria-expanded="true"] .mf-v3-bchev{transform:rotate(180deg)}
-.mf-v3-simtag{font-size:9.5px;font-weight:800;padding:1.5px 6.5px;border-radius:6px;border:1px solid}
+.mf-v3-simtag{font-size:10.5px;font-weight:800;padding:1.5px 6.5px;border-radius:6px;border:1px solid}
 .mf-v3-stage>div:first-child{min-width:0;flex:1}
 .mf-v3-main{display:flex;align-items:baseline;gap:6px;min-width:0;margin-top:2px}
 .mf-v3-main b{font-size:clamp(24px,6.4vw,32px)!important;font-weight:800!important;line-height:1.1!important;letter-spacing:-.025em!important;white-space:nowrap!important;display:inline-block!important;margin:0!important;font-variant-numeric:tabular-nums!important}
@@ -9572,23 +9590,23 @@ details.egx-fold>summary{font-size:15px!important;font-weight:800!important;padd
 .mf-v3-break-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .mf-v3-break-grid>div{padding:6px 8px;border-radius:9px;border:1px solid;display:flex;flex-direction:column;gap:2px}
 .mf-v3-break-grid>div.tot{}
-.mf-v3-break-grid span{font-size:10px;font-weight:700}
+.mf-v3-break-grid span{font-size:10.5px;font-weight:700}
 .mf-v3-break-grid b{font-size:12px!important;font-weight:800!important;display:inline-block!important;margin:0!important}
-.mf-v3-break-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:10px;padding-top:5px;border-top:1px dashed}
+.mf-v3-break-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;padding-top:5px;border-top:1px dashed}
 .mf-v3-sparkbox{width:98px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .mf-v3-spark{width:98px;height:36px;overflow:visible;cursor:crosshair}
 body.pv .mf-v3-spark{filter:blur(6px)}
-.mf-v3-sparkcap{font-size:10px;font-weight:800;white-space:nowrap}
+.mf-v3-sparkcap{font-size:10.5px;font-weight:800;white-space:nowrap}
 .mf-v3-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid;border-radius:15px;padding:9px 2px;overflow:hidden}
 .mf-v3-kpi{min-width:0;overflow:hidden;padding:0 6px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2.5px;position:relative;text-align:start;border:0}
 .mf-v3-kpi+.mf-v3-kpi::before{content:"";position:absolute;inset-inline-start:0;top:10%;bottom:10%;width:1px}
 .mf-v3-kpibtn{cursor:pointer;min-height:auto!important;border-radius:9px}
 .mf-v3-kpibtn:hover{}
-.mf-v3-klbl{font-size:9.8px;font-weight:700;display:flex;align-items:center;gap:3.5px;white-space:nowrap;max-width:100%}
+.mf-v3-klbl{font-size:10.5px;font-weight:700;display:flex;align-items:center;gap:3.5px;white-space:nowrap;max-width:100%}
 .mf-v3-kval{font-size:clamp(10.6px,2.95vw,13px)!important;font-weight:800!important;line-height:1.25!important;display:block!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:start;margin:0!important;white-space:nowrap;font-variant-numeric:tabular-nums!important}
-.mf-v3-ksub{font-size:9.2px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mf-v3-ksub{font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .mf-v3-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3.5px;padding:3.5px;border:1px solid;border-radius:13px}
-.mf-v3-tab{font-size:10.3px;font-weight:700;padding:5.5px 2px;min-height:31px!important;border-radius:9px;border:1px solid;cursor:pointer;text-align:center;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.mf-v3-tab{font-size:10.5px;font-weight:700;padding:5.5px 2px;min-height:31px!important;border-radius:9px;border:1px solid;cursor:pointer;text-align:center;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .mf-v3-tab:hover{}
 .mf-v3-tab.on{}
 .mf-v3-deck{border:1px solid;border-radius:16px;padding:10px;min-height:128px;display:flex;flex-direction:column;justify-content:center}
@@ -9598,22 +9616,22 @@ body.pv .mf-v3-spark{filter:blur(6px)}
 .mf-v3-seg{display:block;height:100%;border-radius:999px;transition:opacity .15s;cursor:pointer}
 .mf-v3-seg.dim{opacity:.28}
 .mf-v3-agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5.5px 6.5px}
-.mf-v3-arow{min-width:0;display:flex;flex-direction:column;gap:4.5px;padding:6px 7.5px!important;min-height:36px!important;border-radius:10px;border:1px solid;font-size:10px;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.mf-v3-arow{min-width:0;display:flex;flex-direction:column;gap:4.5px;padding:6px 7.5px!important;min-height:36px!important;border-radius:10px;border:1px solid;font-size:10.5px;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
 .mf-v3-arow:hover{}
 .mf-v3-arow:active{transform:scale(.98)}
 .mf-v3-arow.on{}
 .mf-v3-arow-in{display:flex;align-items:center;justify-content:space-between;width:100%;gap:4px;min-width:0}
 .mf-v3-aname{display:flex;align-items:center;gap:4.5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mf-v3-aname i{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block}
-.mf-v3-amet{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:9.6px;white-space:nowrap;flex-shrink:0}
-.mf-v3-amet small{font-size:9px;font-weight:700}
+.mf-v3-amet{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:10.5px;white-space:nowrap;flex-shrink:0}
+.mf-v3-amet small{font-size:10.5px;font-weight:700}
 .mf-v3-aprog{width:100%;height:3px;border-radius:999px;overflow:hidden;display:block}
 .mf-v3-aprog i{display:block;height:100%;border-radius:999px;opacity:1}
 .mf-v3-p3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
 .mf-v3-pbox{padding:6.5px 4px;border-radius:11px;border:1px solid;display:flex;flex-direction:column;align-items:center;gap:2.5px;min-width:0}
-.mf-v3-pbox span{font-size:9.5px;font-weight:700}
+.mf-v3-pbox span{font-size:10.5px;font-weight:700}
 .mf-v3-pbox b{font-size:12.5px!important;font-weight:800!important;display:block!important;margin:0!important}
-.mf-v3-pbox em{font-style:normal;font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:999px}
+.mf-v3-pbox em{font-style:normal;font-size:10.5px;font-weight:800;padding:1.5px 6px;border-radius:999px}
 .mf-v3-pbox em.up{}
 .mf-v3-pbox em.dn{}
 .mf-v3-pbox em.au{}
@@ -9622,13 +9640,13 @@ body.pv .mf-v3-spark{filter:blur(6px)}
 .mf-v3-ghd b{font-size:10.5px!important;display:inline!important;margin:0!important;white-space:nowrap}
 .mf-v3-gtrack{height:6px;border-radius:999px;overflow:hidden}
 .mf-v3-gtrack i{display:block;height:100%;border-radius:999px}
-.mf-v3-gnote{display:flex;justify-content:space-between;font-size:9.5px;gap:6px}
+.mf-v3-gnote{display:flex;justify-content:space-between;font-size:10.5px;gap:6px}
 .mf-v3-ehd{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;padding-bottom:5px;border-bottom:1px dashed;gap:6px;flex-wrap:wrap}
 .mf-v3-ehd b{font-size:11px!important;display:inline!important;margin:0!important}
-.mf-v3-epill{padding:1.5px 7.5px;border-radius:999px;font-size:10px;font-weight:800}
+.mf-v3-epill{padding:1.5px 7.5px;border-radius:999px;font-size:10.5px;font-weight:800}
 .mf-v3-epill.dn{}
 .mf-v3-egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 6.5px}
-.mf-v3-eitem{display:flex;align-items:center;justify-content:space-between;font-size:10px;padding:4.5px 7px;border-radius:8.5px;border:1px solid;cursor:pointer;text-align:start;transition:background .15s,border-color .15s}
+.mf-v3-eitem{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;padding:4.5px 7px;border-radius:8.5px;border:1px solid;cursor:pointer;text-align:start;transition:background .15s,border-color .15s}
 .mf-v3-eitem:hover{}
 .mf-v3-eitem b{font-size:10.5px!important;display:inline!important;margin:0!important}
 .mf-v3-eitem em{font-style:normal;font-weight:800}
@@ -9639,14 +9657,14 @@ body.pv .mf-v3-spark{filter:blur(6px)}
 .mf-v3-srow b{font-size:11px!important;display:inline!important;margin:0!important}
 .mf-v3-srow input[type=range]{width:100%;height:4px;padding:0;border:0}
 .mf-v3-sfoot{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;padding-top:5px;border-top:1px dashed}
-.mf-v3-sfoot button{font-size:10px;padding:2.5px 9px;min-height:25px!important;border-radius:8px;border:1px solid}
+.mf-v3-sfoot button{font-size:10.5px;padding:2.5px 9px;min-height:25px!important;border-radius:8px;border:1px solid}
 .mf-v3-macro{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 4px;border-radius:13px;border:1px solid;text-align:center}
 .mf-v3-macro>div,.mf-v3-macro>button{min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;padding:3px 1.5px!important;min-height:auto!important;border-radius:8px;cursor:pointer;transition:background .15s}
 .mf-v3-macro>button+button::before{content:"";position:absolute;inset-inline-start:0;top:14%;bottom:14%;width:1px}
 .mf-v3-macro>button:hover{}
-.mf-v3-macro span{font-size:9.3px;font-weight:700;white-space:nowrap}
+.mf-v3-macro span{font-size:10.5px;font-weight:700;white-space:nowrap}
 .mf-v3-macro b,.mf-v3-macro bdi{font-size:10.6px!important;font-weight:800!important;display:inline-block!important;margin:0!important;line-height:1.25;max-width:100%}
-.mf-v3-mpct{display:block;font-size:8.8px;font-weight:800;opacity:.95;margin-top:1px}
+.mf-v3-mpct{display:block;font-size:10.5px;font-weight:800;opacity:.95;margin-top:1px}
 .mf-v3-alloc-top{display:flex;align-items:center;gap:10px}
 .mf-v3-donut-wrap{position:relative;width:82px;height:82px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .mf-v3-donut{width:82px;height:82px;transform:rotate(-90deg);overflow:visible}
@@ -9655,26 +9673,26 @@ body.pv .mf-v3-spark{filter:blur(6px)}
 .mf-v3-darc.dim{opacity:.25}
 .mf-v3-dcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:6px}
 .mf-v3-dcenter b{font-size:13px!important;font-weight:800!important;line-height:1.1!important;display:block!important;margin:0!important}
-.mf-v3-dcenter span{font-size:8.8px;font-weight:700;max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf-v3-dcenter span{font-size:10px;font-weight:700;max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mf-v3-insp{flex:1;min-width:0;padding:9px 10.5px;border-radius:13px;border:1px solid;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,background .2s}
 .mf-v3-insp-hd{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .mf-v3-insp-name{display:flex;align-items:center;gap:6px;min-width:0}
 .mf-v3-insp-name i{width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block}
 .mf-v3-insp-name b{font-size:11.5px!important;font-weight:800!important;display:inline!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mf-v3-insp-go{font-size:9.5px;font-weight:800;padding:2.5px 8px;min-height:23px!important;border-radius:999px;border:1px solid;cursor:pointer;white-space:nowrap}
+.mf-v3-insp-go{font-size:10.5px;font-weight:800;padding:2.5px 8px;min-height:23px!important;border-radius:999px;border:1px solid;cursor:pointer;white-space:nowrap}
 .mf-v3-insp-val{font-size:16px!important;font-weight:800!important;line-height:1.15!important;margin:0!important}
-.mf-v3-insp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px!important;font-size:10px;font-weight:700}
+.mf-v3-insp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px!important;font-size:10.5px;font-weight:700}
 .mf-v3-insp-meta>span,.mf-v3-insp-meta>em{white-space:nowrap;display:inline-flex;align-items:center}
-.mf-v3-insp-meta em{font-style:normal;font-size:9.5px;font-weight:800;padding:1.5px 6.5px;border-radius:999px}
+.mf-v3-insp-meta em{font-style:normal;font-size:10.5px;font-weight:800;padding:1.5px 6.5px;border-radius:999px}
 .mf-v3-insp-meta em.mf-eq{}
 .mf-v3-insp-meta em.mf-ov{}
 .mf-v3-insp-meta em.mf-un{}
-.mf-v3-ipnl{font-size:9.5px;font-weight:800;padding:1.5px 6.5px;border-radius:999px;margin-inline-start:auto;white-space:nowrap;display:inline-flex;align-items:center}
+.mf-v3-ipnl{font-size:10.5px;font-weight:800;padding:1.5px 6.5px;border-radius:999px;margin-inline-start:auto;white-space:nowrap;display:inline-flex;align-items:center}
 .mf-v3-ipnl.up{}
 .mf-v3-ipnl.dn{}
 .mf-v3-arow:last-child:nth-child(odd){grid-column:1 / -1}
 .mf-v3-spresets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:2px}
-.mf-v3-spresets button{font-size:9.5px;font-weight:700;padding:3.5px 4px;min-height:25px!important;border-radius:7px;border:1px solid;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.mf-v3-spresets button{font-size:10.5px;font-weight:700;padding:3.5px 4px;min-height:25px!important;border-radius:7px;border:1px solid;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .mf-v3-spresets button:hover,.mf-v3-spresets button.on{}
 .mf-v3-gtrack i,.mf-v3-aprog i,.mf-v3-seg,.mf-v3-darc{transition:all .25s ease}
 .mf-v3-goalbtn{width:100%;text-align:start;border-left:0;border-right:0;border-bottom:0;cursor:pointer;border-radius:0 0 8px 8px;transition:background .15s}
@@ -9687,7 +9705,7 @@ body.pv .mf-v3-spark{filter:blur(6px)}
 .mf-v3-albtn-r{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
 .mf-v3-aldot{width:7.5px;height:7.5px;border-radius:50%;flex-shrink:0}
 .mf-v3-altitle{font-size:11px;font-weight:800;white-space:nowrap}
-.mf-v3-alcnt{font-size:10px;font-weight:800;padding:1.5px 6.5px;border-radius:999px;flex-shrink:0}
+.mf-v3-alcnt{font-size:10.5px;font-weight:800;padding:1.5px 6.5px;border-radius:999px;flex-shrink:0}
 .mf-v3-alprev{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .mf-v3-alchev{font-size:11px;transition:transform .2s;flex-shrink:0}
 .mf-v3-albtn[aria-expanded="true"] .mf-v3-alchev{transform:rotate(180deg)}
@@ -9699,7 +9717,7 @@ body.pv .mf-v3-spark{filter:blur(6px)}
 .mf-v3-alico{font-size:13px;line-height:1.2;flex-shrink:0}
 .mf-v3-albody{min-width:0;flex:1}
 .mf-v3-alhead{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;font-weight:700;line-height:1.3}
-.mf-v3-altag{font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:5px;white-space:nowrap}
+.mf-v3-altag{font-size:10.5px;font-weight:800;padding:1.5px 6px;border-radius:5px;white-space:nowrap}
 .mf-v3-altag.dn{}
 .mf-v3-altag.au{}
 .mf-v3-altag.up{}
@@ -9754,6 +9772,7 @@ section.c.mf-ov-sec .rvi:hover{}
     if(!panel)return;
     const open=panel.hidden;
     panel.hidden=!open;
+    window.__mfBrkOpen=open;
     bb.setAttribute('aria-expanded',open?'true':'false');
   });
   function selectV3Asset(idx, toggle){
@@ -9989,7 +10008,8 @@ section.c.mf-ov-sec .rvi:hover{}
     e.preventDefault();all[i].focus();all[i].click();
   });
 
-  document.addEventListener('click',function(e){
+  document.addEventListener('animationstart',function(e){if(e.animationName!=='mfCuTick'||!e.target||e.target.id!=='mfHeroVal')return;const el=e.target,t=el.textContent,to=parseFloat(t.replace(/[^\d.-]/g,''));if(!isFinite(to)||Math.abs(to)<1)return;const fr=to*.97,t0=performance.now(),stp=n=>{if(!el.isConnected)return;const k=Math.min(1,(n-t0)/450);if(k<1){el.textContent=Math.round(fr+(to-fr)*(1-Math.pow(1-k,3))).toLocaleString('en-US');requestAnimationFrame(stp)}else el.textContent=t};requestAnimationFrame(stp)});
+document.addEventListener('click',function(e){
     const vb=e.target.closest&&e.target.closest('[data-v3vel]');
     if(vb){
       const card=document.getElementById('mfHeroCard'), det=document.getElementById('mfV3VelDet');
@@ -10126,6 +10146,7 @@ section.c.mf-ov-sec .rvi:hover{}
         pbtn.setAttribute('aria-expanded', open ? 'false' : 'true');
         drop.hidden = open;
         row.classList.toggle('open', !open);
+        (window.__mfPOpen=window.__mfPOpen||{})[row.dataset.v3prow]=!open;
       }
       return;
     }
@@ -10890,7 +10911,7 @@ em.up,em.dn,em.au,.pill{border-radius:999px;padding:1px 8px;font-style:normal;fo
 .mf-v3-card .mf-v3-deck{border-radius:18px}
 .mf-v3-card .mf-v3-break-foot,.mf-v3-card .mf-v3-goal,.mf-v3-card .mf-v3-ehd,.mf-v3-card .mf-v3-sfoot,.mf-v3-card .mf-v3-allist{border-color:var(--h-well-ln)!important}
 .mf-v3-card .mf-v3-kpi *{text-overflow:clip!important}
-.mf-v3-card .mf-v3-ksub,.mf-v3-card .mf-v3-kpi small,.mf-v3-card .mf-v3-kpi i{white-space:normal!important;overflow:visible!important;line-height:1.35;font-size:10px}
+.mf-v3-card .mf-v3-ksub,.mf-v3-card .mf-v3-kpi small,.mf-v3-card .mf-v3-kpi i{white-space:normal!important;overflow:visible!important;line-height:1.35;font-size:10.5px}
 #bkBar,.bk-banner,.mf-warn,.banner,.alert-warn{border-color:var(--warn-ln)!important;border-inline-start:4px solid var(--au)!important;border-radius:16px}
 </style>
 <style id="mf-v193-modern">
@@ -13800,8 +13821,8 @@ h1, h2, h3, .c > h2, .c > summary > b {
   --ac2: #14b8a6;
   --up: #059669;
   --dn: #e11d48;
-  --wa: #d97706;
-  --au: #d97706;
+  --wa: #b45309;
+  --au: #b45309;
 }
 .k b, .mf-ov-m b, td.num, th.num, td[dir="ltr"], bdi, [dir="ltr"], .sensitive-num {
   font-variant-numeric: tabular-nums !important;
@@ -14041,7 +14062,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
           box.innerHTML = '<h2>📐 قياس الأداء والمخاطر مقابل EGX30</h2><div class="ks">' +
             '<div class="k"><span>عائد EGX30 (الفترة المسجلة)</span><b class="' + (egxRet >= 0 ? 'up' : 'dn') + '"><bdi dir="ltr">' + (egxRet !== null ? (egxRet >= 0 ? '+' : '') + egxRet.toFixed(2) + '%' : '—') + '</bdi></b><i>' + (egxPts.length ? egxPts[0].d + ' → ' + egxPts[egxPts.length-1].d : '') + '</i></div>' +
             '<div class="k"><span>ألفا المحفظة (Alpha)</span><b class="' + (alpha !== null ? (alpha >= 0 ? 'up' : 'dn') : '') + '"><bdi dir="ltr">' + (alpha !== null ? (alpha >= 0 ? '+' : '') + alpha.toFixed(2) + '%' : '—') + '</bdi></b><i>' + (portRet !== null ? 'المحفظة ' + (portRet >= 0 ? '+' : '') + portRet.toFixed(2) + '%' : 'سجّل لقطتين على الأقل') + '</i></div>' +
-            '<div class="k"><span>أقصى تراجع تاريخي (Max DD)</span><b class="dn"><bdi dir="ltr">' + (maxDd !== null ? '-' + maxDd.toFixed(2) + '%' : '—') + '</bdi></b><i>من أعلى قمة مسجلة</i></div>' +
+            '<div class="k"><span>أقصى تراجع تاريخي (Max DD)</span><b class="dn"><bdi dir="ltr">' + (maxDd !== null ? '-' + maxDd.toFixed(2) + '%' : '—') + '</bdi></b><i>من أعلى قمة · قيمة خام تشمل الإيداعات والسحب</i></div>' +
             '</div>';
         }
       }
@@ -14082,7 +14103,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
         const base = Number(S.zk && S.zk.base) || 0;
         const paid = Number(S.zk && S.zk.paid) || 0;
         const rem = Math.max(0, Math.round(base * 0.025 - paid));
-        alerts.push({
+        if (rem > 0) alerts.push({
           id: 'zakat-' + dueStr,
           tone: days <= 7 ? 'warn' : 'teal',
           icon: '🕌',
@@ -14265,7 +14286,8 @@ h1, h2, h3, .c > h2, .c > summary > b {
 </script>
 <script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v310';
+  const APP_VER = 'v333';
+try{if(/^https?:$/i.test(location.protocol))localStorage.setItem('mahfazati_url',location.href.split('#')[0].split('?')[0])}catch(_){}
   window.__mfAppVersion = APP_VER;
   function paintVer(){
     const actions = document.querySelector('.hdr-actions') || document.querySelector('header, .hdr, #hdr');
@@ -14309,7 +14331,7 @@ td,th,[dir="ltr"],.egx-kval,.egx-ksub b{font-variant-numeric:tabular-nums lining
 :where(button,[role="button"]):active{transform:scale(.97)}
 #mfTopBtn{transition:opacity .25s var(--mf-ease),transform .3s var(--mf-ease)!important}
 #mfTopBtn.mf-away{opacity:0!important;transform:translateY(12px) scale(.9)!important;pointer-events:none}
-.egx-kval small{font-size:10px}
+.egx-kval small{font-size:10.5px}
 @media (prefers-reduced-motion:reduce){#mfTopBtn{transition:none!important}:where(button,[role="button"]):active{transform:none}}
 </style>
 <script id="mf-v286-polish-js">
@@ -14352,7 +14374,7 @@ td,th,[dir="ltr"],.egx-kval,.egx-ksub b{font-variant-numeric:tabular-nums lining
 .mf-v3-eq{margin-top:5px!important;gap:5px 7px!important;font-size:11px!important}
 .mf-v3-sparkbox{width:108px!important;padding:7px 8px 6px!important;border-radius:14px!important;border:1px solid var(--h-well-ln)!important;background:var(--h-well)!important;justify-content:space-between;align-items:center!important;gap:4px!important}
 .mf-v3-spark{width:92px!important;height:34px!important}
-.mf-v3-sparkcap{font-size:9.8px!important;font-weight:800!important;padding:2px 6px;border-radius:999px;background:var(--h-ok-bg);color:var(--h-ok-ink);border:1px solid var(--h-ok-ln);white-space:nowrap}
+.mf-v3-sparkcap{font-size:10.5px!important;font-weight:800!important;padding:2px 6px;border-radius:999px;background:var(--h-ok-bg);color:var(--h-ok-ink);border:1px solid var(--h-ok-ln);white-space:nowrap}
 
 /* 4-Period Wealth Velocity Strip */
 .mf-v3-vel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0}
@@ -14362,12 +14384,12 @@ td,th,[dir="ltr"],.egx-kval,.egx-ksub b{font-variant-numeric:tabular-nums lining
 .mf-v3-vhd{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-width:0}
 .mf-v3-vlbl{font-size:10.8px;font-weight:800;color:var(--h-ink,#fff);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .mf-v3-vdot{width:6px;height:6px;border-radius:50%;background:var(--up,#34d399);display:inline-block;flex-shrink:0}
-.mf-v3-vref{font-size:9px;font-weight:700;color:var(--h-mu,#9db0cf);background:var(--h-pill,rgba(255,255,255,.06));border:1px solid var(--h-pill-ln,rgba(255,255,255,.12));padding:1px 6px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:112px;direction:rtl;unicode-bidi:isolate}
+.mf-v3-vref{font-size:10.5px;font-weight:700;color:var(--h-mu,#9db0cf);background:var(--h-pill,rgba(255,255,255,.06));border:1px solid var(--h-pill-ln,rgba(255,255,255,.12));padding:1px 6px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:112px;direction:rtl;unicode-bidi:isolate}
 .mf-v3-vpct{display:block!important;font-size:14px!important;font-weight:800!important;line-height:1.25!important;letter-spacing:0!important;white-space:nowrap;background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important;margin-top:1px}
 .mf-v3-vtile.up .mf-v3-vpct{color:var(--up,#34d399)}
 .mf-v3-vtile.dn .mf-v3-vpct{color:var(--dn,#f4587c)}
 .mf-v3-vtile.nu .mf-v3-vpct{color:var(--h-mu,#9db0cf)}
-.mf-v3-vdlt{font-size:10.3px;font-weight:700;color:var(--h-mu,#9db0cf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mf-v3-vdlt{font-size:10.5px;font-weight:700;color:var(--h-mu,#9db0cf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .mf-v3-vbar{display:block;width:100%;height:3px;border-radius:999px;background:rgba(148,163,184,.16);overflow:hidden;margin-top:2px}
 .mf-v3-vbar i{display:block;height:100%;border-radius:999px;transition:width .28s cubic-bezier(.22,1,.36,1)}
 .mf-v3-vtile.up .mf-v3-vbar i{background:var(--up,#34d399)}
@@ -14385,10 +14407,10 @@ td,th,[dir="ltr"],.egx-kval,.egx-ksub b{font-variant-numeric:tabular-nums lining
 .mf-v3-vtbl-wrap{margin-top:10px;padding-top:9px;border-top:1px dashed var(--h-well-ln,rgba(45,212,191,.25))}
 .mf-v3-vtbl-hd{font-size:11.5px;font-weight:800;margin-bottom:6px;color:var(--h-ink,#fff)}
 .mf-v3-vtbl{width:100%;border-collapse:collapse;font-size:11.5px;border-radius:10px;overflow:hidden}
-.mf-v3-vtbl th{font-size:10px;font-weight:800;color:var(--h-mu,#9db0cf);text-align:start;padding:5px 6px;border-bottom:1px solid var(--h-well-ln,rgba(148,163,184,.18))}
+.mf-v3-vtbl th{font-size:10.5px;font-weight:800;color:var(--h-mu,#9db0cf);text-align:start;padding:5px 6px;border-bottom:1px solid var(--h-well-ln,rgba(148,163,184,.18))}
 .mf-v3-vtbl td{padding:6px 6px;border-bottom:1px solid rgba(148,163,184,.1);vertical-align:middle}
 .mf-v3-vtbl tr:last-child td{border-bottom:0}
-.mf-v3-vtbl td small{display:block;font-size:9.5px;line-height:1.25;color:var(--h-mu)}
+.mf-v3-vtbl td small{display:block;font-size:10.5px;line-height:1.25;color:var(--h-mu)}
 
 /* 3-KPI Strip, 4-Tab Segmented Deck & Allocation Inspector */
 .mf-v3-kpis{border-radius:16px!important;padding:9px 3px!important}
@@ -14402,11 +14424,11 @@ td,th,[dir="ltr"],.egx-kval,.egx-ksub b{font-variant-numeric:tabular-nums lining
 .mf-v3-arow.on{border-color:var(--h-ok-ln)!important;background:var(--h-ok-bg)!important}
 .mf-v3-alerts{border-radius:13px!important}
 .mf-v3-macro{border-radius:14px!important;padding:8px 4px!important}
-.mf-v3-macro .mf-v3-mpct{font-size:8.6px!important;font-weight:800!important;line-height:1.15!important;display:block!important;margin-top:1px}
+.mf-v3-macro .mf-v3-mpct{font-size:10.5px!important;font-weight:800!important;line-height:1.15!important;display:block!important;margin-top:1px}
 .mf-v3-arow{padding:6px 6px!important}
-.mf-v3-aname{font-size:9.5px!important;gap:3.5px!important}
-.mf-v3-amet{font-size:9.1px!important;gap:2.5px!important}
-.mf-v3-amet small{font-size:8.6px!important}
+.mf-v3-aname{font-size:10.5px!important;gap:3.5px!important}
+.mf-v3-amet{font-size:10.5px!important;gap:2.5px!important}
+.mf-v3-amet small{font-size:10.5px!important}
 
 @media(max-width:520px){
   .mf-v3-vel{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -14420,7 +14442,7 @@ td,th,[dir="ltr"],.egx-kval,.egx-ksub b{font-variant-numeric:tabular-nums lining
 #egxBar .egx-mover{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 8px;border-radius:10px;border:1px solid rgba(148,163,184,.18);background:rgba(148,163,184,.06);font-size:11.5px;flex-wrap:wrap}
 #egxBar .egx-mover.up{border-color:rgba(52,211,153,.28);background:rgba(52,211,153,.08)}
 #egxBar .egx-mover.dn{border-color:rgba(244,88,124,.28);background:rgba(244,88,124,.08)}
-#egxBar .egx-mover small{font-size:10px;opacity:.82;width:100%}
+#egxBar .egx-mover small{font-size:10.5px;opacity:.82;width:100%}
 #egxBar .egx-mcard{position:relative;border-inline-start:3px solid rgba(148,163,184,.35);transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .16s,background .16s}
 #egxBar .egx-mcard[data-tone="up"]{border-inline-start-color:var(--up,#34d399)}
 #egxBar .egx-mcard[data-tone="dn"]{border-inline-start-color:var(--dn,#f4587c)}
@@ -14432,7 +14454,7 @@ td,th,[dir="ltr"],.egx-kval,.egx-ksub b{font-variant-numeric:tabular-nums lining
 #egxBar .egx-kcard{justify-content:space-between;gap:6px!important}
 #egxBar .egx-klbl{white-space:nowrap;gap:4px!important;font-size:11px!important}
 #egxBar .egx-klbl>span:first-child{overflow:hidden;text-overflow:ellipsis}
-#egxBar .egx-badge{font-size:9.8px!important;padding:2px 7px!important;white-space:nowrap;flex-shrink:0}
+#egxBar .egx-badge{font-size:10.5px!important;padding:2px 7px!important;white-space:nowrap;flex-shrink:0}
 #egxBar .egx-kval{font-size:clamp(16px,4.5vw,21px)!important;line-height:1.15!important}
 #egxBar .egx-ksub{gap:4px 6px!important;font-size:10.5px!important}
 @media(min-width:681px){
@@ -14449,36 +14471,36 @@ td,th,[dir="ltr"],.egx-kval,.egx-ksub b{font-variant-numeric:tabular-nums lining
 .mf-v3-card::before{inset:0!important;filter:blur(12px)!important}
 @media(hover:hover) and (pointer:fine){.mf-v3-card:not(.mf-aurora-paused)::before{will-change:transform,opacity;animation:mfAurora 14s ease-in-out infinite alternate!important}}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.mf-v3-card::before{animation:none!important;will-change:auto!important}}
-.mf-v3-sparktog{align-self:stretch;padding:2px 6px;border-radius:999px;border:1px solid var(--h-well-ln);background:rgba(148,163,184,.08);color:var(--h-mu);font-size:9.5px;font-weight:800;cursor:pointer;text-align:center}
+.mf-v3-sparktog{align-self:stretch;padding:2px 6px;border-radius:999px;border:1px solid var(--h-well-ln);background:rgba(148,163,184,.08);color:var(--h-mu);font-size:10.5px;font-weight:800;cursor:pointer;text-align:center}
 .mf-v3-sparktog:hover{color:var(--h-ink);border-color:var(--h-ok-ln)}
 .mf-v3-vtbl-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .mf-v3-copybtn,.mf-v3-rebalbtn{padding:4px 10px;border-radius:999px;border:1px solid var(--h-well-ln);background:var(--h-well);color:var(--h-ink);font-size:10.5px;font-weight:800;cursor:pointer;transition:transform .15s,border-color .15s}
 .mf-v3-copybtn:hover,.mf-v3-rebalbtn:hover{border-color:var(--h-ok-ln)}
 .mf-v3-rebal-bar{margin-top:7px;display:flex;justify-content:flex-end}
 .mf-v3-aprog-wrap{display:flex;align-items:center;gap:5px;width:100%}.mf-v3-aprog-wrap .mf-v3-aprog{flex:1;min-width:0}
-.mf-v3-adv{flex-shrink:0;font-style:normal;font-size:9px;font-weight:800;padding:1px 5px;border-radius:999px;margin-inline-start:3px}
+.mf-v3-adv{flex-shrink:0;font-style:normal;font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:999px;margin-inline-start:3px}
 .mf-v3-adv.is-ov{background:rgba(245,158,11,.16);color:var(--au)}
 .mf-v3-adv.is-un{background:rgba(56,189,248,.16);color:#38bdf8}
 .mf-v3-phead,.mf-v3-pbtn{display:grid;grid-template-columns:1.5fr repeat(7,minmax(0,1fr));gap:6px;align-items:center;width:100%;text-align:start}
-.mf-v3-phead{font-size:9.5px;font-weight:800;color:var(--h-mu);padding:4px 8px;border-bottom:1px solid var(--h-well-ln)}
+.mf-v3-phead{font-size:10.5px;font-weight:800;color:var(--h-mu);padding:4px 8px;border-bottom:1px solid var(--h-well-ln)}
 .mf-v3-pgrid{display:flex;flex-direction:column;gap:4px;margin-top:4px}
 .mf-v3-prow{border:1px solid var(--h-well-ln);border-radius:11px;background:var(--h-well);overflow:hidden}
 .mf-v3-pbtn{padding:7px 8px;background:transparent;border:0;color:var(--h-ink);font-size:11px;cursor:pointer}
 .mf-v3-pbtn:disabled{opacity:.74;cursor:default}
 .mf-v3-ptitle{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.mf-v3-qbadge{font-size:9px;font-weight:800;padding:1px 5px;border-radius:999px}
+.mf-v3-qbadge{font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:999px}
 .mf-v3-qbadge.up{background:rgba(16,185,129,.16);color:var(--up)}
 .mf-v3-qbadge.au{background:rgba(245,158,11,.16);color:var(--au)}
 .mf-v3-qbadge.dn{background:rgba(244,63,94,.16);color:var(--dn)}
 .mf-v3-pstack{display:flex;height:4px;border-radius:999px;overflow:hidden;margin-top:4px;gap:1px}
 .mf-v3-pstack i{display:block;height:100%;transition:width .35s ease}
-.mf-v3-pcell small{display:block;font-size:9.5px}
+.mf-v3-pcell small{display:block;font-size:10.5px}
 .mf-v3-pdrop{padding:8px 10px;border-top:1px dashed var(--h-well-ln);background:var(--h-pill,rgba(148,163,184,.08))}
 .mf-v3-wf{display:grid;gap:4px}
 .mf-v3-wstep{display:grid;grid-template-columns:68px 1fr 78px;align-items:center;gap:8px;font-size:10.5px}
 .mf-v3-wbar{height:6px;border-radius:999px;background:rgba(148,163,184,.14);overflow:hidden}
 .mf-v3-wbar i{display:block;height:100%;border-radius:999px;transition:width .35s ease}
-.mf-v3-wfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--h-mu);margin-top:4px;padding-top:4px;border-top:1px solid rgba(148,163,184,.12)}
+.mf-v3-wfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:10.5px;color:var(--h-mu);margin-top:4px;padding-top:4px;border-top:1px solid rgba(148,163,184,.12)}
 @keyframes mfValFlash{0%{opacity:.65}50%{opacity:1}100%{opacity:1}}
 .mf-val-flash{animation:mfValFlash .35s ease}
 @media(max-width:720px){
@@ -14486,8 +14508,69 @@ td,th,[dir="ltr"],.egx-kval,.egx-ksub b{font-variant-numeric:tabular-nums lining
   .mf-v3-pbtn{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
   .mf-v3-pcell-name{grid-column:1/-1;border-bottom:1px solid rgba(148,163,184,.12);padding-bottom:4px}
   .mf-v3-pcell{display:flex;justify-content:space-between;align-items:center;font-size:10.5px}
-  .mf-v3-pcell::before{content:attr(data-lbl);color:var(--h-mu);font-size:9.5px;font-weight:700}
+  .mf-v3-pcell::before{content:attr(data-lbl);color:var(--h-mu);font-size:10.5px;font-weight:700}
+}
+@keyframes mfCuTick{from{opacity:.999}to{opacity:1}}.mf-cu{animation:mfCuTick .01s}@media (prefers-reduced-motion:reduce){.mf-cu{animation:none!important}}
+
+/* v316: شريط التنقل السفلي معتم تمامًا — على اللمس يُعطَّل blur فكان محتوى الصفحة يظهر من خلفه */
+:root:not([data-theme=light]) #mfMobNav{background:#070d1c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root[data-theme=light] #mfMobNav{background:#eef4f3!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* v316: حقلا الشهر في فلتر المدة كان يُقصّ فيهما العام (June 202) */
+#mfInFrom,#mfInTo{font-size:13.5px!important;padding-inline:8px!important;min-width:0!important;width:100%;text-overflow:clip}
+</style>
+<script id="mf-v322-first-run-restore">
+/* v322 — شاشة البداية: لو التطبيق فاضي (بلا عمليات ولا دخل) يظهر كارت يوجّه لاستعادة نسخة احتياطية */
+(function(){try{
+  if(typeof vOv!=='function')return;
+  var _prev=vOv;
+  vOv=function(c){
+    var h=_prev(c);
+    try{
+      if(S&&Array.isArray(S.tx)&&Array.isArray(S.im)&&!S.tx.length&&!S.im.length){
+        h='<section class="c" id="mf-first-run"><h2>👋 أهلًا بك</h2><p class="mu">التطبيق فارغ حاليًا. لو عندك نسخة احتياطية (ملف JSON) استعدها الآن بدل إدخال البيانات من جديد.</p><p><button type="button" class="p" id="mfFirstRunRestoreBtn" data-t="hl">استعادة نسخة احتياطية</button></p><p class="mu" style="font-size:12px">ستجد زر «استعادة الملف المرفق» في قسم «النسخ الاحتياطية» داخل تبويب «الصحة والنسخ».</p></section>'+h;
+      }
+    }catch(e){try{mfErrLog('firstRun',e)}catch(_){}}
+    return h;
+  };
+  /* v323 — عند الضغط على زر الاستعادة، مرّر مباشرة إلى قسم النسخ الاحتياطية (#hl-bk) */
+  document.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('#mfFirstRunRestoreBtn'):null;
+    if(!b)return;
+    setTimeout(function(){
+      var bk=document.getElementById('hl-bk');
+      if(bk){
+        bk.scrollIntoView({behavior:'smooth',block:'start'});
+        bk.style.outline='2px solid var(--ac)';
+        setTimeout(function(){bk.style.outline='';},2000);
+      }
+    },60);
+  });
+  /* أول عرض حدث قبل هذا السكربت، فنعيد العرض مرة واحدة ليظهر الكارت */
+  if(S&&!S.tx.length&&!S.im.length&&typeof render==='function')render();
+}catch(e){}})();
+</script>
+
+<style id="mf-v324-mobile-fit">
+/* v324 — منع قص شارة الشهر الهجري (رجب 1448 هـ) واسم الأصل (شهادة فيصل) على الشاشات الضيقة */
+.mf-v3-vhd{flex-wrap:wrap!important;gap:3px 5px!important}
+.mf-v3-vref{max-width:none!important;font-size:10px!important;padding:1px 5px!important}
+.mf-v3-arow-in{flex-wrap:wrap!important;gap:2px 6px!important}
+.mf-v3-aname{flex-shrink:0!important;max-width:100%!important}
+.mf-v3-vdlt{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.mf-v3-pval-stack{display:inline-flex;flex-direction:column;align-items:flex-end;gap:1px;line-height:1.25}
+@media(max-width:720px){
+  .mf-v3-pbtn{gap:8px 12px!important}
+  .mf-v3-pcell{gap:6px!important;align-items:flex-start!important}
+  .mf-v3-pcell::before{white-space:nowrap;flex-shrink:0}
+  .mf-v3-pcell[data-lbl="أكبر مساهم"]{grid-column:1/-1!important;border-top:1px solid rgba(148,163,184,.12);padding-top:5px;margin-top:2px}
+  .mf-pillars>.mf-pil:last-child:nth-child(odd){grid-column:1/-1!important}
+  .g>:last-child:nth-child(odd),.ks>.k:last-child:nth-child(odd){grid-column:1/-1!important}
 }
 </style>
+<style id="mf-v330">@media (pointer:coarse){.chips button,.jump a{min-height:38px}}</style>
+<style id="mf-v330-fit">.cr>span,.egx-klbl>span{white-space:normal!important;overflow:visible!important}@media(max-width:340px){html body button.mf-v3-kpi b.mf-v3-kval.pvn{font-size:12.5px!important;letter-spacing:-.3px!important;white-space:normal!important}}</style>
+<style id="mf-v330-cap">#mfV3SparkCap{white-space:normal!important;line-height:1.35;text-align:center;height:auto!important}</style>
 </body>
 </html>
