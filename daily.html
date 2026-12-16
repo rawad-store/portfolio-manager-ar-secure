@@ -94,7 +94,7 @@ body::after{
   padding:14px 16px 96px;
   display:grid;grid-template-columns:minmax(0,1fr);gap:15px;
 }
-.wrap>*,.card,.hdr,.hero,.subbox,.alloc-wrap,.chart-wrap,.sum-txt,.item-main,.data-grid,.drow,.mkt-grid{
+.wrap>*,.card,.hdr,.hero,.subbox,.alloc-wrap,.chart-wrap,.sum-txt,.item-main,.data-grid,.drow,.mkt-grid,.ai-grid,.ai-cards,.ai-card,.ai-out,.ai-item,.ai-row{
   min-width:0;max-width:100%;
 }
 
@@ -455,7 +455,7 @@ button:disabled{opacity:.6;cursor:not-allowed;transform:none}
 
 /* Simulator */
 .sim-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.sim-inp,.ai-inp,.ai-sel{
+.sim-inp,.ai-inp,.ai-sel{min-width:0;max-width:100%;
   font:inherit;font-size:12.5px;padding:8px 12px;min-height:38px;
   border-radius:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);
   flex:1;min-width:160px;transition:border-color .16s ease,box-shadow .16s ease;
@@ -503,8 +503,17 @@ button:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .ai-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px}
 .ai-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--mu)}
 .ai-list{display:grid;gap:6px}
-.ai-item{background:var(--sf2);border:1px solid var(--bd2);border-radius:10px;padding:8px 11px;display:grid;gap:3px;font-size:12px}
+.ai-item{
+  background:var(--sf2);border:1px solid var(--bd2);border-inline-start:3px solid var(--ac);
+  border-radius:10px;padding:10px 12px;display:grid;gap:5px;font-size:12.5px;line-height:1.68;
+  transition:border-color .16s ease,transform .16s var(--ease);
+}
+.ai-item:hover{border-color:var(--bd)}
+.ai-item.p-dn{border-inline-start-color:var(--dn)}
+.ai-item.p-au{border-inline-start-color:var(--au)}
+.ai-item.p-up{border-inline-start-color:var(--up)}
 .ai-item-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.ai-item-top .badge,.ai-card .badge{white-space:normal;text-align:start;line-height:1.35}
 
 details.det summary{
   cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -535,7 +544,7 @@ details.det[open] .chev{transform:rotate(180deg)}
 
 .up{color:var(--up)}.dn{color:var(--dn)}.au{color:var(--au)}.mu{color:var(--mu)}
 bdi[dir="ltr"]{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
-body.pv bdi[dir="ltr"],body.pv .pv-blur{filter:blur(7px);user-select:none}
+body.pv bdi[dir="ltr"]:not(.dt),body.pv .pv-blur{filter:blur(7px);user-select:none}
 body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 
 .toast{
@@ -586,6 +595,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.2</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -712,7 +722,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         <span class="chev">▾</span>
       </summary>
       <div class="ai-grid" style="margin-top:12px">
-        <div class="card-sub">يعمل عند الضغط على الزر فقط بمفتاح Google Gemini API الخاص بك (يُحفظ محليًا على جهازك فقط). يقرأ تلقائيًا جميع تقارير اللوحة (الثروة، السيولة والزكاة، توزيع الأصول، جميع الأسهم الفردية، حركة المستثمرين، أداء الفترات، والتغيرات اليومية) لإصدار قرارات وتوصيات رقمية دقيقة.</div>
+        <div class="card-sub">يعمل تلقائيًا فور فتح اللوحة (بالمحرك الكمي المحلي، ويتحول تلقائيًا إلى Google Gemini API عند حفظ مفتاحك محليًا على جهازك). يقرأ تلقائيًا جميع تقارير اللوحة (الثروة، السيولة والزكاة، توزيع الأصول، جميع الأسهم الفردية، حركة المستثمرين، أداء الفترات، والتغيرات اليومية) لإصدار قرارات وتوصيات رقمية دقيقة.</div>
         <div class="ai-row">
           <select id="aiModel" class="ai-sel" aria-label="نموذج الذكاء الاصطناعي">
             <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (سريع وموصى به)</option>
@@ -739,6 +749,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.2</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -769,6 +780,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   const fmtSg = (v, d = 0) => `<bdi dir="ltr">${num(v) >= 0 ? '+' : '-'}${Math.abs(num(v)).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}</bdi>`;
   const fmtPct = (v, d = 1) => `<bdi dir="ltr">${num(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}%</bdi>`;
   const fmtSgPct = (v, d = 1) => `<bdi dir="ltr">${num(v) >= 0 ? '+' : '-'}${Math.abs(num(v)).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}%</bdi>`;
+  const fmtRichText = s => esc(s).replace(/(\d{4}-\d{2}(?:-\d{2})?)|([+-]?\d[\d,]*(?:\.\d+)?%)|([+-]\d[\d,]*(?:\.\d+)?)/g, (m, dt) => dt ? `<bdi dir="ltr" class="dt">${m}</bdi>` : `<bdi dir="ltr">${m}</bdi>`);
 
   function cairoToday() {
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date()); }
@@ -2666,7 +2678,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       if (over) {
         action = 'تخفيف جزئي';
         triggerOrAmount = `~${nFmt(over.trimShares)} سهم (${nFmt(over.excessVal)} ج.م)`;
-        reason = `تجاوز سقف السهم (${x.w.toFixed(1)}% > ${bs.lim}%)؛ يمكن التخفيف أو ضخ ${nFmt(over.injectNeed)} ج.م بباقي الأسهم.`;
+        reason = `تجاوز سقف السهم (${x.w.toFixed(1)}% مقابل ${bs.lim}%)؛ يمكن التخفيف أو ضخ ${nFmt(over.injectNeed)} ج.م بباقي الأسهم.`;
       } else if (x.hit) {
         action = 'مراقبة تنبيه';
         triggerOrAmount = `سعر ${x.px.toFixed(2)} (تنبيه ${x.alert.toFixed(2)})`;
@@ -2754,30 +2766,42 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       const dirCls = d => (d === 'زيادة' || d === 'تعزيز بحذر') ? 'up' : (d === 'تخفيف' || d === 'تخفيف جزئي') ? 'dn' : 'ac';
       const dqCls = String(o.confidenceLevel || '').startsWith('عالية') ? 'up' : 'au';
 
-      const decHtml = (Array.isArray(o.immediateDecisions) ? o.immediateDecisions : []).map((d, idx) => `
-        <div class="ai-item">
-          <div class="ai-item-top"><b>${idx + 1}. ${esc(d.decision || '')}</b><span class="badge ${sevCls(d.priority)}">${esc(d.priority || 'اليوم')} · ${esc(d.domain || '')}</span></div>
-          <div style="font-size:11.5px"><b>الأرقام:</b> ${esc(d.exactNumbers || '—')}</div>
-          <div class="mu"><b>الأثر:</b> ${esc(d.impact || '—')}</div>
-        </div>`).join('');
+      const decHtml = (Array.isArray(o.immediateDecisions) ? o.immediateDecisions : []).map((d, idx) => {
+        const sc = sevCls(d.priority);
+        return `
+        <div class="ai-item p-${sc}">
+          <div class="ai-item-top"><b>${idx + 1}. ${fmtRichText(d.decision || '')}</b><span class="badge ${sc}">${esc(d.priority || 'اليوم')} · ${esc(d.domain || '')}</span></div>
+          <div style="font-size:12px"><b>الأرقام:</b> ${fmtRichText(d.exactNumbers || '—')}</div>
+          <div class="mu"><b>الأثر:</b> ${fmtRichText(d.impact || '—')}</div>
+        </div>`;
+      }).join('');
 
-      const stkHtml = (Array.isArray(o.stockByStockActions) ? o.stockByStockActions : []).map(s => `
-        <div class="ai-item">
-          <div class="ai-item-top"><b>${esc(s.sym || '')}</b><span class="badge ${dirCls(s.action)}">${esc(s.action || '')}${s.triggerOrAmount ? ' · ' + esc(s.triggerOrAmount) : ''}</span></div>
-          <div class="mu">${esc(s.reason || '')}</div>
-        </div>`).join('');
+      const stkHtml = (Array.isArray(o.stockByStockActions) ? o.stockByStockActions : []).map(s => {
+        const dc = dirCls(s.action);
+        return `
+        <div class="ai-item p-${dc}">
+          <div class="ai-item-top"><b>${esc(s.sym || '')}</b><span class="badge ${dc}">${esc(s.action || '')}${s.triggerOrAmount ? ' · ' + fmtRichText(s.triggerOrAmount) : ''}</span></div>
+          <div class="mu">${fmtRichText(s.reason || '')}</div>
+        </div>`;
+      }).join('');
 
-      const alertsHtml = (Array.isArray(o.riskAlerts) ? o.riskAlerts : []).map(a => `
-        <div class="ai-item">
-          <div class="ai-item-top"><b>${esc(a.title || '')}</b><span class="badge ${sevCls(a.severity)}">${esc(a.severity || 'مراقبة')}</span></div>
-          <div class="mu">${esc(a.action || '')}</div>
-        </div>`).join('');
+      const alertsHtml = (Array.isArray(o.riskAlerts) ? o.riskAlerts : []).map(a => {
+        const sc = sevCls(a.severity);
+        return `
+        <div class="ai-item p-${sc}">
+          <div class="ai-item-top"><b>${fmtRichText(a.title || '')}</b><span class="badge ${sc}">${esc(a.severity || 'مراقبة')}</span></div>
+          <div class="mu">${fmtRichText(a.action || '')}</div>
+        </div>`;
+      }).join('');
 
-      const rebalHtml = (Array.isArray(o.rebalancePlan) ? o.rebalancePlan : []).map(r => `
-        <div class="ai-item">
-          <div class="ai-item-top"><b>${esc(r.assetOrStock || '')}</b><span class="badge ${dirCls(r.direction)}">${esc(r.direction || '')}${r.amountHint ? ' · ' + esc(r.amountHint) : ''}</span></div>
-          <div class="mu">${esc(r.rationale || '')}</div>
-        </div>`).join('');
+      const rebalHtml = (Array.isArray(o.rebalancePlan) ? o.rebalancePlan : []).map(r => {
+        const dc = dirCls(r.direction);
+        return `
+        <div class="ai-item p-${dc}">
+          <div class="ai-item-top"><b>${esc(r.assetOrStock || '')}</b><span class="badge ${dc}">${esc(r.direction || '')}${r.amountHint ? ' · ' + fmtRichText(r.amountHint) : ''}</span></div>
+          <div class="mu">${fmtRichText(r.rationale || '')}</div>
+        </div>`;
+      }).join('');
 
       aiOutEl.innerHTML = `
         <div class="ai-cards">
@@ -2789,18 +2813,18 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
                 <span>${esc(payload.model || '')} · ${esc(payload.time || '')}</span>
               </div>
             </div>
-            <div>${esc(o.executiveVerdict || '—')}</div>
+            <div>${fmtRichText(o.executiveVerdict || '—')}</div>
           </div>
           ${decHtml ? `<div class="ai-card"><div class="ai-card-head"><b>⚡ القرارات الفورية المرتبة بالأولوية</b></div><div class="ai-list">${decHtml}</div></div>` : ''}
           <div class="ai-card">
             <div class="ai-card-head"><b>💧 أولوية السيولة والزكاة والأقساط</b></div>
-            <div>${esc(o.liquidityPlan || '—')}</div>
+            <div>${fmtRichText(o.liquidityPlan || '—')}</div>
           </div>
           ${stkHtml ? `<div class="ai-card"><div class="ai-card-head"><b>📈 قرارات الأسهم الفردية</b></div><div class="ai-list">${stkHtml}</div></div>` : ''}
-          ${o.marketPulseVerdict ? `<div class="ai-card"><div class="ai-card-head"><b>🌊 قراءة السوق وحركة المستثمرين والفترات</b></div><div>${esc(o.marketPulseVerdict)}</div></div>` : ''}
+          ${o.marketPulseVerdict ? `<div class="ai-card"><div class="ai-card-head"><b>🌊 قراءة السوق وحركة المستثمرين والفترات</b></div><div>${fmtRichText(o.marketPulseVerdict)}</div></div>` : ''}
           ${alertsHtml ? `<div class="ai-card"><div class="ai-card-head"><b>🛡️ رادار المخاطر والتنبيهات</b></div><div class="ai-list">${alertsHtml}</div></div>` : ''}
           ${rebalHtml ? `<div class="ai-card"><div class="ai-card-head"><b>⚖️ خطة التوازن والتوزيع</b></div><div class="ai-list">${rebalHtml}</div></div>` : ''}
-          ${o.cautionNote ? `<div class="ai-card"><div class="ai-card-head"><b>⚠️ قاعدة الحذر الأهم للجلسة القادمة</b></div><div class="au">${esc(o.cautionNote)}</div></div>` : ''}
+          ${o.cautionNote ? `<div class="ai-card"><div class="ai-card-head"><b>⚠️ قاعدة الحذر الأهم للجلسة القادمة</b></div><div class="au">${fmtRichText(o.cautionNote)}</div></div>` : ''}
         </div>`;
       lastAiPlain = formatAiPlain(o, payload);
     } else {
@@ -2871,7 +2895,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
             properties: {
               sym: { type: 'STRING' },
               action: { type: 'STRING', enum: ['تخفيف جزئي', 'تعزيز بحذر', 'احتفاظ', 'مراقبة تنبيه'] },
-              triggerOrAmount: { type: 'STRING' },
+              triggerOrAmount: { type: 'STRING', description: 'وصف عربي مختصر للكمية أو السعر (مثال: بيع 4,206 سهم · 44,204 ج.م) بدون كلمات إنجليزية.' },
               reason: { type: 'STRING' }
             }
           }
