@@ -1409,10 +1409,10 @@ const inp=(p,v,t='number')=>t=='number'?`<input data-p="${E(p)}" data-num="1" ty
 const fl=(l,p,v,t)=>`<label>${l}${inp(p,v,t)}</label>`,kp=(l,v,s,c='')=>`<div class="k${c?' k-'+c:''}"><span>${l}</span><b class="${c}">${v}</b><i>${s||''}</i></div>`;
 function donut(c){const R=40,L=2*Math.PI*R,rs=c.rows.filter(r=>r[1]>0),T=rs.reduce((x,r)=>x+r[1],0);let a=0;const sg_=rs.map(r=>{const l=T>0?r[1]/T*L:0,e=`<circle class="ds" r="${R}" cx="50" cy="50" fill="none" stroke="${r[3]}" stroke-width="15.5" stroke-dasharray="${Math.max(0,l-.4).toFixed(2)} ${(L-Math.max(0,l-.4)).toFixed(2)}" stroke-dashoffset="${(-a).toFixed(2)}" data-tip="${E(r[0])}
 ${N(r[1])} ج.م · ${P(T?r[1]/T:0)}"/>`;a+=l;return e}).join('');return`<div class="dv"><svg viewBox="0 0 100 100" role="img" aria-label="توزيع الثروة"><g transform="rotate(-90 50 50)">${sg_}</g><text x="50" y="42" text-anchor="middle" class="dc-lbl">إجمالي الثروة</text><text x="50" y="55" text-anchor="middle" class="dc-val pvn">${K2(c.total)}</text><text x="50" y="65" text-anchor="middle" class="dc-sub">${rs.length} أصول</text></svg><ul>${rs.map(r=>`<li><s aria-hidden="true" style="background:${r[3]}"></s>${E(r[0])} <b>${P(T?r[1]/T:0)}</b></li>`).join('')}</ul></div>`}
-function vScore(c){const D=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?Math.round((new Date(td())-new Date(v))/864e5):null,need=(c.days!==null&&c.days<=90?zkRemNow(c):0)+num(S.re.mo)*3,drift=c.rows.reduce((a,r)=>a+Math.abs((c.total>0?r[1]/c.total:0)-r[2]),0)/2,mxs=c.total>0?Math.max(...c.rows.map(r=>r[1]/c.total)):0,pa=D(S.pd),ca=D(S.man.cd),g6=gaps().filter(m=>m>=MN(td(),-6).slice(0,7)).length,q=v=>Math.round(Math.max(0,Math.min(100,v))),
-d=[['التوازن مع الأهداف',q(100-drift/.5*100),'انحراف '+P(drift)],['السيولة',need?q(c.cash/need/1.5*100):100,need?'تغطية '+P(c.cash/need):'لا التزامات'],['التركّز',q(100-Math.max(0,mxs-.3)/.5*100),'أكبر أصل '+P(mxs)],['حداثة البيانات',q(((pa!==null&&pa<=7)+(ca!==null&&ca<=14))*50),'الأسعار '+(pa===null?'؟':pa+' يوم')+' · الكريبتو '+(ca===null?'؟':ca+' يوم')],['اكتمال سجل الدخل',q(100-g6*25),g6?g6+' أشهر ناقصة في آخر 6':'مكتمل']],
+function vScore(c){const D=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?Math.round((new Date(td())-new Date(v))/864e5):null,need=(c.days!==null&&c.days<=90?zkRemNow(c):0)+num(S.re.mo)*3,drift=c.rows.reduce((a,r)=>a+Math.abs((c.total>0?r[1]/c.total:0)-r[2]),0)/2,mxs=c.total>0?Math.max(...c.rows.map(r=>r[1]/c.total)):0,hhi=c.total>0?c.rows.reduce((a,r)=>a+Math.pow(r[1]/c.total,2),0):0,effN=hhi>0?1/hhi:0,pa=D(S.pd),ca=D(S.man.cd),sa=D(S.man.sd),hasSt=c.app>0,freshDen=hasSt?3:2,freshOk=(pa!==null&&pa<=7)+(ca!==null&&ca<=14)+(hasSt?(sa!==null&&sa<=14):0),g6=gaps().filter(m=>m>=MN(td(),-6).slice(0,7)).length,q=v=>Math.round(Math.max(0,Math.min(100,v))),
+d=[['التوازن مع الأهداف',q(100-drift/.5*100),'انحراف '+P(drift)],['السيولة',need?q(c.cash/need/1.5*100):100,need?'تغطية '+P(c.cash/need):'لا التزامات'],['التركّز',q(100-Math.max(0,mxs-.3)/.5*100),'أكبر أصل '+P(mxs)+' · فعّال '+N(effN,1)],['حداثة البيانات',q(freshOk/freshDen*100),'الأسعار '+(pa===null?'؟':pa+'ي')+(hasSt?' · البورصة '+(sa===null?'؟':sa+'ي'):'')+' · الكريبتو '+(ca===null?'؟':ca+'ي')],['اكتمال سجل الدخل',q(100-g6*25),g6?g6+' أشهر ناقصة في آخر 6':'مكتمل']],
 t=Math.round(d.reduce((a,x)=>a+x[1],0)/d.length),w=d.slice().sort((a,b)=>a[1]-b[1])[0],k=v=>v>=70?'up':v>=45?'au':'dn';
-return`<section class="c"><h2>مؤشر صحة المحفظة</h2><div class="dv"><b class="${k(t)}" style="font-size:44px;line-height:1">${N(t)}<small class="mu" style="font-size:14px"> / 100</small></b><ul>${d.map(x=>`<li>${x[0]}: <b class="${k(x[1])}">${N(x[1])}</b> <span class="mu">${x[2]}</span></li>`).join('')}</ul></div><p class="mu">أضعف بُعد: ${w[0]}. المؤشر متوسط خمسة أبعاد بوزن متساوٍ، ويقيس انضباط المحفظة لا جودة الاستثمار.</p></section>`}
+return`<section class="c"><h2>مؤشر صحة المحفظة</h2><div class="dv"><b class="${k(t)}" style="font-size:44px;line-height:1">${N(t)}<small class="mu" style="font-size:14px"> / 100</small></b><ul>${d.map(x=>`<li>${x[0]}: <b class="${k(x[1])}">${N(x[1])}</b> <span class="mu">${x[2]}</span></li>`).join('')}</ul></div><p class="mu">أضعف بُعد: ${w[0]} · تنويع فعلي <bdi dir="ltr">${N(effN,1)}</bdi> أصول. المؤشر متوسط خمسة أبعاد بوزن متساوٍ، ويقيس انضباط المحفظة لا جودة الاستثمار.</p></section>`}
 function vContrib(c){const cp=certCalc().principal,it=[['الذهب',c.goldV,c.goldC],['البورصة',c.app,c.inv],['شهادة فيصل',c.cv,cp],['كريبتو',c.crV,c.cap*c.u],['مكتبة',c.lib,c.libC]].map(x=>[x[0],x[1]-x[2],x[2]]),ab=it.reduce((a,x)=>a+Math.abs(x[1]),0),net=it.reduce((a,x)=>a+x[1],0);
 return`<section class="c"><h2>مساهمة الأصول في الربح والخسارة</h2><div class="tb"><table><tr><th scope="col">الأصل</th><th scope="col">الربح / الخسارة</th><th scope="col">على التكلفة</th><th scope="col">% من الصافي</th></tr>${it.map(x=>`<tr><td>${x[0]}</td><td class="${cl(x[1])}">${sg(x[1])}</td><td>${P(x[2]?x[1]/x[2]:NaN)}</td><td>${net?P(x[1]/net):'—'}</td></tr>`).join('')}<tr><td><b>الصافي</b></td><td class="${cl(net)}"><b>${sg(net)}</b></td><td></td><td></td></tr></table></div><p class="mu">الربح = القيمة الحالية − التكلفة المسجَّلة لكل أصل. النقدية والعقار خارج الحساب. «% من الصافي» = ربح الأصل ÷ الصافي (الخسائر سالبة، والمجموع 100%).</p>${(()=>{const F=flowList('0000-00-00','9999-12-31'),put=F.reduce((a,x)=>a+x[1],0),est=c.total-put,res=est-net;return`<h3 style="margin:12px 0 4px">تسوية أرقام الربح</h3><div class="tb"><table><tr><td>صافي الربح حسب الأصول</td><td class="${cl(net)}">${sg(net)}</td></tr><tr><td>فروق لا يفسّرها السجل<br><small class="mu">نقد لم يُسجَّل ضخّه، وفرق سعر الدولار على تكلفة الكريبتو…</small></td><td class="${cl(res)}">${sg(res)}</td></tr><tr><td><b>الربح التقديري (الثروة − ما ضخّيته)</b></td><td class="${cl(est)}"><b>${sg(est)}</b></td></tr></table></div>`})()}</section>`}
 function B(){const sm=(ty,f)=>r2(S.tx.filter(x=>x[0]==ty&&(!f||f(x))).reduce((a,x)=>a+num(x[5]),0)),
@@ -1688,16 +1688,21 @@ return`${bkNotice()}${(()=>{
     });
   }
 
-  // 3. EGX single-stock concentration (> 30% of stock portfolio)
+  // 3. EGX single-stock concentration (> S.egx.lim of stock portfolio + brokerage cash)
   const _egxSum = _egxItems.reduce((a,x)=>a+x.val, 0);
-  if(_egxSum > 0 && _egxItems.length){
+  const _egxCash = Math.max(0, num(S.man && S.man.sc));
+  const _egxTot = _egxSum + _egxCash;
+  const _egxLim = Math.max(5, num(S.egx && S.egx.lim) || 30);
+  if(_egxTot > 0 && _egxItems.length){
     const _topStk = _egxItems[0];
-    const _stkW = _topStk.val / _egxSum * 100;
-    if(_stkW > 30){
+    const _stkW = _topStk.val / _egxTot * 100;
+    if(_stkW > _egxLim){
+      const _limF = _egxLim / 100;
+      const _trimEgp = Math.max(0, (_topStk.val - _limF * _egxTot) / Math.max(0.05, 1 - _limF));
       _heroAlerts.push({
-        sev: 'au', ico: '📊', tag: `${_stkW.toFixed(1)}% من الأسهم`,
+        sev: 'au', ico: '📊', tag: `${_stkW.toFixed(1)}% من البورصة`,
         title: `تركّز مرتفع في سهم ${_topStk.sym}`,
-        sub: `تجاوز سقف 30% (${N(_topStk.val)} ج.م، عائد ${_topStk.pnl>=0?'+':''}${_topStk.pnl.toFixed(1)}%) — يُنصح بتخفيفه جزئياً`,
+        sub: `تجاوز سقف ${N(_egxLim,0)}% (${N(_topStk.val)} ج.م، عائد ${_topStk.pnl>=0?'+':''}${_topStk.pnl.toFixed(1)}%) — بيع ≈ ${N(_trimEgp,0)} ج.م يعيده للحد الآمن`,
         nav: 'egx', scroll: ''
       });
     }
@@ -6021,7 +6026,12 @@ document.addEventListener('click',function(e){
     let summary='',actTab='inv',actSec='inv-cmp',actTxt='🧮 خطة إعادة التوازن';
     if(D.mode==='assets'){
       const un=D.rows.filter(x=>x.dev<-3).sort((a,b)=>a.dev-b.dev)[0];
-      summary=`يتصدر <b>${E(top.label)}</b> (${pctTxt(top.w)}) وأكبر أصلين يمثلان <b>${pctTxt(top2)}</b>.${un?' الأولوية لتعزيز <b>'+E(un.label)+'</b> (ناقص '+LT(N(Math.abs(un.dev),1))+' نقطة).':''}`;
+      const ov=D.rows.filter(x=>x.dev>3).sort((a,b)=>b.dev-a.dev)[0];
+      const _lc=typeof C==='function'?C():null;
+      const zkR=typeof zkRemNow==='function'&&_lc?zkRemNow(_lc):0;
+      const re3=num(S.re&&S.re.mo)*3;
+      const freeD=_lc?Math.max(0,_lc.cash-zkR-re3):0;
+      summary=`يتصدر <b>${E(top.label)}</b> (${pctTxt(top.w)}) وأكبر أصلين يمثلان <b>${pctTxt(top2)}</b>.${ov?' فائض <b>'+E(ov.label)+'</b> (+'+LT(N(ov.dev,1))+' نقطة) — يُفضّل توجيه السيولة الجديدة لـ <b>'+(un?E(un.label):'الأصول الأقل وزنًا')+'</b>.':(un?' الأولوية لتعزيز <b>'+E(un.label)+'</b> (ناقص '+LT(N(Math.abs(un.dev),1))+' نقطة).':'')}${_lc?' سيولة حرة بعد الزكاة و3 أقساط: <b dir="ltr">'+N(freeD,0)+' ج.م</b>.':''}`;
     }else if(D.mode==='stocks'){
       const lim=num(S.egx&&S.egx.lim)||30;
       summary=top.w>lim?`تركّز <b>${E(top.label)}</b> عند <b>${pctTxt(top.w)}</b> يتجاوز الحد (${N(lim,0)}%) — يُنصح بجني ربح جزئي وتدويره لأسهم أقل وزنًا.`:`أكبر 3 أسهم تمثل <b>${pctTxt(R.slice(0,3).reduce((a,x)=>a+x.w,0))}</b> مع توزيع متزن تحت حد ${N(lim,0)}%.`;
@@ -14286,7 +14296,7 @@ h1, h2, h3, .c > h2, .c > summary > b {
 </script>
 <script id="mf-v263-version-badge">
 (function(){
-  const APP_VER = 'v333';
+  const APP_VER = 'v334';
 try{if(/^https?:$/i.test(location.protocol))localStorage.setItem('mahfazati_url',location.href.split('#')[0].split('?')[0])}catch(_){}
   window.__mfAppVersion = APP_VER;
   function paintVer(){
