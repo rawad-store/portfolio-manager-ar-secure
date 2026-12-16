@@ -42,7 +42,7 @@
      يُجلب التحديث في الخلفية ويظهر عند الفتح التالي.
    • العمل دون اتصال كما كان سابقًا. */
 const VERSION = 'v334';
-const CACHE = 'mahfazati-' + VERSION;
+const CACHE = 'mahfazati--clean' + VERSION;
 const MAX_ENTRIES = 50;
 const CORE = [
   './',
