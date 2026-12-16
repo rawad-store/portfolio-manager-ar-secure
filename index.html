@@ -14309,6 +14309,15 @@ try{if(/^https?:$/i.test(location.protocol))localStorage.setItem('mahfazati_url'
       sp.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 9px;border-radius:99px;font-size:11px;font-weight:800;background:rgba(20,184,166,.16);color:#2dd4bf;border:1px solid rgba(20,184,166,.42);letter-spacing:.4px;flex-shrink:0';
       actions.insertBefore(sp, actions.firstChild);
     }
+    if (actions && !document.getElementById('mfDailyLinkBtn')) {
+      const da = document.createElement('a');
+      da.id = 'mfDailyLinkBtn';
+      da.href = 'https://rawad-store.github.io/portfolio-manager-ar-secure/daily.html';
+      da.textContent = '📋 التقرير اليومي';
+      da.title = 'فتح التقرير اليومي';
+      da.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 10px;border-radius:99px;font-size:11px;font-weight:800;background:linear-gradient(135deg,#2dd4bf,#38bdf8);color:#04201f;text-decoration:none;flex-shrink:0;white-space:nowrap';
+      actions.insertBefore(da, actions.firstChild);
+    }
   }
   if (typeof RENDER_HOOKS !== 'undefined' && Array.isArray(RENDER_HOOKS)) RENDER_HOOKS.push(paintVer);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintVer);
