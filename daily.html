@@ -259,6 +259,37 @@ button:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .k-ic{font-size:14px;opacity:.82}
 .k b{font-size:17.5px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
 .k .k-sub{font-size:11.5px;font-weight:600;line-height:1.45}
+.k.is-click{cursor:pointer;user-select:none}
+.k.is-click:active{transform:translateY(0) scale(.99)}
+.k.is-open{border-color:var(--ac);background:linear-gradient(155deg,var(--sf2),rgba(45,212,191,.09));box-shadow:0 0 0 1px rgba(45,212,191,.28),var(--sh-sm)}
+.k-chev{font-size:10px;font-weight:700;color:var(--mu);padding:2px 7px;border-radius:999px;background:rgba(148,163,184,.12);transition:color .2s ease,background .2s ease,transform .2s ease;display:inline-flex;align-items:center;gap:3px}
+.k.is-click:hover .k-chev{color:var(--ac);background:rgba(45,212,191,.14)}
+.k.is-open .k-chev{color:var(--bg);background:var(--ac)}
+.kpi-drawer{
+  background:linear-gradient(160deg,var(--sf2),rgba(45,212,191,.06));
+  border:1px solid rgba(45,212,191,.36);border-radius:var(--r-md);
+  padding:14px 15px;display:grid;gap:11px;animation:riseIn .22s var(--ease);
+  box-shadow:var(--sh-sm);
+}
+.kpi-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px dashed var(--bd2)}
+.kpi-drawer-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.kpi-drawer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+.kpi-drawer-close{all:unset;cursor:pointer;font-size:12px;font-weight:700;color:var(--mu);padding:4px 9px;border-radius:8px;border:1px solid var(--bd2);background:var(--sf);transition:all .15s ease}
+.kpi-drawer-close:hover{color:var(--tx);border-color:var(--ac)}
+.pill-act,.reason-act{
+  cursor:pointer;font-family:inherit;transition:transform .16s var(--ease),border-color .16s ease,box-shadow .16s ease,background .16s ease;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.pill-act:hover,.reason-act:hover{transform:translateY(-1px);border-color:var(--ac);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.pill-act:active,.reason-act:active{transform:scale(.97)}
+.mkt-cell.is-click{cursor:pointer;transition:transform .18s var(--ease),border-color .18s ease,background .18s ease}
+.mkt-cell.is-click:hover{transform:translateY(-1px);border-color:var(--ac);background:var(--sf3)}
+@keyframes secPulse{
+  0%{box-shadow:0 0 0 0 rgba(45,212,191,.55);border-color:var(--ac)}
+  50%{box-shadow:0 0 0 6px rgba(45,212,191,.18);border-color:var(--ac)}
+  100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}
+}
+.is-pulse{animation:secPulse 1.35s var(--ease)}
 
 /* Market Strip Grid */
 .mkt-grid{
@@ -562,6 +593,8 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .hero{grid-template-columns:minmax(0,1fr);text-align:center;padding:13px 12px}
   .sum-pills,.score-reasons{justify-content:center}
   .kgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .k-chev{font-size:9.5px;padding:1.5px 5px}
+  .kpi-drawer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hdr{padding:12px 13px}
   .hdr-brand{width:100%}
   .hdr h1{width:100%}
@@ -595,7 +628,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.3</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.4</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -653,6 +686,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       </div>
     </div>
     <div class="kgrid" id="kpiGrid"></div>
+    <div class="kpi-drawer" id="kpiDrawer" style="display:none"></div>
     <div class="subbox" id="liqBarBox" style="display:none"></div>
     <div class="mkt-grid" id="mktStrip"></div>
     <div class="alloc-wrap" id="allocWrap" style="display:none"></div>
@@ -748,7 +782,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.3</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.4</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -852,6 +886,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   let demoMode = false;
   let lastAnimatedScore = null;
   let openStockSym = null;
+  let openKpi = null;
   let openRadarSym = null;
   let openRebalCat = null;
   let openFlowDate = null;
@@ -1261,15 +1296,15 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     const syncItems = [];
     const reasons = [];
     let score = 100;
-    const deduct = (pts, label) => { score -= pts; reasons.push(`${label} (-${pts})`); };
+    const deduct = (pts, label, meta = {}) => { score -= pts; reasons.push({ pts, label, text: `${label} (-${pts})`, ...meta }); };
 
     if (mf.has) {
       if (mf.zkRem > 0) {
         const isUrg = mf.zkDays !== null && mf.zkDays <= 30;
         const liqOk = mf.cash >= mf.zkRem;
-        if (isUrg && !liqOk) deduct(22, 'عجز سيولة للزكاة');
-        else if (isUrg) deduct(10, 'قرب موعد الزكاة');
-        else deduct(4, 'زكاة غير مسددة');
+        if (isUrg && !liqOk) deduct(22, 'عجز سيولة للزكاة', { kpi: 'zakat', sec: '#secTodo', todoId: 'mf_zk' });
+        else if (isUrg) deduct(10, 'قرب موعد الزكاة', { kpi: 'zakat', sec: '#secTodo', todoId: 'mf_zk' });
+        else deduct(4, 'زكاة غير مسددة', { kpi: 'zakat', sec: '#secTodo', todoId: 'mf_zk' });
         const cov = liqOk ? `السيولة تغطيها (يتبقى ${fmt(mf.cash - mf.zkRem)} ج.م)` : `عجز سيولة ${fmt(mf.zkRem - mf.cash)} ج.م`;
         todos.push({
           id: 'mf_zk', app: 'mahfazati', prio: isUrg ? 'عاجل' : 'مهم',
@@ -1280,7 +1315,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       }
       if (mf.reMo > 0 && mf.reLiab > 0) {
         if (mf.freeBuffer < 0) {
-          deduct(18, 'عجز غطاء 3 أقساط');
+          deduct(18, 'عجز غطاء 3 أقساط', { kpi: 'liq', sec: '#liqBarBox', todoId: 'mf_re_buf' });
           todos.push({
             id: 'mf_re_buf', app: 'mahfazati', prio: 'عاجل',
             title: `عجز تغطية 3 أقساط عقار + الزكاة: ${fmt(Math.abs(mf.freeBuffer))} ج.م`,
@@ -1292,23 +1327,23 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         }
       }
       if (mf.missMonth) {
-        deduct(7, 'دخل الشهر غير مسجل');
+        deduct(7, 'دخل الشهر غير مسجل', { sec: '#secTodo', todoId: 'mf_in' });
         todos.push({ id: 'mf_in', app: 'mahfazati', prio: 'مهم', title: `دخل شهر ${esc(today.slice(0, 7))} غير مسجل`, sub: 'سجل الدخل الشهري أو علّم الشهر كإجازة في محفظتي.', href: mfLink('in'), btn: 'فتح الدخل' });
       }
       if (mf.pdAge === null || mf.pdAge > 7) {
-        deduct(8, 'قدم أسعار الدولار/الذهب');
+        deduct(8, 'قدم أسعار الدولار/الذهب', { sec: '#secTodo', todoId: 'mf_pd' });
         todos.push({ id: 'mf_pd', app: 'mahfazati', prio: 'مهم', title: 'أسعار الدولار والذهب قديمة', sub: mf.pdAge === null ? 'لم يُسجَّل تاريخ تحديث.' : `آخر تحديث منذ ${mf.pdAge} يومًا.`, href: mfLink('pf'), btn: 'تحديث الأسعار' });
       }
       if (mf.sdAge !== null && mf.sdAge > 4) {
-        deduct(6, 'قدم حفظ البورصة');
+        deduct(6, 'قدم حفظ البورصة', { sec: '#secTodo', todoId: 'mf_sd' });
         todos.push({ id: 'mf_sd', app: 'mahfazati', prio: 'مهم', title: 'أسعار البورصة في محفظتي تحتاج مزامنة', sub: `آخر حفظ منذ ${mf.sdAge} يومًا.`, href: mfLink('egx'), btn: 'تبويب البورصة' });
       }
       if (mf.cdAge !== null && mf.cdAge > 14) {
-        deduct(5, 'قدم الكريبتو');
+        deduct(5, 'قدم الكريبتو', { sec: '#secTodo', todoId: 'mf_cd' });
         todos.push({ id: 'mf_cd', app: 'mahfazati', prio: 'مهم', title: 'رصيد الكريبتو لم يُحدّث', sub: `آخر تحديث منذ ${mf.cdAge} يومًا.`, href: mfLink('pf'), btn: 'تحديث الكريبتو' });
       }
       if (mf.allocTargetSum > 0 && Math.abs(mf.allocTargetSum - 100) > 1) {
-        deduct(4, 'مجموع أهداف التوزيع ≠ \u200E100%\u200E');
+        deduct(4, 'مجموع أهداف التوزيع ≠ \u200E100%\u200E', { sec: '#rebalBox', todoId: 'mf_alloc_sum' });
         todos.push({ id: 'mf_alloc_sum', app: 'mahfazati', prio: 'مهم', title: `مجموع الأوزان المستهدفة = ${fmtPct(mf.allocTargetSum, 0)}`, sub: 'اضبط نسب الخطة في محفظتي لتساوي 100% حتى تكون توصيات إعادة التوازن دقيقة.', href: mfLink('inv'), btn: 'ضبط الخطة' });
       }
       if (mf.drifts.length) {
@@ -1316,14 +1351,14 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         infos.push({ prio: 'للعلم', title: `أكبر انحراف عن الخطة: ${esc(d0.name)} (${fmtPct(d0.w, 1)} مقابل ${fmtPct(d0.tg, 0)})`, sub: `الفارق ${fmtSg(d0.gapVal)} ج.م عن المستهدف.`, href: mfLink('inv'), btn: 'الاستثمارات' });
       }
       if (mf.bkDays === null || mf.bkDays > 14) {
-        deduct(mf.bkDays === null ? 10 : 5, 'قدم النسخة الاحتياطية');
+        deduct(mf.bkDays === null ? 10 : 5, 'قدم النسخة الاحتياطية', { sec: '#secTodo', todoId: 'mf_bk' });
         todos.push({ id: 'mf_bk', app: 'mahfazati', prio: mf.bkDays === null ? 'مهم' : 'للعلم', title: 'النسخة الاحتياطية لمحفظتي قديمة', sub: mf.bkDays === null ? 'لم تُنزّل نسخة احتياطية من هذا الجهاز بعد.' : `آخر نسخة منذ ${mf.bkDays} يومًا.`, href: mfLink('hl'), btn: 'تنزيل نسخة' });
       }
     }
 
     if (bs.has) {
       if (bs.over.length) {
-        deduct(8, `تركّز ${bs.over[0].sym}`);
+        deduct(8, `تركّز ${bs.over[0].sym}`, { sec: '#concBox', sym: bs.over[0].sym, todoId: 'bs_over_' + bs.over[0].sym });
         const top = bs.over[0];
         todos.push({
           id: 'bs_over_' + top.sym, app: 'basira', prio: 'مهم',
@@ -1334,7 +1369,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       }
       if (bs.alertsHit.length) {
         bs.alertsHit.forEach(a => {
-          deduct(5, `تنبيه سعر ${a.sym}`);
+          deduct(5, `تنبيه سعر ${a.sym}`, { sec: '#secStocks', sym: a.sym, todoId: 'bs_al_' + a.sym });
           todos.push({
             id: 'bs_al_' + a.sym, app: 'basira', prio: 'عاجل',
             title: `تنبيه سعر ${esc(a.sym)} عند ${fmt(a.px, 2)} ج.م`,
@@ -1344,7 +1379,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         });
       }
       if (bs.liveAgeMin === null || bs.liveAgeMin > 1440) {
-        deduct(8, 'قدم أسعار بصيرة');
+        deduct(8, 'قدم أسعار بصيرة', { sec: '#secTodo', todoId: 'bs_live' });
         todos.push({
           id: 'bs_live', app: 'basira', prio: 'مهم',
           title: 'أسعار البورصة في بصيرة تحتاج تحديثًا',
@@ -1373,7 +1408,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       const syncAgeH = syncTs ? Math.round((Date.now() - syncTs) / 3600000) : null;
       const mfSaveH = mf.egxSaveTs ? Math.round((Date.now() - mf.egxSaveTs) / 3600000) : null;
       if (hasHoldings && (mvDiff > Math.max(50, bs.marketVal * 0.01) || cashDiff > 100 || cntDiff)) {
-        deduct(22, 'تعارض التزامن');
+        deduct(22, 'تعارض التزامن', { sec: '#secTodo', todoId: 'sync_mismatch' });
         syncState = 'mismatch';
         todos.push({
           id: 'sync_mismatch', app: 'basira', prio: 'عاجل',
@@ -1396,7 +1431,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       syncState = 'empty';
       todos.push({ id: 'both_empty', app: 'mahfazati', prio: 'مهم', title: 'التطبيقان فارغان حاليًا', sub: 'استعد نسختك الاحتياطية في محفظتي أو بصيرة لبدء المتابعة اليومية — أو فعّل «معاينة تجريبية» بالأعلى.', href: mfLink('hl'), btn: 'استعادة في محفظتي' });
     } else {
-      deduct(10, 'ربط غير مكتمل');
+      deduct(10, 'ربط غير مكتمل', { sec: '#secSync' });
       syncState = 'partial';
       syncItems.push({ prio: 'للعلم', title: mf.has ? 'بيانات محفظتي موجودة — بصيرة فارغة' : 'بيانات بصيرة موجودة — محفظتي فارغة', sub: 'افتح التطبيق الآخر لاستكمال الربط.' });
     }
@@ -2191,6 +2226,189 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       </div>` : '<div class="mu" style="font-size:12.5px">لا توجد أسهم مطابقة لهذا التصنيف ✓</div>';
   }
 
+  function pulseEl(el) {
+    if (!el) return;
+    el.classList.remove('is-pulse');
+    void el.offsetWidth;
+    el.classList.add('is-pulse');
+    setTimeout(() => el.classList.remove('is-pulse'), 1450);
+  }
+
+  function jumpToTarget(opts = {}) {
+    if (opts.todoFilterVal && lastRep) {
+      todoFilter = opts.todoFilterVal;
+      render();
+    }
+    if (opts.kpi && lastRep) {
+      openKpi = opts.kpi;
+      renderKpiCards(lastRep);
+      renderKpiDrawer(lastRep);
+    }
+    if (opts.sym && lastRep) {
+      openStockSym = opts.sym;
+      const det = document.getElementById('stocksDet');
+      if (det) det.open = true;
+      renderStocks(lastRep);
+    }
+    let targetEl = null;
+    if (opts.todoId) {
+      const btn = document.querySelector(`#todoList [data-todo-id="${CSS.escape(opts.todoId)}"]`);
+      if (btn) targetEl = btn;
+    }
+    if (!targetEl && opts.sec) {
+      const secEl = document.querySelector(opts.sec);
+      if (secEl && secEl.style.display !== 'none') targetEl = secEl;
+    }
+    if (!targetEl && opts.kpi) {
+      targetEl = document.getElementById('kpiDrawer') || document.getElementById('kpiGrid');
+    }
+    if (!targetEl) return;
+    const detParent = targetEl.closest('details.det');
+    if (detParent) detParent.open = true;
+    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => pulseEl(targetEl), 180);
+  }
+
+  function renderKpiCards(rep) {
+    const pnlCls = rep.bs.pnl >= 0 ? 'up' : 'dn';
+    const dayCls = rep.bs.dayPct >= 0 ? 'up' : 'dn';
+    const bufCls = rep.mf.freeBuffer >= 0 ? 'up' : 'dn';
+    const liabRatio = rep.mf.total > 0 ? ((rep.mf.reLiab + rep.mf.zkRem) / rep.mf.total) * 100 : 0;
+    const monthsCov = rep.mf.reMo > 0 ? Math.max(0, rep.mf.cash - rep.mf.zkRem) / rep.mf.reMo : null;
+
+    const cards = [
+      {
+        id: 'wealth', cls: '', ic: '💼', title: 'إجمالي الثروة (محفظتي)',
+        val: `${fmt(rep.mf.total)} ج.م`, valCls: '',
+        subs: [`<span class="k-sub mu">الصافي: ${fmt(rep.mf.netWorth)} ج.م · الالتزامات ${fmtPct(liabRatio, 1)}</span>`]
+      },
+      {
+        id: 'basira', cls: rep.bs.pnl >= 0 ? 'k-up' : 'k-dn', ic: '📈', title: 'محفظة البورصة (بصيرة)',
+        val: `${fmt(rep.bs.total)} ج.م`, valCls: '',
+        subs: [
+          `<span class="k-sub ${pnlCls}">تراكمي: ${fmtSg(rep.bs.pnl)} (${fmtSgPct(rep.bs.pnlPct, 1)})</span>`,
+          `<span class="k-sub ${dayCls}">${rep.bs.dayPct !== null ? `اليوم: ${fmtSg(rep.bs.dayPnl)} (${fmtSgPct(rep.bs.dayPct, 2)}) · كاش ${fmtPct(rep.bs.cashPct, 1)}` : `كاش الوساطة: ${fmtPct(rep.bs.cashPct, 1)}`}</span>`
+        ]
+      },
+      {
+        id: 'liq', cls: rep.mf.freeBuffer >= 0 ? 'k-up' : 'k-dn', ic: '💧', title: 'النقدية والسيولة الحرة',
+        val: `${fmt(rep.mf.cash)} ج.م`, valCls: '',
+        subs: [`<span class="k-sub ${bufCls}">${rep.mf.freeBuffer >= 0 ? 'فائض حر: ' + fmt(rep.mf.freeBuffer) : 'عجز: ' + fmt(Math.abs(rep.mf.freeBuffer))} ج.م${monthsCov !== null ? ` · يكفي ${fmt(monthsCov, 1)} شهر` : ''}</span>`]
+      },
+      {
+        id: 'zakat', cls: rep.mf.zkRem > 0 ? 'k-au' : 'k-up', ic: '🕌', title: 'الزكاة المتبقية',
+        val: `${fmt(rep.mf.zkRem)} ج.م`, valCls: rep.mf.zkRem > 0 ? 'au' : 'up',
+        subs: [`<span class="k-sub mu">${rep.mf.zkDays !== null ? 'متبقي ' + rep.mf.zkDays + ' يوم' : 'غير محدد'}${rep.mf.zkPaid > 0 ? ` · مسدد ${fmt(rep.mf.zkPaid)}` : ''}</span>`]
+      }
+    ];
+
+    document.getElementById('kpiGrid').innerHTML = cards.map(c => {
+      const isOpen = openKpi === c.id;
+      return `
+        <div class="k ${c.cls} is-click ${isOpen ? 'is-open' : ''}" tabindex="0" role="button" aria-expanded="${isOpen}" data-kpi="${c.id}">
+          <div class="k-top"><small>${c.title}</small><span class="k-chev">${c.ic} ${isOpen ? 'إغلاق ▴' : 'تفاصيل ▾'}</span></div>
+          <b class="${c.valCls}">${c.val}</b>
+          ${c.subs.join('')}
+        </div>`;
+    }).join('');
+  }
+
+  function renderKpiDrawer(rep) {
+    const box = document.getElementById('kpiDrawer');
+    if (!box) return;
+    if (!openKpi) {
+      box.style.display = 'none';
+      box.innerHTML = '';
+      return;
+    }
+    const { mf, bs } = rep;
+    const monthsCov = mf.reMo > 0 ? Math.max(0, mf.cash - mf.zkRem) / mf.reMo : null;
+    let title = '', badge = '', kvs = [], acts = [];
+
+    if (openKpi === 'wealth') {
+      title = '💼 تفاصيل إجمالي الثروة وصافي الأصول';
+      badge = `<span class="badge ac">الصافي ${fmt(mf.netWorth)} ج.م</span>`;
+      kvs = [
+        ['إجمالي الأصول', `${fmt(mf.total)} ج.م`, ''],
+        ['الالتزامات الكلية', `${fmt(mf.reLiab + mf.zkRem)} ج.م`, 'au'],
+        ['الذهب (' + fmt(mf.goldGrams, 1) + ' جم)', `${fmt(mf.goldV)} ج.م`, ''],
+        ['البورصة (التقييم)', `${fmt(bs.has ? bs.total : mf.egxApp)} ج.م`, ''],
+        ['الشهادة الادخارية', `${fmt(mf.certV)} ج.م`, ''],
+        ['العقار المدفوع', `${fmt(mf.re)} ج.م`, ''],
+        ['متوسط الوفر الشهري', mf.avgMonthlySaved !== null ? `${fmt(mf.avgMonthlySaved)} ج.م` : 'غير مسجل', 'up']
+      ];
+      acts = [
+        `<button type="button" class="btn" data-jump-sec="#allocWrap">🥧 توزيع الأصول ↓</button>`,
+        `<button type="button" class="btn" data-jump-sec="#rebalBox">⚖️ إعادة التوازن ↓</button>`,
+        `<button type="button" class="btn" data-jump-sec="#chartWrap">📈 مسار الثروة ↓</button>`,
+        `<a class="btn" href="${esc(mfLink('ov'))}">فتح في محفظتي ↗</a>`
+      ];
+    } else if (openKpi === 'basira') {
+      title = '📈 تفاصيل محفظة البورصة (بصيرة)';
+      badge = `<span class="badge ${bs.pnl >= 0 ? 'up' : 'dn'}">${fmtSgPct(bs.pnlPct, 1)} تراكمي</span>`;
+      const topH = bs.topHoldings && bs.topHoldings.length ? bs.topHoldings[0] : null;
+      kvs = [
+        ['قيمة الأسهم السوقية', `${fmt(bs.marketVal)} ج.م`, ''],
+        ['كاش الوساطة', `${fmt(bs.cash)} ج.م (${fmtPct(bs.cashPct, 1)})`, ''],
+        ['رأس المال المودع', bs.deposited > 0 ? `${fmt(bs.deposited)} ج.م` : 'غير محدد', ''],
+        ['ربح/خسارة غير محققة', `${fmtSg(bs.pnl)} ج.م`, bs.pnl >= 0 ? 'up' : 'dn'],
+        ['ربح/خسارة محققة', `${fmtSg(bs.realizedPnl)} ج.م`, bs.realizedPnl >= 0 ? 'up' : 'dn'],
+        ['عدد الأسهم / التنويع', `${bs.holdingsCount} أسهم · ${fmt(bs.effStocks, 1)} فعلي`, ''],
+        ['أكبر وزن سهمي', topH ? `${esc(topH.sym)} (${fmtPct(topH.w, 1)})` : '—', topH && topH.w > bs.lim ? 'dn' : '']
+      ];
+      acts = [
+        `<button type="button" class="btn" data-jump-sec="#secStocks">📈 نبض الأسهم الفردية ↓</button>`,
+        `<button type="button" class="btn" data-jump-sec="#concBox">🛡️ رادار التركّز ↓</button>`,
+        `<button type="button" class="btn" data-jump-sec="#flowsBox">🌊 التدفقات والفترات ↓</button>`,
+        `<a class="btn" href="${esc(bsLink('overview'))}">فتح في بصيرة ↗</a>`
+      ];
+    } else if (openKpi === 'liq') {
+      title = '💧 تفصيل النقدية والسيولة الحرة';
+      badge = `<span class="badge ${mf.freeBuffer >= 0 ? 'up' : 'dn'}">${mf.freeBuffer >= 0 ? 'فائض آمن' : 'عجز سيولة'}</span>`;
+      kvs = [
+        ['إجمالي النقدية', `${fmt(mf.cash)} ج.م`, ''],
+        ['محجوز للزكاة المتبقية', `${fmt(mf.zkRem)} ج.م`, mf.zkRem > 0 ? 'au' : 'up'],
+        ['غطاء 3 أقساط عقار', `${fmt(mf.re3Mo)} ج.م`, ''],
+        ['الفائض الحر الآمن', `${fmtSg(mf.freeBuffer)} ج.م`, mf.freeBuffer >= 0 ? 'up' : 'dn'],
+        ['كفاية الأقساط بعد الزكاة', monthsCov !== null ? `${fmt(monthsCov, 1)} شهر` : 'لا توجد أقساط', ''],
+        ...(mf.cashItems || []).slice(0, 4).map(c => [`حساب: ${esc(c.name)} (${esc(c.cur)})`, `${fmt(c.egp)} ج.م`, ''])
+      ];
+      acts = [
+        `<button type="button" class="btn" data-jump-sec="#liqBarBox">💧 شريط تغطية السيولة ↓</button>`,
+        `<button type="button" class="btn" data-jump-sec="#simBox" data-prefill-sim="1">💡 ضخ الفائض بالمحاكي ↓</button>`,
+        `<a class="btn" href="${esc(mfLink('pf'))}">إدارة النقدية في محفظتي ↗</a>`
+      ];
+    } else if (openKpi === 'zakat') {
+      title = '🕌 تفاصيل الزكاة والتغطية النقدية';
+      const covPct = mf.zkRem > 0 ? Math.min(100, (mf.cash / mf.zkRem) * 100) : 100;
+      badge = `<span class="badge ${mf.zkRem === 0 ? 'up' : mf.cash >= mf.zkRem ? 'au' : 'dn'}">${mf.zkRem === 0 ? 'مسددة بالكامل ✓' : `تغطية ${fmtPct(covPct, 0)}`}</span>`;
+      kvs = [
+        ['الوعاء الزكوي', `${fmt(mf.zkBase)} ج.م`, ''],
+        ['الزكاة المتبقية', `${fmt(mf.zkRem)} ج.م`, mf.zkRem > 0 ? 'au' : 'up'],
+        ['المسدد حتى الآن', `${fmt(mf.zkPaid)} ج.م`, 'up'],
+        ['موعد الاستحقاق', mf.zkDue ? `${esc(mf.zkDue)} (${mf.zkDays !== null ? mf.zkDays + ' يوم' : '—'})` : 'غير محدد', mf.zkDays !== null && mf.zkDays <= 30 ? 'dn' : ''],
+        ['السيولة المتاحة للسداد', `${fmt(mf.cash)} ج.م`, ''],
+        ['المتبقي بعد السداد', `${fmtSg(mf.cash - mf.zkRem)} ج.م`, mf.cash >= mf.zkRem ? 'up' : 'dn']
+      ];
+      acts = [
+        `<button type="button" class="btn" data-jump-sec="#secTodo" data-jump-todoid="mf_zk">⚡ إجراء الزكاة في المهام ↓</button>`,
+        `<button type="button" class="btn" data-jump-sec="#liqBarBox">💧 توزيع السيولة ↓</button>`,
+        `<a class="btn" href="${esc(mfLink('zk'))}">فتح حاسبة الزكاة ↗</a>`
+      ];
+    }
+
+    box.style.display = 'grid';
+    box.innerHTML = `
+      <div class="kpi-drawer-head">
+        <div class="kpi-drawer-title">${title} ${badge}</div>
+        <button type="button" class="kpi-drawer-close" data-close-kpi="1">إغلاق ✕</button>
+      </div>
+      <div class="kpi-drawer-grid">
+        ${kvs.map(([k, v, cls]) => `<div class="drawer-kv"><small>${k}</small><b class="${cls}">${v}</b></div>`).join('')}
+      </div>
+      <div class="drawer-acts">${acts.join('')}</div>`;
+  }
+
   function render() {
     const data = extractData();
     const rep = buildReport(data, selectedHistDate);
@@ -2222,37 +2440,35 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     document.getElementById('lnkBs').href = bsLink('overview');
     document.getElementById('execSummary').innerHTML = rep.summaryText;
     document.getElementById('sumPills').innerHTML = [
-      `<span class="badge ${rep.urgCount > 0 ? 'dn' : 'up'}">${rep.urgCount} عاجل</span>`,
-      `<span class="badge au">${rep.impCount} مهم</span>`,
-      `<span class="badge">${rep.infos.length} ملاحظة</span>`
+      `<button type="button" class="badge ${rep.urgCount > 0 ? 'dn' : 'up'} pill-act" data-jump-sec="#secTodo" data-jump-filter="عاجل">${rep.urgCount} عاجل ↗</button>`,
+      `<button type="button" class="badge au pill-act" data-jump-sec="#secTodo" data-jump-filter="مهم">${rep.impCount} مهم ↗</button>`,
+      `<button type="button" class="badge pill-act" data-jump-sec="#secInfo">${rep.infos.length} ملاحظة ↗</button>`
     ].join('');
     document.getElementById('scoreReasons').innerHTML = rep.reasons.length
-      ? '<span>أسباب الخصم:</span>' + rep.reasons.map(r => `<span class="badge">${esc(r)}</span>`).join('')
+      ? '<span>أسباب الخصم (اضغط للانتقال):</span>' + rep.reasons.map(r => {
+          const attrs = [
+            r.sec ? `data-jump-sec="${esc(r.sec)}"` : '',
+            r.kpi ? `data-jump-kpi="${esc(r.kpi)}"` : '',
+            r.sym ? `data-jump-sym="${esc(r.sym)}"` : '',
+            r.todoId ? `data-jump-todoid="${esc(r.todoId)}"` : ''
+          ].filter(Boolean).join(' ');
+          return `<button type="button" class="badge reason-act" ${attrs}>${esc(r.text)} ↗</button>`;
+        }).join('')
       : '<span class="up">لا توجد خصومات — كل المؤشرات في النطاق الآمن ✓</span>';
 
-    const pnlCls = rep.bs.pnl >= 0 ? 'up' : 'dn';
-    const dayCls = rep.bs.dayPct >= 0 ? 'up' : 'dn';
-    const bufCls = rep.mf.freeBuffer >= 0 ? 'up' : 'dn';
-    const liabRatio = rep.mf.total > 0 ? ((rep.mf.reLiab + rep.mf.zkRem) / rep.mf.total) * 100 : 0;
-    const monthsCov = rep.mf.reMo > 0 ? Math.max(0, rep.mf.cash - rep.mf.zkRem) / rep.mf.reMo : null;
-
-    document.getElementById('kpiGrid').innerHTML = `
-      <div class="k"><div class="k-top"><small>إجمالي الثروة (محفظتي)</small><span class="k-ic">💼</span></div><b>${fmt(rep.mf.total)} ج.م</b><span class="k-sub mu">الصافي: ${fmt(rep.mf.netWorth)} ج.م · الالتزامات ${fmtPct(liabRatio, 1)}</span></div>
-      <div class="k ${rep.bs.pnl >= 0 ? 'k-up' : 'k-dn'}"><div class="k-top"><small>محفظة البورصة (بصيرة)</small><span class="k-ic">📈</span></div><b>${fmt(rep.bs.total)} ج.م</b><span class="k-sub ${pnlCls}">تراكمي: ${fmtSg(rep.bs.pnl)} (${fmtSgPct(rep.bs.pnlPct, 1)})</span><span class="k-sub ${dayCls}">${rep.bs.dayPct !== null ? `اليوم: ${fmtSg(rep.bs.dayPnl)} (${fmtSgPct(rep.bs.dayPct, 2)}) · كاش ${fmtPct(rep.bs.cashPct, 1)}` : `كاش الوساطة: ${fmtPct(rep.bs.cashPct, 1)}`}</span></div>
-      <div class="k ${rep.mf.freeBuffer >= 0 ? 'k-up' : 'k-dn'}"><div class="k-top"><small>النقدية والسيولة الحرة</small><span class="k-ic">💧</span></div><b>${fmt(rep.mf.cash)} ج.م</b><span class="k-sub ${bufCls}">${rep.mf.freeBuffer >= 0 ? 'فائض حر: ' + fmt(rep.mf.freeBuffer) : 'عجز: ' + fmt(Math.abs(rep.mf.freeBuffer))} ج.م${monthsCov !== null ? ` · يكفي ${fmt(monthsCov, 1)} شهر` : ''}</span></div>
-      <div class="k ${rep.mf.zkRem > 0 ? 'k-au' : 'k-up'}"><div class="k-top"><small>الزكاة المتبقية</small><span class="k-ic">🕌</span></div><b class="${rep.mf.zkRem > 0 ? 'au' : 'up'}">${fmt(rep.mf.zkRem)} ج.م</b><span class="k-sub mu">${rep.mf.zkDays !== null ? 'متبقي ' + rep.mf.zkDays + ' يوم' : 'غير محدد'}${rep.mf.zkPaid > 0 ? ` · مسدد ${fmt(rep.mf.zkPaid)}` : ''}</span></div>
-    `;
+    renderKpiCards(rep);
+    renderKpiDrawer(rep);
 
     renderLiqCoverage(rep);
 
     const fSum = rep.bs.flowSummary;
     document.getElementById('mktStrip').innerHTML = [
-      `<div class="mkt-cell"><small>الأونصة العالمية</small><b>${rep.mf.oz ? '$' + fmt(rep.mf.oz, 0) : '—'}</b></div>`,
-      `<div class="mkt-cell"><small>سعر الدولار</small><b>${rep.mf.usd ? fmt(rep.mf.usd, 2) + ' ج.م' : '—'}</b></div>`,
-      `<div class="mkt-cell"><small>جرام الذهب (24 / 21)</small><b>${rep.mf.gp ? fmt(rep.mf.gp, 0) + ' / ' + fmt(rep.mf.gp21, 0) + ' ج.م' : '—'}</b></div>`,
-      `<div class="mkt-cell"><small>تغير البورصة اليوم</small><b class="${rep.bs.dayPct >= 0 ? 'up' : 'dn'}">${rep.bs.dayPct !== null ? fmtSgPct(rep.bs.dayPct, 2) : '—'}</b></div>`,
-      `<div class="mkt-cell"><small>مؤشر EGX30</small><b>${fSum && fSum.egx30 ? fmt(fSum.egx30, 0) : '—'} ${fSum && fSum.egxPct !== null ? `<span class="${fSum.egxPct >= 0 ? 'up' : 'dn'}">(${fmtSgPct(fSum.egxPct, 2)})</span>` : ''}</b></div>`,
-      `<div class="mkt-cell"><small>الأسعار / النسخة</small><b>${rep.mf.pdAge !== null ? (rep.mf.pdAge === 0 ? 'اليوم' : `${rep.mf.pdAge}ي`) : '—'} / ${rep.mf.bkDays !== null ? (rep.mf.bkDays === 0 ? 'اليوم' : `${rep.mf.bkDays}ي`) : 'لا يوجد'}</b></div>`
+      `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-kpi="wealth"><small>الأونصة العالمية</small><b>${rep.mf.oz ? '$' + fmt(rep.mf.oz, 0) : '—'}</b></div>`,
+      `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-kpi="liq"><small>سعر الدولار</small><b>${rep.mf.usd ? fmt(rep.mf.usd, 2) + ' ج.م' : '—'}</b></div>`,
+      `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-sec="#allocWrap"><small>جرام الذهب (24 / 21)</small><b>${rep.mf.gp ? fmt(rep.mf.gp, 0) + ' / ' + fmt(rep.mf.gp21, 0) + ' ج.م' : '—'}</b></div>`,
+      `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-sec="#secStocks"><small>تغير البورصة اليوم</small><b class="${rep.bs.dayPct >= 0 ? 'up' : 'dn'}">${rep.bs.dayPct !== null ? fmtSgPct(rep.bs.dayPct, 2) : '—'}</b></div>`,
+      `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-sec="#flowsBox"><small>مؤشر EGX30</small><b>${fSum && fSum.egx30 ? fmt(fSum.egx30, 0) : '—'} ${fSum && fSum.egxPct !== null ? `<span class="${fSum.egxPct >= 0 ? 'up' : 'dn'}">(${fmtSgPct(fSum.egxPct, 2)})</span>` : ''}</b></div>`,
+      `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-sec="#secSync"><small>الأسعار / النسخة</small><b>${rep.mf.pdAge !== null ? (rep.mf.pdAge === 0 ? 'اليوم' : `${rep.mf.pdAge}ي`) : '—'} / ${rep.mf.bkDays !== null ? (rep.mf.bkDays === 0 ? 'اليوم' : `${rep.mf.bkDays}ي`) : 'لا يوجد'}</b></div>`
     ].join('');
 
     const allocWrap = document.getElementById('allocWrap');
@@ -2298,7 +2514,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         const cls = (it.prio === 'عاجل' || it.prio === 'dn') ? 'dn' : it.prio === 'مهم' ? 'au' : 'up';
         const lbl = it.prioLabel || it.prio;
         const isAck = isTodo && it.id && rep.ackMap[it.id];
-        return `<div class="item ${it.prio === 'عاجل' && !isAck ? 'urg' : ''} ${isAck ? 'done-dim' : ''}">
+        return `<div class="item ${it.prio === 'عاجل' && !isAck ? 'urg' : ''} ${isAck ? 'done-dim' : ''}" ${it.id ? `data-todo-id="${esc(it.id)}"` : ''}>
           <div class="item-main">
             <div class="item-title">${lbl ? `<span class="badge ${cls}">${it.prioHtml || esc(lbl)}</span>` : ''}<span>${it.title}</span></div>
             <div class="item-sub">${it.sub || ''}</div>
@@ -2370,7 +2586,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     demoMode = !demoMode;
     selectedHistDate = null;
     lastAnimatedScore = null;
-    openStockSym = null; openRadarSym = null; openRebalCat = null; openFlowDate = null;
+    openStockSym = null; openRadarSym = null; openRebalCat = null; openFlowDate = null; openKpi = null;
     render();
     toast(demoMode ? '🧪 تم تفعيل المعاينة التجريبية' : '✔ تم الرجوع لبيانات المتصفح');
   };
@@ -2378,7 +2594,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     demoMode = false;
     selectedHistDate = null;
     lastAnimatedScore = null;
-    openStockSym = null; openRadarSym = null; openRebalCat = null; openFlowDate = null;
+    openStockSym = null; openRadarSym = null; openRebalCat = null; openFlowDate = null; openKpi = null;
     render();
     toast('✔ تم الرجوع لبيانات المتصفح');
   };
@@ -2400,7 +2616,56 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     }
   };
 
+  document.getElementById('secSummary').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const t = e.target.closest('[data-kpi],[data-jump-sec],[data-jump-kpi]');
+    if (!t) return;
+    e.preventDefault();
+    t.click();
+  });
+
   document.getElementById('secSummary').addEventListener('click', e => {
+    const kClose = e.target.closest('[data-close-kpi]');
+    if (kClose) {
+      openKpi = null;
+      if (lastRep) { renderKpiCards(lastRep); renderKpiDrawer(lastRep); }
+      return;
+    }
+    const preSim = e.target.closest('[data-prefill-sim]');
+    if (preSim && lastRep) {
+      const inp = document.getElementById('simAmt');
+      if (inp && lastRep.mf.freeBuffer > 0) {
+        inp.value = Math.round(lastRep.mf.freeBuffer);
+        renderSimulator(lastRep);
+      }
+      jumpToTarget({ sec: '#simBox' });
+      return;
+    }
+    const jBtn = e.target.closest('[data-jump-sec],[data-jump-kpi],[data-jump-sym],[data-jump-todoid],[data-jump-filter]');
+    if (jBtn) {
+      jumpToTarget({
+        sec: jBtn.dataset.jumpSec || '',
+        kpi: jBtn.dataset.jumpKpi || '',
+        sym: jBtn.dataset.jumpSym || '',
+        todoId: jBtn.dataset.jumpTodoid || '',
+        todoFilterVal: jBtn.dataset.jumpFilter || ''
+      });
+      return;
+    }
+    const kCard = e.target.closest('[data-kpi]');
+    if (kCard) {
+      const kid = kCard.dataset.kpi;
+      openKpi = (openKpi === kid) ? null : kid;
+      if (lastRep) {
+        renderKpiCards(lastRep);
+        renderKpiDrawer(lastRep);
+        if (openKpi) {
+          const dr = document.getElementById('kpiDrawer');
+          if (dr) dr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+      return;
+    }
     const ss = e.target.closest('[data-sseries]');
     if (ss) {
       sparkSeries = ss.dataset.sseries;
