@@ -291,7 +291,7 @@ button:disabled{opacity:.6;cursor:not-allowed;transform:none}
   font-size:11px;font-weight:700;color:var(--mu);
   border-bottom:1px solid var(--bd2);
 }
-.dhead.cols-radar{grid-template-columns:86px 70px 115px 1fr}
+.dhead.cols-radar{grid-template-columns:86px 86px 64px 104px 1fr 86px}
 .dhead.cols-rebal{grid-template-columns:110px 72px 72px 1fr 130px}
 .dhead.cols-stocks{grid-template-columns:96px 76px 76px 120px 1fr 94px}
 .dhead.cols-flows{grid-template-columns:98px 115px 86px 100px 100px 28px}
@@ -312,7 +312,7 @@ button:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .drow.is-open{border-color:var(--ac);box-shadow:0 0 0 1px rgba(45,212,191,.2)}
 
 .drow-main{display:grid;gap:10px;align-items:center}
-.drow-main.cols-radar{grid-template-columns:86px 70px 115px 1fr}
+.drow-main.cols-radar{grid-template-columns:86px 86px 64px 104px 1fr 86px}
 .drow-main.cols-rebal{grid-template-columns:110px 72px 72px 1fr 130px}
 .drow-main.cols-stocks{grid-template-columns:96px 76px 76px 120px 1fr 94px}
 .drow-main.cols-flows{grid-template-columns:98px 115px 86px 100px 100px 28px}
@@ -503,8 +503,15 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .sum-pills,.score-reasons{justify-content:center}
   .kgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .hdr{padding:12px 13px}
+  .hdr-brand{width:100%}
+  .hdr h1{width:100%}
+  .hdr h1 .badge{margin-inline-start:auto}
+  .hdr .acts{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+  .hdr .acts button:nth-child(1),.hdr .acts button:nth-child(2){grid-column:span 3}
+  .hdr .acts button:nth-child(3),.hdr .acts button:nth-child(4),.hdr .acts button:nth-child(5){grid-column:span 2}
+  #secApps .acts{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .card{padding:14px 13px}
-  .acts button,.acts a.btn{padding:6px 10px;font-size:11.5px;min-height:35px}
+  .acts button,.acts a.btn{padding:6px 8px;font-size:11.5px;min-height:36px;width:100%}
   .dock{bottom:max(10px,env(safe-area-inset-bottom))}
 }
 @media print{
@@ -649,10 +656,11 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         <div class="card-sub">يعمل عند الضغط على الزر فقط بمفتاح Google Gemini API الخاص بك (يُحفظ محليًا على جهازك فقط). يتم إرسال ملخص رقمي مجمّع مع مؤشرات الحذر والتوازن بدون أي بيانات شخصية.</div>
         <div class="ai-row">
           <select id="aiModel" class="ai-sel" aria-label="نموذج الذكاء الاصطناعي">
-            <option value="gemini-2.5-flash">Gemini 2.5 Flash (مستقر وموصى به)</option>
-            <option value="gemini-2.5-pro">Gemini 2.5 Pro (تحليل استراتيجي عميق)</option>
-            <option value="gemini-3-flash-preview">Gemini 3 Flash Preview (أحدث جيل سريع)</option>
-            <option value="gemini-3-pro-preview">Gemini 3 Pro Preview (أحدث جيل متقدم)</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (سريع وموصى به)</option>
+            <option value="gemini-3-flash-preview">Gemini 3 Flash Preview (جيل حديث سريع)</option>
+            <option value="gemini-3-pro-preview">Gemini 3 Pro Preview (تحليل استراتيجي متقدم)</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (تحليل عميق)</option>
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (للحسابات القديمة)</option>
           </select>
           <input id="aiKey" class="ai-inp" type="password" dir="ltr" autocomplete="off" placeholder="أدخل مفتاح Gemini API (AIza...)">
         </div>
@@ -776,6 +784,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   let openRadarSym = null;
   let openRebalCat = null;
   let openFlowDate = null;
+  let radarShowAll = false;
   let pulseChartMode = 'egx30'; // 'egx30' | 'flows'
 
   function buildDemoPayload(today) {
@@ -1611,34 +1620,48 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       concBox.style.display = 'grid';
       const top3 = bs.topHoldings.slice(0, 3);
       const top3Sum = top3.reduce((s, x) => s + x.w, 0);
+      const dispList = radarShowAll ? bs.topHoldings : top3;
       if (bs.over.length) warnCount += bs.over.length;
-      const maxScale = Math.max(bs.lim * 1.5, ...top3.map(x => x.w), 45);
+      const maxScale = Math.max(bs.lim * 1.5, ...dispList.map(x => x.w), 45);
       const capLeftPct = Math.min(96, (bs.lim / maxScale) * 100).toFixed(1);
       const maxAllowedVal = (bs.lim / 100) * bs.total;
 
       concBox.innerHTML = `
         <div class="spark-head">
           <b>🎯 رادار تركّز البورصة (سقف السهم ${fmtPct(bs.lim, 0)})</b>
-          <span class="mu">أكبر 3 أسهم: ${fmtPct(top3Sum, 1)} · التنويع الفعلي: ${fmt(bs.effStocks, 1)} سهم (اضغط على أي صف للتفاصيل)</span>
+          ${bs.topHoldings.length > 3 ? `
+            <div class="pills">
+              <button type="button" class="${!radarShowAll ? 'on' : ''}" data-radar-all="0">أكبر 3</button>
+              <button type="button" class="${radarShowAll ? 'on' : ''}" data-radar-all="1">الكل (${bs.topHoldings.length})</button>
+            </div>` : '<span class="mu">اضغط على أي صف للتفاصيل</span>'}
+        </div>
+        <div class="pulse-kpis">
+          <div class="pulse-kpi"><small>أكبر 3 أسهم</small><b class="${top3Sum > 75 ? 'au' : ''}">${fmtPct(top3Sum, 1)}</b></div>
+          <div class="pulse-kpi"><small>التنويع الفعلي</small><b>${fmt(bs.effStocks, 1)} سهم</b></div>
+          <div class="pulse-kpi"><small>تجاوز السقف (${fmtPct(bs.lim, 0)})</small><b class="${bs.over.length ? 'dn' : 'up'}">${bs.over.length ? bs.over.length + ' سهم' : '0 · آمن'}</b></div>
+          <div class="pulse-kpi"><small>الحد الأقصى للسهم</small><b>${fmt(maxAllowedVal)} ج.م</b></div>
         </div>
         <div class="data-grid">
           <div class="dhead cols-radar">
-            <span>السهم</span><span>الوزن</span><span>المؤشر مقابل ${fmtPct(bs.lim, 0)}</span><span>التوصية السريعة</span>
+            <span>السهم</span><span>القيمة</span><span>الوزن</span><span>مقابل ${fmtPct(bs.lim, 0)}</span><span>التوصية السريعة</span><span>الحالة</span>
           </div>
-          ${top3.map(x => {
+          ${dispList.map(x => {
             const over = bs.over.find(o => o.sym === x.sym);
+            const near = !over && x.w >= bs.lim * 0.85;
             const isOpen = openRadarSym === x.sym;
             const fillPct = Math.min(100, (x.w / maxScale) * 100).toFixed(1);
-            const col = over ? 'var(--dn)' : x.w > bs.lim * 0.85 ? 'var(--au)' : 'var(--up)';
-            const statusPill = over ? `<span class="badge dn">فوق السقف</span>` : `<span class="badge up">آمن</span>`;
+            const col = over ? 'var(--dn)' : near ? 'var(--au)' : 'var(--up)';
+            const statusPill = over ? `<span class="badge dn">فوق السقف</span>` : near ? `<span class="badge au">قريب للسقف</span>` : `<span class="badge up">آمن</span>`;
+            const headroom = maxAllowedVal - x.mv;
             const tip = over
-              ? `<span class="dn">تجاوز السقف: ضخ ${fmt(over.injectNeed)} ج.م بغيره أو خفّض ${fmt(over.excessVal)} ج.م` + (over.trimShares > 0 ? ` (~${fmt(over.trimShares)} سهم)` : '') + `</span>`
-              : `<span class="up">ضمن السقف الآمن (${fmtPct(bs.lim - x.w, 1)} هامش متاح)</span>`;
+              ? `<span class="dn">ضخ ${fmt(over.injectNeed)} ج.م بغيره أو خفّض ${fmt(over.excessVal)} ج.م` + (over.trimShares > 0 ? ` (~${fmt(over.trimShares)} سهم)` : '') + `</span>`
+              : `<span class="${near ? 'au' : 'up'}">هامش متاح ${fmtPct(bs.lim - x.w, 1)} (${fmt(headroom)} ج.م)</span>`;
             return `
               <div class="drow is-click ${isOpen ? 'is-open' : ''}" tabindex="0" role="button" aria-expanded="${isOpen}" data-toggle-radar="${esc(x.sym)}">
                 <div class="drow-main cols-radar">
                   <div class="desk-only dcell-sym"><span>${esc(x.sym)}</span><span class="mu" style="font-size:10px">${isOpen ? '▴' : '▾'}</span></div>
-                  <div class="desk-only dcell-num ${over ? 'dn' : ''}">${fmtPct(x.w, 1)}</div>
+                  <div class="desk-only dcell-num">${fmt(x.mv)}</div>
+                  <div class="desk-only dcell-num ${over ? 'dn' : near ? 'au' : ''}">${fmtPct(x.w, 1)}</div>
                   <div class="desk-only dcell-bar">
                     <div class="meter">
                       <i class="meter-fill" style="width:${fillPct}%;background:${col}"></i>
@@ -1646,11 +1669,12 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
                     </div>
                   </div>
                   <div class="desk-only dcell-wrap">${tip}</div>
+                  <div class="desk-only">${statusPill}</div>
 
                   <div class="mob-only">
                     <div class="mob-top">
                       <span class="dcell-sym">${esc(x.sym)} ${statusPill} <span class="mu" style="font-size:10px">${isOpen ? '▴' : '▾'}</span></span>
-                      <span class="dcell-num ${over ? 'dn' : ''}">${fmtPct(x.w, 1)} <span class="mu">/ ${fmtPct(bs.lim, 0)}</span></span>
+                      <span class="dcell-num ${over ? 'dn' : near ? 'au' : ''}">${fmtPct(x.w, 1)} <span class="mu">· ${fmt(x.mv)} ج.م</span></span>
                     </div>
                     <div class="meter" style="margin:7px 0">
                       <i class="meter-fill" style="width:${fillPct}%;background:${col}"></i>
@@ -1662,7 +1686,9 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
                 <div class="drow-drawer">
                   <div class="drawer-kv"><small>القيمة السوقية</small><b>${fmt(x.mv)} ج.م</b></div>
                   <div class="drawer-kv"><small>الحد الأقصى (${fmtPct(bs.lim, 0)})</small><b>${fmt(maxAllowedVal)} ج.م</b></div>
-                  <div class="drawer-kv"><small>عدد الأسهم / السعر</small><b>${fmt(x.qty)} × ${fmt(x.px, 2)}</b></div>
+                  <div class="drawer-kv"><small>${over ? 'الفائض فوق السقف' : 'الهامش المتاح للسقف'}</small><b class="${over ? 'dn' : 'up'}">${over ? '+' + fmt(over.excessVal) : fmt(headroom)} ج.م</b></div>
+                  <div class="drawer-kv"><small>الكمية × السعر</small><b>${fmt(x.qty)} × ${fmt(x.px, 2)}</b></div>
+                  <div class="drawer-kv"><small>متوسط التكلفة</small><b>${fmt(x.cost, 2)} ج.م</b></div>
                   <div class="drawer-kv"><small>الربح/الخسارة</small><b class="${x.pnl >= 0 ? 'up' : 'dn'}">${fmtSg(x.pnl)} ج.م (${fmtSgPct(x.pnlPct, 1)})</b></div>
                   <div class="drawer-acts">
                     <button type="button" class="btn-ack" data-jump-sym="${esc(x.sym)}">عرض في جدول الأسهم ↘</button>
@@ -2152,6 +2178,12 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       if (lastRep) renderFlowsSection(lastRep);
       return;
     }
+    const ra = e.target.closest('[data-radar-all]');
+    if (ra) {
+      radarShowAll = ra.dataset.radarAll === '1';
+      if (lastRep) renderRadar(lastRep);
+      return;
+    }
     const tr = e.target.closest('[data-toggle-radar]');
     if (tr) {
       const sym = tr.dataset.toggleRadar;
@@ -2320,7 +2352,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     const sk = localStorage.getItem(AI_KEY_STORE);
     if (sk) aiKeyEl.value = sk;
     const sm = localStorage.getItem(AI_MODEL_STORE);
-    if (sm && Array.from(aiModelEl.options).some(o => o.value === sm)) aiModelEl.value = sm;
+    if (sm && sm !== 'gemini-2.5-flash' && Array.from(aiModelEl.options).some(o => o.value === sm)) aiModelEl.value = sm;
     const prevAi = readJson(AI_LAST_STORE);
     if (prevAi && prevAi.date === cairoToday() && (prevAi.structured || prevAi.text)) {
       renderAiResult(prevAi);
@@ -2460,15 +2492,19 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         '4) اجعل كل توصية محددة بالقيمة أو عدد الأسهم أو النسبة المذكورة بالبيانات، دون مقدمات إنشائية.'
       ].join('\n');
 
-      let usedModel = aiModelEl.value || 'gemini-2.5-flash';
+      let usedModel = aiModelEl.value || 'gemini-3.5-flash-lite';
       let structured;
       try {
         structured = await callGeminiStructured(usedModel, key, sysText, JSON.stringify(snapshot));
       } catch (e1) {
-        if (usedModel !== 'gemini-2.5-flash' && (e1.status === 404 || e1.status === 400)) {
-          usedModel = 'gemini-2.5-flash';
+        const msg = String((e1 && e1.message) || '').toLowerCase();
+        const canFallback = usedModel !== 'gemini-3.5-flash-lite' && (e1.status === 404 || e1.status === 400 || msg.includes('no longer available') || msg.includes('not found'));
+        if (canFallback) {
+          usedModel = 'gemini-3.5-flash-lite';
+          aiModelEl.value = usedModel;
+          try { localStorage.setItem(AI_MODEL_STORE, usedModel); } catch (_) {}
           structured = await callGeminiStructured(usedModel, key, sysText, JSON.stringify(snapshot));
-          toast('تم التحويل تلقائياً إلى Gemini 2.5 Flash');
+          toast('تم التحويل تلقائياً إلى Gemini 3.5 Flash-Lite');
         } else {
           throw e1;
         }
