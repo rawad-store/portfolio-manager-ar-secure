@@ -628,7 +628,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.4</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.5</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -782,7 +782,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.4</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.5</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -3324,24 +3324,29 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       ].join('\n');
 
       const chosen = aiModelEl.value || 'gemini-3-pro-preview';
-      const chain = [chosen, 'gemini-3-flash-preview', 'gemini-3.5-flash-lite'].filter((v, i, a) => v && a.indexOf(v) === i);
+      const chain = [chosen, 'gemini-3-flash-preview', 'gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-3.5-flash-lite'].filter((v, i, a) => v && a.indexOf(v) === i);
       let usedModel = chain[0];
       let structured = null;
       let lastErr = null;
+      let permanentDeprecated = false;
       for (let i = 0; i < chain.length; i++) {
         usedModel = chain[i];
         try {
           structured = await callGeminiStructured(usedModel, key, sysText, JSON.stringify(snapshot));
           if (i > 0) {
-            aiModelEl.value = usedModel;
-            try { localStorage.setItem(AI_MODEL_STORE, usedModel); } catch (_) {}
+            if (permanentDeprecated) {
+              aiModelEl.value = usedModel;
+              try { localStorage.setItem(AI_MODEL_STORE, usedModel); } catch (_) {}
+            }
             toast(`تم التحويل تلقائياً إلى ${usedModel}`);
           }
           break;
         } catch (errTry) {
           lastErr = errTry;
           const msg = String((errTry && errTry.message) || '').toLowerCase();
-          const retryable = errTry.status === 404 || errTry.status === 400 || errTry.status === 429 || msg.includes('no longer available') || msg.includes('not found') || msg.includes('quota') || msg.includes('overloaded');
+          const isDep = errTry.status === 404 || msg.includes('no longer available') || msg.includes('not found');
+          if (i === 0 && isDep) permanentDeprecated = true;
+          const retryable = isDep || errTry.status === 400 || errTry.status === 429 || errTry.status === 500 || errTry.status === 502 || errTry.status === 503 || errTry.status === 504 || msg.includes('quota') || msg.includes('overloaded') || msg.includes('high demand') || msg.includes('unavailable') || msg.includes('try again');
           if (!retryable || i === chain.length - 1) throw errTry;
         }
       }
@@ -3352,9 +3357,12 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       if (aiModeBadge) aiModeBadge.textContent = 'Gemini تلقائي ✓';
       if (!isAuto) toast('✔ تم تحديث التحليل الذكي');
     } catch (err) {
-      aiOutEl.textContent = 'تعذر إتمام التحليل: ' + (err && err.message ? err.message : 'خطأ غير متوقع');
-      aiOutEl.classList.add('show');
-      toast('تعذر الاتصال بـ Gemini');
+      const msg = err && err.message ? err.message : 'خطأ غير متوقع';
+      const localStruct = buildLocalAnalystReport(rep);
+      renderAiResult({ date: rep.today, time: 'الآن', model: 'المحرك الكمي المحلي (احتياطي)', dq: rep.dataQuality.level, structured: localStruct });
+      aiOutEl.insertAdjacentHTML('afterbegin', `<div class="ai-sec" style="border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)"><div class="ai-sec-h">⚠️ تعذر الاتصال بـ Gemini مؤقتاً — تم تفعيل المحلل المحلي تلقائياً</div><div class="ai-p mu">${esc(msg)}</div></div>`);
+      if (aiModeBadge) aiModeBadge.textContent = 'محلي احتياطي ✓';
+      toast('تم عرض التحليل المحلي لوجود ضغط مؤقت على Gemini');
     } finally {
       aiRunning = false;
       btn.disabled = false; btn.textContent = '✨ تحديث التحليل الآن';
