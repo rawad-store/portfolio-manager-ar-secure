@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#050b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>التقرير اليومي — محفظتي وبصيرة</title>
+<style>
+:root{
+  --bg:#050b18;--sf:#0b1528;--sf2:#101f3a;--sf3:#16294b;
+  --bd:rgba(45,212,191,.22);--bd2:rgba(148,163,184,.14);
+  --tx:#f1f5f9;--mu:#94a3b8;--ac:#2dd4bf;--ac2:#38bdf8;--ac-ink:#04201f;
+  --up:#34d399;--dn:#fb7185;--au:#fbbf24;
+  --up-bg:rgba(52,211,153,.13);--dn-bg:rgba(251,113,133,.13);--au-bg:rgba(251,191,36,.13);
+  --sh:0 12px 32px rgba(2,6,23,.45);
+}
+:root[data-theme="light"]{
+  --bg:#f1f5f9;--sf:#ffffff;--sf2:#f8fafc;--sf3:#eef2f7;
+  --bd:rgba(13,148,136,.22);--bd2:rgba(15,23,42,.08);
+  --tx:#0f172a;--mu:#64748b;--ac:#0d9488;--ac2:#0284c7;--ac-ink:#ffffff;
+  --up:#059669;--dn:#e11d48;--au:#b45309;
+  --up-bg:rgba(5,150,105,.10);--dn-bg:rgba(225,29,72,.10);--au-bg:rgba(180,83,9,.10);
+  --sh:0 10px 26px rgba(15,23,42,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font:14px/1.6 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(640px 320px at 85% -6%,rgba(45,212,191,.13),transparent 70%),
+    radial-gradient(560px 300px at 10% 10%,rgba(56,189,248,.10),transparent 70%);
+}
+.wrap{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:14px 14px 56px;display:grid;gap:14px}
+
+/* Header & Top Controls */
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;box-shadow:var(--sh)}
+.hdr-brand{display:grid;gap:3px}
+.hdr h1{margin:0;font-size:18px;font-weight:900;letter-spacing:-.2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hdr-meta{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.acts{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+button,a.btn{
+  font:inherit;font-size:12px;font-weight:700;padding:7px 13px;min-height:38px;
+  border-radius:11px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .14s ease,background .15s ease,border-color .15s ease;
+}
+button:hover,a.btn:hover{border-color:var(--ac);background:var(--sf3)}
+button.pri,a.btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);border-color:transparent;font-weight:800}
+button:active,a.btn:active{transform:scale(.97)}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid var(--bd);background:var(--sf2)}
+.badge.dn{background:var(--dn-bg);color:var(--dn);border-color:rgba(251,113,133,.42)}
+.badge.au{background:var(--au-bg);color:var(--au);border-color:rgba(251,191,36,.42)}
+.badge.up{background:var(--up-bg);color:var(--up);border-color:rgba(52,211,153,.42)}
+
+/* Cards */
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:15px 16px;display:grid;gap:12px;box-shadow:var(--sh)}
+.card h2{margin:0;font-size:15.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card-sub{font-size:11.5px;color:var(--mu)}
+
+/* Hero Executive Strip */
+.hero{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;background:var(--sf2);border:1px solid var(--bd);border-radius:15px;padding:12px 14px}
+.gauge-box{position:relative;width:112px;height:112px;display:grid;place-items:center;margin:0 auto}
+.gauge-box svg{width:112px;height:112px;transform:rotate(-90deg)}
+.gauge-val{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}
+.gauge-val b{font-size:22px;font-weight:900}
+.gauge-val small{font-size:10.5px;color:var(--mu);font-weight:700}
+.sum-txt{font-size:13.5px;line-height:1.7;display:grid;gap:6px}
+.sum-pills{display:flex;gap:6px;flex-wrap:wrap}
+
+/* KPI Grid */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px}
+.k{background:var(--sf2);border:1px solid var(--bd2);border-radius:14px;padding:11px 13px;display:grid;gap:4px;position:relative;overflow:hidden}
+.k::after{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--ac);opacity:.65}
+.k.k-au::after{background:var(--au)}.k.k-up::after{background:var(--up)}.k.k-dn::after{background:var(--dn)}
+.k small{font-size:11px;color:var(--mu);font-weight:600}
+.k b{font-size:16.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.k .k-sub{font-size:11px;font-weight:700}
+
+/* Allocation & Trend Chart */
+.alloc-wrap,.chart-wrap{display:grid;gap:8px;padding:11px 13px;border-radius:14px;background:var(--sf2);border:1px solid var(--bd2)}
+.alloc-bar{height:11px;border-radius:999px;overflow:hidden;display:flex;background:rgba(148,163,184,.16);gap:1px}
+.alloc-seg{height:100%;transition:width .35s ease}
+.alloc-leg{display:flex;gap:10px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--mu)}
+.alloc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}
+.spark-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
+.spark-svg{width:100%;height:94px;display:block;overflow:visible}
+.spark-pt{cursor:pointer;transition:r .15s ease}
+.spark-pt:hover{r:6}
+
+/* Filters & History Pills */
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pills button{min-height:31px;padding:4px 11px;font-size:11.5px;border-radius:999px}
+.pills button.on{background:var(--ac);color:var(--ac-ink);border-color:var(--ac);font-weight:800}
+
+/* Action & Info Rows */
+.list{display:grid;gap:8px}
+.item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:14px;border:1px solid var(--bd2);background:var(--sf2);flex-wrap:wrap;transition:border-color .15s ease}
+.item.urg{border-color:rgba(251,113,133,.38);background:linear-gradient(135deg,var(--dn-bg),var(--sf2) 55%)}
+.item.done-dim{opacity:.58}
+.item-main{flex:1;min-width:210px;display:grid;gap:4px}
+.item-title{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.item-sub{font-size:12px;color:var(--mu);line-height:1.55}
+.item-acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn-ack{min-height:34px;padding:5px 10px;font-size:11.5px;border-radius:9px}
+
+.up{color:var(--up)}.dn{color:var(--dn)}.au{color:var(--au)}.mu{color:var(--mu)}
+bdi[dir="ltr"]{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+body.pv bdi[dir="ltr"]{filter:blur(7px);user-select:none}
+body.pv .spark-svg text{filter:blur(6px)}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f172a;color:#f8fafc;border:1px solid var(--bd);padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:700;z-index:99;display:none;max-width:92vw;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+.toast.show{display:block}
+
+@media(max-width:560px){
+  .wrap{padding:10px 10px 42px;gap:11px}
+  .hero{grid-template-columns:1fr;text-align:center}
+  .sum-pills{justify-content:center}
+  .kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+  body::before,.acts,.pills,.btn-ack,.toast,#secApps .acts{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.hero,.k,.item{box-shadow:none;border-color:#cbd5e1}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="hdr">
+    <div class="hdr-brand">
+      <h1>📋 التقرير اليومي <span id="urgBadge" class="badge">0 عاجل</span></h1>
+      <div class="hdr-meta">
+        <span id="hdrDate">—</span>
+        <span>·</span>
+        <span id="hdrSyncState">جاري الفحص...</span>
+      </div>
+    </div>
+    <div class="acts">
+      <button type="button" class="pri" id="btnCopy">📋 نسخ ملخص اليوم</button>
+      <button type="button" id="btnPriv">👁 إخفاء الأرقام</button>
+      <button type="button" id="btnTheme">☀/🌙</button>
+      <button type="button" id="btnRefresh">↻ تحديث</button>
+    </div>
+  </header>
+
+  <section class="card" id="secApps">
+    <h2>🔗 التطبيقان المرتبطان <span class="badge" id="appsBadge">للقراءة فقط</span></h2>
+    <div class="acts">
+      <a id="lnkMf" class="btn" href="./index.html">فتح محفظتي الاحترافية ↗</a>
+      <a id="lnkBs" class="btn" href="./indexبصيرة.html">فتح بصيرة ↗</a>
+    </div>
+    <div class="card-sub">تقرأ هذه الصفحة بيانات المتصفح محليًا للقراءة فقط بدون أي تعديل على ملفات التزامن أو الأرصدة أو القفل.</div>
+  </section>
+
+  <section class="card" id="secSummary">
+    <h2>✨ الخلاصة التنفيذية ومؤشر الصحة</h2>
+    <div class="hero">
+      <div class="gauge-box" aria-label="مؤشر صحة المحفظة">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="9"/>
+          <circle id="gaugeArc" cx="50" cy="50" r="42" fill="none" stroke="var(--ac)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition:stroke-dashoffset .55s ease,stroke .3s ease"/>
+        </svg>
+        <div class="gauge-val"><b id="gaugeScore">—</b><small>صحة المحفظة</small></div>
+      </div>
+      <div class="sum-txt">
+        <div id="execSummary">—</div>
+        <div class="sum-pills" id="sumPills"></div>
+      </div>
+    </div>
+    <div class="kgrid" id="kpiGrid"></div>
+    <div class="alloc-wrap" id="allocWrap" style="display:none"></div>
+    <div class="chart-wrap" id="chartWrap" style="display:none"></div>
+    <div class="pills" id="histBar"></div>
+  </section>
+
+  <section class="card" id="secChanged">
+    <h2>📊 تغيّر <span class="badge" id="chgBadge">0</span></h2>
+    <div class="list" id="chgList"></div>
+  </section>
+
+  <section class="card" id="secTodo">
+    <h2>⚡ لازم تعمله <span class="badge" id="todoBadge">0</span></h2>
+    <div class="pills" id="todoFilters"></div>
+    <div class="list" id="todoList"></div>
+  </section>
+
+  <section class="card" id="secInfo">
+    <h2>💡 لازم تعرفه <span class="badge" id="infoBadge">0</span></h2>
+    <div class="list" id="infoList"></div>
+  </section>
+
+  <section class="card" id="secSync">
+    <h2>🔄 من التطبيق الآخر والتزامن <span class="badge" id="syncBadge">—</span></h2>
+    <div class="list" id="syncList"></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  const STORE_KEY = 'mf_daily_companion_v1';
+  const PRIV_KEY  = 'mf_daily_companion_priv_v1';
+  const ACK_KEY   = 'mf_daily_companion_ack_v1';
+  const OZ_G = 31.1034768;
+  const PRIO_RANK = { 'عاجل': 0, 'مهم': 1, 'للعلم': 2 };
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const fmt = (v, d = 0) => `<bdi dir="ltr">${num(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}</bdi>`;
+  const fmtSg = (v, d = 0) => `<bdi dir="ltr">${num(v) >= 0 ? '+' : '-'}${Math.abs(num(v)).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}</bdi>`;
+
+  function cairoToday() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date()); }
+    catch (_) { return new Date().toISOString().slice(0, 10); }
+  }
+  function daysDiff(a, b) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(a || '') || !/^\d{4}-\d{2}-\d{2}$/.test(b || '')) return null;
+    return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+  function readJson(k) {
+    try {
+      const r = localStorage.getItem(k);
+      return r && (r[0] === '{' || r[0] === '[') ? JSON.parse(r) : null;
+    } catch (_) { return null; }
+  }
+  function readAckMap(today) {
+    const raw = readJson(ACK_KEY);
+    return (raw && raw.date === today && raw.ids && typeof raw.ids === 'object') ? raw.ids : {};
+  }
+  function toggleAck(today, id) {
+    const ids = Object.assign({}, readAckMap(today));
+    if (ids[id]) delete ids[id]; else ids[id] = 1;
+    try { localStorage.setItem(ACK_KEY, JSON.stringify({ date: today, ids })); } catch (_) {}
+  }
+
+  function appUrls() {
+    let mf = './index.html';
+    let bs = './indexبصيرة.html';
+    try {
+      const m = localStorage.getItem('mahfazati_url');
+      if (m && new URL(m, location.href).origin === location.origin) mf = m;
+      const b = localStorage.getItem('basira_url');
+      if (b && new URL(b, location.href).origin === location.origin) bs = b;
+    } catch (_) {}
+    return { mf, bs };
+  }
+  function mfLink(t) {
+    const u = new URL(appUrls().mf, location.href);
+    if (t) u.searchParams.set('t', t);
+    return u.href;
+  }
+  function bsLink(tabName) {
+    const u = new URL(appUrls().bs, location.href);
+    if (tabName) u.searchParams.set('tab', tabName);
+    return u.href;
+  }
+
+  function extractData() {
+    const today = cairoToday();
+    const w = readJson('wlt1');
+    const b = readJson('basira_egx_state_v1');
+    const flows = readJson('u_flows_v1') || readJson('mf_egx_flows_v1') || (b && Array.isArray(b.flows) ? b.flows : []) || [];
+    const lastBkMs = Number(localStorage.getItem('lastBackup') || 0);
+    const syncTs = Number(localStorage.getItem('mf_basira_sync_ts') || 0);
+
+    let mf = { has: false, total: 0, goldV: 0, egxApp: 0, egxMv: 0, egxCash: 0, certV: 0, crV: 0, cash: 0, re: 0, zkRem: 0, zkDue: '', zkDays: null, reLiab: 0, reMo: 0, pdAge: null, sdAge: null, cdAge: null, bkDays: lastBkMs ? Math.round((Date.now() - lastBkMs) / 86400000) : null, drifts: [], missMonth: false, holdingsCount: 0, egxSaveTs: 0 };
+    if (w && typeof w === 'object') {
+      const tx = Array.isArray(w.tx) ? w.tx : [];
+      const im = Array.isArray(w.im) ? w.im : [];
+      const usd = num(w.usd) > 0 ? num(w.usd) : 50;
+      const oz = num(w.oz) > 0 ? num(w.oz) : 0;
+      const gp = (oz / OZ_G) * usd;
+      const g = tx.filter(x => x && x[0] === 'Gold').reduce((s, x) => s + num(x[4]), 0);
+      const goldV = g * gp;
+      const crV = num(w.man && w.man.cr) * usd;
+      const fx = { USD: usd, QAR: usd / 3.64, SAR: usd / 3.75, EGP: 1 };
+      const cashList = Array.isArray(w.cash) ? w.cash : [];
+      const cash = cashList.reduce((s, c) => s + num(c && c[2]) * (fx[c && c[1]] || 0), 0) + im.reduce((s, m) => s + num(m && m.a && m.a.Cash), 0);
+      const re = tx.filter(x => x && x[0] === 'RealEstate').reduce((s, x) => s + num(x[5]), 0) + im.reduce((s, m) => s + num(m && m.a && m.a.RealEstate), 0);
+      const lib = num(w.man && w.man.lv);
+      const egxMv = num(w.man && w.man.sm);
+      const egxCash = num(w.man && w.man.sc);
+      const egxApp = egxMv + egxCash;
+      let certV = num(w.cert && w.cert.c);
+      const rates = (w.cert && Array.isArray(w.cert.rates)) ? w.cert.rates : [];
+      const bd = (w.cert && w.cert.bd) || '';
+      const certTx = tx.filter(x => x && x[0] === 'Cert' && x[1] > bd && x[1] <= today).map(x => ({ d: x[1], a: num(x[5]) })).sort((a, z) => a.d < z.d ? -1 : 1);
+      let ei = 0;
+      rates.forEach(r => {
+        if (!Array.isArray(r) || r[0] <= bd || r[0] > today) return;
+        while (ei < certTx.length && certTx[ei].d < r[0]) { certV += certTx[ei].a; ei++; }
+        certV += certV * num(r[1]);
+      });
+      while (ei < certTx.length) { certV += certTx[ei].a; ei++; }
+
+      const total = goldV + egxApp + certV + crV + cash + re + lib;
+      const zkBase = (w.zk && w.zk.base != null) ? num(w.zk.base) : Math.max(0, total - re);
+      const zkPaid = num(w.zk && w.zk.paid);
+      const zkRem = Math.max(0, zkBase * 0.025 - zkPaid);
+      const zkDue = (w.zk && w.zk.due) || w.due || '';
+      const zkDays = zkDue ? daysDiff(today, zkDue) : null;
+      const reUp = num(w.re && w.re.up), reMo = num(w.re && w.re.mo), reN = num(w.re && w.re.n);
+      const rawRx = w.re && w.re.x;
+      const reEx = Array.isArray(rawRx) ? rawRx.reduce((s, x) => s + num(x && (x[2] != null ? x[2] : x[1])), 0) : num(rawRx) * reMo;
+      const reLiab = Math.max(0, (reUp + reMo * reN + reEx) - re);
+
+      const alloc = w.alloc || {};
+      const pairs = [['الذهب', goldV, num(alloc.Gold)], ['البورصة', egxApp, num(alloc.Stocks)], ['الشهادة', certV, num(alloc.Cert)], ['كريبتو', crV, num(alloc.Crypto)], ['نقدية', cash, num(alloc.Cash)], ['عقار', re, num(alloc.RE)]];
+      const drifts = total > 0 ? pairs.map(([n, v, tg]) => ({ name: n, w: (v / total) * 100, tg, diff: (v / total) * 100 - tg })).filter(x => x.tg > 0 && Math.abs(x.diff) >= 8).sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff)) : [];
+      const curYm = today.slice(0, 7);
+      const missMonth = im.length > 0 && !im.some(m => String(m && m.d || '').startsWith(curYm)) && Number(today.slice(8, 10)) >= 5;
+
+      mf = {
+        has: tx.length > 0 || im.length > 0 || total > 0,
+        total, goldV, egxApp, egxMv, egxCash, certV, crV, cash, re, zkRem, zkDue, zkDays, reLiab, reMo,
+        pdAge: daysDiff(w.pd, today), sdAge: daysDiff(w.man && w.man.sd, today), cdAge: daysDiff(w.man && w.man.cd, today),
+        bkDays: mf.bkDays, drifts, missMonth,
+        holdingsCount: (w.egx && Array.isArray(w.egx.h)) ? w.egx.h.length : 0,
+        egxSaveTs: num(w.egx && w.egx.lastSaveAt)
+      };
+    }
+
+    let bs = { has: false, marketVal: 0, cash: 0, total: 0, cost: 0, pnl: 0, pnlPct: 0, lim: 30, over: [], liveAgeMin: null, updatedAt: 0, holdingsCount: 0, alertsHit: [], flowsAgeDays: null, movers: [] };
+    if (b && typeof b === 'object') {
+      const h = Array.isArray(b.holdings) ? b.holdings : [];
+      const lim = Math.max(5, num(b.limitPct) || 30);
+      let mv = 0, cb = 0;
+      const enriched = h.map(x => {
+        const q = num(x && (x.qty != null ? x.qty : x.shares));
+        const c = num(x && (x.cost != null ? x.cost : x.avgCost));
+        const p = num(x && x.price) || c;
+        const prev = num(x && x.prev);
+        const m = q * p;
+        mv += m; cb += q * c;
+        const dayPct = (prev > 0 && p > 0) ? ((p - prev) / prev) * 100 : null;
+        return { sym: String((x && x.sym) || ''), mv: m, px: p, alert: num(x && x.alert), cost: c, dayPct };
+      });
+      const bCash = num(b.capital && b.capital.cash);
+      const bTot = mv + bCash;
+      const over = bTot > 0 ? enriched.filter(x => (x.mv / bTot) * 100 > lim).map(x => ({ sym: x.sym, w: (x.mv / bTot) * 100 })).sort((a, z) => z.w - a.w) : [];
+      const alertsHit = enriched.filter(x => x.alert > 0 && x.px > 0 && (x.cost > 0 && x.alert > x.cost ? x.px >= x.alert : x.px <= x.alert));
+      const movers = enriched.filter(x => x.dayPct !== null && Math.abs(x.dayPct) >= 2).sort((a, z) => Math.abs(z.dayPct) - Math.abs(a.dayPct)).slice(0, 3);
+      const liveMs = b.lastLiveTime ? Date.parse(b.lastLiveTime) : 0;
+      const lastFlowDate = flows.length ? String(flows[flows.length - 1].date || '') : '';
+      const pnl = mv - cb;
+      bs = {
+        has: h.length > 0 || bCash > 0,
+        marketVal: mv, cash: bCash, total: bTot, cost: cb, pnl, pnlPct: cb > 0 ? (pnl / cb) * 100 : 0, lim, over, alertsHit, movers,
+        liveAgeMin: liveMs > 0 ? Math.round((Date.now() - liveMs) / 60000) : null,
+        updatedAt: num(b.updatedAt),
+        holdingsCount: h.length,
+        flowsAgeDays: lastFlowDate ? daysDiff(lastFlowDate, today) : null
+      };
+    }
+
+    return { today, mf, bs, syncTs, flowsCount: flows.length };
+  }
+
+  function buildReport(data, compareDate) {
+    const { today, mf, bs, syncTs } = data;
+    const todos = [];
+    const infos = [];
+    const syncItems = [];
+    let score = 100;
+
+    if (mf.has) {
+      if (mf.zkRem > 0) {
+        const isUrg = mf.zkDays !== null && mf.zkDays <= 30;
+        const liqOk = mf.cash >= mf.zkRem;
+        if (isUrg && !liqOk) score -= 22; else if (isUrg) score -= 10; else score -= 4;
+        const cov = liqOk ? `السيولة تغطيها (يتبقى ${fmt(mf.cash - mf.zkRem)} ج.م)` : `عجز سيولة ${fmt(mf.zkRem - mf.cash)} ج.م`;
+        todos.push({
+          id: 'mf_zk', app: 'mahfazati', prio: isUrg ? 'عاجل' : 'مهم',
+          title: `زكاة مستحقة: ${fmt(mf.zkRem)} ج.م`,
+          sub: (mf.zkDays !== null ? (mf.zkDays >= 0 ? `متبقٍ ${mf.zkDays} يوم (${esc(mf.zkDue)})` : `متأخر ${Math.abs(mf.zkDays)} يوم`) : 'حدد موعد الحول') + ' · ' + cov,
+          href: mfLink('zk'), btn: 'فتح الزكاة'
+        });
+      }
+      if (mf.reMo > 0 && mf.reLiab > 0) {
+        const buf = mf.cash - mf.zkRem - mf.reMo * 3;
+        if (buf < 0) {
+          score -= 18;
+          todos.push({
+            id: 'mf_re_buf', app: 'mahfazati', prio: 'عاجل',
+            title: `عجز تغطية 3 أقساط عقار + الزكاة: ${fmt(Math.abs(buf))} ج.م`,
+            sub: `القسط الشهري ${fmt(mf.reMo)} ج.م · المتبقي من العقار ${fmt(mf.reLiab)} ج.م`,
+            href: mfLink('inv'), btn: 'مراجعة العقار'
+          });
+        } else {
+          infos.push({ prio: 'للعلم', title: `التزام العقار المتبقي: ${fmt(mf.reLiab)} ج.م`, sub: `القسط ${fmt(mf.reMo)} ج.م/شهر · تغطية 3 أقساط والزكاة متوفرة.` });
+        }
+      }
+      if (mf.missMonth) {
+        score -= 7;
+        todos.push({ id: 'mf_in', app: 'mahfazati', prio: 'مهم', title: `دخل شهر ${esc(today.slice(0, 7))} غير مسجل`, sub: 'سجل الدخل الشهري أو علّم الشهر كإجازة في محفظتي.', href: mfLink('in'), btn: 'فتح الدخل' });
+      }
+      if (mf.pdAge === null || mf.pdAge > 7) {
+        score -= 8;
+        todos.push({ id: 'mf_pd', app: 'mahfazati', prio: 'مهم', title: 'أسعار الدولار والذهب قديمة', sub: mf.pdAge === null ? 'لم يُسجَّل تاريخ تحديث.' : `آخر تحديث منذ ${mf.pdAge} يومًا.`, href: mfLink('pf'), btn: 'تحديث الأسعار' });
+      }
+      if (mf.sdAge !== null && mf.sdAge > 4) {
+        score -= 6;
+        todos.push({ id: 'mf_sd', app: 'mahfazati', prio: 'مهم', title: 'أسعار البورصة في محفظتي تحتاج مزامنة', sub: `آخر حفظ منذ ${mf.sdAge} يومًا.`, href: mfLink('egx'), btn: 'تبويب البورصة' });
+      }
+      if (mf.cdAge !== null && mf.cdAge > 14) {
+        score -= 5;
+        todos.push({ id: 'mf_cd', app: 'mahfazati', prio: 'مهم', title: 'رصيد الكريبتو لم يُحدّث', sub: `آخر تحديث منذ ${mf.cdAge} يومًا.`, href: mfLink('pf'), btn: 'تحديث الكريبتو' });
+      }
+      if (mf.drifts.length) {
+        const d0 = mf.drifts[0];
+        infos.push({ prio: 'للعلم', title: `انحراف توزيع: ${esc(d0.name)} (${fmt(d0.w, 1)}% مقابل ${fmt(d0.tg, 0)}%)`, sub: 'يمكنك مراجعة أهداف التوزيع أو إعادة التوازن.', href: mfLink('inv'), btn: 'الاستثمارات' });
+      }
+      if (mf.bkDays === null || mf.bkDays > 14) {
+        score -= (mf.bkDays === null ? 10 : 5);
+        todos.push({ id: 'mf_bk', app: 'mahfazati', prio: mf.bkDays === null ? 'مهم' : 'للعلم', title: 'النسخة الاحتياطية لمحفظتي قديمة', sub: mf.bkDays === null ? 'لم تُنزّل نسخة احتياطية من هذا الجهاز بعد.' : `آخر نسخة منذ ${mf.bkDays} يومًا.`, href: mfLink('hl'), btn: 'تنزيل نسخة' });
+      }
+    }
+
+    if (bs.has) {
+      if (bs.over.length) {
+        score -= 8;
+        const top = bs.over[0];
+        todos.push({
+          id: 'bs_over_' + top.sym, app: 'basira', prio: 'مهم',
+          title: `تركّز مرتفع في ${esc(top.sym)} (${fmt(top.w, 1)}% > ${bs.lim}%)`,
+          sub: 'تجاوز السهم سقف التركّز الآمن في بصيرة.',
+          href: bsLink('holdings'), btn: 'مراجعة الأسهم'
+        });
+      }
+      if (bs.alertsHit.length) {
+        bs.alertsHit.forEach(a => {
+          score -= 5;
+          todos.push({
+            id: 'bs_al_' + a.sym, app: 'basira', prio: 'عاجل',
+            title: `تنبيه سعر ${esc(a.sym)} عند ${fmt(a.px, 2)} ج.م`,
+            sub: `وصل السعر لمستوى التنبيه المحدد (${fmt(a.alert, 2)} ج.م).`,
+            href: bsLink('holdings'), btn: 'فتح السهم'
+          });
+        });
+      }
+      if (bs.liveAgeMin === null || bs.liveAgeMin > 1440) {
+        score -= 8;
+        todos.push({
+          id: 'bs_live', app: 'basira', prio: 'مهم',
+          title: 'أسعار البورصة في بصيرة تحتاج تحديثًا',
+          sub: bs.liveAgeMin === null ? 'لم تُحدّث الأسعار الحية بعد.' : `آخر تحديث منذ ${Math.round(bs.liveAgeMin / 60)} ساعة.`,
+          href: bsLink('overview'), btn: 'تحديث بصيرة'
+        });
+      }
+      if (bs.movers.length) {
+        const mvStr = bs.movers.map(m => `${esc(m.sym)} (${fmtSg(m.dayPct, 1)}%)`).join(' · ');
+        infos.push({ prio: 'للعلم', title: 'أبرز تحركات الأسهم اليومية', sub: mvStr, href: bsLink('holdings'), btn: 'الأسهم' });
+      }
+      if (bs.flowsAgeDays !== null && bs.flowsAgeDays > 5) {
+        infos.push({ prio: 'للعلم', title: `تدفقات المستثمرين متوقفة منذ ${bs.flowsAgeDays} يومًا`, sub: 'افتح تبويب التدفقات في بصيرة لجلب أحدث جلسة.', href: bsLink('flows'), btn: 'التدفقات' });
+      }
+    }
+
+    let syncState = 'unknown';
+    if (mf.has && bs.has) {
+      const mvDiff = Math.abs(mf.egxMv - bs.marketVal);
+      const cntDiff = mf.holdingsCount !== bs.holdingsCount;
+      const hasHoldings = mf.holdingsCount > 0 || bs.holdingsCount > 0;
+      const syncAgeH = syncTs ? Math.round((Date.now() - syncTs) / 3600000) : null;
+      if (hasHoldings && (mvDiff > Math.max(50, bs.marketVal * 0.01) || cntDiff)) {
+        score -= 22;
+        syncState = 'mismatch';
+        todos.push({
+          id: 'sync_mismatch', app: 'basira', prio: 'عاجل',
+          title: 'تعارض أرقام البورصة بين محفظتي وبصيرة',
+          sub: `محفظتي: ${fmt(mf.egxMv)} ج.م (${mf.holdingsCount} أسهم) · بصيرة: ${fmt(bs.marketVal)} ج.م (${bs.holdingsCount} أسهم). افتح التطبيقين على نفس المتصفح لإتمام المزامنة.`,
+          href: bsLink('capital'), btn: 'مزامنة بصيرة'
+        });
+      } else {
+        syncState = 'ok';
+        syncItems.push({
+          prio: 'للعلم',
+          title: 'التزامن بين التطبيقين متطابق ✓',
+          sub: `قيمة الأسهم: ${fmt(bs.marketVal)} ج.م (${bs.holdingsCount} أسهم)` + (syncAgeH !== null ? ` · آخر مزامنة منذ ${syncAgeH} ساعة.` : '')
+        });
+      }
+    } else if (!mf.has && !bs.has) {
+      score = 0;
+      syncState = 'empty';
+      todos.push({ id: 'both_empty', app: 'mahfazati', prio: 'مهم', title: 'التطبيقان فارغان حاليًا', sub: 'استعد نسختك الاحتياطية في محفظتي أو بصيرة لبدء المتابعة اليومية.', href: mfLink('hl'), btn: 'استعادة في محفظتي' });
+    } else {
+      score -= 10;
+      syncState = 'partial';
+      syncItems.push({ prio: 'للعلم', title: mf.has ? 'بيانات محفظتي موجودة — بصيرة فارغة' : 'بيانات بصيرة موجودة — محفظتي فارغة', sub: 'افتح التطبيق الآخر لاستكمال الربط.' });
+    }
+
+    score = Math.max(0, Math.min(100, Math.round(score)));
+    todos.sort((a, b) => (PRIO_RANK[a.prio] ?? 9) - (PRIO_RANK[b.prio] ?? 9));
+
+    let store = readJson(STORE_KEY);
+    if (!Array.isArray(store)) store = [];
+    const curSnap = {
+      date: today,
+      mfTotal: Math.round(mf.total),
+      bsTotal: Math.round(bs.total),
+      mfGold: Math.round(mf.goldV),
+      mfCash: Math.round(mf.cash),
+      mfCert: Math.round(mf.certV),
+      bsMv: Math.round(bs.marketVal),
+      bsPnl: Math.round(bs.pnl),
+      mfHas: mf.has,
+      bsHas: bs.has
+    };
+    const existingIdx = store.findIndex(x => x && x.date === today);
+    if (existingIdx >= 0) {
+      if ((!store[existingIdx].mfHas && curSnap.mfHas) || (!store[existingIdx].bsHas && curSnap.bsHas)) {
+        store[existingIdx] = curSnap;
+      }
+    } else {
+      store.push(curSnap);
+    }
+    store.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+    store = store.slice(-7);
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {}
+
+    const prevSnap = (compareDate && compareDate !== today)
+      ? (store.find(x => x.date === compareDate) || null)
+      : ([...store].reverse().find(x => x.date < today) || null);
+
+    const changes = [];
+    if (prevSnap) {
+      const dMf = curSnap.mfTotal - num(prevSnap.mfTotal);
+      const dBs = curSnap.bsTotal - num(prevSnap.bsTotal);
+      const dGold = curSnap.mfGold - num(prevSnap.mfGold);
+      const dCash = curSnap.mfCash - num(prevSnap.mfCash);
+      const dCert = curSnap.mfCert - num(prevSnap.mfCert || 0);
+      changes.push({ title: `إجمالي الثروة (مقابل ${esc(prevSnap.date)})`, sub: `${fmt(prevSnap.mfTotal)} ← ${fmt(curSnap.mfTotal)} ج.م (${fmtSg(dMf)} ج.م)` });
+      if (Math.abs(dBs) >= 10) changes.push({ title: 'محفظة بصيرة (أسهم + كاش)', sub: `${fmt(prevSnap.bsTotal)} ← ${fmt(curSnap.bsTotal)} ج.م (${fmtSg(dBs)} ج.م)` });
+      if (Math.abs(dGold) >= 50) changes.push({ title: 'قيمة الذهب', sub: `${fmtSg(dGold)} ج.م` });
+      if (Math.abs(dCash) >= 50) changes.push({ title: 'السيولة النقدية', sub: `${fmtSg(dCash)} ج.م` });
+      if (Math.abs(dCert) >= 50) changes.push({ title: 'الشهادة الادخارية', sub: `${fmtSg(dCert)} ج.م` });
+    } else {
+      changes.push({ title: 'أول تقرير محفوظ اليوم', sub: 'تم تسجيل لقطة اليوم، وستظهر الفروق اليومية تلقائيًا من الغد.' });
+    }
+
+    const ackMap = readAckMap(today);
+    const activeTodos = todos.filter(x => !ackMap[x.id]);
+    const urgCount = activeTodos.filter(x => x.prio === 'عاجل').length;
+    const impCount = activeTodos.filter(x => x.prio === 'مهم').length;
+    const summaryText = (!mf.has && !bs.has)
+      ? 'لا توجد بيانات مسجلة بعد في محفظتي أو بصيرة. استعد نسختك الاحتياطية لبدء التقرير اليومي.'
+      : `إجمالي ثروتك ${fmt(mf.total)} ج.م (منها ${fmt(bs.marketVal)} ج.م أسهم في بصيرة). ` +
+        (urgCount > 0 ? `لديك ${urgCount} بند عاجل و${impCount} مهم للمتابعة اليوم.` : `لا توجد بنود عاجلة اليوم (${impCount} بند مهم للمتابعة).`);
+
+    return { today, mf, bs, store, prevSnap, todos, ackMap, activeTodos, infos, changes, syncItems, syncState, score, urgCount, summaryText };
+  }
+
+  let selectedHistDate = null;
+  let todoFilter = 'all';
+
+  function renderSparkline(store, activeDate, today) {
+    const wrap = document.getElementById('chartWrap');
+    if (!store || store.length < 2) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'grid';
+    const vals = store.map(s => num(s.mfTotal));
+    const minV = Math.min(...vals), maxV = Math.max(...vals);
+    const span = Math.max(1, maxV - minV);
+    const W = 520, H = 84, padX = 16, padY = 12;
+    const pts = store.map((s, i) => {
+      const x = padX + (i / (store.length - 1)) * (W - padX * 2);
+      const y = H - padY - ((num(s.mfTotal) - minV) / span) * (H - padY * 2);
+      return { x, y, s };
+    });
+    const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const areaD = `${lineD} L${pts[pts.length - 1].x.toFixed(1)},${H} L${pts[0].x.toFixed(1)},${H} Z`;
+    const first = vals[0], last = vals[vals.length - 1];
+    const diff = last - first;
+    wrap.innerHTML = `
+      <div class="spark-head">
+        <b>📈 مسار الثروة (آخر ${store.length} لقطات)</b>
+        <span class="${diff >= 0 ? 'up' : 'dn'}">التغير الإجمالي: ${fmtSg(diff)} ج.م</span>
+      </div>
+      <svg class="spark-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="spGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--ac)" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="var(--ac)" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaD}" fill="url(#spGrad)"/>
+        <path d="${lineD}" fill="none" stroke="var(--ac)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        ${pts.map(p => {
+          const isSel = p.s.date === activeDate || p.s.date === today;
+          return `<circle class="spark-pt" data-hdate="${esc(p.s.date)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 5 : 3.6}" fill="${isSel ? 'var(--ac2)' : 'var(--sf)'}" stroke="var(--ac)" stroke-width="2"><title>${esc(p.s.date)}: ${num(p.s.mfTotal).toLocaleString('en-US')} ج.م</title></circle>`;
+        }).join('')}
+      </svg>`;
+  }
+
+  function render() {
+    const data = extractData();
+    const rep = buildReport(data, selectedHistDate);
+
+    document.getElementById('hdrDate').textContent = `تاريخ التقرير: ${rep.today}`;
+    const ub = document.getElementById('urgBadge');
+    ub.textContent = `${rep.urgCount} عاجل`;
+    ub.className = 'badge ' + (rep.urgCount > 0 ? 'dn' : 'up');
+
+    const syncLabel = rep.syncState === 'ok' ? 'التزامن متطابق ✓' : rep.syncState === 'mismatch' ? 'تعارض تزامن!' : rep.syncState === 'empty' ? 'بيانات فارغة' : 'ربط جزئي';
+    document.getElementById('hdrSyncState').innerHTML = `<span class="${rep.syncState === 'mismatch' ? 'dn' : rep.syncState === 'ok' ? 'up' : 'au'}">${syncLabel}</span>`;
+
+    // Gauge update
+    const circ = 2 * Math.PI * 42;
+    const arc = document.getElementById('gaugeArc');
+    arc.style.strokeDashoffset = (circ * (1 - rep.score / 100)).toFixed(2);
+    arc.style.stroke = rep.score >= 80 ? 'var(--up)' : rep.score >= 55 ? 'var(--au)' : 'var(--dn)';
+    document.getElementById('gaugeScore').textContent = rep.score;
+
+    document.getElementById('lnkMf').href = mfLink('ov');
+    document.getElementById('lnkBs').href = bsLink('overview');
+    document.getElementById('execSummary').innerHTML = rep.summaryText;
+    document.getElementById('sumPills').innerHTML = [
+      `<span class="badge ${rep.urgCount > 0 ? 'dn' : 'up'}">${rep.urgCount} عاجل</span>`,
+      `<span class="badge au">${rep.activeTodos.filter(x => x.prio === 'مهم').length} مهم</span>`,
+      `<span class="badge">${rep.infos.length} للعلم</span>`
+    ].join('');
+
+    const pnlCls = rep.bs.pnl >= 0 ? 'up' : 'dn';
+    document.getElementById('kpiGrid').innerHTML = `
+      <div class="k"><small>إجمالي الثروة (محفظتي)</small><b>${fmt(rep.mf.total)} ج.م</b></div>
+      <div class="k ${rep.bs.pnl >= 0 ? 'k-up' : 'k-dn'}"><small>محفظة البورصة (بصيرة)</small><b>${fmt(rep.bs.total)} ج.م</b><span class="k-sub ${pnlCls}">${rep.bs.has ? `ربح غير محقق: ${fmtSg(rep.bs.pnl)} (${fmtSg(rep.bs.pnlPct, 1)}%)` : '—'}</span></div>
+      <div class="k"><small>النقدية المتاحة</small><b>${fmt(rep.mf.cash)} ج.م</b></div>
+      <div class="k ${rep.mf.zkRem > 0 ? 'k-au' : 'k-up'}"><small>الزكاة المتبقية</small><b class="${rep.mf.zkRem > 0 ? 'au' : 'up'}">${fmt(rep.mf.zkRem)} ج.م</b></div>
+    `;
+
+    const allocWrap = document.getElementById('allocWrap');
+    const slices = [
+      { n: 'الذهب', v: rep.mf.goldV, c: '#f59e0b' },
+      { n: 'البورصة', v: rep.mf.egxApp || rep.bs.total, c: '#2dd4bf' },
+      { n: 'الشهادة', v: rep.mf.certV, c: '#60a5fa' },
+      { n: 'النقدية', v: rep.mf.cash, c: '#34d399' },
+      { n: 'العقار', v: rep.mf.re, c: '#a78bfa' },
+      { n: 'كريبتو', v: rep.mf.crV, c: '#f472b6' }
+    ].filter(s => s.v > 0);
+    const sumSlices = slices.reduce((s, x) => s + x.v, 0);
+    if (sumSlices > 0) {
+      allocWrap.style.display = 'grid';
+      allocWrap.innerHTML = `<div class="alloc-bar">${slices.map(s => `<div class="alloc-seg" style="width:${(s.v / sumSlices * 100).toFixed(2)}%;background:${s.c}" title="${esc(s.n)}"></div>`).join('')}</div>` +
+        `<div class="alloc-leg">${slices.map(s => `<span><i class="alloc-dot" style="background:${s.c}"></i>${esc(s.n)} ${fmt(s.v / sumSlices * 100, 1)}%</span>`).join('')}</div>`;
+    } else {
+      allocWrap.style.display = 'none';
+    }
+
+    const activeDate = rep.prevSnap ? rep.prevSnap.date : rep.today;
+    renderSparkline(rep.store, activeDate, rep.today);
+
+    const histBar = document.getElementById('histBar');
+    histBar.innerHTML = `<span class="mu" style="font-size:11.5px">مقارنة اللقطات (${rep.store.length}/7):</span>` +
+      rep.store.slice().reverse().map(s => `<button type="button" class="${activeDate === s.date ? 'on' : ''}" data-hdate="${esc(s.date)}">${esc(s.date)}${s.date === rep.today ? ' (اليوم)' : ''}</button>`).join('');
+
+    // Todo filters
+    const ackCount = Object.keys(rep.ackMap).length;
+    const filterDefs = [
+      { id: 'all', label: `الكل (${rep.activeTodos.length})` },
+      { id: 'عاجل', label: `عاجل (${rep.activeTodos.filter(x => x.prio === 'عاجل').length})` },
+      { id: 'مهم', label: `مهم (${rep.activeTodos.filter(x => x.prio === 'مهم').length})` },
+      { id: 'mahfazati', label: `محفظتي (${rep.activeTodos.filter(x => x.app === 'mahfazati').length})` },
+      { id: 'basira', label: `بصيرة (${rep.activeTodos.filter(x => x.app === 'basira').length})` }
+    ];
+    if (ackCount > 0) filterDefs.push({ id: 'ack', label: `مُطّلَع عليه (${ackCount})` });
+    document.getElementById('todoFilters').innerHTML = filterDefs.map(f =>
+      `<button type="button" class="${todoFilter === f.id ? 'on' : ''}" data-tfilter="${esc(f.id)}">${esc(f.label)}</button>`
+    ).join('');
+
+    const visibleTodos = todoFilter === 'ack'
+      ? rep.todos.filter(x => rep.ackMap[x.id])
+      : rep.activeTodos.filter(x => todoFilter === 'all' || x.prio === todoFilter || x.app === todoFilter);
+
+    const renderList = (elId, arr, emptyMsg, isTodo) => {
+      document.getElementById(elId).innerHTML = arr.length ? arr.map(it => {
+        const cls = it.prio === 'عاجل' ? 'dn' : it.prio === 'مهم' ? 'au' : 'up';
+        const isAck = isTodo && it.id && rep.ackMap[it.id];
+        return `<div class="item ${it.prio === 'عاجل' && !isAck ? 'urg' : ''} ${isAck ? 'done-dim' : ''}">
+          <div class="item-main">
+            <div class="item-title">${it.prio ? `<span class="badge ${cls}">${esc(it.prio)}</span>` : ''}<span>${it.title}</span></div>
+            <div class="item-sub">${it.sub || ''}</div>
+          </div>
+          <div class="item-acts">
+            ${isTodo && it.id ? `<button type="button" class="btn-ack" data-ack="${esc(it.id)}">${isAck ? '↩ استعادة' : '✓ تم'}</button>` : ''}
+            ${it.href ? `<a class="btn" href="${esc(it.href)}">${esc(it.btn || 'افتح')} ›</a>` : ''}
+          </div>
+        </div>`;
+      }).join('') : `<div class="mu" style="font-size:12.5px">${esc(emptyMsg)}</div>`;
+    };
+
+    document.getElementById('chgBadge').textContent = String(rep.changes.length);
+    document.getElementById('todoBadge').textContent = String(rep.activeTodos.length);
+    document.getElementById('infoBadge').textContent = String(rep.infos.length);
+    const sb = document.getElementById('syncBadge');
+    sb.textContent = rep.syncState === 'mismatch' ? 'تعارض' : rep.syncState === 'ok' ? 'متصل' : 'جزئي';
+    sb.className = 'badge ' + (rep.syncState === 'mismatch' ? 'dn' : rep.syncState === 'ok' ? 'up' : 'au');
+
+    renderList('chgList', rep.changes, 'لا توجد تغيرات مسجلة.', false);
+    renderList('todoList', visibleTodos, 'لا توجد إجراءات مطلوبة في هذا التصنيف — وضعك ممتاز.', true);
+    renderList('infoList', rep.infos, 'لا توجد ملاحظات إضافية.', false);
+    renderList('syncList', rep.syncItems, 'راجع حالة التزامن أعلاه.', false);
+
+    window.__mfDailyCopyPublic = [
+      `📋 التقرير اليومي (${rep.today}) — صحة المحفظة: ${rep.score}/100`,
+      `• إجمالي الثروة: ${Math.round(rep.mf.total).toLocaleString('en-US')} ج.م`,
+      `• البورصة (بصيرة): ${Math.round(rep.bs.marketVal).toLocaleString('en-US')} ج.م + كاش ${Math.round(rep.bs.cash).toLocaleString('en-US')} ج.م`,
+      `• النقدية الكلية: ${Math.round(rep.mf.cash).toLocaleString('en-US')} ج.م | الزكاة المتبقية: ${Math.round(rep.mf.zkRem).toLocaleString('en-US')} ج.م`,
+      `• البنود العاجلة (${rep.urgCount}) / المهمة (${rep.activeTodos.length - rep.urgCount}):`,
+      ...rep.activeTodos.map(t => `  - [${t.prio}] ${t.title.replace(/<[^>]+>/g, '')}`)
+    ].join('\n');
+
+    window.__mfDailyCopyRedacted = [
+      `📋 ملخص المتابعة اليومي (${rep.today}) — صحة المحفظة: ${rep.score}/100`,
+      `• البنود العاجلة: ${rep.urgCount} | المهمة: ${rep.activeTodos.length - rep.urgCount}`,
+      ...rep.activeTodos.map(t => `  - [${t.prio}] ${t.title.replace(/<bdi[^>]*>.*?<\/bdi>/g, '•••').replace(/<[^>]+>/g, '')}`)
+    ].join('\n');
+  }
+
+  function applyTheme(th, persist) {
+    document.documentElement.setAttribute('data-theme', th);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', th === 'light' ? '#f1f5f9' : '#050b18');
+    if (persist) { try { localStorage.setItem('theme', th); } catch (_) {} }
+  }
+  const savedTh = (() => { try { return localStorage.getItem('theme') || 'dark'; } catch (_) { return 'dark'; } })();
+  applyTheme(savedTh, false);
+
+  const savedPv = (() => { try { return localStorage.getItem(PRIV_KEY) === '1'; } catch (_) { return false; } })();
+  document.body.classList.toggle('pv', savedPv);
+  document.getElementById('btnPriv').textContent = savedPv ? '🙈 إظهار الأرقام' : '👁 إخفاء الأرقام';
+
+  document.getElementById('btnTheme').onclick = () => {
+    const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(cur, true);
+  };
+  document.getElementById('btnPriv').onclick = () => {
+    const on = !document.body.classList.contains('pv');
+    document.body.classList.toggle('pv', on);
+    try { localStorage.setItem(PRIV_KEY, on ? '1' : '0'); } catch (_) {}
+    document.getElementById('btnPriv').textContent = on ? '🙈 إظهار الأرقام' : '👁 إخفاء الأرقام';
+  };
+  document.getElementById('btnRefresh').onclick = () => { selectedHistDate = null; render(); toast('✔ تم تحديث التقرير'); };
+  document.getElementById('btnCopy').onclick = async () => {
+    const isPv = document.body.classList.contains('pv');
+    const txt = isPv ? (window.__mfDailyCopyRedacted || '') : (window.__mfDailyCopyPublic || '');
+    if (!txt) return;
+    try {
+      await navigator.clipboard.writeText(txt);
+      toast(isPv ? '✔ تم نسخ الملخص بدون أرقام (وضع الخصوصية)' : '✔ تم نسخ ملخص اليوم');
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(isPv ? '✔ تم نسخ الملخص بدون أرقام' : '✔ تم نسخ ملخص اليوم'); } catch (__) { toast('تعذر النسخ'); }
+      ta.remove();
+    }
+  };
+  document.getElementById('secSummary').addEventListener('click', e => {
+    const b = e.target.closest('[data-hdate]');
+    if (!b) return;
+    const d = b.dataset.hdate;
+    selectedHistDate = (d === cairoToday()) ? null : d;
+    render();
+    toast(selectedHistDate ? `تمت المقارنة مع لقطة ${d}` : 'عرض مقارنة آخر يوم');
+  });
+  document.getElementById('todoFilters').addEventListener('click', e => {
+    const b = e.target.closest('[data-tfilter]');
+    if (!b) return;
+    todoFilter = b.dataset.tfilter;
+    render();
+  });
+  document.getElementById('todoList').addEventListener('click', e => {
+    const b = e.target.closest('[data-ack]');
+    if (!b) return;
+    toggleAck(cairoToday(), b.dataset.ack);
+    render();
+  });
+  window.addEventListener('storage', () => render());
+  render();
+})();
+</script>
+</body>
+</html>
