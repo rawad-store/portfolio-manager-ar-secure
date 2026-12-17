@@ -2004,7 +2004,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
       const zkDays = zkDue ? daysDiff(today, zkDue) : null;
       const reUp = num(w.re && w.re.up), reMo = num(w.re && w.re.mo), reN = num(w.re && w.re.n);
       const rawRx = w.re && w.re.x;
-      const reEx = Array.isArray(rawRx) ? rawRx.reduce((s, x) => s + num(x && (x[2] != null ? x[2] : x[1])), 0) : num(rawRx) * reMo;
+      const reEx = Array.isArray(rawRx) ? rawRx.reduce((s, x) => s + num(x && (x[1] != null ? x[1] : x[2])), 0) : num(rawRx) * reMo;
       const reLiab = Math.max(0, (reUp + reMo * reN + reEx) - re);
       const re3Mo = (reMo > 0 && reLiab > 0) ? reMo * 3 : 0;
       const netWorth = total - reLiab - zkRem;
@@ -2398,7 +2398,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
       ? 'لا توجد بيانات مسجلة بعد في محفظتي أو بصيرة. استعد نسختك الاحتياطية لبدء لوحة القرار اليومي أو جرّب «معاينة تجريبية» بالأعلى.'
       : `الصافي الحقيقي ${fmt(mf.netWorth)} ج.م من أصل ${fmt(mf.total)} ج.م. ` +
         (mf.freeBuffer >= 0
-          ? `السيولة الحرة الآمنة بعد الزكاة والأقساط ${fmt(mf.freeBuffer)} ج.م.`
+          ? `السيولة الحرة الآمنة بعد الزكاة والأقساط ${fmt(mf.freeBuffer)} ج.م.`
           : `تنبيه سيولة: عجز ${fmt(Math.abs(mf.freeBuffer))} ج.م لتغطية الزكاة و3 أقساط.`);
 
     const dqWarnings = [];
