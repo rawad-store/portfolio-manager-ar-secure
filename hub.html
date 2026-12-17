@@ -522,6 +522,10 @@ body.pv .priv{filter:blur(8px);user-select:none;transition:filter .2s ease}
   }
 }
 </style>
+<style id="suite-v26-android-antishake">
+html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
+section,.card,.kpi,.st,.item{overflow-anchor:none !important}
+</style>
 </head>
 <body>
 <div class="amb" aria-hidden="true">
@@ -1460,6 +1464,6 @@ body.pv .priv{filter:blur(8px);user-select:none;transition:filter .2s ease}
   }
 })();
 </script>
-<script id="hubSwReg">if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})});}</script>
+<script id="hubSwReg">if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})});}</script>
 </body>
 </html>

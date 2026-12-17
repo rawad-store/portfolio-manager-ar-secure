@@ -1,7 +1,7 @@
 /* محفظتي الاحترافية — Service Worker v342 — نظام التنبيهات الموحد، حالة الاتصال، دورة التحديث، والمزامنة التلقائية */
-const VERSION = 'v360';
+const VERSION = 'v363';
 const SW_VERSION = VERSION;
-const CACHE_NAME = 'mahfazati-pro-shell-v357';
+const CACHE_NAME = 'mahfazati-pro-shell-v360';
 const BASE_URL = new URL('./', self.location.href);
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_PATHS = ['./', './index.html', './hub.html', './daily.html', './journal.html', './real_return.html', './manifest.webmanifest'];
@@ -74,28 +74,31 @@ self.addEventListener('fetch', (event) => {
 
   if (isAppShell(req, url)) {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
+      caches.open(CACHE_NAME).then(async (c) => {
+        const cached = (await c.match(req)) || (await c.match(url.pathname)) || null;
+        const netPromise = fetch(req).then((res) => {
           if (res && res.status === 200 && !res.headers.has('Content-Range')) {
             const copy = res.clone();
             const newEtag = res.headers.get('etag') || '';
             const newLen = res.headers.get('content-length') || '';
+            const prevEtag = cached ? (cached.headers.get('etag') || '') : '';
+            const prevLen = cached ? (cached.headers.get('content-length') || '') : '';
             event.waitUntil(
-              caches.open(CACHE_NAME).then(async (c) => {
-                const prev = await c.match(req);
-                const prevEtag = prev ? (prev.headers.get('etag') || '') : '';
-                const prevLen = prev ? (prev.headers.get('content-length') || '') : '';
-                await c.put(req, copy);
-                await trimCache(c);
-                if (prev && ((newEtag && prevEtag && newEtag !== prevEtag) || (newLen && prevLen && newLen !== prevLen))) {
+              c.put(req, copy).then(() => trimCache(c)).then(() => {
+                if (cached && ((newEtag && prevEtag && newEtag !== prevEtag) || (newLen && prevLen && newLen !== prevLen))) {
                   notifyClients({ type: 'SW_SHELL_REFRESHED', url: req.url });
                 }
               }).catch(() => {})
             );
           }
           return res;
-        })
-        .catch(async () => (await caches.match(req)) || (await caches.match('./index.html')) || (await caches.match('./')) || Response.error())
+        }).catch(() => null);
+        if (cached) {
+          event.waitUntil(netPromise);
+          return cached;
+        }
+        return (await netPromise) || (await caches.match('./index.html')) || (await caches.match('./')) || Response.error();
+      })
     );
     return;
   }
