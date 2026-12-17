@@ -466,6 +466,177 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
 <script id="mf-fetch-dedupe">!function(){try{if(window.__mfFetchDedupe||"function"!=typeof window.fetch)return;window.__mfFetchDedupe=1;var of=window.fetch.bind(window),M=new Map;window.fetch=function(input,init){try{if("string"!=typeof input)return of(input,init);if("GET"!==String(init&&init.method||"GET").toUpperCase()||init&&init.body)return of(input,init);var u=new URL(input,location.href);if(u.origin===location.origin||!/^https?:$/.test(u.protocol))return of(input,init);var key=u.href,sig=init&&init.signal,e=M.get(key);if(sig&&sig.aborted)return of(input,init);if(!e){var i2={};for(var k in init)"signal"!==k&&(i2[k]=init[k]);var p=of(input,i2);e={p:p},M.set(key,e);var drop=function(){M.get(key)===e&&M.delete(key)};p.then((function(r){r&&r.ok?setTimeout(drop,1e4):drop()}),drop),setTimeout(drop,45e3)}var q=e.p.then((function(r){return r.clone()}));return sig?new Promise((function(res,rej){var ab=function(){rej(new DOMException("The operation was aborted.","AbortError"))};sig.addEventListener("abort",ab,{once:!0}),q.then((function(r){sig.removeEventListener("abort",ab),res(r)}),(function(x){sig.removeEventListener("abort",ab),rej(x)}))})):q}catch(_){return of(input,init)}}}catch(_){}}();</script>
 <script>!function(){function syncThemeMeta(){var isLight="light"===document.documentElement.getAttribute("data-theme");document.documentElement.style.colorScheme=isLight?"light":"dark",document.querySelectorAll('meta[name="theme-color"]').forEach((function(m){m.getAttribute("media")||m.setAttribute("content",isLight?"#EEF4F3":"#070D1C")}))}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",syncThemeMeta):syncThemeMeta(),new MutationObserver(syncThemeMeta).observe(document.documentElement,{attributes:!0,attributeFilter:["data-theme"]})}();</script>
 <script>try{localStorage.getItem("wlt1_lock")&&document.body.classList.add("lk")}catch(e){}</script>
+<style id="mf-notif-pro-theme">
+/* === Unified Mahfazati-Style Notification Center (Pro Glass-Teal) === */
+#mfNotifSheet {
+  background: rgba(2, 8, 16, .74) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+#mfNotifSheet .mf-ns-panel {
+  background: linear-gradient(180deg, rgba(10, 22, 36, .97) 0%, rgba(6, 14, 24, .99) 100%) !important;
+  border: 1px solid rgba(20, 217, 178, .28) !important;
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, .62), 0 0 0 1px rgba(20, 217, 178, .08) inset !important;
+  max-height: 88dvh !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  animation: mfSheetIn 240ms cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes mfSheetIn {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+#mfNotifSheet .mf-ns-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(9, 20, 33, .92) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(20, 217, 178, .16) !important;
+  padding: 12px 15px !important;
+}
+#mfNotifSheet .mf-ns-pills {
+  padding: 8px 14px 4px !important;
+  gap: 5px !important;
+}
+#mfNotifSheet .mf-ns-pill {
+  font-size: 10.5px !important;
+  padding: 3px 9px !important;
+  border: 1px solid rgba(148, 163, 184, .18) !important;
+  background: rgba(15, 29, 46, .75) !important;
+}
+#mfNotifSheet .mf-ns-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  padding: 6px 14px 8px !important;
+}
+#mfNotifSheet .mf-ns-actions button {
+  min-width: 0 !important;
+  min-height: 32px !important;
+  padding: 5px 8px !important;
+  font-size: 11px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(20, 217, 178, .22) !important;
+  background: rgba(13, 27, 42, .82) !important;
+  color: #e6f4f1 !important;
+  transition: transform 160ms cubic-bezier(.22,1,.36,1), border-color 160ms ease, background 160ms ease !important;
+}
+#mfNotifSheet .mf-ns-actions button:hover {
+  border-color: rgba(20, 217, 178, .55) !important;
+  background: rgba(20, 217, 178, .14) !important;
+  transform: translateY(-1px);
+}
+/* Sleek compact toggle switches (replaces oversized white pills) */
+#mfNotifSheet .mf-ns-prefs {
+  gap: 6px 8px !important;
+  padding: 8px 14px !important;
+  border-top: 1px solid rgba(20, 217, 178, .14) !important;
+  border-bottom: 1px solid rgba(20, 217, 178, .14) !important;
+}
+#mfNotifSheet .mf-ns-prefs label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(13, 27, 42, .72) !important;
+  border: 1px solid rgba(148, 163, 184, .18) !important;
+  font-size: 10.5px !important;
+  line-height: 1.2 !important;
+}
+#mfNotifSheet input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 32px !important;
+  height: 18px !important;
+  min-width: 32px !important;
+  min-height: 18px !important;
+  max-width: 32px !important;
+  max-height: 18px !important;
+  border-radius: 999px !important;
+  background: rgba(51, 65, 85, .85) !important;
+  border: 1px solid rgba(148, 163, 184, .28) !important;
+  position: relative !important;
+  cursor: pointer !important;
+  transition: background 180ms ease, border-color 180ms ease !important;
+  vertical-align: middle !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#mfNotifSheet input[type="checkbox"]::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 2px !important;
+  right: 2px !important;
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  background: #f1f5f9 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .4) !important;
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1) !important;
+}
+#mfNotifSheet input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #10b981, #14d9b2) !important;
+  border-color: rgba(20, 217, 178, .7) !important;
+}
+#mfNotifSheet input[type="checkbox"]:checked::after {
+  transform: translateX(-14px) !important;
+  background: #041614 !important;
+}
+#mfNotifSheet .mf-ns-filters {
+  padding: 8px 14px !important;
+  min-height: 38px !important;
+  gap: 5px !important;
+}
+#mfNotifSheet .mf-ns-flt {
+  min-height: 26px !important;
+  padding: 2px 10px !important;
+  font-size: 10.5px !important;
+  border: 1px solid rgba(148, 163, 184, .22) !important;
+  background: rgba(13, 27, 42, .65) !important;
+}
+#mfNotifSheet .mf-ns-flt.active {
+  background: linear-gradient(135deg, #10b981, #14d9b2) !important;
+  color: #031512 !important;
+  border-color: transparent !important;
+}
+#mfNotifSheet .mf-ns-log {
+  min-height: 190px !important;
+  max-height: 38vh !important;
+  overflow-y: auto !important;
+  padding: 8px 14px 18px !important;
+  gap: 6px !important;
+}
+#mfNotifSheet .mf-ns-item {
+  background: rgba(12, 26, 40, .86) !important;
+  border: 1px solid rgba(20, 217, 178, .14) !important;
+  border-inline-start: 3px solid rgba(20, 217, 178, .6) !important;
+  border-radius: 12px !important;
+  padding: 8px 10px !important;
+  transition: transform 150ms ease, border-color 150ms ease !important;
+}
+#mfNotifSheet .mf-ns-item:hover {
+  border-color: rgba(20, 217, 178, .38) !important;
+  transform: translateX(-1px);
+}
+#mfNotifSheet .mf-ns-item.ok   { border-inline-start-color: #10b981 !important; }
+#mfNotifSheet .mf-ns-item.warn { border-inline-start-color: #f59e0b !important; }
+#mfNotifSheet .mf-ns-item.err  { border-inline-start-color: #f43f5e !important; }
+#mfNotifSheet .mf-ns-item.info { border-inline-start-color: #38bdf8 !important; }
+@media (prefers-reduced-motion: reduce) {
+  #mfNotifSheet .mf-ns-panel,
+  #mfNotifSheet .mf-ns-actions button,
+  #mfNotifSheet input[type="checkbox"],
+  #mfNotifSheet input[type="checkbox"]::after,
+  #mfNotifSheet .mf-ns-item {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="w"><header><div class="brand"><div class="brandmark" aria-hidden="true">◆</div><div><h1>محفظتي <span>احترافي</span></h1><small>لوحة مالية شخصية</small></div></div>

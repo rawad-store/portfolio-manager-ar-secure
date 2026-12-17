@@ -911,6 +911,209 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
   }
 }
 </style>
+<style id="dl-notif-pro-theme">
+/* === Unified Mahfazati-Style Notification Center (Pro Glass-Teal) === */
+#dlNotifSheet {
+  background: rgba(2, 8, 16, .74) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+#dlNotifSheet .dl-ns-panel {
+  background: linear-gradient(180deg, rgba(10, 22, 36, .97) 0%, rgba(6, 14, 24, .99) 100%) !important;
+  border: 1px solid rgba(20, 217, 178, .28) !important;
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, .62), 0 0 0 1px rgba(20, 217, 178, .08) inset !important;
+  max-height: 88dvh !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  animation: dlSheetIn 240ms cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes dlSheetIn {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+#dlNotifSheet .dl-ns-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(9, 20, 33, .92) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(20, 217, 178, .16) !important;
+  padding: 12px 15px !important;
+}
+#dlNotifSheet .dl-ns-pills {
+  padding: 8px 14px 4px !important;
+  gap: 5px !important;
+}
+#dlNotifSheet .dl-ns-pill {
+  font-size: 10.5px !important;
+  padding: 3px 9px !important;
+  border: 1px solid rgba(148, 163, 184, .18) !important;
+  background: rgba(15, 29, 46, .75) !important;
+}
+#dlNotifSheet .dl-ns-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  padding: 6px 14px 8px !important;
+}
+#dlNotifSheet .dl-ns-actions button {
+  min-width: 0 !important;
+  min-height: 32px !important;
+  padding: 5px 8px !important;
+  font-size: 11px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(20, 217, 178, .22) !important;
+  background: rgba(13, 27, 42, .82) !important;
+  color: #e6f4f1 !important;
+  transition: transform 160ms cubic-bezier(.22,1,.36,1), border-color 160ms ease, background 160ms ease !important;
+}
+#dlNotifSheet .dl-ns-actions button:hover {
+  border-color: rgba(20, 217, 178, .55) !important;
+  background: rgba(20, 217, 178, .14) !important;
+  transform: translateY(-1px);
+}
+/* Sleek compact toggle switches (replaces oversized white pills) */
+#dlNotifSheet .dl-ns-prefs {
+  gap: 6px 8px !important;
+  padding: 8px 14px !important;
+  border-top: 1px solid rgba(20, 217, 178, .14) !important;
+  border-bottom: 1px solid rgba(20, 217, 178, .14) !important;
+}
+#dlNotifSheet .dl-ns-prefs label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(13, 27, 42, .72) !important;
+  border: 1px solid rgba(148, 163, 184, .18) !important;
+  font-size: 10.5px !important;
+  line-height: 1.2 !important;
+}
+#dlNotifSheet input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 32px !important;
+  height: 18px !important;
+  min-width: 32px !important;
+  min-height: 18px !important;
+  max-width: 32px !important;
+  max-height: 18px !important;
+  border-radius: 999px !important;
+  background: rgba(51, 65, 85, .85) !important;
+  border: 1px solid rgba(148, 163, 184, .28) !important;
+  position: relative !important;
+  cursor: pointer !important;
+  transition: background 180ms ease, border-color 180ms ease !important;
+  vertical-align: middle !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#dlNotifSheet input[type="checkbox"]::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 2px !important;
+  right: 2px !important;
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  background: #f1f5f9 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .4) !important;
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1) !important;
+}
+#dlNotifSheet input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #10b981, #14d9b2) !important;
+  border-color: rgba(20, 217, 178, .7) !important;
+}
+#dlNotifSheet input[type="checkbox"]:checked::after {
+  transform: translateX(-14px) !important;
+  background: #041614 !important;
+}
+#dlNotifSheet .dl-ns-filters {
+  padding: 8px 14px !important;
+  min-height: 38px !important;
+  gap: 5px !important;
+}
+#dlNotifSheet .dl-ns-flt {
+  min-height: 26px !important;
+  padding: 2px 10px !important;
+  font-size: 10.5px !important;
+  border: 1px solid rgba(148, 163, 184, .22) !important;
+  background: rgba(13, 27, 42, .65) !important;
+}
+#dlNotifSheet .dl-ns-flt.active {
+  background: linear-gradient(135deg, #10b981, #14d9b2) !important;
+  color: #031512 !important;
+  border-color: transparent !important;
+}
+#dlNotifSheet .dl-ns-log {
+  min-height: 190px !important;
+  max-height: 38vh !important;
+  overflow-y: auto !important;
+  padding: 8px 14px 18px !important;
+  gap: 6px !important;
+}
+#dlNotifSheet .dl-ns-item {
+  background: rgba(12, 26, 40, .86) !important;
+  border: 1px solid rgba(20, 217, 178, .14) !important;
+  border-inline-start: 3px solid rgba(20, 217, 178, .6) !important;
+  border-radius: 12px !important;
+  padding: 8px 10px !important;
+  transition: transform 150ms ease, border-color 150ms ease !important;
+}
+#dlNotifSheet .dl-ns-item:hover {
+  border-color: rgba(20, 217, 178, .38) !important;
+  transform: translateX(-1px);
+}
+#dlNotifSheet .dl-ns-item.ok   { border-inline-start-color: #10b981 !important; }
+#dlNotifSheet .dl-ns-item.warn { border-inline-start-color: #f59e0b !important; }
+#dlNotifSheet .dl-ns-item.err  { border-inline-start-color: #f43f5e !important; }
+#dlNotifSheet .dl-ns-item.info { border-inline-start-color: #38bdf8 !important; }
+@media (prefers-reduced-motion: reduce) {
+  #dlNotifSheet .dl-ns-panel,
+  #dlNotifSheet .dl-ns-actions button,
+  #dlNotifSheet input[type="checkbox"],
+  #dlNotifSheet input[type="checkbox"]::after,
+  #dlNotifSheet .dl-ns-item {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
+<style id="pro-sparkline-fx">
+.pro-spark {
+  height: 38px !important;
+  width: 100% !important;
+  display: block;
+  overflow: visible !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .25));
+}
+.pro-spark .spark-line {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: sparkDraw 750ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.pro-spark .spark-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkPulse 2.2s ease-in-out infinite;
+}
+@keyframes sparkDraw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes sparkPulse {
+  0%, 100% { transform: scale(.85); opacity: .36; }
+  50%      { transform: scale(1.55); opacity: .08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro-spark .spark-line, .pro-spark .spark-halo {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
@@ -1288,13 +1491,28 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
       egx30: num(p && (p.egx30 ?? p.idx ?? p.index))
     })).filter(p => p.date && p.val > 0).sort((a, z) => a.date < z.date ? -1 : 1);
 
-    // Fallback: combine STORE_KEY snapshots (up to 7 days) + today's live bs.total
-    const localSnaps = readJson(STORE_KEY);
-    if (!normPts.length && Array.isArray(localSnaps) && localSnaps.length >= 1) {
-      const fMap = Object.fromEntries((flowSessions || []).map(f => [f.date, f.egx30]));
-      localSnaps.forEach(s => {
-        if (s && s.date && num(s.bsTotal) > 0) normPts.push({ date: s.date, val: num(s.bsTotal), egx30: num(fMap[s.date]) });
-      });
+    // Fallback: merge wlt1.mh (real multi-day stock portfolio history) + STORE_KEY snapshots
+    const fMapAll = Object.fromEntries((flowSessions || []).map(f => [f.date, f.egx30]));
+    const ptMap = new Map(normPts.map(p => [p.date, p]));
+    if (ptMap.size < 4) {
+      const wRaw = readJson('wlt1');
+      if (wRaw && Array.isArray(wRaw.mh)) {
+        wRaw.mh.forEach(m => {
+          if (!m || !m.d) return;
+          const v = num(m.sm) + num(m.sc);
+          if (v > 0 && !ptMap.has(m.d)) ptMap.set(m.d, { date: String(m.d), val: v, egx30: num(fMapAll[m.d]) });
+        });
+      }
+      const localSnaps = readJson(STORE_KEY);
+      if (Array.isArray(localSnaps)) {
+        localSnaps.forEach(s => {
+          if (s && s.date && num(s.bsTotal) > 0 && !ptMap.has(s.date)) {
+            ptMap.set(s.date, { date: s.date, val: num(s.bsTotal), egx30: num(fMapAll[s.date]) });
+          }
+        });
+      }
+      normPts.length = 0;
+      [...ptMap.values()].sort((a, z) => a.date < z.date ? -1 : 1).forEach(p => normPts.push(p));
     }
     const lastFlow = flowSessions && flowSessions.length ? flowSessions[flowSessions.length - 1] : null;
     const prevFlow = flowSessions && flowSessions.length >= 2 ? flowSessions[flowSessions.length - 2] : null;
@@ -2141,12 +2359,34 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
     const pKeys = ['daily', 'weekly', 'monthly', 'yearly'];
     const activePerf = perf ? (perf[perfPeriod] || perf.daily) : null;
 
+    let __sparkSeq = 0;
     const miniSparkSvg = (arr, isPos) => {
-      if (!Array.isArray(arr) || arr.length < 2) return '<div style="height:26px"></div>';
-      const mn = Math.min(...arr), mx = Math.max(...arr), sp = Math.max(1e-6, mx - mn);
-      const pts = arr.map((v, i) => `${(2 + (i / (arr.length - 1)) * 96).toFixed(1)},${(22 - ((v - mn) / sp) * 18).toFixed(1)}`);
-      const col = isPos ? 'var(--up)' : 'var(--dn)';
-      return `<svg class="perf-spark" viewBox="0 0 100 26" preserveAspectRatio="none"><polyline fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(' ')}"/></svg>`;
+      if (!Array.isArray(arr) || arr.length < 2) return '<div style="height:36px"></div>';
+      const clean = arr.map(Number).filter(Number.isFinite);
+      if (clean.length < 2) return '<div style="height:36px"></div>';
+      const mn = Math.min(...clean), mx = Math.max(...clean), sp = Math.max(1e-6, mx - mn);
+      const W = 120, H = 36, padX = 3, padY = 5;
+      const xy = clean.map((v, i) => [
+        padX + (i / (clean.length - 1)) * (W - padX * 2 - 4),
+        (H - padY) - ((v - mn) / sp) * (H - padY * 2)
+      ]);
+      // Smooth quadratic Bezier path
+      let d = `M ${xy[0][0].toFixed(1)} ${xy[0][1].toFixed(1)}`;
+      for (let i = 1; i < xy.length; i++) {
+        const px = xy[i - 1][0], py = xy[i - 1][1];
+        const cx = xy[i][0], cy = xy[i][1];
+        const mxp = (px + cx) / 2;
+        d += ` C ${mxp.toFixed(1)} ${py.toFixed(1)}, ${mxp.toFixed(1)} ${cy.toFixed(1)}, ${cx.toFixed(1)} ${cy.toFixed(1)}`;
+      }
+      const last = xy[xy.length - 1];
+      const baseY = xy[0][1].toFixed(1);
+      const areaD = `${d} L ${last[0].toFixed(1)} ${H} L ${xy[0][0].toFixed(1)} ${H} Z`;
+      const gid = 'spg' + (++__sparkSeq);
+      const stroke = isPos ? '#10b981' : '#f43f5e';
+      const fillTop = isPos ? 'rgba(16,185,129,0.34)' : 'rgba(244,63,94,0.32)';
+      const pctChg = clean[0] > 0 ? ((clean[clean.length - 1] - clean[0]) / clean[0] * 100) : 0;
+      const tip = `بداية: ${Math.round(clean[0]).toLocaleString('en-US')} → نهاية: ${Math.round(clean[clean.length - 1]).toLocaleString('en-US')} (${pctChg >= 0 ? '+' : ''}${pctChg.toFixed(2)}%)`;
+      return `<svg class="perf-spark pro-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${tip}"><title>${tip}</title><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${fillTop}"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></linearGradient></defs><line x1="${padX}" y1="${baseY}" x2="${W - padX}" y2="${baseY}" stroke="rgba(148,163,184,0.28)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/><path d="${areaD}" fill="url(#${gid})"/><path class="spark-line" d="${d}" fill="none" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle class="spark-halo" cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.2" fill="${stroke}" opacity="0.28"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.2" fill="${stroke}" stroke="#06101b" stroke-width="0.8"/></svg>`;
     };
 
     const perfHtml = perf ? `

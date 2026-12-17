@@ -52,6 +52,34 @@ body.light .mf-unav,html[data-theme="light"] .mf-unav,:root.light .mf-unav{backg
 body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-unav a.on{background:rgba(13,148,136,.12);border-color:rgba(13,148,136,.42);color:#0f766e}
 @media print{.mf-unav{display:none!important}}
 </style>
+<style id="suite-glass-teal-polish">
+:root { --suite-teal: rgba(20, 217, 178, .26); }
+html { scroll-behavior: smooth; }
+body { font-variant-numeric: tabular-nums; }
+.card, .panel, .kpi, .box, .item, section, article {
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+button, a.btn, .btn, input, select, textarea {
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease, transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #14d9b2 !important;
+  outline-offset: 2px;
+}
+* { scrollbar-width: thin; scrollbar-color: rgba(20, 217, 178, .35) transparent; }
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-thumb { background: rgba(20, 217, 178, .32); border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(20, 217, 178, .55); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
