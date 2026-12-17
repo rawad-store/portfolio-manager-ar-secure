@@ -731,6 +731,62 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .hdr .acts button:nth-child(7){grid-column:span 12}
 }
 
+
+/* === Pro Notification Reading Center v4.13 (Daily) === */
+#dlNotifSheet{background:rgba(2,6,23,.72)!important;}
+#dlNotifSheet .dl-ns-panel{
+  border-radius:24px 24px 0 0!important;
+  max-height:90dvh!important;
+  background:linear-gradient(180deg,#0c1629 0%,#08101f 100%)!important;
+  border-top:1px solid rgba(148,163,184,.24)!important;
+  box-shadow:0 -18px 48px rgba(0,0,0,.55)!important;
+  animation:dlSheetUp .24s cubic-bezier(.22,1,.36,1) both;
+}
+:root[data-theme="light"] #dlNotifSheet .dl-ns-panel{
+  background:linear-gradient(180deg,#fff 0%,#f1f5f9 100%)!important;
+}
+#dlNotifSheet .dl-ns-panel::before{
+  content:"";display:block;width:40px;height:4px;border-radius:999px;
+  background:rgba(148,163,184,.38);margin:9px auto 0;flex-shrink:0;
+}
+#dlNotifSheet .dl-ns-item{
+  border-radius:14px!important;
+  border:1px solid rgba(148,163,184,.16)!important;
+  border-inline-start:3.5px solid #38bdf8!important;
+  padding:11px 12px!important;
+  gap:10px!important;
+  animation:dlCardIn .18s cubic-bezier(.22,1,.36,1) both;
+}
+#dlNotifSheet .dl-ns-item.ok{border-inline-start-color:#10b981!important;border-color:rgba(16,185,129,.22)!important;background:rgba(6,44,34,.28)!important;}
+#dlNotifSheet .dl-ns-item.sync{border-inline-start-color:#14b8a6!important;border-color:rgba(20,184,166,.22)!important;background:rgba(10,40,42,.28)!important;}
+#dlNotifSheet .dl-ns-item.warn{border-inline-start-color:#f59e0b!important;border-color:rgba(245,158,11,.3)!important;background:rgba(50,30,6,.28)!important;}
+#dlNotifSheet .dl-ns-item.err{border-inline-start-color:#f43f5e!important;border-color:rgba(244,63,94,.32)!important;background:rgba(52,14,24,.32)!important;}
+#dlNotifSheet .dl-ni-ic{
+  flex-shrink:0;width:28px;height:28px;border-radius:10px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;
+  background:rgba(56,189,248,.16);color:#38bdf8;
+}
+#dlNotifSheet .dl-ns-item.ok .dl-ni-ic{background:rgba(16,185,129,.18);color:#34d399;}
+#dlNotifSheet .dl-ns-item.sync .dl-ni-ic{background:rgba(20,184,166,.18);color:#2dd4bf;}
+#dlNotifSheet .dl-ns-item.warn .dl-ni-ic{background:rgba(245,158,11,.2);color:#fbbf24;}
+#dlNotifSheet .dl-ns-item.err .dl-ni-ic{background:rgba(244,63,94,.2);color:#fb7185;}
+#dlNotifSheet .dl-ns-prefs input[type="checkbox"]{
+  -webkit-appearance:none!important;appearance:none!important;
+  flex-shrink:0!important;position:relative!important;
+  width:34px!important;height:20px!important;margin:0!important;
+  border-radius:999px!important;background:rgba(148,163,184,.32)!important;border:0!important;
+  cursor:pointer!important;transition:background .16s ease!important;
+}
+#dlNotifSheet .dl-ns-prefs input[type="checkbox"]::after{
+  content:"";position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:999px;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .16s cubic-bezier(.22,1,.36,1);
+}
+#dlNotifSheet .dl-ns-prefs input[type="checkbox"]:checked{background:#14b8a6!important;}
+#dlNotifSheet .dl-ns-prefs input[type="checkbox"]:checked::after{transform:translateX(-14px);}
+@keyframes dlSheetUp{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes dlCardIn{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+
 .dl-health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px 16px;border-bottom:1px solid var(--bd2);font-size:10.5px}
 .dl-hitem{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 8px;border-radius:9px;background:var(--sf2);border:1px solid var(--bd2)}
 .dl-hitem b{font-weight:700;white-space:nowrap}
@@ -805,7 +861,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
     </div>
     <div class="acts">
       <a id="lnkMf" class="btn" href="./index.html">محفظتي الاحترافية ↗</a>
-      <a id="lnkBs" class="btn" href="./indexبصيرة.html">بصيرة ↗</a>
+      <a id="lnkBs" class="btn" href="https://rawad-store.github.io/nawa-portfolio/">بصيرة ↗</a>
     </div>
   </section>
 
@@ -1006,7 +1062,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
 
   function appUrls() {
     let mf = './index.html';
-    let bs = './indexبصيرة.html';
+    let bs = 'https://rawad-store.github.io/nawa-portfolio/';
     try {
       const m = localStorage.getItem('mahfazati_url');
       if (m && new URL(m, location.href).origin === location.origin) mf = m;
@@ -3632,6 +3688,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
       <button type="button" id="dlActDiag">📋 تقرير الفحص</button>
       <button type="button" id="dlActBkExp">💾 نسخة موحّدة</button>
       <button type="button" id="dlActBkImp">📥 استعادة موحّدة</button>
+        <button type="button" id="dlActBkUndo" style="display:none">↶ تراجع</button>
       <button type="button" id="dlActClear">🗑 مسح السجل</button>
       <input type="file" id="dlBkFile" accept=".json,application/json" style="display:none">
     </div>
@@ -3870,10 +3927,102 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
 
 
   const UNIFIED_KEYS = [
-    'wlt1','basira_egx_state_v1','u_flows_v1','mf_egx_flows_v1','mf_daily_companion_v1',
-    'mf_notif_prefs_v1','bs_notif_prefs_v1','dl_notif_prefs_v1','mf_auto_pause_v1',
-    'lastBackup','mf_basira_sync_ts','mf_daily_ai_auto_v1','mf_daily_ai_model_v1'
+    // Core portfolio & stocks
+    'wlt1','basira_egx_state_v1','mf_decision_journal_v1',
+    // Market flows, history & inflation
+    'u_flows_v1','mf_egx_flows_v1','mf_egx_flows_ts_v1','mf_egx_hist_v1',
+    'mf_wealth_snaps_v1','mf_inf_v1','mf_inf_auto_v1','mf_inf_manual_v1','u_inf_v1',
+    'mf_fx_tv_src_v1','mf_fx_tv_ts_v1',
+    // Daily companion & AI metadata (NO API keys / NO lock hashes)
+    'mf_daily_companion_v1','mf_daily_companion_priv_v1','mf_daily_ai_auto_v1',
+    'mf_daily_ai_model_v1','mf_daily_ai_last_v1',
+    // Sync, backup & notification preferences
+    'mf_basira_sync_ts','mf_auto_pause_v1','lastBackup','lastRestore',
+    'mf_notif_prefs_v1','bs_notif_prefs_v1','dl_notif_prefs_v1',
+    // UI preferences & app links
+    'theme','pv','mf_hero_cur','mf_ov_layer_v1','mf_v3_alerts_open','mf_v3_spark_mode',
+    'mahfazati_url','basira_url'
   ];
+  const UNIFIED_EXCLUDED_SECRETS = ['mf_daily_ai_key_v1', 'wlt1_lock'];
+  const UNIFIED_PREV_KEY = 'mf_unified_prev_v1';
+
+  function fnv1aHex(str){
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return ('00000000' + (h >>> 0).toString(16)).slice(-8);
+  }
+
+  function canonicalJson(obj){
+    const keys = Object.keys(obj || {}).sort();
+    const out = {};
+    keys.forEach(function(k){ out[k] = obj[k]; });
+    return JSON.stringify(out);
+  }
+
+  function safeParseJson(raw){
+    try { return JSON.parse(raw); } catch(_) { return undefined; }
+  }
+
+  function summarizeDataMap(data){
+    let mfTxCount = 0, bsHoldingsCount = 0, bsTradesCount = 0, journalCount = 0, flowsCount = 0;
+    try {
+      const w = data.wlt1 ? safeParseJson(data.wlt1) : null;
+      if (w && Array.isArray(w.tx)) mfTxCount = w.tx.length;
+    } catch(_) {}
+    try {
+      const b = data.basira_egx_state_v1 ? safeParseJson(data.basira_egx_state_v1) : null;
+      if (b && Array.isArray(b.holdings)) bsHoldingsCount = b.holdings.length;
+      if (b && Array.isArray(b.tradeLog)) bsTradesCount = b.tradeLog.length;
+    } catch(_) {}
+    try {
+      const j = data.mf_decision_journal_v1 ? safeParseJson(data.mf_decision_journal_v1) : null;
+      if (Array.isArray(j)) journalCount = j.length;
+    } catch(_) {}
+    try {
+      const fl = data.u_flows_v1 ? safeParseJson(data.u_flows_v1) : (data.mf_egx_flows_v1 ? safeParseJson(data.mf_egx_flows_v1) : null);
+      if (Array.isArray(fl)) flowsCount = fl.length;
+    } catch(_) {}
+    return {
+      keysCount: Object.keys(data).length,
+      mfTxCount: mfTxCount,
+      bsHoldingsCount: bsHoldingsCount,
+      bsTradesCount: bsTradesCount,
+      journalCount: journalCount,
+      flowsCount: flowsCount
+    };
+  }
+
+  function validateCriticalKey(k, val){
+    if (typeof val !== 'string') return false;
+    if (k === 'wlt1') {
+      const w = safeParseJson(val);
+      return !!(w && typeof w === 'object' && !Array.isArray(w) && (Array.isArray(w.tx) || w.egx || w.man));
+    }
+    if (k === 'basira_egx_state_v1') {
+      const b = safeParseJson(val);
+      return !!(b && typeof b === 'object' && Array.isArray(b.holdings));
+    }
+    if (k === 'mf_decision_journal_v1' || k === 'u_flows_v1' || k === 'mf_egx_flows_v1' || k === 'mf_wealth_snaps_v1') {
+      const arr = safeParseJson(val);
+      return Array.isArray(arr);
+    }
+    if (k === 'mf_egx_hist_v1' || k === 'mf_inf_v1' || k === 'u_inf_v1' || k === 'mf_daily_companion_v1') {
+      const o = safeParseJson(val);
+      return !!(o && typeof o === 'object');
+    }
+    return true;
+  }
+
+  function updateUndoBtn(){
+    const btn = document.getElementById('dlActBkUndo');
+    if (!btn) return;
+    let has = false;
+    try { has = !!localStorage.getItem(UNIFIED_PREV_KEY); } catch(_) {}
+    btn.style.display = has ? '' : 'none';
+  }
 
   function ageLabel(ms){
     if (!ms || ms <= 0) return { txt: 'غير مسجل', cls: 'warn' };
@@ -3914,6 +4063,55 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
       '<div class="dl-hitem ' + (flDate ? 'ok' : 'warn') + '"><b>التدفقات</b><span>' + (flDate || '—') + '</span></div>' +
       '<div class="dl-hitem ' + bkA.cls + '"><b>النسخة</b><span>' + bkA.txt + '</span></div>' +
       '<div class="dl-hitem" style="grid-column:span 2"><b>آخر تحليل Gemini / AI</b><span>' + aiTxt + '</span></div>';
+    updateUndoBtn();
+  }
+
+  function snapshotCurrentForUndo(){
+    try {
+      const snap = {};
+      UNIFIED_KEYS.forEach(function(k){
+        const v = localStorage.getItem(k);
+        if (v !== null) snap[k] = v;
+      });
+      localStorage.setItem(UNIFIED_PREV_KEY, JSON.stringify({ savedAt: Date.now(), data: snap }));
+      return true;
+    } catch(_) {
+      // Fallback: save only core keys if quota is tight
+      try {
+        const core = {};
+        ['wlt1','basira_egx_state_v1','mf_decision_journal_v1'].forEach(function(k){
+          const v = localStorage.getItem(k);
+          if (v !== null) core[k] = v;
+        });
+        localStorage.setItem(UNIFIED_PREV_KEY, JSON.stringify({ savedAt: Date.now(), coreOnly: true, data: core }));
+        return true;
+      } catch(__) { return false; }
+    }
+  }
+
+  function undoUnifiedRestore(){
+    try {
+      const raw = localStorage.getItem(UNIFIED_PREV_KEY);
+      if (!raw) { push('لا توجد لقطة سابقة للتراجع', 'warn', { cat: 'save', src: 'نسخ احتياطي', toast: true }); return; }
+      const snap = safeParseJson(raw);
+      if (!snap || !snap.data || typeof snap.data !== 'object') throw new Error('اللقطة تالفة');
+      const d = new Date(snap.savedAt || Date.now()).toLocaleString('ar-EG');
+      if (!confirm('التراجع عن آخر استعادة وإرجاع البيانات المحفوظة قبلها؟\nتاريخ اللقطة: ' + d)) return;
+      let count = 0;
+      Object.keys(snap.data).forEach(function(k){
+        if (UNIFIED_KEYS.indexOf(k) >= 0 && typeof snap.data[k] === 'string') {
+          localStorage.setItem(k, snap.data[k]);
+          count++;
+        }
+      });
+      localStorage.removeItem(UNIFIED_PREV_KEY);
+      try { if ('BroadcastChannel' in window) new BroadcastChannel('mf_basira_sync_v1').postMessage({ type: 'UNIFIED_RESTORE', src: 'تراجع', msg: 'تم التراجع عن آخر استعادة (' + count + ' مفتاحاً)' }); } catch(_) {}
+      push('تم التراجع وإرجاع اللقطة السابقة (' + count + ' مفتاحاً)', 'ok', { cat: 'save', src: 'نسخ احتياطي', toast: true });
+      if (window.__dlActions) window.__dlActions.refresh();
+      updateHealthGrid();
+    } catch(err) {
+      push('تعذر التراجع: ' + (err && err.message ? err.message : 'خطأ'), 'err', { cat: 'save', src: 'نسخ احتياطي', toast: true });
+    }
   }
 
   function exportUnifiedBackup(){
@@ -3923,11 +4121,17 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
         const v = localStorage.getItem(k);
         if (v !== null) data[k] = v;
       });
+      const summary = summarizeDataMap(data);
+      const checksum = fnv1aHex(canonicalJson(data));
       const payload = {
         app: 'mahfazati_basira_daily_unified',
+        schemaVersion: 2,
         version: 'v4.12',
         exportedAt: new Date().toISOString(),
-        keysCount: Object.keys(data).length,
+        keysCount: summary.keysCount,
+        summary: summary,
+        excludedSecrets: UNIFIED_EXCLUDED_SECRETS,
+        checksum: checksum,
         data: data
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -3938,7 +4142,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
       localStorage.setItem('lastBackup', String(Date.now()));
-      push('تم تنزيل النسخة الاحتياطية الموحّدة (' + payload.keysCount + ' مفتاحاً)', 'ok', { cat: 'save', src: 'نسخ احتياطي', toast: true });
+      push('تم تنزيل النسخة الموحّدة v2 (' + summary.keysCount + ' مفتاحاً · بصمة ' + checksum + ')', 'ok', { cat: 'save', src: 'نسخ احتياطي', toast: true });
       updateHealthGrid();
     } catch(err) {
       push('تعذر إنشاء النسخة الاحتياطية الموحّدة', 'err', { cat: 'save', src: 'نسخ احتياطي', toast: true });
@@ -3947,24 +4151,90 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
 
   function importUnifiedBackup(file){
     if (!file) return;
+    if (file.size > 15 * 1024 * 1024) {
+      push('فشل الاستعادة: حجم الملف يتجاوز 15 ميجابايت', 'err', { cat: 'save', src: 'نسخ احتياطي', toast: true });
+      return;
+    }
     const reader = new FileReader();
     reader.onload = function(){
       try {
-        const parsed = JSON.parse(String(reader.result || ''));
-        if (!parsed || parsed.app !== 'mahfazati_basira_daily_unified' || !parsed.data || typeof parsed.data !== 'object') {
-          throw new Error('صيغة الملف غير مطابقة للنسخة الموحّدة');
-        }
-        let restored = 0;
-        Object.keys(parsed.data).forEach(function(k){
-          if (UNIFIED_KEYS.indexOf(k) >= 0 && typeof parsed.data[k] === 'string') {
-            localStorage.setItem(k, parsed.data[k]);
-            restored++;
+        const rawText = String(reader.result || '').replace(/^\uFEFF/, '').trim();
+        const parsed = JSON.parse(rawText);
+        if (!parsed || typeof parsed !== 'object') throw new Error('ملف JSON غير صالح');
+
+        let mode = '';
+        let toRestore = {};
+        let metaLine = '';
+
+        if (parsed.app === 'mahfazati_basira_daily_unified' && parsed.data && typeof parsed.data === 'object') {
+          mode = 'unified';
+          let chkStatus = 'غير متوفرة (v1)';
+          if (parsed.checksum) {
+            const actual = fnv1aHex(canonicalJson(parsed.data));
+            if (actual !== String(parsed.checksum).toLowerCase()) {
+              throw new Error('بصمة سلامة الملف غير مطابقة — الملف تالف أو معدّل');
+            }
+            chkStatus = 'مطابقة ✓ (' + actual + ')';
           }
+          const skipped = [];
+          Object.keys(parsed.data).forEach(function(k){
+            if (UNIFIED_KEYS.indexOf(k) >= 0 && typeof parsed.data[k] === 'string') {
+              if (validateCriticalKey(k, parsed.data[k])) {
+                toRestore[k] = parsed.data[k];
+              } else {
+                skipped.push(k);
+              }
+            }
+          });
+          const s = summarizeDataMap(toRestore);
+          if (!s.keysCount) throw new Error('الملف لا يحتوي بيانات صالحة للاستعادة');
+          const dt = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString('ar-EG') : 'غير محدد';
+          metaLine = 'نسخة موحّدة (' + (parsed.schemaVersion ? 'v' + parsed.schemaVersion : 'v1') + ')\n'
+            + '• تاريخ التصدير: ' + dt + '\n'
+            + '• البصمة: ' + chkStatus + '\n'
+            + '• المفاتيح الصالحة: ' + s.keysCount + (skipped.length ? ' (تم تجاهل غير صالح: ' + skipped.length + ')' : '') + '\n'
+            + '• عمليات محفظتي: ' + s.mfTxCount + ' · أسهم بصيرة: ' + s.bsHoldingsCount + ' · صفقات: ' + s.bsTradesCount + '\n'
+            + '• سجل القرارات: ' + s.journalCount + ' · التدفقات: ' + s.flowsCount;
+        } else if (Array.isArray(parsed.holdings)) {
+          mode = 'basira';
+          const cleanStr = JSON.stringify(parsed);
+          if (!validateCriticalKey('basira_egx_state_v1', cleanStr)) throw new Error('بيانات بصيرة غير صالحة');
+          toRestore['basira_egx_state_v1'] = cleanStr;
+          metaLine = 'نسخة «بصيرة» منفصلة\n• الأسهم: ' + parsed.holdings.length + ' · الصفقات: ' + (Array.isArray(parsed.tradeLog) ? parsed.tradeLog.length : 0);
+        } else if (parsed.egx || Array.isArray(parsed.tx) || parsed.man) {
+          mode = 'mahfazati';
+          const cleanStr = JSON.stringify(parsed);
+          if (!validateCriticalKey('wlt1', cleanStr)) throw new Error('بيانات محفظتي غير صالحة');
+          toRestore['wlt1'] = cleanStr;
+          metaLine = 'نسخة «محفظتي» منفصلة\n• العمليات: ' + (Array.isArray(parsed.tx) ? parsed.tx.length : 0) + ' · أسهم البورصة: ' + (parsed.egx && Array.isArray(parsed.egx.h) ? parsed.egx.h.length : 0);
+        } else {
+          throw new Error('صيغة الملف غير معروفة (يدعم النسخة الموحّدة ونسخ محفظتي وبصيرة)');
+        }
+
+        if (!confirm('تأكيد الاستعادة (سيُحفظ نسخ تلقائي للتراجع قبل الكتابة):\n\n' + metaLine + '\n\nهل تريد المتابعة؟')) {
+          push('تم إلغاء الاستعادة', 'info', { cat: 'save', src: 'نسخ احتياطي', toast: true });
+          return;
+        }
+
+        snapshotCurrentForUndo();
+        let restored = 0;
+        Object.keys(toRestore).forEach(function(k){
+          if (k === 'lastBackup') return; // preserve local lastBackup unless user exported
+          localStorage.setItem(k, toRestore[k]);
+          restored++;
         });
-        if (!restored) throw new Error('الملف لا يحتوي بيانات صالحة');
-        localStorage.setItem('lastBackup', String(Date.now()));
-        try { if ('BroadcastChannel' in window) new BroadcastChannel('mf_basira_sync_v1').postMessage({ type: 'UNIFIED_RESTORE', src: 'استعادة موحّدة', msg: 'تمت استعادة نسخة احتياطية موحّدة (' + restored + ' مفتاحاً)' }); } catch(_) {}
-        push('تمت استعادة النسخة الموحّدة بنجاح (' + restored + ' مفتاحاً)', 'ok', { cat: 'save', src: 'نسخ احتياطي', toast: true });
+        localStorage.setItem('lastRestore', String(Date.now()));
+        if (toRestore['basira_egx_state_v1']) localStorage.removeItem('mf_basira_sync_ts');
+        try {
+          if ('BroadcastChannel' in window) {
+            new BroadcastChannel('mf_basira_sync_v1').postMessage({
+              type: mode === 'unified' ? 'UNIFIED_RESTORE' : (mode === 'basira' ? 'BASIRA_RESTORE' : 'MF_RESTORE'),
+              src: 'استعادة موحّدة',
+              msg: 'تمت استعادة ' + restored + ' مفتاحاً'
+            });
+          }
+        } catch(_) {}
+        push('تمت الاستعادة بنجاح (' + restored + ' مفتاحاً) — يمكنك التراجع من زر ↶', 'ok', { cat: 'save', src: 'نسخ احتياطي', toast: true });
         if (window.__dlActions) window.__dlActions.refresh();
         updateHealthGrid();
       } catch(err) {

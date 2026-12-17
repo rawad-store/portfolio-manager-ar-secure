@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040914">
+<title>بوابة محفظتي وبصيرة</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{
+  --bg:#040914;--sf:#0b1426;--sf2:#111d36;--bd:rgba(45,212,191,.24);--bd2:rgba(148,163,184,.16);
+  --tx:#f1f5f9;--mu:#94a3b8;--ac:#2dd4bf;--ac2:#38bdf8;--up:#34d399;--au:#fbbf24;--dn:#fb7185;
+}
+:root[data-theme="light"]{
+  --bg:#f3f6fb;--sf:#fff;--sf2:#f1f5f9;--bd:rgba(13,148,136,.25);--bd2:rgba(15,23,42,.1);
+  --tx:#0f172a;--mu:#64748b;--ac:#0d9488;--ac2:#0284c7;--up:#059669;--au:#b45309;--dn:#e11d48;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font:14px/1.55 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px;display:grid;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:grid;gap:2px}
+.brand h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px}
+.brand small{color:var(--mu);font-size:11.5px;font-weight:600}
+.acts{display:flex;gap:6px}
+.ibtn{background:var(--sf);border:1px solid var(--bd2);border-radius:11px;min-height:38px;padding:0 12px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px 13px;display:grid;gap:3px}
+.kpi small{color:var(--mu);font-size:11px;font-weight:700}
+.kpi b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{font-size:11px;font-weight:700}
+.up{color:var(--up)}.au{color:var(--au)}.dn{color:var(--dn)}.mu{color:var(--mu)}
+body.pv .priv{filter:blur(7px);user-select:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.app{background:var(--sf);border:1px solid var(--bd2);border-radius:18px;padding:14px;display:grid;gap:6px;transition:border-color .14s ease,transform .12s ease}
+.app:active{transform:scale(.985)}
+.app.pri{border-color:var(--bd);background:linear-gradient(150deg,var(--sf2),var(--sf))}
+.app-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.app-ic{font-size:22px}
+.app b{font-size:15px;font-weight:800}
+.app p{margin:0;color:var(--mu);font-size:12px;line-height:1.45}
+.pill{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd2)}
+.alert-box{background:var(--sf);border:1px solid var(--bd2);border-radius:15px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}
+.alert-box div{min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>🧭 بوابة محفظتي وبصيرة</h1>
+      <small id="subLine">تحميل سريع للملخص التنفيذي</small>
+    </div>
+    <div class="acts">
+      <button type="button" class="ibtn" id="btnPv">👁</button>
+      <button type="button" class="ibtn" id="btnTh">☀/🌙</button>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpiBox">
+    <div class="kpi"><small>إجمالي الثروة (محفظتي)</small><b class="priv" id="kTotal">—</b><span class="mu" id="kNet">الصافي: —</span></div>
+    <div class="kpi"><small>محفظة البورصة (بصيرة)</small><b class="priv" id="kBs">—</b><span id="kBsSub" class="mu">الأسهم + الكاش</span></div>
+    <div class="kpi"><small>الفائض الحر الآمن</small><b class="priv" id="kFree">—</b><span id="kZk" class="mu">الزكاة: —</span></div>
+    <div class="kpi"><small>حالة النظام والتزامن</small><b id="kSync">—</b><span id="kConn" class="mu">الاتصال</span></div>
+  </section>
+
+  <div class="alert-box" id="lastAlertBox">
+    <div id="lastAlertTxt">لا توجد تنبيهات مسجّلة بعد.</div>
+    <a class="pill" href="./daily.html">السجل ↗</a>
+  </div>
+
+  <section class="grid">
+    <a class="app pri" href="./daily.html">
+      <div class="app-hd"><span class="app-ic">📋</span><span class="pill">v4.12</span></div>
+      <b>لوحة القرار اليومي</b>
+      <p>الخلاصة التنفيذية، مؤشر الصحة، السجل الموحّد، النسخة الاحتياطية، والتحليل الذكي.</p>
+    </a>
+    <a class="app pri" href="./index.html">
+      <div class="app-hd"><span class="app-ic">💼</span><span class="pill">v341</span></div>
+      <b>محفظتي الاحترافية</b>
+      <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي الديناميكي التلقائي.</p>
+    </a>
+    <a class="app pri" href="https://rawad-store.github.io/nawa-portfolio/">
+      <div class="app-hd"><span class="app-ic">📈</span><span class="pill">v138</span></div>
+      <b>بصيرة للبورصة</b>
+      <p>الأسعار الحية، رادار التركّز، حركة المستثمرين، والتحليل الفني.</p>
+    </a>
+    <a class="app" href="./journal.html">
+      <div class="app-hd"><span class="app-ic">📓</span><span class="pill">جديد</span></div>
+      <b>سجل القرارات الاستثمارية</b>
+      <p>توثيق أسباب الشراء والبيع ومراجعة النتائج بعد 30 و90 و180 يوماً.</p>
+    </a>
+    <a class="app" href="./real_return.html">
+      <div class="app-hd"><span class="app-ic">📐</span><span class="pill">جديد</span></div>
+      <b>حاسبة العائد الحقيقي</b>
+      <p>العائد الفعلي لكل فئة بعد خصم التضخم وتغيّر سعر الصرف والزكاة.</p>
+    </a>
+    <a class="app" href="./daily.html?prefillSim=1">
+      <div class="app-hd"><span class="app-ic">💡</span><span class="pill">اختصار</span></div>
+      <b>محاكي ضخ السيولة</b>
+      <p>فتح مباشر لتوزيع الفائض الحر الآمن وفق الأوزان الاستراتيجية.</p>
+    </a>
+  </section>
+</div>
+<script>
+(function(){
+  const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+  const fmt=v=>Math.round(num(v)).toLocaleString('en-US');
+  const rj=k=>{try{const s=localStorage.getItem(k);return s&&(s[0]==='{'||s[0]==='[')?JSON.parse(s):null}catch(_){return null}};
+  const applyTh=t=>{document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f3f6fb':'#040914')};
+  applyTh((()=>{try{return localStorage.getItem('theme')||'dark'}catch(_){return 'dark'}})());
+  const pv=(()=>{try{return localStorage.getItem('mf_daily_companion_priv_v1')==='1'}catch(_){return false}})();
+  document.body.classList.toggle('pv',pv);
+  document.getElementById('btnTh').onclick=()=>{const n=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';applyTh(n);try{localStorage.setItem('theme',n)}catch(_){}};
+  document.getElementById('btnPv').onclick=()=>{const n=!document.body.classList.contains('pv');document.body.classList.toggle('pv',n);try{localStorage.setItem('mf_daily_companion_priv_v1',n?'1':'0')}catch(_){}};
+
+  const w=rj('wlt1'), b=rj('basira_egx_state_v1');
+  let tot=0,cash=0,zkRem=0,re3=0,reLiab=0,bsTot=0,bsMv=0;
+  if(w){
+    const usd=num(w.usd)||50, oz=num(w.oz)||0, gp=(oz/31.1034768)*usd;
+    const tx=Array.isArray(w.tx)?w.tx:[], im=Array.isArray(w.im)?w.im:[];
+    const goldV=tx.filter(x=>x&&x[0]==='Gold').reduce((s,x)=>s+num(x[4]),0)*gp;
+    const fx={USD:usd,QAR:usd/3.64,SAR:usd/3.75,EGP:1};
+    cash=(Array.isArray(w.cash)?w.cash:[]).reduce((s,c)=>s+num(c&&c[2])*(fx[c&&c[1]]||0),0)+im.reduce((s,m)=>s+num(m&&m.a&&m.a.Cash),0);
+    const re=tx.filter(x=>x&&x[0]==='RealEstate').reduce((s,x)=>s+num(x[5]),0)+im.reduce((s,m)=>s+num(m&&m.a&&m.a.RealEstate),0);
+    const egx=num(w.man&&w.man.sm)+num(w.man&&w.man.sc);
+    const cr=num(w.man&&w.man.cr)*usd, cert=num(w.cert&&w.cert.c), lib=num(w.man&&w.man.lv);
+    tot=goldV+cash+re+egx+cr+cert+lib;
+    const zkBase=w.zk&&w.zk.base!=null?num(w.zk.base):Math.max(0,tot-re);
+    zkRem=Math.max(0,zkBase*0.025-num(w.zk&&w.zk.paid));
+    const reMo=num(w.re&&w.re.mo), reN=num(w.re&&w.re.n), reUp=num(w.re&&w.re.up);
+    const rawRx=w.re&&w.re.x;
+    const reEx=Array.isArray(rawRx)?rawRx.reduce((s,x)=>s+num(x&&(x[2]!=null?x[2]:x[1])),0):num(rawRx)*reMo;
+    reLiab=Math.max(0,(reUp+reMo*reN+reEx)-re);
+    re3=reMo>0&&reLiab>0?reMo*3:0;
+    const free=cash-zkRem-re3;
+    document.getElementById('kTotal').textContent=fmt(tot)+' ج.م';
+    document.getElementById('kNet').innerHTML='الصافي: <span class="priv">'+fmt(tot-reLiab-zkRem)+' ج.م</span>';
+    document.getElementById('kFree').textContent=fmt(free)+' ج.م';
+    document.getElementById('kFree').className='priv '+(free>=0?'up':'dn');
+    document.getElementById('kZk').textContent=zkRem>0?'الزكاة المتبقية: '+fmt(zkRem):'الزكاة مسددة ✓';
+    const reg=w.allocAuto&&w.allocAuto.regime?w.allocAuto.regime:'';
+    if(reg)document.getElementById('subLine').textContent='النظام الاقتصادي: '+reg;
+  }
+  if(b&&Array.isArray(b.holdings)){
+    bsMv=b.holdings.reduce((s,h)=>s+num(h.qty!=null?h.qty:h.shares)*(num(h.price)||num(h.cost)||0),0);
+    const bc=num(b.capital&&b.capital.cash);
+    bsTot=bsMv+bc;
+    document.getElementById('kBs').textContent=fmt(bsTot)+' ج.م';
+    document.getElementById('kBsSub').textContent=b.holdings.length+' أسهم · كاش '+fmt(bc);
+  }
+  const diff=w&&b?Math.abs(num(w.man&&w.man.sm)-bsMv):0;
+  const syncEl=document.getElementById('kSync');
+  if(!w&&!b){syncEl.textContent='فارغ';syncEl.className='au'}
+  else if(w&&b&&diff>Math.max(50,bsMv*0.01)){syncEl.textContent='تعارض!';syncEl.className='dn'}
+  else{syncEl.textContent='متطابق ✓';syncEl.className='up'}
+  document.getElementById('kConn').textContent=navigator.onLine!==false?'● متصل بالإنترنت':'● غير متصل';
+  document.getElementById('kConn').className=navigator.onLine!==false?'up':'au';
+
+  const logs=[];
+  ['mf_notif_log_v1','bs_notif_log_v1','dl_notif_log_v1'].forEach(k=>{
+    const a=rj(k);if(Array.isArray(a))a.slice(0,5).forEach(x=>{if(x&&(x.msg||x.text))logs.push({m:x.msg||x.text,t:num(x.ts||x.t)})});
+  });
+  logs.sort((a,b)=>b.t-a.t);
+  if(logs.length)document.getElementById('lastAlertTxt').textContent='🔔 '+logs[0].m;
+})();
+</script>
+</body>
+</html>

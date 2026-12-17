@@ -1,0 +1,45 @@
+{
+  "name": "منظومة محفظتي وبصيرة",
+  "short_name": "محفظتي وبصيرة",
+  "description": "نظام شخصي متكامل لإدارة الثروة والبورصة والقرارات اليومية والعائد الحقيقي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./hub.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#040914",
+  "theme_color": "#040914",
+  "shortcuts": [
+    {
+      "name": "لوحة القرار اليومي",
+      "short_name": "اليومي",
+      "description": "ملخص القرار اليومي ومؤشر الصحة والتنبيهات الموحّدة",
+      "url": "./daily.html"
+    },
+    {
+      "name": "محفظتي الاحترافية",
+      "short_name": "محفظتي",
+      "description": "إدارة الأصول والزكاة والتوزيع الاستراتيجي",
+      "url": "./index.html"
+    },
+    {
+      "name": "محاكي ضخ السيولة",
+      "short_name": "المحاكي",
+      "description": "توزيع الفائض الحر الآمن وفق الخطة الاستراتيجية",
+      "url": "./daily.html?prefillSim=1"
+    },
+    {
+      "name": "سجل القرارات",
+      "short_name": "السجل",
+      "description": "توثيق ومراجعة قرارات الشراء والبيع",
+      "url": "./journal.html"
+    },
+    {
+      "name": "العائد الحقيقي",
+      "short_name": "الحقيقي",
+      "description": "قياس العائد بعد التضخم وسعر الصرف والزكاة",
+      "url": "./real_return.html"
+    }
+  ]
+}

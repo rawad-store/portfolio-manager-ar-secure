@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040914">
+<title>حاسبة العائد الحقيقي</title>
+<style>
+:root{
+  --bg:#040914;--sf:#0b1426;--sf2:#111d36;--bd:rgba(45,212,191,.24);--bd2:rgba(148,163,184,.16);
+  --tx:#f1f5f9;--mu:#94a3b8;--ac:#2dd4bf;--up:#34d399;--au:#fbbf24;--dn:#fb7185;
+}
+:root[data-theme="light"]{
+  --bg:#f3f6fb;--sf:#fff;--sf2:#f1f5f9;--bd:rgba(13,148,136,.25);--bd2:rgba(15,23,42,.1);
+  --tx:#0f172a;--mu:#64748b;--ac:#0d9488;--up:#059669;--au:#b45309;--dn:#e11d48;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font:14px/1.55 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+button,a,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 50px;display:grid;gap:14px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:13px 15px}
+.hdr h1{margin:0;font-size:17.5px;font-weight:800}
+.btn{background:var(--sf2);border:1px solid var(--bd2);border-radius:11px;min-height:36px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.card{background:var(--sf);border:1px solid var(--bd2);border-radius:18px;padding:14px 15px;display:grid;gap:10px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.inputs label{display:grid;gap:4px;font-size:11.5px;font-weight:700;color:var(--mu)}
+.inputs input{background:var(--sf2);border:1px solid var(--bd2);border-radius:10px;padding:8px 10px;color:var(--tx);font-size:13px;direction:ltr}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--bd2);text-align:right}
+th{color:var(--mu);font-size:11px;font-weight:800}
+td input{width:76px;background:var(--sf2);border:1px solid var(--bd2);border-radius:8px;padding:4px 6px;direction:ltr;text-align:center;color:var(--tx)}
+.up{color:var(--up);font-weight:800}.dn{color:var(--dn);font-weight:800}.au{color:var(--au);font-weight:800}.mu{color:var(--mu)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}
+.st{background:var(--sf2);border:1px solid var(--bd2);border-radius:13px;padding:10px 12px;display:grid;gap:2px}
+.st small{font-size:11px;color:var(--mu);font-weight:700}
+.st b{font-size:17px;font-weight:800}
+.bar-wrap{height:7px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden;margin-top:4px}
+.bar{height:100%;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <h1>📐 حاسبة العائد الحقيقي (بعد التضخم والزكاة والصرف)</h1>
+    <div style="display:flex;gap:6px">
+      <a class="btn" href="./hub.html">🧭 البوابة</a>
+      <button type="button" class="btn" id="btnTh">☀/🌙</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="inputs">
+      <label>التضخم السنوي في مصر (%)<input id="inInf" type="number" step="0.1" value="14.3"></label>
+      <label>تغيّر سعر الدولار/الجنيه سنوياً (%)<input id="inFx" type="number" step="0.1" value="14.0"></label>
+      <label>نسبة الزكاة السنوية (%)<input id="inZk" type="number" step="0.1" value="2.5"></label>
+    </div>
+    <div class="mu" style="font-size:11.5px">تُسحب أوزان محفظتك تلقائياً من <code>wlt1</code> عند توفرها، ويمكنك تعديل العائد الاسمي المتوقع لكل فئة لرؤية العائد الحقيقي فوراً.</div>
+  </section>
+
+  <section class="sum" id="sumBox"></section>
+
+  <section class="card" style="overflow-x:auto">
+    <table>
+      <thead><tr><th>الفئة</th><th>الوزن %</th><th>الاسمي %</th><th>بعد الزكاة %</th><th>الحقيقي بالجنيه %</th><th>بالدولار %</th></tr></thead>
+      <tbody id="tblBody"></tbody>
+    </table>
+  </section>
+</div>
+<script>
+(function(){
+  const applyTh=t=>document.documentElement.setAttribute('data-theme',t);
+  applyTh((()=>{try{return localStorage.getItem('theme')||'dark'}catch(_){return 'dark'}})());
+  document.getElementById('btnTh').onclick=()=>{const n=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';applyTh(n);try{localStorage.setItem('theme',n)}catch(_){}};
+  const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+
+  const rows=[
+    {k:'Gold',name:'الذهب',w:20,nom:18,zk:true},
+    {k:'Stocks',name:'البورصة المصرية',w:25,nom:24,zk:true},
+    {k:'Cert',name:'شهادة فيصل',w:15,nom:20,zk:true},
+    {k:'Cash',name:'النقدية',w:23,nom:10,zk:true},
+    {k:'RE',name:'العقار (استثماري/سكن)',w:12,nom:16,zk:false},
+    {k:'Crypto',name:'كريبتو',w:5,nom:15,zk:true}
+  ];
+
+  // Auto-hydrate from wlt1 macro & alloc
+  try{
+    const w=JSON.parse(localStorage.getItem('wlt1')||'null');
+    if(w&&w.alloc){
+      rows.forEach(r=>{if(num(w.alloc[r.k])>0)r.w=num(w.alloc[r.k])});
+    }
+    if(w&&w.allocAuto&&w.allocAuto.macro){
+      if(num(w.allocAuto.macro.egyptInf)>0)document.getElementById('inInf').value=num(w.allocAuto.macro.egyptInf);
+      if(num(w.allocAuto.macro.cbeRate)>0)rows.find(r=>r.k==='Cert').nom=num(w.allocAuto.macro.cbeRate);
+    }
+  }catch(_){}
+
+  function calc(){
+    const inf=num(document.getElementById('inInf').value)/100;
+    const fx=num(document.getElementById('inFx').value)/100;
+    const zkR=num(document.getElementById('inZk').value)/100;
+    let wSum=0, wNom=0, wRealEgp=0, wRealUsd=0;
+    const tbody=document.getElementById('tblBody');
+    tbody.innerHTML=rows.map((r,i)=>{
+      const nom=r.nom/100;
+      const afterZk=r.zk?nom-zkR:nom;
+      const realEgp=((1+afterZk)/(1+inf)-1)*100;
+      const realUsd=((1+afterZk)/(1+fx)-1)*100;
+      wSum+=r.w; wNom+=r.w*r.nom; wRealEgp+=r.w*realEgp; wRealUsd+=r.w*realUsd;
+      const cls=v=>v>=0?'up':'dn';
+      const barW=Math.min(100,Math.abs(realEgp)*4);
+      return `<tr>
+        <td><b>${r.name}</b></td>
+        <td><input type="number" step="1" value="${r.w}" data-i="${i}" data-f="w"></td>
+        <td><input type="number" step="0.5" value="${r.nom}" data-i="${i}" data-f="nom"></td>
+        <td class="${cls(afterZk*100)}">${(afterZk*100).toFixed(1)}%</td>
+        <td class="${cls(realEgp)}">${realEgp>=0?'+':''}${realEgp.toFixed(1)}%<div class="bar-wrap"><div class="bar" style="width:${barW}%;background:${realEgp>=0?'var(--up)':'var(--dn)'}"></div></div></td>
+        <td class="${cls(realUsd)}">${realUsd>=0?'+':''}${realUsd.toFixed(1)}%</td>
+      </tr>`;
+    }).join('');
+    const d=wSum||1;
+    const avgNom=wNom/d, avgRE=wRealEgp/d, avgRU=wRealUsd/d;
+    document.getElementById('sumBox').innerHTML=
+      `<div class="st"><small>العائد الاسمي المرجّح</small><b>${avgNom>=0?'+':''}${avgNom.toFixed(1)}%</b></div>`+
+      `<div class="st"><small>الحقيقي بعد التضخم والزكاة</small><b class="${avgRE>=0?'up':'dn'}">${avgRE>=0?'+':''}${avgRE.toFixed(1)}%</b></div>`+
+      `<div class="st"><small>العائد المقوّم بالدولار</small><b class="${avgRU>=0?'up':'dn'}">${avgRU>=0?'+':''}${avgRU.toFixed(1)}%</b></div>`;
+  }
+
+  document.getElementById('tblBody').addEventListener('change',e=>{
+    const i=e.target.dataset.i, f=e.target.dataset.f;
+    if(i===undefined||!f)return;
+    rows[Number(i)][f]=num(e.target.value);
+    calc();
+  });
+  ['inInf','inFx','inZk'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+  calc();
+})();
+</script>
+</body>
+</html>
