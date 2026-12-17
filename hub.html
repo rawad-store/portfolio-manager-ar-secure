@@ -778,9 +778,9 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   // Greeting + Date subtitle
   try{
     const now=new Date();
-    const hr=now.getHours();
+    const hr=(window.mfCairoHour?window.mfCairoHour(now):now.getHours());
     const greet=hr<12?'صباح الخير':hr<18?'مساء النور':'مساء الخير';
-    const dStr=now.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    const dStr=now.toLocaleDateString('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',year:'numeric'});
     document.getElementById('todayLine').textContent=greet+' • '+dStr;
   }catch(_){}
 
@@ -1177,8 +1177,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         kZ.innerHTML='<bdi dir="ltr">'+fmt(zkRem)+'</bdi> ج.م';
         kZ.className='priv au';
         zkBar.style.background='var(--au)';
-        const due=w.zk&&w.zk.due?Date.parse(w.zk.due):0;
-        const dLeft=due?Math.ceil((due-Date.now())/86400000):null;
+        const dLeft=(w.zk&&w.zk.due&&window.mfDaysUntil)?window.mfDaysUntil(w.zk.due):null;
         document.getElementById('kZkSub').textContent=(dLeft!=null?(dLeft<0?'متأخرة '+Math.abs(dLeft)+' يوم':'باقي '+dLeft+' يوم'):'متبقية للحول الحالي')+' · مسدد '+Math.round(zkPct)+'%';
       }else{
         kZ.textContent='مسددة ✓';kZ.className='up';
