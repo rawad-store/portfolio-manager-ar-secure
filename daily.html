@@ -817,6 +817,64 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
 }
 #mfNotifSheet,#bsNotifSheet,#dlNotifSheet{contain:layout style}
 
+
+#dlNotifSheet input#dlAutoPauseChk,
+#dlNotifSheet .dl-pause-row input[type="checkbox"]{
+  -webkit-appearance:none!important;appearance:none!important;
+  flex-shrink:0!important;position:relative!important;
+  width:38px!important;height:22px!important;margin:0!important;
+  border-radius:999px!important;background:rgba(148,163,184,.32)!important;border:0!important;
+  cursor:pointer!important;transition:background .16s ease!important;
+}
+#dlNotifSheet input#dlAutoPauseChk::after,
+#dlNotifSheet .dl-pause-row input[type="checkbox"]::after{
+  content:"";position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:999px;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .16s cubic-bezier(.22,1,.36,1);
+}
+#dlNotifSheet input#dlAutoPauseChk:checked,
+#dlNotifSheet .dl-pause-row input[type="checkbox"]:checked{background:#f59e0b!important;}
+#dlNotifSheet input#dlAutoPauseChk:checked::after,
+#dlNotifSheet .dl-pause-row input[type="checkbox"]:checked::after{transform:translateX(-16px);}
+#dlNotifSheet .dl-ns-prefs{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(98px,1fr))!important;
+  gap:6px 8px!important;align-items:center!important;
+}
+#dlNotifSheet .dl-ns-prefs label{
+  justify-content:space-between!important;padding:5px 8px!important;border-radius:10px!important;
+  background:rgba(148,163,184,.07)!important;border:1px solid rgba(148,163,184,.12)!important;
+  font-size:11px!important;font-weight:700!important;
+}
+
+
+/* === Interactive Tap-to-Dismiss Notifications (Daily) === */
+#dlNotifSheet .dl-ns-hint{
+  font-size:10.5px;font-weight:700;opacity:.62;text-align:center;
+  padding:2px 8px 6px;user-select:none;
+}
+#dlNotifSheet .dl-ns-item{
+  cursor:pointer!important;
+  user-select:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+  transition:transform .19s cubic-bezier(.22,1,.36,1),opacity .17s ease,background .12s ease!important;
+}
+#dlNotifSheet .dl-ns-item:active{transform:scale(.982)!important;background:rgba(148,163,184,.14)!important;}
+#dlNotifSheet .dl-ns-item.dismissing{
+  opacity:0!important;
+  transform:translate3d(-34px,0,0) scale(.96)!important;
+  pointer-events:none!important;
+}
+#dlNotifSheet .dl-ni-del{
+  flex-shrink:0;width:24px;height:24px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;opacity:.48;margin-top:2px;
+  border:1px solid rgba(148,163,184,.2);background:rgba(148,163,184,.08);
+  transition:opacity .12s ease,background .12s ease,color .12s ease;
+}
+#dlNotifSheet .dl-ns-item:active .dl-ni-del,
+#dlNotifSheet .dl-ns-item:hover .dl-ni-del{
+  opacity:.95;background:rgba(244,63,94,.2);color:#fb7185;border-color:rgba(244,63,94,.4);
+}
+
 </style>
 </head>
 <body>
@@ -841,7 +899,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
       <button type="button" class="pri" id="btnCopy">📋 نسخ ملخص القرار</button>
       <button type="button" id="btnDemo" title="معاينة اللوحة ببيانات افتراضية بدون المساس ببياناتك">🧪 معاينة تجريبية</button>
       <button type="button" id="btnPriv">👁 إخفاء الأرقام</button>
-      <button type="button" id="btnTheme">☀/🌙</button>
+      <button type="button" id="btnTheme" title="تبديل المظهر" style="white-space:nowrap">🌓 المظهر</button>
       <button type="button" id="btnPrint" title="طباعة أو حفظ التقرير كملف PDF">🖨 PDF</button>
       <button type="button" id="btnRefresh">↻ تحديث</button>
       <button type="button" id="dlNotifBtn" title="مركز التنبيهات والمزامنة" aria-label="مركز التنبيهات">🔔 التنبيهات<span class="dl-ndot" id="dlConnDot"></span><span class="dl-nbadge" id="dlNotifBadge">0</span></button>
@@ -855,13 +913,16 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
 
   <section class="card apps-strip" id="secApps" style="--stagger:1">
     <div class="apps-strip-info">
-      <b>🔗 التطبيقان المرتبطان</b>
+      <b>🔗 التطبيقات المرتبطة</b>
       <span class="badge ac">للقراءة فقط</span>
       <span class="card-sub" style="font-size:11.5px">بيانات محلية آمنة دون أي تعديل</span>
     </div>
-    <div class="acts">
+    <div class="acts" style="flex-wrap:wrap;gap:6px">
+      <a id="lnkHub" class="btn" href="./hub.html" style="border-color:rgba(45,212,191,.5);color:#2dd4bf">🧭 البوابة الموحّدة</a>
       <a id="lnkMf" class="btn" href="./index.html">محفظتي الاحترافية ↗</a>
       <a id="lnkBs" class="btn" href="https://rawad-store.github.io/nawa-portfolio/">بصيرة ↗</a>
+      <a id="lnkJrn" class="btn" href="./journal.html">📝 سجل القرارات</a>
+      <a id="lnkRr" class="btn" href="./real_return.html">📉 العائد الحقيقي</a>
     </div>
   </section>
 
@@ -3870,13 +3931,45 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
       box.innerHTML = '<div style="text-align:center;font-size:12px;color:var(--mu);padding:26px 0">لا توجد تنبيهات مسجّلة ضمن هذا التصنيف بعد.</div>';
       return;
     }
-    box.innerHTML = '';
-    items.forEach(function(it){
+    box.innerHTML = '<div class="dl-ns-hint">المس أي تنبيه لحذفه بعد القراءة</div>';
+    items.forEach(function(it, idx){
       const row = document.createElement('div');
-      row.className = 'dl-ns-item';
-      row.innerHTML = '<span style="font-size:14px">' + (ICONS[it.type] || 'ℹ️') + '</span><div class="dl-ni-txt"><div></div><div class="dl-ni-meta"></div></div>';
-      row.querySelector('.dl-ni-txt > div').textContent = it.msg;
+      const tp = it.type || 'info';
+      row.className = 'dl-ns-item ' + tp;
+      row.setAttribute('role', 'button');
+      row.setAttribute('tabindex', '0');
+      row.setAttribute('aria-label', 'حذف التنبيه بعد القراءة');
+      row.style.animationDelay = Math.min(idx * 16, 120) + 'ms';
+      const ic = tp === 'ok' ? '✓' : tp === 'warn' ? '!' : tp === 'err' ? '✕' : tp === 'sync' ? '↻' : 'i';
+      const cleanMsg = String(it.msg || '').replace(/^[\s✔✓☑✅ℹ⚠❌✖↻🔄�️]+/g,'').replace(/[\s✔✓�️]+$/g,'').trim();
+      row.innerHTML = '<span class="dl-ni-ic" aria-hidden="true">' + ic + '</span><div class="dl-ni-txt"><div></div><div class="dl-ni-meta"></div></div><span class="dl-ni-del" aria-hidden="true">✕</span>';
+      row.querySelector('.dl-ni-txt > div').textContent = cleanMsg;
       row.querySelector('.dl-ni-meta').textContent = it.appLabel + (it.src && it.src !== it.appLabel ? ' · ' + it.src : '') + ' • ' + fmtTime(it.ts);
+      const dismiss = function(){
+        if (row.classList.contains('dismissing')) return;
+        row.classList.add('dismissing');
+        setTimeout(function(){
+          if (it.app === 'dl') {
+            const pos = log.findIndex(function(x){ return Number(x.ts) === Number(it.ts) && x.msg === it.msg; });
+            if (pos >= 0) log.splice(pos, 1);
+            saveLog();
+          } else {
+            const sk = it.app === 'mf' ? 'mf_notif_log_v1' : 'bs_notif_log_v1';
+            try {
+              const arr = JSON.parse(localStorage.getItem(sk) || '[]');
+              if (Array.isArray(arr)) {
+                const pos = arr.findIndex(function(x){ return Number(x.ts) === Number(it.ts) && String(x.msg || '') === String(it.msg || ''); });
+                if (pos >= 0) arr.splice(pos, 1);
+                else { const p2 = arr.findIndex(function(x){ return Number(x.ts) === Number(it.ts); }); if (p2 >= 0) arr.splice(p2, 1); }
+                localStorage.setItem(sk, JSON.stringify(arr));
+              }
+            } catch(_) {}
+          }
+          updateBadge(); renderLog();
+        }, 180);
+      };
+      row.addEventListener('click', dismiss);
+      row.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dismiss(); } });
       box.appendChild(row);
     });
   }

@@ -36,6 +36,19 @@ td input{width:76px;background:var(--sf2);border:1px solid var(--bd2);border-rad
 .st b{font-size:17px;font-weight:800}
 .bar-wrap{height:7px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden;margin-top:4px}
 .bar{height:100%;border-radius:999px}
+
+/* === Android Phone Fit Fix (Zero Table Clipping) === */
+html,body{width:100%;max-width:100vw;overflow-x:hidden!important}
+table{width:100%!important;table-layout:fixed!important;font-size:11px!important}
+th,td{padding:7px 3px!important;word-wrap:break-word!important;vertical-align:middle!important}
+th{font-size:10px!important;line-height:1.25!important}
+th:nth-child(1),td:nth-child(1){width:24%}
+th:nth-child(2),td:nth-child(2){width:18%;text-align:center}
+th:nth-child(3),td:nth-child(3){width:18%;text-align:center}
+th:nth-child(4),td:nth-child(4){width:19%;text-align:center}
+th:nth-child(5),td:nth-child(5){width:21%;text-align:left}
+td input{width:100%!important;max-width:52px!important;padding:5px 2px!important;font-size:11px!important;margin:0 auto!important;display:block!important}
+
 </style>
 </head>
 <body>
@@ -61,7 +74,7 @@ td input{width:76px;background:var(--sf2);border:1px solid var(--bd2);border-rad
 
   <section class="card" style="overflow-x:auto">
     <table>
-      <thead><tr><th>الفئة</th><th>الوزن %</th><th>الاسمي %</th><th>بعد الزكاة %</th><th>الحقيقي بالجنيه %</th><th>بالدولار %</th></tr></thead>
+      <thead><tr><th>الفئة</th><th>الوزن</th><th>الاسمي</th><th>بعد الزكاة</th><th>الحقيقي</th><th>بالدولار %</th></tr></thead>
       <tbody id="tblBody"></tbody>
     </table>
   </section>

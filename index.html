@@ -173,14 +173,14 @@ body.lk #mfToastStack{display:none!important}
 
 #mfNotifSheet .mf-ns-acts{
   display:grid!important;
-  grid-template-columns:1.15fr 1fr auto!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;
   gap:7px!important;
   padding:9px 16px!important;
   border-bottom:1px solid rgba(148,163,184,.12)!important;
 }
 #mfNotifSheet .mf-ns-acts button{
-  min-height:38px!important;padding:6px 10px!important;
-  border-radius:12px!important;font-size:11.5px!important;font-weight:700!important;
+  min-height:36px!important;min-width:0!important;padding:6px 7px!important;
+  border-radius:12px!important;font-size:11px!important;font-weight:700!important;
   border:1px solid rgba(148,163,184,.24)!important;
   background:rgba(148,163,184,.08)!important;
   color:inherit!important;
@@ -345,6 +345,36 @@ body.lk #mfToastStack{display:none!important}
   padding:34px 16px!important;text-align:center!important;font-size:12.5px!important;opacity:.68!important;
 }
 @keyframes mfCardIn{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+
+
+/* === Interactive Tap-to-Dismiss Notifications (Mahfazati) === */
+#mfNotifSheet .mf-ns-hint{
+  font-size:10.5px;font-weight:700;opacity:.62;text-align:center;
+  padding:2px 8px 6px;user-select:none;letter-spacing:.01em;
+}
+#mfNotifSheet .mf-ns-item{
+  cursor:pointer!important;
+  user-select:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+  transition:transform .19s cubic-bezier(.22,1,.36,1),opacity .17s ease,background .12s ease!important;
+}
+#mfNotifSheet .mf-ns-item:active{transform:scale(.982)!important;background:rgba(148,163,184,.14)!important;}
+#mfNotifSheet .mf-ns-item.dismissing{
+  opacity:0!important;
+  transform:translate3d(-34px,0,0) scale(.96)!important;
+  pointer-events:none!important;
+}
+#mfNotifSheet .mf-ni-del{
+  flex-shrink:0;width:24px;height:24px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;opacity:.48;margin-top:2px;
+  border:1px solid rgba(148,163,184,.2);background:rgba(148,163,184,.08);
+  transition:opacity .12s ease,background .12s ease,color .12s ease;
+}
+#mfNotifSheet .mf-ns-item:active .mf-ni-del,
+#mfNotifSheet .mf-ns-item:hover .mf-ni-del{
+  opacity:.95;background:rgba(244,63,94,.2);color:#fb7185;border-color:rgba(244,63,94,.4);
+}
 
 /* === Mahfazati v341 Dynamic Strategic Allocation Engine === */
 #mfAutoAllocBox{
@@ -545,6 +575,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
       <button type="button" class="mf-ms-item" data-mgo="zk">🕌 الزكاة والتطهير</button>
       <button type="button" class="mf-ms-item" data-mgo="hl">⚙️ الصحة والنسخ</button>
       <button type="button" class="mf-ms-item" id="mfMsBasira">📡 فتح بصيرة ↗</button>
+      <a class="mf-ms-item" id="mfMsHub" href="./hub.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:center;gap:5px;border-color:rgba(45,212,191,.45)">🧭 البوابة الموحّدة</a>
     </div>
     <div class="mf-ms-acts">
       <button type="button" class="ghost" id="mfMsPriv">👁️ وضع الخصوصية</button>
@@ -684,8 +715,8 @@ function ensureUI(){
       +'<div class="mf-ns-hd"><div><h3>🔔 مركز التنبيهات والمزامنة</h3><span class="mf-ns-sub">محفظتي الاحترافية — سجل فوري لحالة الاتصال والأسعار</span></div><button type="button" class="ib" id="mfNsClose" aria-label="إغلاق">✕</button></div>'
       +'<div class="mf-ns-status" id="mfNsStatus"></div>'
       +'<div class="mf-ns-acts">'
-      +'<button type="button" class="pri" id="mfNsSyncAll">↻ مزامنة جميع المصادر</button>'
-      +'<button type="button" id="mfNsCheckUpd">⬆ فحص تحديث التطبيق</button>'
+      +'<button type="button" class="pri" id="mfNsSyncAll">↻ مزامنة الكل</button>'
+      +'<button type="button" id="mfNsCheckUpd">⬆ التحديث</button>'
       +'<button type="button" id="mfNsClear" title="مسح السجل">🗑 مسح</button>'
       +'</div>'
       +'<button type="button" class="mf-ns-pref-bar" id="mfNsPrefToggle" aria-expanded="false"><span>⚙ تخصيص التنبيهات والأصناف</span><span class="mf-pb-chev">▾</span></button>'+'<div class="mf-ns-prefs" id="mfNsPrefs">'
@@ -874,16 +905,34 @@ function renderSheet(){
     list.innerHTML='<div class="mf-ns-empty">لا توجد تنبيهات مسجّلة في هذا التصنيف بعد.</div>';
     return;
   }
-  const cleanMsg=s=>String(s||"").replace(/^[\s✔✓☑✅ℹ⚠❌✖↻🔄�]+/g,"").replace(/[\s✔✓�]+$/g,"").trim();
-  list.innerHTML=rows.map((x,idx)=>{
+  const cleanMsg=s=>String(s||"").replace(/^[\s✔✓☑✅ℹ⚠❌✖↻🔄�️]+/g,"").replace(/[\s✔✓�️]+$/g,"").trim();
+  list.innerHTML='<div class="mf-ns-hint">المس أي تنبيه لحذفه بعد القراءة</div>'+rows.map((x,idx)=>{
     const ic=x.type==="ok"?"✓":x.type==="warn"?"!":x.type==="err"?"✕":x.type==="sync"?"↻":"i";
-    const dly=Math.min(idx*18,160);
-    return '<div class="mf-ns-item '+esc(x.type)+'" style="animation-delay:'+dly+'ms">'
+    const dly=Math.min(idx*16,120);
+    return '<div class="mf-ns-item '+esc(x.type)+'" role="button" tabindex="0" data-mf-ts="'+esc(x.ts)+'" data-mf-idx="'+idx+'" aria-label="حذف التنبيه بعد القراءة" style="animation-delay:'+dly+'ms">'
       +'<span class="mf-ni-ic" aria-hidden="true">'+ic+'</span>'
       +'<div class="mf-ni-m"><div class="mf-ni-txt">'+esc(cleanMsg(x.msg))+'</div>'
       +'<div class="mf-ni-meta"><span class="mf-ni-tag">'+esc(CAT_LABEL[x.cat]||"النظام")+'</span><span dir="ltr">'+fmtTime(x.ts)+'</span><span>·</span><span>'+relTime(x.ts)+'</span></div></div>'
+      +'<span class="mf-ni-del" aria-hidden="true">✕</span>'
       +'</div>';
   }).join("");
+  if(!list._mfDismissBound){
+    list._mfDismissBound=true;
+    const dismissRow=el=>{
+      if(!el||el.classList.contains("dismissing"))return;
+      el.classList.add("dismissing");
+      const ts=Number(el.dataset.mfTs||0);
+      const txt=(el.querySelector(".mf-ni-txt")||{}).textContent||"";
+      setTimeout(()=>{
+        const pos=log.findIndex(item=>Number(item.ts)===ts&&cleanMsg(item.msg)===txt);
+        if(pos>=0)log.splice(pos,1);
+        else{const p2=log.findIndex(item=>Number(item.ts)===ts);if(p2>=0)log.splice(p2,1);}
+        saveLog();updateBellStatus();renderSheet();
+      },180);
+    };
+    list.addEventListener("click",e=>dismissRow(e.target.closest&&e.target.closest(".mf-ns-item")));
+    list.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const el=e.target.closest&&e.target.closest(".mf-ns-item");if(el){e.preventDefault();dismissRow(el);}}});
+  }
 }
 
 function openSheet(){
