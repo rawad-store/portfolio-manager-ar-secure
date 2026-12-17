@@ -526,6 +526,9 @@ body.pv .priv{filter:blur(8px);user-select:none;transition:filter .2s ease}
 html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 section,.card,.kpi,.st,.item{overflow-anchor:none !important}
 </style>
+<style id="suite-v28-datetime-ltr">
+input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
+</style>
 </head>
 <body>
 <div class="amb" aria-hidden="true">
@@ -802,7 +805,7 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
     return Math.floor(h/24)+' ي';
   }
   function fmtTime(ts){
-    try{return new Date(ts).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}catch(_){return ''}
+    try{return new Date(ts).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true})}catch(_){return ''}
   }
 
   // Smooth number animation for hero total
@@ -945,8 +948,8 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
 
     wrap.style.display='grid';
     range.innerHTML='<bdi dir="rtl">('+snaps.length+' نقطة)</bdi>';
-    const baseTxt=(chg>=0?'+':'')+fmt(chg)+' ج.م ('+(chg>=0?'+':'')+chgPct.toFixed(1)+'%)';
-    read.innerHTML='<bdi dir="ltr">'+baseTxt+'</bdi>';
+    const baseTxt='<bdi dir="ltr">'+(chg>=0?'+':'')+fmt(chg)+'</bdi> ج.م (<bdi dir="ltr">'+(chg>=0?'+':'')+chgPct.toFixed(1)+'%</bdi>)';
+    read.innerHTML=baseTxt;
     read.style.color=chg>=0?'var(--up)':'var(--dn)';
 
     const W=360, H=62, pad=6;
@@ -1126,7 +1129,7 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
       egx=num(w.man&&w.man.sm)+num(w.man&&w.man.sc);
       cr=num(w.man&&w.man.cr)*usd;
       const todayStr=(()=>{const d=new Date;return new Date(d.getTime()-6e4*d.getTimezoneOffset()).toISOString().slice(0,10)})();
-      cert=(()=>{const crObj=w.cert||{};const bd=crObj.bd||'';let bal=num(crObj.c);const ev=tx.filter(x=>x&&x[0]==='Cert'&&x[1]>bd&&x[1]<=todayStr).map(x=>({d:x[1],a:num(x[5])})).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);let ei=0;const ap=l=>{while(ei<ev.length&&(l===null||ev[ei].d<l)){bal+=ev[ei].a;ei++}};(Array.isArray(crObj.rates)?crObj.rates:[]).forEach(r=>{if(!r||r[0]<=bd||r[0]>todayStr)return;ap(r[0]);bal+=bal*num(r[1])});ap(null);return bal})();
+      cert=(()=>{const crObj=w.cert||{};const bd=crObj.bd||'';let bal=num(crObj.c);const ev=tx.filter(x=>x&&x[0]==='Cert'&&x[1]>bd&&x[1]<=todayStr).map(x=>({d:x[1],a:num(x[5])})).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);let ei=0;const ap=l=>{while(ei<ev.length&&(l===null||ev[ei].d<l)){bal+=ev[ei].a;ei++}};(Array.isArray(crObj.rates)?crObj.rates.slice().sort((a,b)=>String(a&&a[0]||'')<String(b&&b[0]||'')?-1:String(a&&a[0]||'')>String(b&&b[0]||'')?1:0):[]).forEach(r=>{if(!r||r[0]<=bd||r[0]>todayStr)return;ap(r[0]);bal+=bal*num(r[1])});ap(null);return bal})();
       lib=num(w.man&&w.man.lv);
       tot=goldV+cash+re+egx+cr+cert+lib;
 
@@ -1294,7 +1297,7 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
       const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
       const a=document.createElement('a');
       a.href=URL.createObjectURL(blob);
-      a.download='mahfazati_basira_unified_backup_'+new Date().toISOString().slice(0,10)+'.json';
+      const _nd=new Date();a.download='mahfazati_basira_unified_backup_'+new Date(_nd.getTime()-6e4*_nd.getTimezoneOffset()).toISOString().slice(0,10)+'.json';
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),1500);
       localStorage.setItem('lastBackup',String(Date.now()));
@@ -1464,6 +1467,63 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
   }
 })();
 </script>
-<script id="hubSwReg">if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})});}</script>
+<script id="hubSwReg">if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e&&e.data&&e.data.type==='SW_SHELL_REFRESHED'){const t=document.getElementById('toast');if(t){t.textContent='✨ يتوفر تحديث جديد — أعد فتح البوابة لتفعيله';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);}}})});}</script>
+<script id="suite-v29-datetime-dmy">
+(function(){
+  if(window.__mfDtDmyV29)return;window.__mfDtDmyV29=true;
+  var LRI='\u2066',PDI='\u2069';
+  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,CODE:1,PRE:1,NOSCRIPT:1};
+  var RE_ISO=/(?<![\u2066\d])(\d{4})[-\/](\d{2})[-\/](\d{2})(?![\u2069\d])/g;
+  var RE_DMY=/(?<![\u2066\d])(\d{2})-(\d{2})-(\d{4})(?![\u2069\d])/g;
+  var RE_TIME=/(?<![\u2066\d])(\d{1,2}:\d{2}(?::\d{2})?)(?![\u2069\d])/g;
+  var pending=false;
+  function convertText(s){
+    var ns=s.replace(RE_ISO,LRI+'$3/$2/$1'+PDI);
+    ns=ns.replace(RE_DMY,LRI+'$1/$2/$3'+PDI);
+    ns=ns.replace(RE_TIME,function(m,t,off,str){
+      // Skip if already wrapped in LRI/PDI
+      if(off>0&&str.charAt(off-1)===LRI)return m;
+      return LRI+t+PDI;
+    });
+    return ns;
+  }
+  function scan(root){
+    if(!root)return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n;
+    while((n=w.nextNode())){
+      var pe=n.parentElement;
+      if(!pe||SKIP[pe.tagName])continue;
+      var s=n.nodeValue;
+      if(!s||!/\d{2}[:\/-]\d{2}/.test(s))continue;
+      if(s.indexOf(LRI)!==-1&&!/\d{4}[-\/]\d{2}[-\/]\d{2}/.test(s)&&!/\d{2}-\d{2}-\d{4}/.test(s))continue;
+      var ns=convertText(s);
+      if(ns!==s)n.nodeValue=ns;
+    }
+  }
+  function sched(){
+    if(pending)return;pending=true;
+    var run=function(){pending=false;try{scan(document.body)}catch(_){}};
+    if(window.requestIdleCallback)requestIdleCallback(run,{timeout:350});
+    else setTimeout(run,60);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sched,{once:true});
+  else sched();
+  try{
+    var mo=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var m=muts[i];
+        if(m.type==='childList'&&m.addedNodes&&m.addedNodes.length){sched();return}
+        if(m.type==='characterData'){
+          var nv=m.target&&m.target.nodeValue;
+          if(nv&&(/\d{4}[-\/]\d{2}[-\/]\d{2}/.test(nv)||/\d{2}-\d{2}-\d{4}/.test(nv)||(nv.indexOf(LRI)===-1&&/\d{1,2}:\d{2}/.test(nv)))){sched();return}
+        }
+      }
+    });
+    var attach=function(){if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true})};
+    if(document.body)attach();
+    else document.addEventListener('DOMContentLoaded',attach,{once:true});
+  }catch(_){}
+})();
+</script>
 </body>
 </html>

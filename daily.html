@@ -559,7 +559,7 @@ details.det[open] .chev{transform:rotate(180deg)}
 .dock{
   position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:80;
   display:flex;gap:4px;padding:5px 7px;border-radius:999px;
-  background:rgba(8,17,34,.9);border:1px solid var(--bd);
+  background:rgba(8,17,34,.97);border:1px solid var(--bd);
   box-shadow:0 12px 32px rgba(2,6,23,.58);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   max-width:96vw;overflow-x:auto;scrollbar-width:none;
@@ -1448,6 +1448,15 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
     will-change:auto !important;
   }
 }
+</style>
+<style id="suite-v28-datetime-ltr">
+input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
+</style>
+<style id="suite-v30-daily-polish">
+.drow-drawer{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:6px !important;padding-top:8px !important}
+.drow-drawer .drawer-kv{min-width:0;padding:8px 10px !important}
+.dock{background:rgba(8,17,34,.97) !important}
+:root[data-theme="light"] .dock{background:rgba(255,255,255,.97) !important}
 </style>
 </head>
 <body>
@@ -2610,7 +2619,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
     const selSession = openFlowDate ? sessions.find(s => s.date === openFlowDate) : null;
     const selTipHtml = selSession ? `
       <div class="spark-tip show">
-        <span>جلسة <b>${esc(selSession.date)}</b> ${selSession.egx30 ? `· EGX30: <b>${fmt(selSession.egx30, 1)}</b>` : ''} ${selSession.egxPct !== null ? `(${fmtSgPct(selSession.egxPct, 2)})` : ''}</span>
+        <span>جلسة <bdi dir="ltr"><b>${esc(selSession.date)}</b></bdi> ${selSession.egx30 ? `· EGX30: <b>${fmt(selSession.egx30, 1)}</b>` : ''} ${selSession.egxPct !== null ? `(${fmtSgPct(selSession.egxPct, 2)})` : ''}</span>
         <span>أجانب: <b class="${selSession.foNet >= 0 ? 'up' : 'dn'}">${fmtSg(selSession.foNet, 1)} م</b> · عرب: <b class="${selSession.arNet >= 0 ? 'up' : 'dn'}">${fmtSg(selSession.arNet, 1)} م</b></span>
       </div>` : '';
 
@@ -3333,7 +3342,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
     btnDemo.classList.toggle('on-demo', demoMode);
     btnDemo.textContent = demoMode ? '🧪 إيقاف المعاينة' : '🧪 معاينة تجريبية';
 
-    document.getElementById('hdrDate').textContent = `تاريخ التقرير: ${rep.today}`;
+    document.getElementById('hdrDate').innerHTML = `تاريخ التقرير: <bdi dir="ltr">${esc(String(rep.today||"").replace(/^(\d{4})-(\d{2})-(\d{2})$/,"$3/$2/$1"))}</bdi>`;
     const ub = document.getElementById('urgBadge');
     ub.textContent = `${rep.urgCount} عاجل`;
     ub.className = 'badge ' + (rep.urgCount > 0 ? 'dn' : 'up');
@@ -4951,7 +4960,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       const a = document.createElement('a');
-      const stamp = new Date().toISOString().slice(0, 10);
+      const stamp = ((_d)=>new Date(_d.getTime()-6e4*_d.getTimezoneOffset()).toISOString().slice(0,10))(new Date());
       a.href = URL.createObjectURL(blob);
       a.download = 'mahfazati_basira_unified_backup_' + stamp + '.json';
       document.body.appendChild(a); a.click(); a.remove();
@@ -5324,7 +5333,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
         checksum: cs,
         data: data
       };
-      const stamp = new Date(now).toISOString().slice(0, 10);
+      const stamp = ((_d)=>new Date(_d.getTime()-6e4*_d.getTimezoneOffset()).toISOString().slice(0,10))(new Date(now));
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -5384,6 +5393,63 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
     try { localStorage.setItem('mf_auto_bk_enabled_v1', chk.checked ? '1' : '0'); } catch(_) {}
     sync();
   });
+})();
+</script>
+<script id="suite-v29-datetime-dmy">
+(function(){
+  if(window.__mfDtDmyV29)return;window.__mfDtDmyV29=true;
+  var LRI='\u2066',PDI='\u2069';
+  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,CODE:1,PRE:1,NOSCRIPT:1};
+  var RE_ISO=/(?<![\u2066\d])(\d{4})[-\/](\d{2})[-\/](\d{2})(?![\u2069\d])/g;
+  var RE_DMY=/(?<![\u2066\d])(\d{2})-(\d{2})-(\d{4})(?![\u2069\d])/g;
+  var RE_TIME=/(?<![\u2066\d])(\d{1,2}:\d{2}(?::\d{2})?)(?![\u2069\d])/g;
+  var pending=false;
+  function convertText(s){
+    var ns=s.replace(RE_ISO,LRI+'$3/$2/$1'+PDI);
+    ns=ns.replace(RE_DMY,LRI+'$1/$2/$3'+PDI);
+    ns=ns.replace(RE_TIME,function(m,t,off,str){
+      // Skip if already wrapped in LRI/PDI
+      if(off>0&&str.charAt(off-1)===LRI)return m;
+      return LRI+t+PDI;
+    });
+    return ns;
+  }
+  function scan(root){
+    if(!root)return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n;
+    while((n=w.nextNode())){
+      var pe=n.parentElement;
+      if(!pe||SKIP[pe.tagName])continue;
+      var s=n.nodeValue;
+      if(!s||!/\d{2}[:\/-]\d{2}/.test(s))continue;
+      if(s.indexOf(LRI)!==-1&&!/\d{4}[-\/]\d{2}[-\/]\d{2}/.test(s)&&!/\d{2}-\d{2}-\d{4}/.test(s))continue;
+      var ns=convertText(s);
+      if(ns!==s)n.nodeValue=ns;
+    }
+  }
+  function sched(){
+    if(pending)return;pending=true;
+    var run=function(){pending=false;try{scan(document.body)}catch(_){}};
+    if(window.requestIdleCallback)requestIdleCallback(run,{timeout:350});
+    else setTimeout(run,60);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sched,{once:true});
+  else sched();
+  try{
+    var mo=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var m=muts[i];
+        if(m.type==='childList'&&m.addedNodes&&m.addedNodes.length){sched();return}
+        if(m.type==='characterData'){
+          var nv=m.target&&m.target.nodeValue;
+          if(nv&&(/\d{4}[-\/]\d{2}[-\/]\d{2}/.test(nv)||/\d{2}-\d{2}-\d{4}/.test(nv)||(nv.indexOf(LRI)===-1&&/\d{1,2}:\d{2}/.test(nv)))){sched();return}
+        }
+      }
+    });
+    var attach=function(){if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true})};
+    if(document.body)attach();
+    else document.addEventListener('DOMContentLoaded',attach,{once:true});
+  }catch(_){}
 })();
 </script>
 </body>

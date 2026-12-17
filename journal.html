@@ -85,6 +85,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 section,.card,.kpi,.st,.item{overflow-anchor:none !important}
 </style>
+<style id="suite-v28-datetime-ltr">
+input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -157,7 +160,7 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
 
   function render(){
     const live=getLivePrices();
-    const today=new Date().toISOString().slice(0,10);
+    const today=((_d)=>new Date(_d.getTime()-6e4*_d.getTimezoneOffset()).toISOString().slice(0,10))(new Date());
     const dueCnt=items.filter(x=>x.reviewDate&&x.reviewDate<=today&&!x.done).length;
     document.getElementById('statsBox').innerHTML=
       `<div class="st"><small>إجمالي القرارات</small><b>${items.length}</b></div>`+
@@ -181,7 +184,7 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
           <div><b>${esc(it.sym)}</b> <span class="badge">${esc(ACT_LBL[it.act]||it.act)}</span> <span class="badge">${esc(CONF_LBL[it.conf]||'')}</span> ${isDue?'<span class="badge au">مستحق للمراجعة</span>':''}</div>
           <div style="display:flex;gap:5px;flex-wrap:wrap">${diffHtml}<button type="button" class="btn" style="min-height:28px;padding:2px 8px;font-size:11px" data-tog="${it.id}">${it.done?'↩ فتح':'✓ تقييم'}</button><button type="button" class="btn" style="min-height:28px;padding:2px 8px;font-size:11px" data-del="${it.id}">🗑</button></div>
         </div>
-        <div class="mu" style="font-size:11.5px">التاريخ: ${esc(it.date)} · مراجعة: ${esc(it.reviewDate)}${it.px?' · السعر: '+esc(it.px):''}${it.amt?' · الكمية/المبلغ: '+esc(it.amt):''}</div>
+        <div class="mu" style="font-size:11.5px">التاريخ: <bdi dir="ltr">${esc(String(it.date||"").replace(/^(\d{4})-(\d{2})-(\d{2})$/,"$3/$2/$1"))}</bdi> · مراجعة: <bdi dir="ltr">${esc(String(it.reviewDate||"").replace(/^(\d{4})-(\d{2})-(\d{2})$/,"$3/$2/$1"))}</bdi>${it.px?' · السعر: '+esc(it.px):''}${it.amt?' · الكمية/المبلغ: '+esc(it.amt):''}</div>
         <div style="font-size:12.5px">${esc(it.why||'—')}</div>
       </div>`;
     }).join('');
@@ -227,10 +230,67 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
   };
   document.getElementById('btnExp').onclick=()=>{
     const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),decisions:items},null,2)],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='decision_journal_'+new Date().toISOString().slice(0,10)+'.json';
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='decision_journal_'+((_d)=>new Date(_d.getTime()-6e4*_d.getTimezoneOffset()).toISOString().slice(0,10))(new Date())+'.json';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
   };
   render();
+})();
+</script>
+<script id="suite-v29-datetime-dmy">
+(function(){
+  if(window.__mfDtDmyV29)return;window.__mfDtDmyV29=true;
+  var LRI='\u2066',PDI='\u2069';
+  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,CODE:1,PRE:1,NOSCRIPT:1};
+  var RE_ISO=/(?<![\u2066\d])(\d{4})[-\/](\d{2})[-\/](\d{2})(?![\u2069\d])/g;
+  var RE_DMY=/(?<![\u2066\d])(\d{2})-(\d{2})-(\d{4})(?![\u2069\d])/g;
+  var RE_TIME=/(?<![\u2066\d])(\d{1,2}:\d{2}(?::\d{2})?)(?![\u2069\d])/g;
+  var pending=false;
+  function convertText(s){
+    var ns=s.replace(RE_ISO,LRI+'$3/$2/$1'+PDI);
+    ns=ns.replace(RE_DMY,LRI+'$1/$2/$3'+PDI);
+    ns=ns.replace(RE_TIME,function(m,t,off,str){
+      // Skip if already wrapped in LRI/PDI
+      if(off>0&&str.charAt(off-1)===LRI)return m;
+      return LRI+t+PDI;
+    });
+    return ns;
+  }
+  function scan(root){
+    if(!root)return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n;
+    while((n=w.nextNode())){
+      var pe=n.parentElement;
+      if(!pe||SKIP[pe.tagName])continue;
+      var s=n.nodeValue;
+      if(!s||!/\d{2}[:\/-]\d{2}/.test(s))continue;
+      if(s.indexOf(LRI)!==-1&&!/\d{4}[-\/]\d{2}[-\/]\d{2}/.test(s)&&!/\d{2}-\d{2}-\d{4}/.test(s))continue;
+      var ns=convertText(s);
+      if(ns!==s)n.nodeValue=ns;
+    }
+  }
+  function sched(){
+    if(pending)return;pending=true;
+    var run=function(){pending=false;try{scan(document.body)}catch(_){}};
+    if(window.requestIdleCallback)requestIdleCallback(run,{timeout:350});
+    else setTimeout(run,60);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sched,{once:true});
+  else sched();
+  try{
+    var mo=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var m=muts[i];
+        if(m.type==='childList'&&m.addedNodes&&m.addedNodes.length){sched();return}
+        if(m.type==='characterData'){
+          var nv=m.target&&m.target.nodeValue;
+          if(nv&&(/\d{4}[-\/]\d{2}[-\/]\d{2}/.test(nv)||/\d{2}-\d{2}-\d{4}/.test(nv)||(nv.indexOf(LRI)===-1&&/\d{1,2}:\d{2}/.test(nv)))){sched();return}
+        }
+      }
+    });
+    var attach=function(){if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true})};
+    if(document.body)attach();
+    else document.addEventListener('DOMContentLoaded',attach,{once:true});
+  }catch(_){}
 })();
 </script>
 </body>
