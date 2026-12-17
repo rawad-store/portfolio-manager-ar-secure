@@ -615,6 +615,122 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   body{background:#fff;color:#000}
   .card,.hero,.k,.item,.drow{box-shadow:none;border-color:#cbd5e1}
 }
+
+/* === Daily Companion v4.9 Unified Notifications, Offline Banner & Sync Center === */
+.toast{display:none!important}
+#dlConnBanner{
+  position:fixed;top:8px;left:50%;transform:translateX(-50%);
+  z-index:135;width:min(94vw,540px);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 14px;border-radius:16px;font-size:12px;font-weight:700;line-height:1.35;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  border:1px solid rgba(45,212,191,.42);background:rgba(11,20,38,.95);color:#f1f5f9;
+}
+#dlConnBanner.hidden{display:none!important}
+#dlConnBanner.dl-offline{border-color:rgba(251,191,36,.6);background:rgba(69,26,3,.95);color:#fef3c7}
+#dlConnBanner.dl-update{border-color:rgba(45,212,191,.6);background:rgba(6,78,59,.95);color:#ecfdf5}
+:root[data-theme="light"] #dlConnBanner{background:rgba(255,255,255,.97);color:#0f172a;box-shadow:0 10px 26px rgba(15,23,42,.15)}
+:root[data-theme="light"] #dlConnBanner.dl-offline{background:#fffbeb;color:#92400e;border-color:#f59e0b}
+:root[data-theme="light"] #dlConnBanner.dl-update{background:#ecfdf5;color:#065f46;border-color:#10b981}
+#dlConnBanner .dl-bn-btn{
+  flex-shrink:0;padding:5px 11px;min-height:30px;border-radius:10px;border:0;cursor:pointer;
+  font-size:11px;font-weight:800;background:#14b8a6;color:#041214;
+}
+#dlConnBanner.dl-offline .dl-bn-btn{background:#f59e0b;color:#1c1917}
+#dlToastStack{
+  position:fixed;right:12px;left:12px;
+  bottom:calc(68px + env(safe-area-inset-bottom,0px));
+  z-index:140;display:flex;flex-direction:column-reverse;gap:8px;
+  pointer-events:none;max-width:390px;margin-inline:auto;
+}
+@media(min-width:768px){
+  #dlToastStack{left:auto;right:20px;bottom:74px;margin-inline:0;width:350px}
+}
+.dl-toast{
+  pointer-events:auto;cursor:pointer;
+  display:flex;align-items:flex-start;gap:9px;
+  padding:10px 12px;border-radius:14px;
+  background:rgba(11,20,38,.96);color:#f1f5f9;
+  border:1px solid rgba(148,163,184,.25);border-right:4px solid var(--ac);
+  box-shadow:0 10px 26px rgba(0,0,0,.42);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  font-size:12px;font-weight:700;line-height:1.4;
+  animation:dlToastIn .22s ease-out;transition:opacity .2s ease,transform .2s ease;
+}
+.dl-toast.dl-out{opacity:0;transform:translateY(8px)}
+.dl-toast.t-ok{border-right-color:#34d399}
+.dl-toast.t-sync{border-right-color:#38bdf8}
+.dl-toast.t-info{border-right-color:#2dd4bf}
+.dl-toast.t-warn{border-right-color:#fbbf24}
+.dl-toast.t-err{border-right-color:#fb7185}
+:root[data-theme="light"] .dl-toast{
+  background:rgba(255,255,255,.98);color:#0f172a;
+  border-color:rgba(15,23,42,.12);box-shadow:0 10px 24px rgba(15,23,42,.14);
+}
+.dl-toast-ico{font-size:15px;line-height:1.2;flex-shrink:0;margin-top:1px}
+.dl-toast-body{flex:1;min-width:0}
+.dl-toast-meta{font-size:10px;font-weight:600;opacity:.7;margin-top:2px}
+@keyframes dlToastIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#dlNotifBtn{position:relative}
+#dlNotifBtn .dl-ndot{
+  position:absolute;top:5px;left:6px;width:7px;height:7px;border-radius:999px;
+  background:#34d399;box-shadow:0 0 0 2px var(--bg);
+}
+#dlNotifBtn .dl-ndot.off{background:#fbbf24}
+#dlNotifBtn .dl-nbadge{
+  position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;
+  border-radius:999px;font-size:10px;font-weight:800;line-height:1;
+  background:#fb7185;color:#fff;display:none;align-items:center;justify-content:center;
+}
+#dlNotifBtn .dl-nbadge.show{display:inline-flex}
+#dlNotifSheet{
+  position:fixed;inset:0;z-index:150;
+  background:rgba(2,6,23,.68);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+#dlNotifSheet.hidden{display:none!important}
+@media(min-width:640px){#dlNotifSheet{align-items:center;padding:16px}}
+.dl-ns-panel{
+  width:100%;max-width:520px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:22px 22px 0 0;background:var(--bg-elev);color:var(--tx);
+  border:1px solid var(--bd);box-shadow:0 -10px 40px rgba(0,0,0,.55);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(min-width:640px){.dl-ns-panel{border-radius:22px}}
+.dl-ns-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--bd2)}
+.dl-ns-pills{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 6px}
+.dl-ns-pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--sf3);color:var(--tx)}
+.dl-ns-pill.ok{background:var(--up-bg);color:var(--up)}
+.dl-ns-pill.warn{background:var(--au-bg);color:var(--au)}
+.dl-ns-pill.err{background:var(--dn-bg);color:var(--dn)}
+.dl-ns-pill.info{background:var(--ac-bg);color:var(--ac)}
+.dl-ns-actions{display:flex;flex-wrap:wrap;gap:6px;padding:6px 16px 10px}
+.dl-ns-actions button{flex:1;min-width:110px;min-height:34px;font-size:11px;padding:6px 10px}
+.dl-ns-prefs{
+  display:flex;flex-wrap:wrap;gap:9px;padding:8px 16px;
+  border-top:1px solid var(--bd2);border-bottom:1px solid var(--bd2);font-size:11px;font-weight:700;
+}
+.dl-ns-prefs label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.dl-ns-filters{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.dl-ns-filters::-webkit-scrollbar{display:none}
+.dl-ns-flt{
+  flex-shrink:0;min-height:28px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;
+  border:1px solid var(--bd2);background:transparent;color:var(--tx);opacity:.82;
+}
+.dl-ns-flt.active{background:var(--ac);color:var(--ac-ink);border-color:transparent;opacity:1}
+.dl-ns-log{flex:1;overflow-y:auto;padding:8px 16px 16px;display:flex;flex-direction:column;gap:7px}
+.dl-ns-item{
+  display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:12px;
+  background:var(--sf2);border:1px solid var(--bd2);font-size:12px;
+}
+.dl-ns-item .dl-ni-txt{flex:1;min-width:0;font-weight:700;line-height:1.38}
+.dl-ns-item .dl-ni-meta{font-size:10px;font-weight:600;color:var(--mu);margin-top:2px}
+@media(max-width:600px){
+  .hdr .acts button:nth-child(7){grid-column:span 12}
+}
+@media print{#dlConnBanner,#dlToastStack,#dlNotifSheet,#dlNotifBtn{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -628,7 +744,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.5</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.9</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -642,6 +758,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       <button type="button" id="btnTheme">☀/🌙</button>
       <button type="button" id="btnPrint" title="طباعة أو حفظ التقرير كملف PDF">🖨 PDF</button>
       <button type="button" id="btnRefresh">↻ تحديث</button>
+      <button type="button" id="dlNotifBtn" title="مركز التنبيهات والمزامنة" aria-label="مركز التنبيهات">🔔 التنبيهات<span class="dl-ndot" id="dlConnDot"></span><span class="dl-nbadge" id="dlNotifBadge">0</span></button>
     </div>
   </header>
 
@@ -782,7 +899,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.5</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.9</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -827,7 +944,13 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     const ms = Date.parse(iso + 'T00:00:00Z') + deltaDays * 86400000;
     return new Date(ms).toISOString().slice(0, 10);
   }
-  function toast(msg) {
+  function toast(msg, type, opts) {
+    if (window.dlNotify && window.dlNotify.push) {
+      const m = String(msg || '');
+      const t = type || (/^(✔|✓)/.test(m) ? 'ok' : /^(تعذر|خطأ|⚠)/.test(m) ? 'warn' : /^🧪/.test(m) ? 'info' : 'info');
+      window.dlNotify.push(m, t, Object.assign({ cat: 'data', toast: true }, opts || {}));
+      return;
+    }
     const el = document.getElementById('toast');
     if (!el) return;
     el.textContent = msg;
@@ -848,7 +971,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   function toggleAck(today, id) {
     const ids = Object.assign({}, readAckMap(today));
     if (ids[id]) delete ids[id]; else ids[id] = 1;
-    try { localStorage.setItem(ACK_KEY, JSON.stringify({ date: today, ids })); } catch (_) {}
+    try { localStorage.setItem(ACK_KEY, JSON.stringify({ date: today, ids })); } catch (_) { window.dlNotify && window.dlNotify.push('تعذر حفظ حالة الإقرار: مساحة التخزين ممتلئة', 'err', { cat: 'save', src: 'التخزين' }); }
   }
 
   function appUrls() {
@@ -1072,7 +1195,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       syncTs = Number(localStorage.getItem('mf_basira_sync_ts') || 0);
     }
 
-    let mf = { has: false, total: 0, netWorth: 0, freeBuffer: 0, re3Mo: 0, usd: 0, oz: 0, gp: 0, gp21: 0, goldGrams: 0, goldV: 0, egxApp: 0, egxMv: 0, egxCash: 0, certV: 0, crV: 0, crUsd: 0, cash: 0, cashItems: [], re: 0, zkBase: 0, zkPaid: 0, zkRem: 0, zkDue: '', zkDays: null, reLiab: 0, reMo: 0, reN: 0, pdAge: null, sdAge: null, cdAge: null, bkDays: lastBkMs ? Math.round((Date.now() - lastBkMs) / 86400000) : null, allocRows: [], allocTargetSum: 0, drifts: [], missMonth: false, holdingsCount: 0, egxSaveTs: 0 };
+    let mf = { has: false, total: 0, netWorth: 0, freeBuffer: 0, re3Mo: 0, usd: 0, oz: 0, gp: 0, gp21: 0, goldGrams: 0, goldV: 0, egxApp: 0, egxMv: 0, egxCash: 0, certV: 0, crV: 0, crUsd: 0, cash: 0, cashItems: [], re: 0, zkBase: 0, zkPaid: 0, zkRem: 0, zkDue: '', zkDays: null, reLiab: 0, reMo: 0, reN: 0, pdAge: null, sdAge: null, cdAge: null, bkDays: lastBkMs ? Math.round((Date.now() - lastBkMs) / 86400000) : null, allocRows: [], allocTargetSum: 0, allocAuto: null, drifts: [], missMonth: false, holdingsCount: 0, egxSaveTs: 0 };
     if (w && typeof w === 'object') {
       const tx = Array.isArray(w.tx) ? w.tx : [];
       const im = Array.isArray(w.im) ? w.im : [];
@@ -1125,14 +1248,16 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       const freeBuffer = cash - zkRem - re3Mo;
 
       const alloc = w.alloc || {};
+      const allocAuto = (w.allocAuto && typeof w.allocAuto === 'object') ? w.allocAuto : null;
       const pairs = [
         ['الذهب', goldV, num(alloc.Gold), '#f59e0b'],
         ['البورصة', egxApp, num(alloc.Stocks), '#2dd4bf'],
         ['الشهادة', certV, num(alloc.Cert), '#60a5fa'],
         ['النقدية', cash, num(alloc.Cash), '#34d399'],
         ['العقار', re, num(alloc.RE), '#a78bfa'],
-        ['كريبتو', crV, num(alloc.Crypto), '#f472b6']
-      ];
+        ['كريبتو', crV, num(alloc.Crypto), '#f472b6'],
+        ['المكتبة', lib, num(alloc.Library), '#64748b']
+      ].filter(p => p[0] !== 'المكتبة' || p[1] > 0 || p[2] > 0);
       const allocRows = total > 0 ? pairs.map(([n, v, tg, col]) => {
         const wPct = (v / total) * 100;
         const targetVal = (tg / 100) * total;
@@ -1159,7 +1284,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         zkBase, zkPaid, zkRem, zkDue, zkDays, reLiab, reMo, reN,
         avgMonthlySaved, recentImCount: im.length,
         pdAge: daysDiff(w.pd, today), sdAge: daysDiff(w.man && w.man.sd, today), cdAge: daysDiff(w.man && w.man.cd, today),
-        bkDays: mf.bkDays, allocRows, allocTargetSum, drifts, missMonth,
+        bkDays: mf.bkDays, allocRows, allocTargetSum, allocAuto, drifts, missMonth,
         holdingsCount: (w.egx && Array.isArray(w.egx.h)) ? w.egx.h.length : 0,
         egxSaveTs: num(w.egx && w.egx.lastSaveAt)
       };
@@ -1468,7 +1593,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       }
       store.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
       store = store.slice(-90);
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {}
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) { window.dlNotify && window.dlNotify.push('تعذر حفظ اللقطة اليومية: مساحة التخزين ممتلئة', 'err', { cat: 'save', src: 'التخزين' }); }
     }
 
     const prevSnap = (compareDate && compareDate !== today)
@@ -2037,8 +2162,8 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       const maxAlloc = Math.max(50, ...targetRows.map(r => Math.max(r.w, r.tg)));
       rebalBox.innerHTML = `
         <div class="spark-head">
-          <b>⚖️ بوصلة توزيع الأصول وإعادة التوازن</b>
-          <span class="mu">اضغط على أي فئة لعرض التفاصيل الكاملة أو تطبيق النقص بالمحاكي</span>
+          <b>⚖️ بوصلة توزيع الأصول وإعادة التوازن ${mf.allocAuto && mf.allocAuto.regime ? `<span class="badge ac" style="font-size:10px">🤖 ${mf.allocAuto.source === 'gemini' ? 'Gemini' : 'كمّي'} · ${esc(mf.allocAuto.regime)}</span>` : ''}</b>
+          <span class="mu">${mf.allocAuto && mf.allocAuto.summary ? esc(mf.allocAuto.summary) : 'اضغط على أي فئة لعرض التفاصيل الكاملة أو تطبيق النقص بالمحاكي'}</span>
         </div>
         <div class="data-grid">
           <div class="dhead cols-rebal">
@@ -2426,6 +2551,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 
     const syncLabel = rep.syncState === 'ok' ? 'التزامن متطابق ✓' : rep.syncState === 'mismatch' ? 'تعارض تزامن!' : rep.syncState === 'empty' ? 'بيانات فارغة' : 'ربط جزئي';
     document.getElementById('hdrSyncState').innerHTML = `<span class="${rep.syncState === 'mismatch' ? 'dn' : rep.syncState === 'ok' ? 'up' : 'au'}">${syncLabel}</span>`;
+    if (window.dlNotify && window.dlNotify.onSyncState) window.dlNotify.onSyncState(rep.syncState, syncLabel);
     const dot = document.getElementById('hdrDot');
     dot.className = 'live-dot ' + (rep.syncState === 'mismatch' ? 'err' : rep.syncState === 'ok' ? '' : 'warn');
 
@@ -2636,7 +2762,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       const inp = document.getElementById('simAmt');
       if (inp && lastRep.mf.freeBuffer > 0) {
         inp.value = Math.round(lastRep.mf.freeBuffer);
-        renderSimulator(lastRep);
+        updateSimulator();
       }
       jumpToTarget({ sec: '#simBox' });
       return;
@@ -3229,6 +3355,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     try { localStorage.setItem(AI_KEY_STORE, key); localStorage.setItem(AI_MODEL_STORE, aiModelEl.value); } catch (_) {}
     const btn = document.getElementById('btnRunAi');
     btn.disabled = true; btn.textContent = '⏳ جاري التحليل الدقيق...';
+    if (window.dlNotify) window.dlNotify.push('جارٍ تشغيل التحليل الذكي عبر Gemini...', 'info', { cat: 'ai', src: 'Gemini AI', toast: !isAuto, silent: isAuto });
     try {
       const data = extractData();
       const rep = buildReport(data, null);
@@ -3270,6 +3397,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         allocations: rep.mf.allocRows.filter(r => r.tg > 0 || r.val > 0).map(r => ({
           name: r.name, actualPct: Number(r.w.toFixed(1)), targetPct: r.tg, gapEGP: Math.round(r.gapVal)
         })),
+        strategicAllocationRegime: rep.mf.allocAuto ? { regime: rep.mf.allocAuto.regime, summary: rep.mf.allocAuto.summary, macro: rep.mf.allocAuto.macro, source: rep.mf.allocAuto.source } : null,
         assetDetails: {
           goldGrams: Number(rep.mf.goldGrams.toFixed(2)),
           goldValueEGP: Math.round(rep.mf.goldV),
@@ -3355,14 +3483,16 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       renderAiResult(payload);
       try { localStorage.setItem(AI_LAST_STORE, JSON.stringify(payload)); } catch (_) {}
       if (aiModeBadge) aiModeBadge.textContent = 'Gemini تلقائي ✓';
-      if (!isAuto) toast('✔ تم تحديث التحليل الذكي');
+      if (window.dlNotify) window.dlNotify.push(`تم تحديث التحليل الذكي (${usedModel})`, 'ok', { cat: 'ai', src: 'Gemini AI', toast: !isAuto, silent: isAuto });
+      else if (!isAuto) toast('✔ تم تحديث التحليل الذكي');
     } catch (err) {
       const msg = err && err.message ? err.message : 'خطأ غير متوقع';
       const localStruct = buildLocalAnalystReport(rep);
       renderAiResult({ date: rep.today, time: 'الآن', model: 'المحرك الكمي المحلي (احتياطي)', dq: rep.dataQuality.level, structured: localStruct });
       aiOutEl.insertAdjacentHTML('afterbegin', `<div class="ai-sec" style="border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)"><div class="ai-sec-h">⚠️ تعذر الاتصال بـ Gemini مؤقتاً — تم تفعيل المحلل المحلي تلقائياً</div><div class="ai-p mu">${esc(msg)}</div></div>`);
       if (aiModeBadge) aiModeBadge.textContent = 'محلي احتياطي ✓';
-      toast('تم عرض التحليل المحلي لوجود ضغط مؤقت على Gemini');
+      if (window.dlNotify) window.dlNotify.push('تعذر الاتصال بـ Gemini — تم تفعيل التحليل المحلي الاحتياطي', 'warn', { cat: 'ai', src: 'Gemini AI', toast: true });
+      else toast('تم عرض التحليل المحلي لوجود ضغط مؤقت على Gemini');
     } finally {
       aiRunning = false;
       btn.disabled = false; btn.textContent = '✨ تحديث التحليل الآن';
@@ -3420,9 +3550,395 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     }, { passive: true });
   }
 
-  window.addEventListener('storage', () => render());
+  window.addEventListener('storage', (ev) => {
+    const k = ev && ev.key ? ev.key : '';
+    const map = {
+      wlt1: 'محفظتي الاحترافية',
+      basira_egx_state_v1: 'بصيرة',
+      u_flows_v1: 'تدفقات المستثمرين',
+      mf_egx_flows_v1: 'تدفقات المستثمرين',
+      mf_basira_sync_ts: 'تزامن التطبيقين'
+    };
+    if (map[k] && window.dlNotify) {
+      window.dlNotify.push('تم رصد تحديث تلقائي من ' + map[k], 'sync', { cat: 'sync', src: map[k], toast: false, silent: true });
+    }
+    render();
+  });
+  window.__dlActions = { refresh: () => { selectedHistDate = null; render(); }, runAi: () => { if (typeof runAiAnalysis === 'function') runAiAnalysis(false); } };
   render();
+  try {
+    if (new URLSearchParams(location.search).get('prefillSim') === '1' && lastRep && lastRep.mf.freeBuffer > 0) {
+      const inp = document.getElementById('simAmt');
+      if (inp) { inp.value = Math.round(lastRep.mf.freeBuffer); updateSimulator(); }
+      setTimeout(() => jumpToTarget({ sec: '#simBox' }), 260);
+    }
+  } catch(_) {}
 })();
 </script>
+
+<!-- === Daily Companion v4.9 Unified Notifications & Sync Center === -->
+<div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
+  <span id="dlConnBannerText"></span>
+  <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
+</div>
+<div id="dlToastStack" aria-live="polite" aria-relevant="additions"></div>
+<div id="dlNotifSheet" class="hidden" role="dialog" aria-modal="true" aria-label="مركز التنبيهات والمزامنة">
+  <div class="dl-ns-panel">
+    <div class="dl-ns-head">
+      <div>
+        <div style="font-size:14px;font-weight:700">🔔 مركز التنبيهات والمزامنة</div>
+        <div style="font-size:11px;color:var(--mu)">لوحة القرار اليومي v4.9 — مراقبة الاتصال والتزامن والتحليل الذكي</div>
+      </div>
+      <button type="button" id="dlNsClose" style="min-height:32px;padding:4px 10px">✕</button>
+    </div>
+    <div class="dl-ns-pills">
+      <span class="dl-ns-pill ok" id="dlPillNet">متصل</span>
+      <span class="dl-ns-pill info" id="dlPillSync">التزامن: —</span>
+      <span class="dl-ns-pill" id="dlPillTime">آخر تحديث: —</span>
+    </div>
+    <div class="dl-ns-actions">
+      <button type="button" class="pri" id="dlActRefresh">↻ تحديث اللوحة</button>
+      <button type="button" id="dlActAi">✨ تشغيل المحلل</button>
+      <button type="button" id="dlActDiag">📋 تقرير الفحص</button>
+      <button type="button" id="dlActClear">🗑 مسح السجل</button>
+    </div>
+    <div class="dl-ns-prefs">
+      <label><input type="checkbox" data-dl-pref="net"> الاتصال</label>
+      <label><input type="checkbox" data-dl-pref="sync"> المزامنة</label>
+      <label><input type="checkbox" data-dl-pref="ai"> الذكاء</label>
+      <label><input type="checkbox" data-dl-pref="data"> البيانات</label>
+      <label><input type="checkbox" data-dl-pref="save"> الحفظ</label>
+    </div>
+    <div class="dl-ns-filters">
+      <button type="button" class="dl-ns-flt active" data-dl-flt="all">الكل</button>
+      <button type="button" class="dl-ns-flt" data-dl-flt="net">الاتصال</button>
+      <button type="button" class="dl-ns-flt" data-dl-flt="sync">المزامنة</button>
+      <button type="button" class="dl-ns-flt" data-dl-flt="ai">الذكاء</button>
+      <button type="button" class="dl-ns-flt" data-dl-flt="data">البيانات</button>
+      <button type="button" class="dl-ns-flt" data-dl-flt="err">أخطاء</button>
+      <button type="button" class="dl-ns-flt" data-dl-src="mf">محفظتي</button>
+      <button type="button" class="dl-ns-flt" data-dl-src="bs">بصيرة</button>
+      <button type="button" class="dl-ns-flt" data-dl-src="dl">اليومي</button>
+    </div>
+    <div class="dl-ns-log" id="dlNsLog"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const PREFS_KEY = 'dl_notif_prefs_v1';
+  const LOG_KEY = 'dl_notif_log_v1';
+  const MAX_LOG = 60;
+  const MAX_TOASTS = 4;
+  const DEFAULT_PREFS = { net: true, sync: true, ai: true, data: true, save: true };
+  const ICONS = { ok: '✅', info: 'ℹ️', sync: '🔄', warn: '⚠️', err: '⛔' };
+
+  let prefs = Object.assign({}, DEFAULT_PREFS);
+  try {
+    const s = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
+    if (s && typeof s === 'object') prefs = Object.assign({}, DEFAULT_PREFS, s);
+  } catch(_) {}
+
+  let log = [];
+  try {
+    const s = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+    if (Array.isArray(s)) log = s.slice(0, MAX_LOG);
+  } catch(_) {}
+
+  let unread = 0;
+  let activeFilter = 'all';
+  let lastSyncState = null;
+  let lastSyncLabel = '—';
+  let lastUpdateTs = Date.now();
+  let swUpdateReady = false;
+  const recent = new Map();
+
+  function savePrefs(){ try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch(_) {} }
+  function saveLog(){ try { localStorage.setItem(LOG_KEY, JSON.stringify(log.slice(0, MAX_LOG))); } catch(_) {} }
+  function fmtTime(ts){
+    try { return new Date(ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+    catch(_) { return ''; }
+  }
+
+  function updateBadge(){
+    const b = document.getElementById('dlNotifBadge');
+    if (!b) return;
+    b.textContent = unread > 99 ? '99+' : String(unread);
+    b.classList.toggle('show', unread > 0);
+  }
+
+  function updateUI(){
+    const online = navigator.onLine !== false;
+    const dot = document.getElementById('dlConnDot');
+    if (dot) dot.classList.toggle('off', !online);
+
+    const pNet = document.getElementById('dlPillNet');
+    if (pNet) {
+      pNet.textContent = online ? '● متصل بالإنترنت' : '● غير متصل';
+      pNet.className = 'dl-ns-pill ' + (online ? 'ok' : 'warn');
+    }
+    const pSync = document.getElementById('dlPillSync');
+    if (pSync) {
+      pSync.textContent = 'التزامن: ' + lastSyncLabel;
+      pSync.className = 'dl-ns-pill ' + (lastSyncState === 'ok' ? 'ok' : lastSyncState === 'mismatch' ? 'err' : 'info');
+    }
+    const pTime = document.getElementById('dlPillTime');
+    if (pTime) pTime.textContent = 'آخر تحديث: ' + fmtTime(lastUpdateTs);
+
+    const banner = document.getElementById('dlConnBanner');
+    const bTxt = document.getElementById('dlConnBannerText');
+    const bBtn = document.getElementById('dlConnBannerBtn');
+    if (!banner || !bTxt || !bBtn) return;
+
+    if (swUpdateReady) {
+      banner.className = 'dl-update';
+      bTxt.textContent = '✨ يتوفر تحديث جديد للوحة القرار اليومي — اضغط لإعادة التحميل';
+      bBtn.textContent = 'تحديث الآن';
+      bBtn.onclick = function(){ location.reload(); };
+    } else if (!online) {
+      banner.className = 'dl-offline';
+      bTxt.textContent = '📡 لا يوجد اتصال بالإنترنت — تُعرض بيانات المتصفح المحفوظة محلياً (التحليل عبر Gemini متوقف مؤقتاً)';
+      bBtn.textContent = 'إعادة المحاولة';
+      bBtn.onclick = function(){
+        if (navigator.onLine !== false) {
+          banner.classList.add('hidden');
+          if (window.__dlActions) window.__dlActions.refresh();
+          push('تم تحديث اللوحة بعد عودة الاتصال', 'ok', { cat: 'net', src: 'الاتصال', toast: true });
+        } else {
+          push('لا يزال الجهاز غير متصل بالإنترنت', 'warn', { cat: 'net', src: 'الاتصال', toast: true });
+        }
+      };
+    } else {
+      banner.className = 'hidden';
+    }
+  }
+
+  function showToastCard(msg, type, src){
+    const stack = document.getElementById('dlToastStack');
+    if (!stack) return;
+    while (stack.children.length >= MAX_TOASTS) stack.removeChild(stack.firstElementChild);
+
+    const el = document.createElement('div');
+    el.className = 'dl-toast t-' + (type || 'info');
+    el.innerHTML = '<span class="dl-toast-ico">' + (ICONS[type] || 'ℹ️') + '</span><div class="dl-toast-body"><div></div><div class="dl-toast-meta"></div></div>';
+    el.querySelector('.dl-toast-body > div').textContent = msg;
+    el.querySelector('.dl-toast-meta').textContent = (src ? src + ' • ' : '') + fmtTime(Date.now());
+
+    let timer = null;
+    const dismiss = function(){
+      clearTimeout(timer);
+      el.classList.add('dl-out');
+      setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 210);
+    };
+    const startTimer = function(ms){ clearTimeout(timer); timer = setTimeout(dismiss, ms); };
+    el.addEventListener('click', dismiss);
+    el.addEventListener('mouseenter', function(){ clearTimeout(timer); });
+    el.addEventListener('mouseleave', function(){ startTimer(2200); });
+    el.addEventListener('touchstart', function(){ clearTimeout(timer); }, { passive: true });
+    el.addEventListener('touchend', function(){ startTimer(2400); }, { passive: true });
+
+    stack.appendChild(el);
+    startTimer(type === 'err' ? 5200 : type === 'warn' ? 4200 : 3200);
+  }
+
+  let activeSrc = 'all';
+  function getUnifiedLog(){
+    const merge = [];
+    log.forEach(function(x){ merge.push(Object.assign({ app: 'dl', appLabel: 'القرار اليومي' }, x)); });
+    try {
+      const mf = JSON.parse(localStorage.getItem('mf_notif_log_v1') || '[]');
+      if (Array.isArray(mf)) mf.slice(0, 25).forEach(function(x){
+        if (x && (x.msg || x.text)) merge.push({ app: 'mf', appLabel: 'محفظتي', msg: x.msg || x.text, type: x.type || 'info', cat: x.cat || 'sync', src: x.src || 'محفظتي', ts: x.ts || x.t || 0 });
+      });
+    } catch(_) {}
+    try {
+      const bs = JSON.parse(localStorage.getItem('bs_notif_log_v1') || '[]');
+      if (Array.isArray(bs)) bs.slice(0, 25).forEach(function(x){
+        if (x && x.msg) merge.push({ app: 'bs', appLabel: 'بصيرة', msg: x.msg, type: x.type || 'info', cat: x.cat || 'fetch', src: x.src || 'بصيرة', ts: x.ts || 0 });
+      });
+    } catch(_) {}
+    merge.sort(function(a, b){ return (Number(b.ts) || 0) - (Number(a.ts) || 0); });
+    return merge.slice(0, 80);
+  }
+  function renderLog(){
+    const box = document.getElementById('dlNsLog');
+    if (!box) return;
+    const all = getUnifiedLog();
+    const items = all.filter(function(it){
+      if (activeSrc !== 'all' && it.app !== activeSrc) return false;
+      if (activeFilter === 'all') return true;
+      if (activeFilter === 'err') return it.type === 'err' || it.type === 'warn';
+      return it.cat === activeFilter;
+    });
+    if (!items.length) {
+      box.innerHTML = '<div style="text-align:center;font-size:12px;color:var(--mu);padding:26px 0">لا توجد تنبيهات مسجّلة ضمن هذا التصنيف بعد.</div>';
+      return;
+    }
+    box.innerHTML = '';
+    items.forEach(function(it){
+      const row = document.createElement('div');
+      row.className = 'dl-ns-item';
+      row.innerHTML = '<span style="font-size:14px">' + (ICONS[it.type] || 'ℹ️') + '</span><div class="dl-ni-txt"><div></div><div class="dl-ni-meta"></div></div>';
+      row.querySelector('.dl-ni-txt > div').textContent = it.msg;
+      row.querySelector('.dl-ni-meta').textContent = it.appLabel + (it.src && it.src !== it.appLabel ? ' · ' + it.src : '') + ' • ' + fmtTime(it.ts);
+      box.appendChild(row);
+    });
+  }
+
+  function push(msg, type, opts){
+    opts = opts || {};
+    const clean = String(msg || '').replace(/^[✔✓⚠✨🔄🧪]\s*/, '').trim();
+    if (!clean) return;
+    const t = type || 'info';
+    const cat = opts.cat || 'data';
+    const now = Date.now();
+    const key = t + '|' + clean;
+    if (now - (recent.get(key) || 0) < 2500) return;
+    recent.set(key, now);
+    if (recent.size > 40) { for (const [k, v] of recent) { if (now - v > 10000) recent.delete(k); } }
+
+    if (t === 'ok' || t === 'sync') lastUpdateTs = now;
+    log.unshift({ msg: clean, type: t, cat: cat, src: opts.src || '', ts: now });
+    if (log.length > MAX_LOG) log.length = MAX_LOG;
+    saveLog();
+
+    const sheet = document.getElementById('dlNotifSheet');
+    const isOpen = sheet && !sheet.classList.contains('hidden');
+    if (!isOpen && (t === 'err' || t === 'warn' || opts.toast !== false)) {
+      unread++; updateBadge();
+    }
+    if (isOpen) renderLog();
+    updateUI();
+
+    const allowed = prefs[cat] !== false || t === 'err';
+    const shouldToast = (opts.toast !== undefined) ? opts.toast : !opts.silent;
+    if (shouldToast && allowed) showToastCard(clean, t, opts.src || '');
+  }
+
+  function onSyncState(state, label){
+    const prev = lastSyncState;
+    lastSyncState = state;
+    lastSyncLabel = label;
+    lastUpdateTs = Date.now();
+    if (prev !== null && prev !== state) {
+      if (state === 'mismatch') push('رُصد تعارض تزامن بين محفظتي وبصيرة', 'err', { cat: 'sync', src: 'التزامن', toast: true });
+      else if (state === 'ok') push('عاد التزامن متطابقاً بين محفظتي وبصيرة', 'ok', { cat: 'sync', src: 'التزامن', toast: true });
+    } else if (prev === null && state === 'mismatch') {
+      push('تعارض تزامن بين محفظتي وبصيرة — راجع قسم الربط والتزامن', 'warn', { cat: 'sync', src: 'التزامن', toast: true });
+    }
+    updateUI();
+  }
+
+  function openSheet(){
+    const sheet = document.getElementById('dlNotifSheet');
+    if (!sheet) return;
+    sheet.classList.remove('hidden');
+    unread = 0; updateBadge(); updateUI(); renderLog();
+  }
+  function closeSheet(){
+    const sheet = document.getElementById('dlNotifSheet');
+    if (sheet) sheet.classList.add('hidden');
+  }
+
+  function init(){
+    const btn = document.getElementById('dlNotifBtn');
+    if (btn) btn.addEventListener('click', openSheet);
+    const cls = document.getElementById('dlNsClose');
+    if (cls) cls.addEventListener('click', closeSheet);
+    const sheet = document.getElementById('dlNotifSheet');
+    if (sheet) sheet.addEventListener('click', function(e){ if (e.target === sheet) closeSheet(); });
+
+    const aRef = document.getElementById('dlActRefresh');
+    if (aRef) aRef.addEventListener('click', function(){
+      if (window.__dlActions) window.__dlActions.refresh();
+      push('تم تحديث بيانات اللوحة يدوياً', 'ok', { cat: 'data', src: 'تحديث', toast: true });
+    });
+    const aAi = document.getElementById('dlActAi');
+    if (aAi) aAi.addEventListener('click', function(){
+      closeSheet();
+      if (window.__dlActions) window.__dlActions.runAi();
+    });
+    const aClr = document.getElementById('dlActClear');
+    if (aClr) aClr.addEventListener('click', function(){ log = []; unread = 0; saveLog(); updateBadge(); renderLog(); });
+
+    document.querySelectorAll('[data-dl-pref]').forEach(function(cb){
+      const k = cb.getAttribute('data-dl-pref');
+      cb.checked = prefs[k] !== false;
+      cb.addEventListener('change', function(){ prefs[k] = cb.checked; savePrefs(); });
+    });
+    document.querySelectorAll('[data-dl-flt]').forEach(function(fb){
+      fb.addEventListener('click', function(){
+        activeFilter = fb.getAttribute('data-dl-flt') || 'all';
+        activeSrc = 'all';
+        document.querySelectorAll('[data-dl-flt],[data-dl-src]').forEach(function(x){ x.classList.toggle('active', x === fb); });
+        renderLog();
+      });
+    });
+    document.querySelectorAll('[data-dl-src]').forEach(function(sb){
+      sb.addEventListener('click', function(){
+        activeSrc = sb.getAttribute('data-dl-src') || 'all';
+        activeFilter = 'all';
+        document.querySelectorAll('[data-dl-flt],[data-dl-src]').forEach(function(x){ x.classList.toggle('active', x === sb); });
+        renderLog();
+      });
+    });
+    const aDiag = document.getElementById('dlActDiag');
+    if (aDiag) aDiag.addEventListener('click', async function(){
+      const all = getUnifiedLog().slice(0, 12);
+      const txt = [
+        '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
+        '• لوحة القرار اليومي: v4.9 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• التزامن بين التطبيقين: ' + lastSyncLabel,
+        '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
+        ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
+      ].join('\n');
+      try { await navigator.clipboard.writeText(txt); push('تم نسخ تقرير الفحص الموحّد بنجاح', 'ok', { cat: 'data', src: 'الفحص', toast: true }); }
+      catch(_) { push('تعذر نسخ تقرير الفحص', 'warn', { cat: 'data', src: 'الفحص', toast: true }); }
+    });
+    try {
+      if ('BroadcastChannel' in window) {
+        const bc = new BroadcastChannel('mf_basira_sync_v1');
+        bc.addEventListener('message', function(ev){
+          const d = ev && ev.data ? ev.data : {};
+          if (d.msg) push(d.msg, 'sync', { cat: 'sync', src: d.src || 'تزامن فوري', toast: false, silent: true });
+          if (window.__dlActions) window.__dlActions.refresh();
+        });
+      }
+    } catch(_) {}
+
+    window.addEventListener('offline', function(){
+      updateUI();
+      push('انقطع الاتصال بالإنترنت — اللوحة تعمل بالبيانات المحلية', 'warn', { cat: 'net', src: 'الاتصال', toast: true });
+    });
+    window.addEventListener('online', function(){
+      updateUI();
+      push('عاد الاتصال بالإنترنت — جارٍ تحديث اللوحة تلقائياً', 'ok', { cat: 'net', src: 'الاتصال', toast: true });
+      if (window.__dlActions) window.__dlActions.refresh();
+    });
+
+    // Passive Service Worker listener if the origin already hosts a SW (Mahfazati / Basira)
+    if ('serviceWorker' in navigator) {
+      try {
+        navigator.serviceWorker.addEventListener('controllerchange', function(){
+          swUpdateReady = true;
+          updateUI();
+          push('تم تحديث ملفات التطبيق في الخلفية — اضغط «تحديث الآن»', 'info', { cat: 'sync', src: 'التحديث', toast: true });
+        });
+      } catch(_) {}
+    }
+
+    updateUI();
+    if (navigator.onLine === false) {
+      push('اللوحة تعمل حالياً دون اتصال بالإنترنت', 'warn', { cat: 'net', src: 'الاتصال', toast: true });
+    }
+  }
+
+  window.dlNotify = { push: push, onSyncState: onSyncState, open: openSheet, close: closeSheet, getLog: function(){ return log.slice(); } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
 </body>
 </html>

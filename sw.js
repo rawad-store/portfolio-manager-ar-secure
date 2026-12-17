@@ -1,4 +1,6 @@
-/* محفظتي — Service Worker v334
+/* محفظتي — Service Worker v338
+
+   v338 — إشعارات دورة حياة التحديث والاتصال والمزامنة للتطبيق (Android Chrome / WebAPK).
 
    v334 — استقبال أرصدة رأس المال والرسوم والتوزيعات من بصيرة وحفظ رابط العودة السريع.
 
@@ -41,7 +43,7 @@
    • فتح التطبيق فورًا من الذاكرة المؤقتة (stale-while-revalidate) بدل انتظار تحميل ملف ~1.3MB من الشبكة في كل مرة.
      يُجلب التحديث في الخلفية ويظهر عند الفتح التالي.
    • العمل دون اتصال كما كان سابقًا. */
-const VERSION = 'v334';
+const VERSION = 'v338';
 const CACHE = 'mahfazati--clean' + VERSION;
 const MAX_ENTRIES = 50;
 const CORE = [
@@ -58,15 +60,29 @@ const CORE = [
 const SHELL = new URL('./index.html', self.registration.scope).href;
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 
+async function notifyClients(msg) {
+  try {
+    const clients = await self.clients.matchAll({ includeUncontrolled: true, type: 'window' });
+    for (const c of clients) {
+      try { c.postMessage(Object.assign({ version: VERSION, ts: Date.now() }, msg)); } catch (_) {}
+    }
+  } catch (_) {}
+}
+
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
+  } else if (event.data && event.data.type === 'GET_VERSION') {
+    try {
+      event.source && event.source.postMessage({ type: 'SW_VERSION', version: VERSION, ts: Date.now() });
+    } catch (_) {}
   }
 });
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE)
+    notifyClients({ type: 'SW_UPDATE_DOWNLOADING' })
+      .then(() => caches.open(CACHE))
       .then((cache) => Promise.allSettled(
         CORE.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => null))
       ))
@@ -80,6 +96,7 @@ self.addEventListener('install', (event) => {
           }
         } catch (_) {}
       })
+      .then(() => notifyClients({ type: 'SW_UPDATE_READY' }))
       .then(() => self.skipWaiting())
   );
 });
@@ -89,6 +106,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith('mahfazati-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(() => notifyClients({ type: 'SW_ACTIVATED' }))
   );
 });
 
@@ -122,7 +140,15 @@ async function serveShell(event) {
   const revalidate = fetch(SHELL, { cache: 'no-cache' })
     .then(async (res) => {
       if (res && res.ok && res.type === 'basic') {
+        const oldEtag = cached && cached.headers ? cached.headers.get('etag') : null;
+        const newEtag = res.headers ? res.headers.get('etag') : null;
+        const oldLen = cached && cached.headers ? cached.headers.get('content-length') : null;
+        const newLen = res.headers ? res.headers.get('content-length') : null;
+        const changed = !cached || (newEtag && oldEtag && newEtag !== oldEtag) || (newLen && oldLen && newLen !== oldLen);
         await cache.put(SHELL, res.clone());
+        if (cached && changed) {
+          notifyClients({ type: 'SW_SHELL_REFRESHED' });
+        }
       }
       return res;
     })
