@@ -4616,9 +4616,32 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
       const ic = tp === 'ok' ? '✓' : tp === 'warn' ? '!' : tp === 'err' ? '✕' : tp === 'sync' ? '↻' : 'i';
       const cleanMsg = String(it.msg || '').replace(/^[\s✔✓☑✅ℹ⚠❌✖↻🔄�️]+/g,'').replace(/[\s✔✓�️]+$/g,'').trim();
       row.innerHTML = '<span class="dl-ni-ic" aria-hidden="true">' + ic + '</span><div class="dl-ni-txt"><div></div><div class="dl-ni-meta"></div></div><span class="dl-ni-del" aria-hidden="true">✕</span>';
-      const escNi = function(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
-      const bidiMsg = escNi(cleanMsg).replace(/\(([A-Za-z0-9._\-+/]+)\)/g, '(<bdi dir="ltr">$1</bdi>)').replace(/(?<![A-Za-z0-9._\-/>])(gemini-[A-Za-z0-9._\-]+|v\d+\.\d+|EGX30|JSON|API)(?![A-Za-z0-9._\-<])/gi, '<bdi dir="ltr">$1</bdi>');
-      row.querySelector('.dl-ni-txt > div').innerHTML = bidiMsg;
+      (function(el, txt){
+        const frag = document.createDocumentFragment();
+        const re = /\([A-Za-z0-9._\-+/]+\)|(?<![A-Za-z0-9._\-/])(?:gemini-[A-Za-z0-9._\-]+|v\d+\.\d+|EGX30|JSON|API)(?![A-Za-z0-9._\-])/gi;
+        let last = 0, m;
+        while ((m = re.exec(txt)) !== null) {
+          if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+          const tok = m[0];
+          if (tok.charAt(0) === '(' && tok.charAt(tok.length - 1) === ')') {
+            frag.appendChild(document.createTextNode('('));
+            const b = document.createElement('bdi');
+            b.dir = 'ltr';
+            b.textContent = tok.slice(1, -1);
+            frag.appendChild(b);
+            frag.appendChild(document.createTextNode(')'));
+          } else {
+            const b = document.createElement('bdi');
+            b.dir = 'ltr';
+            b.textContent = tok;
+            frag.appendChild(b);
+          }
+          last = m.index + tok.length;
+        }
+        if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+        el.textContent = '';
+        el.appendChild(frag);
+      })(row.querySelector('.dl-ni-txt > div'), cleanMsg);
       row.querySelector('.dl-ni-meta').textContent = it.appLabel + (it.src && it.src !== it.appLabel ? ' · ' + it.src : '') + ' • ' + fmtTime(it.ts);
       const dismiss = function(){
         if (row.classList.contains('dismissing')) return;
