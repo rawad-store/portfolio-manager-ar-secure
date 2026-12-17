@@ -75,15 +75,16 @@ html,body{
   overflow-x:clip;-webkit-font-smoothing:antialiased;
 }
 
+body{position:relative}
 body::before{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
   background:
     radial-gradient(760px 380px at 88% -4%,rgba(45,212,191,.16),transparent 68%),
     radial-gradient(640px 360px at 10% 14%,rgba(56,189,248,.13),transparent 68%),
     radial-gradient(560px 320px at 50% 98%,rgba(167,139,250,.09),transparent 70%);
 }
 body::after{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.03;
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.03;
   background-image:linear-gradient(var(--tx) 1px,transparent 1px),linear-gradient(90deg,var(--tx) 1px,transparent 1px);
   background-size:36px 36px;
 }
@@ -616,7 +617,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .card,.hero,.k,.item,.drow{box-shadow:none;border-color:#cbd5e1}
 }
 
-/* === Daily Companion v4.9 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v4.12 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -712,7 +713,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   border-top:1px solid var(--bd2);border-bottom:1px solid var(--bd2);font-size:11px;font-weight:700;
 }
 .dl-ns-prefs label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
-.dl-ns-filters{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.dl-ns-filters{flex-shrink:0;min-height:44px;align-items:center;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
 .dl-ns-filters::-webkit-scrollbar{display:none}
 .dl-ns-flt{
   flex-shrink:0;min-height:28px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;
@@ -729,7 +730,36 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 @media(max-width:600px){
   .hdr .acts button:nth-child(7){grid-column:span 12}
 }
+
+.dl-health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px 16px;border-bottom:1px solid var(--bd2);font-size:10.5px}
+.dl-hitem{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 8px;border-radius:9px;background:var(--sf2);border:1px solid var(--bd2)}
+.dl-hitem b{font-weight:700;white-space:nowrap}
+.dl-hitem span{color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-hitem.ok span{color:var(--up)}
+.dl-hitem.warn span{color:var(--au)}
+.dl-pause-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 16px;border-bottom:1px solid var(--bd2);font-size:11px;font-weight:700;background:rgba(251,191,36,.06)}
+
 @media print{#dlConnBanner,#dlToastStack,#dlNotifSheet,#dlNotifBtn{display:none!important}}
+
+
+/* === Android 60fps Touch & Navigation Performance Mode === */
+button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,.perf-card,.dock a{
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+@media (hover:none) and (pointer:coarse), (max-width:900px){
+  html{scroll-behavior:auto!important}
+  .card,.hdr,.panel,.sheet,.modal,.dock,nav,header,.c,.mf-ns-box,.bs-ns-panel,.dl-ns-panel,.mf-toast,.bs-toast,.dl-toast,#mfToastStack,#bsToastStack,#dlToastStack,#mfConnBanner,#bsConnBanner,#dlConnBanner,#bsSwUpdateBar,#toast{
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  .card,.hdr,.panel,.sheet,.modal,.dock,nav,.mf-ns-box,.bs-ns-panel,.dl-ns-panel,#mfToastStack,#bsToastStack,#dlToastStack,#mfConnBanner,#bsConnBanner,#dlConnBanner{
+    animation-duration:.08s!important;
+    transition-duration:.12s!important;
+  }
+  .card::before,.card::after{animation:none!important}
+}
+#mfNotifSheet,#bsNotifSheet,#dlNotifSheet{contain:layout style}
 
 </style>
 </head>
@@ -744,7 +774,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.9</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.12</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -899,7 +929,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.9</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.12</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -3576,7 +3606,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 })();
 </script>
 
-<!-- === Daily Companion v4.9 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v4.12 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -3587,7 +3617,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     <div class="dl-ns-head">
       <div>
         <div style="font-size:14px;font-weight:700">🔔 مركز التنبيهات والمزامنة</div>
-        <div style="font-size:11px;color:var(--mu)">لوحة القرار اليومي v4.9 — مراقبة الاتصال والتزامن والتحليل الذكي</div>
+        <div style="font-size:11px;color:var(--mu)">لوحة القرار اليومي v4.12 — مراقبة الاتصال والتزامن والتحليل الذكي</div>
       </div>
       <button type="button" id="dlNsClose" style="min-height:32px;padding:4px 10px">✕</button>
     </div>
@@ -3600,8 +3630,16 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       <button type="button" class="pri" id="dlActRefresh">↻ تحديث اللوحة</button>
       <button type="button" id="dlActAi">✨ تشغيل المحلل</button>
       <button type="button" id="dlActDiag">📋 تقرير الفحص</button>
+      <button type="button" id="dlActBkExp">💾 نسخة موحّدة</button>
+      <button type="button" id="dlActBkImp">📥 استعادة موحّدة</button>
       <button type="button" id="dlActClear">🗑 مسح السجل</button>
+      <input type="file" id="dlBkFile" accept=".json,application/json" style="display:none">
     </div>
+    <div class="dl-pause-row">
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="dlChkPauseAuto"> إيقاف الجلب التلقائي مؤقتاً (توفير البطارية/البيانات)</label>
+      <span id="dlPauseBadge" style="font-size:10px;opacity:.8">نشط</span>
+    </div>
+    <div class="dl-health-grid" id="dlHealthGrid"></div>
     <div class="dl-ns-prefs">
       <label><input type="checkbox" data-dl-pref="net"> الاتصال</label>
       <label><input type="checkbox" data-dl-pref="sync"> المزامنة</label>
@@ -3788,7 +3826,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 
   function push(msg, type, opts){
     opts = opts || {};
-    const clean = String(msg || '').replace(/^[✔✓⚠✨🔄🧪]\s*/, '').trim();
+    const clean = String(msg || '').replace(/^[\uFFFD✔✓⚠✨🔄🧪↻\uFE0F\s]+/, '').trim();
     if (!clean) return;
     const t = type || 'info';
     const cat = opts.cat || 'data';
@@ -3830,7 +3868,114 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     updateUI();
   }
 
+
+  const UNIFIED_KEYS = [
+    'wlt1','basira_egx_state_v1','u_flows_v1','mf_egx_flows_v1','mf_daily_companion_v1',
+    'mf_notif_prefs_v1','bs_notif_prefs_v1','dl_notif_prefs_v1','mf_auto_pause_v1',
+    'lastBackup','mf_basira_sync_ts','mf_daily_ai_auto_v1','mf_daily_ai_model_v1'
+  ];
+
+  function ageLabel(ms){
+    if (!ms || ms <= 0) return { txt: 'غير مسجل', cls: 'warn' };
+    const m = Math.floor((Date.now() - ms) / 60000);
+    if (m < 2) return { txt: 'الآن', cls: 'ok' };
+    if (m < 60) return { txt: m + ' د', cls: 'ok' };
+    const h = Math.floor(m / 60);
+    if (h < 24) return { txt: h + ' س', cls: h <= 12 ? 'ok' : '' };
+    const d = Math.floor(h / 24);
+    return { txt: d + ' ي', cls: d >= 7 ? 'warn' : '' };
+  }
+
+  function updateHealthGrid(){
+    const box = document.getElementById('dlHealthGrid');
+    if (!box) return;
+    let mfTs = 0, bsTs = 0, flDate = '', bkTs = 0, aiTxt = 'محلي';
+    try {
+      const w = JSON.parse(localStorage.getItem('wlt1') || 'null');
+      if (w) mfTs = Number((w.egx && w.egx.lastFetch) || (w.egx && w.egx.lastSaveAt) || 0);
+    } catch(_) {}
+    try {
+      const b = JSON.parse(localStorage.getItem('basira_egx_state_v1') || 'null');
+      if (b) bsTs = b.lastLiveTime ? Date.parse(b.lastLiveTime) : Number(b.updatedAt || 0);
+    } catch(_) {}
+    try {
+      const fl = JSON.parse(localStorage.getItem('u_flows_v1') || localStorage.getItem('mf_egx_flows_v1') || '[]');
+      if (Array.isArray(fl) && fl.length) flDate = String(fl[fl.length - 1].date || '').slice(5);
+    } catch(_) {}
+    try { bkTs = Number(localStorage.getItem('lastBackup') || 0); } catch(_) {}
+    try {
+      const ai = JSON.parse(localStorage.getItem('mf_daily_ai_last_v1') || 'null');
+      if (ai && ai.time) aiTxt = ai.time;
+    } catch(_) {}
+    const mfA = ageLabel(mfTs), bsA = ageLabel(bsTs), bkA = ageLabel(bkTs);
+    box.innerHTML =
+      '<div class="dl-hitem ' + mfA.cls + '"><b>محفظتي</b><span>' + mfA.txt + '</span></div>' +
+      '<div class="dl-hitem ' + bsA.cls + '"><b>بصيرة</b><span>' + bsA.txt + '</span></div>' +
+      '<div class="dl-hitem ' + (flDate ? 'ok' : 'warn') + '"><b>التدفقات</b><span>' + (flDate || '—') + '</span></div>' +
+      '<div class="dl-hitem ' + bkA.cls + '"><b>النسخة</b><span>' + bkA.txt + '</span></div>' +
+      '<div class="dl-hitem" style="grid-column:span 2"><b>آخر تحليل Gemini / AI</b><span>' + aiTxt + '</span></div>';
+  }
+
+  function exportUnifiedBackup(){
+    try {
+      const data = {};
+      UNIFIED_KEYS.forEach(function(k){
+        const v = localStorage.getItem(k);
+        if (v !== null) data[k] = v;
+      });
+      const payload = {
+        app: 'mahfazati_basira_daily_unified',
+        version: 'v4.12',
+        exportedAt: new Date().toISOString(),
+        keysCount: Object.keys(data).length,
+        data: data
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mahfazati_basira_unified_backup_' + stamp + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+      localStorage.setItem('lastBackup', String(Date.now()));
+      push('تم تنزيل النسخة الاحتياطية الموحّدة (' + payload.keysCount + ' مفتاحاً)', 'ok', { cat: 'save', src: 'نسخ احتياطي', toast: true });
+      updateHealthGrid();
+    } catch(err) {
+      push('تعذر إنشاء النسخة الاحتياطية الموحّدة', 'err', { cat: 'save', src: 'نسخ احتياطي', toast: true });
+    }
+  }
+
+  function importUnifiedBackup(file){
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(){
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        if (!parsed || parsed.app !== 'mahfazati_basira_daily_unified' || !parsed.data || typeof parsed.data !== 'object') {
+          throw new Error('صيغة الملف غير مطابقة للنسخة الموحّدة');
+        }
+        let restored = 0;
+        Object.keys(parsed.data).forEach(function(k){
+          if (UNIFIED_KEYS.indexOf(k) >= 0 && typeof parsed.data[k] === 'string') {
+            localStorage.setItem(k, parsed.data[k]);
+            restored++;
+          }
+        });
+        if (!restored) throw new Error('الملف لا يحتوي بيانات صالحة');
+        localStorage.setItem('lastBackup', String(Date.now()));
+        try { if ('BroadcastChannel' in window) new BroadcastChannel('mf_basira_sync_v1').postMessage({ type: 'UNIFIED_RESTORE', src: 'استعادة موحّدة', msg: 'تمت استعادة نسخة احتياطية موحّدة (' + restored + ' مفتاحاً)' }); } catch(_) {}
+        push('تمت استعادة النسخة الموحّدة بنجاح (' + restored + ' مفتاحاً)', 'ok', { cat: 'save', src: 'نسخ احتياطي', toast: true });
+        if (window.__dlActions) window.__dlActions.refresh();
+        updateHealthGrid();
+      } catch(err) {
+        push('فشل الاستعادة: ' + (err && err.message ? err.message : 'ملف غير صالح'), 'err', { cat: 'save', src: 'نسخ احتياطي', toast: true });
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
   function openSheet(){
+    updateHealthGrid();
     const sheet = document.getElementById('dlNotifSheet');
     if (!sheet) return;
     sheet.classList.remove('hidden');
@@ -3858,6 +4003,28 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
     if (aAi) aAi.addEventListener('click', function(){
       closeSheet();
       if (window.__dlActions) window.__dlActions.runAi();
+    });
+    const aBkExp = document.getElementById('dlActBkExp');
+    if (aBkExp) aBkExp.addEventListener('click', exportUnifiedBackup);
+    const aBkImp = document.getElementById('dlActBkImp');
+    const bkFile = document.getElementById('dlBkFile');
+    if (aBkImp && bkFile) {
+      aBkImp.addEventListener('click', function(){ bkFile.value = ''; bkFile.click(); });
+      bkFile.addEventListener('change', function(){ if (bkFile.files && bkFile.files[0]) importUnifiedBackup(bkFile.files[0]); });
+    }
+    const chkPause = document.getElementById('dlChkPauseAuto');
+    const pBadge = document.getElementById('dlPauseBadge');
+    const syncPauseUI = function(){
+      const paused = (() => { try { return localStorage.getItem('mf_auto_pause_v1') === '1'; } catch(_) { return false; } })();
+      if (chkPause) chkPause.checked = paused;
+      if (pBadge) { pBadge.textContent = paused ? 'موقوف مؤقتاً' : 'نشط'; pBadge.style.color = paused ? 'var(--au)' : 'var(--up)'; }
+    };
+    syncPauseUI();
+    if (chkPause) chkPause.addEventListener('change', function(){
+      try { localStorage.setItem('mf_auto_pause_v1', chkPause.checked ? '1' : '0'); } catch(_) {}
+      syncPauseUI();
+      try { if ('BroadcastChannel' in window) new BroadcastChannel('mf_basira_sync_v1').postMessage({ type: 'AUTO_PAUSE', src: 'لوحة اليوم', msg: chkPause.checked ? 'تم إيقاف الجلب التلقائي مؤقتاً' : 'تم استئناف الجلب التلقائي' }); } catch(_) {}
+      push(chkPause.checked ? 'تم إيقاف الجلب التلقائي مؤقتاً عبر التطبيقات' : 'تم استئناف الجلب التلقائي عبر التطبيقات', 'info', { cat: 'sync', src: 'التحكم', toast: true });
     });
     const aClr = document.getElementById('dlActClear');
     if (aClr) aClr.addEventListener('click', function(){ log = []; unread = 0; saveLog(); updateBadge(); renderLog(); });
@@ -3888,7 +4055,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v4.9 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v4.12 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
