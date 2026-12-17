@@ -507,7 +507,7 @@ body.pv .priv{filter:blur(7px);user-select:none}
       re=tx.filter(x=>x&&x[0]==='RealEstate').reduce((s,x)=>s+num(x[5]),0)+im.reduce((s,m)=>s+num(m&&m.a&&m.a.RealEstate),0);
       egx=num(w.man&&w.man.sm)+num(w.man&&w.man.sc);
       cr=num(w.man&&w.man.cr)*usd;
-      cert=num(w.cert&&w.cert.c);
+      const todayStr=(()=>{const d=new Date;return new Date(d.getTime()-6e4*d.getTimezoneOffset()).toISOString().slice(0,10)})();cert=(()=>{const cr=w.cert||{};const bd=cr.bd||'';let bal=num(cr.c);const ev=tx.filter(x=>x&&x[0]==='Cert'&&x[1]>bd&&x[1]<=todayStr).map(x=>({d:x[1],a:num(x[5])})).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);let ei=0;const ap=l=>{while(ei<ev.length&&(l===null||ev[ei].d<l)){bal+=ev[ei].a;ei++}};(Array.isArray(cr.rates)?cr.rates:[]).forEach(r=>{if(!r||r[0]<=bd||r[0]>todayStr)return;ap(r[0]);bal+=bal*num(r[1])});ap(null);return bal})();
       lib=num(w.man&&w.man.lv);
       tot=goldV+cash+re+egx+cr+cert+lib;
 
@@ -708,6 +708,126 @@ body.pv .priv{filter:blur(7px);user-select:none}
   }catch(_){}
 
   renderAll();
+})();
+</script>
+<script>
+/* === Unified Weekly Auto-Backup Engine v2 (Every 7 Days — Shared Across Suite) === */
+(function(){
+  const INTERVAL_MS = 7 * 86400000; // Optimal cadence: weekly (7 days)
+  const RETRY_MS = 12 * 3600000;    // Cooldown between attempts
+  const EN_KEY = 'mf_auto_bk_enabled_v1';
+  const LAST_KEY = 'lastBackup';
+  const AUTO_LAST_KEY = 'mf_auto_bk_last_v1';
+  const ATT_KEY = 'mf_auto_bk_attempt_v1';
+  const KEYS = [
+    'wlt1','basira_egx_state_v1','mf_decision_journal_v1',
+    'u_flows_v1','mf_egx_flows_v1','mf_egx_flows_ts_v1','mf_egx_hist_v1',
+    'mf_wealth_snaps_v1','mf_inf_v1','mf_inf_auto_v1','mf_inf_manual_v1','u_inf_v1',
+    'mf_fx_tv_src_v1','mf_fx_tv_ts_v1',
+    'mf_daily_companion_v1','mf_daily_companion_priv_v1','mf_daily_ai_auto_v1',
+    'mf_daily_ai_model_v1','mf_daily_ai_last_v1',
+    'mf_basira_sync_ts','mf_auto_pause_v1','lastBackup','lastRestore',
+    'mf_auto_bk_enabled_v1','mf_auto_bk_last_v1',
+    'mf_notif_prefs_v1','bs_notif_prefs_v1','dl_notif_prefs_v1',
+    'theme','pv','mf_hero_cur','mf_ov_layer_v1','mf_v3_alerts_open','mf_v3_spark_mode',
+    'mahfazati_url','basira_url'
+  ];
+
+  function fnv1aHex(str){
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return ('00000000' + (h >>> 0).toString(16)).slice(-8);
+  }
+  function isEnabled(){
+    try { return localStorage.getItem(EN_KEY) !== '0'; } catch(_) { return true; }
+  }
+  function hasRealData(){
+    try { return !!(localStorage.getItem('wlt1') || localStorage.getItem('basira_egx_state_v1')); } catch(_) { return false; }
+  }
+  function isDue(){
+    if (!isEnabled() || !hasRealData()) return false;
+    try {
+      const now = Date.now();
+      const last = Number(localStorage.getItem(LAST_KEY) || 0);
+      const att = Number(localStorage.getItem(ATT_KEY) || 0);
+      if (last > 0 && (now - last) < INTERVAL_MS) return false;
+      if (att > 0 && (now - att) < RETRY_MS) return false;
+      return true;
+    } catch(_) { return false; }
+  }
+  function notify(msg, type){
+    try {
+      if (window.mfNotify && window.mfNotify.push) window.mfNotify.push(msg, type || 'ok', { cat: 'save', src: 'نسخ تلقائي' });
+      else if (window.dlNotify && window.dlNotify.push) window.dlNotify.push(msg, type || 'ok', { cat: 'save', src: 'نسخ تلقائي', toast: true });
+      else if (window.bsNotify && window.bsNotify.push) window.bsNotify.push(msg, type || 'ok', { cat: 'save', src: 'نسخ تلقائي' });
+    } catch(_) {}
+  }
+  function runAutoBackup(){
+    if (!isDue()) return false;
+    try {
+      const now = Date.now();
+      localStorage.setItem(ATT_KEY, String(now));
+      const data = {}, sorted = {};
+      KEYS.forEach(function(k){
+        const v = localStorage.getItem(k);
+        if (v !== null) data[k] = v;
+      });
+      Object.keys(data).sort().forEach(function(k){ sorted[k] = data[k]; });
+      const count = Object.keys(data).length;
+      if (!count) return false;
+      const cs = fnv1aHex(JSON.stringify(sorted));
+      const payload = {
+        app: 'mahfazati_basira_daily_unified',
+        schemaVersion: 2,
+        autoBackup: true,
+        intervalDays: 7,
+        exportedAt: new Date(now).toISOString(),
+        keysCount: count,
+        excludedSecrets: ['mf_daily_ai_key_v1', 'wlt1_lock'],
+        checksum: cs,
+        data: data
+      };
+      const stamp = new Date(now).toISOString().slice(0, 10);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mahfazati_basira_auto_backup_' + stamp + '.json';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ try { URL.revokeObjectURL(a.href); } catch(_) {} }, 2000);
+      localStorage.setItem(LAST_KEY, String(now));
+      localStorage.setItem(AUTO_LAST_KEY, String(now));
+      notify('تم تصدير النسخة الاحتياطية التلقائية الأسبوعية v2 (' + count + ' مفتاحاً · بصمة ' + cs + ')', 'ok');
+      return true;
+    } catch(_) { return false; }
+  }
+
+  window.__mfAutoBackup = {
+    isEnabled: isEnabled,
+    setEnabled: function(v){ try { localStorage.setItem(EN_KEY, v ? '1' : '0'); } catch(_) {} },
+    daysRemaining: function(){
+      try {
+        const last = Number(localStorage.getItem(LAST_KEY) || 0);
+        if (!last) return 0;
+        return Math.max(0, Math.ceil((last + INTERVAL_MS - Date.now()) / 86400000));
+      } catch(_) { return 0; }
+    },
+    runNow: runAutoBackup
+  };
+
+  // Trigger safely on first user gesture (reliable on Android Chrome WebAPK without popup-blocker suppression)
+  if (isDue()) {
+    const onFirstTap = function(){
+      document.removeEventListener('pointerdown', onFirstTap, true);
+      setTimeout(runAutoBackup, 350);
+    };
+    document.addEventListener('pointerdown', onFirstTap, { capture: true, passive: true, once: true });
+  }
 })();
 </script>
 </body>
