@@ -1,8 +1,8 @@
-/* محفظتي الاحترافية — Service Worker v375 (موحّد)
+/* محفظتي الاحترافية — Service Worker v378 (موحّد)
    Stale-While-Revalidate لملفات الواجهة + دعم ignoreSearch + Cache-First للخطوط والأيقونات */
-const VERSION = 'v375';
+const VERSION = 'v378';
 const SW_VERSION = VERSION;
-const CACHE_NAME = 'mahfazati-pro-shell-v375';
+const CACHE_NAME = 'mahfazati-pro-shell-v378';
 const BASE_URL = new URL('./', self.location.href);
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_PATHS = [
@@ -13,6 +13,7 @@ const SHELL_PATHS = [
   './journal.html',
   './real_return.html',
   './shared-format.js',
+  './index-styles.css',
   './manifest.webmanifest',
   './hub-icon-192.png',
   './hub-icon-512.png',

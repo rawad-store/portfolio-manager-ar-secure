@@ -1059,7 +1059,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       row.setAttribute('tabindex','0');
       const ic=tp==='ok'?'✓':tp==='warn'?'!':tp==='err'?'✕':tp==='sync'?'↻':'i';
       row.innerHTML='<span class="fic" aria-hidden="true">'+ic+'</span><div class="fbd"><div class="ftxt"><bdi></bdi></div><div class="fmeta"><span class="ftag"></span><span></span></div></div><span class="fdel" aria-hidden="true">✕</span>';
-      row.querySelector('.ftxt bdi').textContent=cleanMsg(it.msg);
+      (function(el,txt){el.textContent='';String(txt||'').split(/([A-Za-z][A-Za-z0-9._:\/-]*[A-Za-z0-9]|[0-9a-f]{7,})/g).forEach(function(p,i){if(!p)return;if(i%2===1){var b=document.createElement('bdi');b.setAttribute('dir','ltr');b.style.unicodeBidi='isolate';b.textContent=p;el.appendChild(b);}else{el.appendChild(document.createTextNode(p));}});})(row.querySelector('.ftxt bdi'),cleanMsg(it.msg));
       row.querySelector('.ftag').textContent=it.lbl;
       row.querySelectorAll('.fmeta span')[1].textContent=fmtTime(it.ts);
       const dismiss=()=>{

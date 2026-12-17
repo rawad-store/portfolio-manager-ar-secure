@@ -1931,7 +1931,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       daily:   Object.assign(dailyObj, { winRate: dWinRate, wins: dWins, total: dTotal, cumPct, avgPct, bestPct: best ? best.pct : bs.dayPct, bestDate: best ? best.date : today, worstPct: worst ? worst.pct : bs.dayPct, worstDate: worst ? worst.date : today, maxDd: maxDd < 0 ? maxDd : null }),
       weekly:  Object.assign(calcRange(7, 'الأسبوعي', '7 أيام'), { winRate, wins, total: dailyRets.length, cumPct, avgPct, bestPct: best ? best.pct : null, bestDate: best ? best.date : '', worstPct: worst ? worst.pct : null, worstDate: worst ? worst.date : '', maxDd: maxDd < 0 ? maxDd : null }),
       monthly: Object.assign(calcRange(30, 'الشهري', today.slice(0, 7)), { winRate, wins, total: dailyRets.length, cumPct, avgPct, bestPct: best ? best.pct : null, bestDate: best ? best.date : '', worstPct: worst ? worst.pct : null, worstDate: worst ? worst.date : '', maxDd: maxDd < 0 ? maxDd : null }),
-      yearly:  Object.assign(calcRange(365, 'السنوي', 'YTD ' + today.slice(0, 4)), { winRate, wins, total: dailyRets.length, cumPct: bs.pnlPct, avgPct: null, bestPct: null, bestDate: '', worstPct: null, worstDate: '', maxDd: maxDd < 0 ? maxDd : null })
+      yearly:  Object.assign(calcRange(365, 'السنوي', normPts.length >= 60 ? ('YTD ' + today.slice(0, 4)) : ('منذ بدء التسجيل (' + normPts.length + ' جلسة)')), { winRate, wins, total: dailyRets.length, cumPct: bs.pnlPct, avgPct: null, bestPct: null, bestDate: '', worstPct: null, worstDate: '', maxDd: maxDd < 0 ? maxDd : null })
     };
     return { source: normPts.length >= 2 ? 'history' : 'live', periods };
   }
@@ -2853,14 +2853,14 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
                 </div>
               </div>
               <div class="drow-drawer">
-                <div class="drawer-kv"><small>شراء الأجانب</small><b class="up">${fmt(s.foI, 1)} م</b></div>
-                <div class="drawer-kv"><small>بيع الأجانب</small><b class="dn">${fmt(s.foO, 1)} م</b></div>
+                <div class="drawer-kv"><small>شراء الأجانب</small><b class="${s.foI > 0 ? 'up' : 'mu'}">${s.foI > 0 ? fmt(s.foI, 1) + ' م' : '—'}</b></div>
+                <div class="drawer-kv"><small>بيع الأجانب</small><b class="${s.foO > 0 ? 'dn' : 'mu'}">${s.foO > 0 ? fmt(s.foO, 1) + ' م' : '—'}</b></div>
                 <div class="drawer-kv"><small>صافي الأجانب</small><b class="${s.foNet >= 0 ? 'up' : 'dn'}">${fmtSg(s.foNet, 1)} م</b></div>
-                <div class="drawer-kv"><small>شراء العرب</small><b class="up">${fmt(s.arI, 1)} م</b></div>
-                <div class="drawer-kv"><small>بيع العرب</small><b class="dn">${fmt(s.arO, 1)} م</b></div>
+                <div class="drawer-kv"><small>شراء العرب</small><b class="${s.arI > 0 ? 'up' : 'mu'}">${s.arI > 0 ? fmt(s.arI, 1) + ' م' : '—'}</b></div>
+                <div class="drawer-kv"><small>بيع العرب</small><b class="${s.arO > 0 ? 'dn' : 'mu'}">${s.arO > 0 ? fmt(s.arO, 1) + ' م' : '—'}</b></div>
                 <div class="drawer-kv"><small>صافي العرب</small><b class="${s.arNet >= 0 ? 'up' : 'dn'}">${fmtSg(s.arNet, 1)} م</b></div>
                 <div class="drawer-kv"><small>${s.hasEg ? 'صافي المصريين' : 'المصريون (الصافي المقابل)'}</small><b class="${s.egNet >= 0 ? 'up' : 'dn'}">${fmtSg(s.egNet, 1)} م</b></div>
-                ${s.egxDelta !== null ? `<div class="drawer-kv"><small>تغير المؤشر</small><b class="${s.egxDelta >= 0 ? 'up' : 'dn'}">${fmtSg(s.egxDelta, 1)} نقطة (${fmtSgPct(s.egxPct, 2)})</b></div>` : ''}
+                ${s.egxDelta !== null ? `<div class="drawer-kv"><small>تغير المؤشر</small><b class="${s.egxDelta >= 0 ? 'up' : 'dn'}">${fmtSg(s.egxDelta, 1)} نقطة (${fmtSgPct(s.egxPct, 2)})</b></div>` : ''}${(s.turn > 0 && Math.max(Math.abs(s.foNet||0), Math.abs(s.arNet||0), Math.abs(s.egNet||0)) / (s.turn * 1000) > 0.30) ? `<div class="drawer-kv" style="grid-column:1/-1;color:#fcd34d"><small>⚠ تنبيه دقة</small><b>صافي تدفق يتجاوز 30% من سيولة الجلسة — راجع المصدر</b></div>` : ''}
               </div>
             </div>`;
         }).join('')}
