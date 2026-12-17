@@ -1,12 +1,25 @@
-/* محفظتي الاحترافية — Service Worker v342 — نظام التنبيهات الموحد، حالة الاتصال، دورة التحديث، والمزامنة التلقائية */
-const VERSION = 'v374';
+/* محفظتي الاحترافية — Service Worker v375 (موحّد)
+   Stale-While-Revalidate لملفات الواجهة + دعم ignoreSearch + Cache-First للخطوط والأيقونات */
+const VERSION = 'v375';
 const SW_VERSION = VERSION;
-const CACHE_NAME = 'mahfazati-pro-shell-v371';
+const CACHE_NAME = 'mahfazati-pro-shell-v375';
 const BASE_URL = new URL('./', self.location.href);
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
-const SHELL_PATHS = ['./', './index.html', './hub.html', './daily.html', './journal.html', './real_return.html', './manifest.webmanifest'];
+const SHELL_PATHS = [
+  './',
+  './index.html',
+  './hub.html',
+  './daily.html',
+  './journal.html',
+  './real_return.html',
+  './shared-format.js',
+  './manifest.webmanifest',
+  './hub-icon-192.png',
+  './hub-icon-512.png',
+  './hub-icon-maskable-512.png'
+];
 const SHELL_URLS = SHELL_PATHS.map((p) => new URL(p, BASE_URL).href);
-const MAX_ENTRIES = 80;
+const MAX_ENTRIES = 100;
 
 async function notifyClients(msg) {
   try {
@@ -46,16 +59,19 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     notifyClients({ type: 'SW_UPDATE_DOWNLOADING' })
       .then(() => caches.open(CACHE_NAME))
-      .then((cache) => Promise.allSettled(SHELL_URLS.map((u) => cache.add(new Request(u, { cache: 'reload' })).catch(() => null))))
+      .then((cache) => Promise.allSettled(
+        SHELL_URLS.map((u) => cache.add(new Request(u, { cache: 'reload' })).catch(() => null))
+      ))
       .then(() => notifyClients({ type: 'SW_UPDATE_READY' }))
-      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('mahfazati-pro-shell-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(
+        keys.filter((k) => k.startsWith('mahfazati-pro-shell-') && k !== CACHE_NAME).map((k) => caches.delete(k))
+      ))
       .then(() => self.clients.claim())
       .then(() => notifyClients({ type: 'SW_ACTIVATED' }))
   );
@@ -64,7 +80,8 @@ self.addEventListener('activate', (event) => {
 function isAppShell(req, url) {
   if (url.origin !== self.location.origin) return false;
   if (!url.pathname.startsWith(SCOPE_PATH)) return false;
-  return req.mode === 'navigate' || url.pathname.endsWith('index.html') || url.pathname.endsWith('/');
+  if (req.mode === 'navigate') return true;
+  return /\/(index|hub|daily|journal|real_return)\.html$/.test(url.pathname) || url.pathname.endsWith('/');
 }
 
 self.addEventListener('fetch', (event) => {
@@ -75,7 +92,10 @@ self.addEventListener('fetch', (event) => {
   if (isAppShell(req, url)) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (c) => {
-        const cached = (await c.match(req)) || (await c.match(url.pathname)) || null;
+        const cached =
+          (await c.match(req, { ignoreSearch: true })) ||
+          (await c.match(url.pathname, { ignoreSearch: true })) ||
+          null;
         const netPromise = fetch(req).then((res) => {
           if (res && res.status === 200 && !res.headers.has('Content-Range')) {
             const copy = res.clone();
@@ -83,8 +103,9 @@ self.addEventListener('fetch', (event) => {
             const newLen = res.headers.get('content-length') || '';
             const prevEtag = cached ? (cached.headers.get('etag') || '') : '';
             const prevLen = cached ? (cached.headers.get('content-length') || '') : '';
+            const cleanUrl = new URL(url.pathname, url.origin).href;
             event.waitUntil(
-              c.put(req, copy).then(() => trimCache(c)).then(() => {
+              c.put(cleanUrl, copy).then(() => trimCache(c)).then(() => {
                 if (cached && ((newEtag && prevEtag && newEtag !== prevEtag) || (newLen && prevLen && newLen !== prevLen))) {
                   notifyClients({ type: 'SW_SHELL_REFRESHED', url: req.url });
                 }
@@ -97,7 +118,11 @@ self.addEventListener('fetch', (event) => {
           event.waitUntil(netPromise);
           return cached;
         }
-        return (await netPromise) || (await caches.match('./index.html')) || (await caches.match('./')) || Response.error();
+        return (await netPromise) ||
+          (await c.match('./hub.html')) ||
+          (await c.match('./index.html')) ||
+          (await c.match('./')) ||
+          Response.error();
       })
     );
     return;
@@ -121,7 +146,7 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin === self.location.origin && url.pathname.startsWith(SCOPE_PATH)) {
     event.respondWith(
-      caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+      caches.match(req, { ignoreSearch: true }).then((cached) => cached || fetch(req).then((res) => {
         if (res && res.status === 200 && !res.headers.has('Content-Range')) {
           const copy = res.clone();
           event.waitUntil(
