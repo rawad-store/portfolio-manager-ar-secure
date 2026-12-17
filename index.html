@@ -261,7 +261,7 @@ body.lk #mfToastStack{display:none!important}
 }
 
 /* Polished Filter Chips with Counts */
-#mfNotifSheet .mf-ns-flt{
+#mfNotifSheet .mf-ns-flt{-webkit-overflow-scrolling:touch;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;
   flex-shrink:0!important;min-height:46px!important;
   display:flex!important;align-items:center!important;gap:6px!important;
   overflow-x:auto!important;scroll-snap-type:x proximity!important;
@@ -375,6 +375,154 @@ body.lk #mfToastStack{display:none!important}
 #mfNotifSheet .mf-ns-item:hover .mf-ni-del{
   opacity:.95;background:rgba(244,63,94,.2);color:#fb7185;border-color:rgba(244,63,94,.4);
 }
+
+/* === Unified 3-Tab Notification & Sync Center (Mahfazati) === */
+#mfNotifSheet .mf-ns-box{
+  height:min(86dvh,740px)!important;
+  max-height:92dvh!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  border-radius:24px 24px 0 0!important;
+  background:linear-gradient(180deg,#0e1a2e 0%,#08111f 100%)!important;
+  border:1px solid rgba(148,163,184,.22)!important;
+  border-bottom:0!important;
+  box-shadow:0 -18px 48px rgba(0,0,0,.55)!important;
+}
+body.light #mfNotifSheet .mf-ns-box,
+:root[data-theme="light"] #mfNotifSheet .mf-ns-box,
+:root.light #mfNotifSheet .mf-ns-box{
+  background:linear-gradient(180deg,#ffffff 0%,#f1f5f9 100%)!important;
+  border-color:rgba(15,23,42,.12)!important;
+}
+@media(min-width:640px){
+  #mfNotifSheet .mf-ns-box{
+    border-radius:24px!important;
+    border-bottom:1px solid rgba(148,163,184,.22)!important;
+    height:min(82vh,680px)!important;
+  }
+}
+#mfNotifSheet .mf-ns-hd{
+  padding:12px 16px 10px!important;
+  border-bottom:0!important;
+  flex-shrink:0!important;
+}
+#mfNotifSheet #mfNsClose{
+  width:34px!important;height:34px!important;min-height:34px!important;
+  padding:0!important;border-radius:999px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  font-size:14px!important;font-weight:800!important;
+  background:rgba(148,163,184,.12)!important;border:1px solid rgba(148,163,184,.22)!important;
+  color:inherit!important;cursor:pointer!important;flex-shrink:0!important;
+}
+#mfNotifSheet #mfNsClose:hover,#mfNotifSheet #mfNsClose:active{
+  background:rgba(244,63,94,.18)!important;border-color:rgba(244,63,94,.42)!important;color:#fb7185!important;
+}
+#mfNotifSheet .mf-ns-status{
+  padding:0 16px 10px!important;
+  gap:6px!important;
+  flex-wrap:nowrap!important;
+  overflow-x:auto!important;
+  scrollbar-width:none!important;
+  flex-shrink:0!important;
+}
+#mfNotifSheet .mf-ns-status::-webkit-scrollbar{display:none}
+#mfNotifSheet .mf-ns-pill{
+  white-space:nowrap!important;flex-shrink:0!important;
+  font-size:10.5px!important;padding:4px 10px!important;
+}
+#mfNotifSheet .mf-ns-tabs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  margin:0 16px 10px;padding:4px;border-radius:14px;
+  background:rgba(15,23,42,.62);border:1px solid rgba(148,163,184,.18);
+  flex-shrink:0;
+}
+body.light #mfNotifSheet .mf-ns-tabs,:root[data-theme="light"] #mfNotifSheet .mf-ns-tabs,:root.light #mfNotifSheet .mf-ns-tabs{
+  background:#e2e8f0;border-color:rgba(15,23,42,.1);
+}
+#mfNotifSheet .mf-ns-tab{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:36px;padding:6px 8px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:inherit;opacity:.72;font-size:11.5px;font-weight:800;
+  cursor:pointer;white-space:nowrap;
+  transition:background .16s ease,color .16s ease,opacity .16s ease,border-color .16s ease;
+}
+#mfNotifSheet .mf-ns-tab.active{
+  opacity:1;
+  background:linear-gradient(135deg,rgba(45,212,191,.2),rgba(56,189,248,.16));
+  border-color:rgba(45,212,191,.48);color:#5eead4;
+}
+body.light #mfNotifSheet .mf-ns-tab.active,:root[data-theme="light"] #mfNotifSheet .mf-ns-tab.active,:root.light #mfNotifSheet .mf-ns-tab.active{
+  background:#ffffff;border-color:rgba(13,148,136,.38);color:#0f766e;
+}
+#mfNotifSheet .mf-tab-cnt{
+  min-width:19px;height:18px;padding:0 5px;border-radius:999px;font-size:10px;font-weight:800;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(148,163,184,.22);color:inherit;font-variant-numeric:tabular-nums;
+}
+#mfNotifSheet .mf-ns-tab.active .mf-tab-cnt{background:#14b8a6;color:#041214}
+#mfNotifSheet .mf-ns-pane{display:none;flex:1 1 auto;min-height:0;flex-direction:column;overflow:hidden}
+#mfNotifSheet .mf-ns-pane.active{display:flex;animation:mfPaneFade .16s cubic-bezier(.22,1,.36,1) both}
+#mfNotifSheet .mf-ns-pane-scroll{overflow-y:auto;padding:4px 16px 18px;display:flex;flex-direction:column;gap:12px}
+@keyframes mfPaneFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#mfNotifSheet .mf-ns-flt{
+  flex-shrink:0!important;padding:2px 16px 8px!important;gap:6px!important;
+  border-bottom:1px solid rgba(148,163,184,.14)!important;
+}
+#mfNotifSheet .mf-log-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 16px 4px;flex-shrink:0;
+}
+#mfNotifSheet .mf-log-toolbar .mf-ns-hint{padding:0!important;text-align:start!important;font-size:11px!important;opacity:.72!important}
+#mfNotifSheet #mfNsClear{
+  min-height:28px!important;padding:3px 10px!important;border-radius:999px!important;
+  font-size:10.5px!important;font-weight:800!important;
+  background:rgba(244,63,94,.12)!important;border:1px solid rgba(244,63,94,.32)!important;
+  color:#fda4af!important;cursor:pointer!important;white-space:nowrap!important;
+}
+body.light #mfNotifSheet #mfNsClear,:root[data-theme="light"] #mfNotifSheet #mfNsClear,:root.light #mfNotifSheet #mfNsClear{
+  background:rgba(225,29,72,.08)!important;color:#be123c!important;border-color:rgba(225,29,72,.28)!important;
+}
+#mfNotifSheet .mf-ns-list{
+  flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
+  padding:6px 16px 18px!important;gap:8px!important;display:flex!important;flex-direction:column!important;
+}
+#mfNotifSheet .mf-ni-txt bdi[dir="ltr"]{
+  unicode-bidi:isolate;direction:ltr;display:inline;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11.5px;font-weight:700;color:#7dd3fc;
+}
+body.light #mfNotifSheet .mf-ni-txt bdi[dir="ltr"],:root[data-theme="light"] #mfNotifSheet .mf-ni-txt bdi[dir="ltr"],:root.light #mfNotifSheet .mf-ni-txt bdi[dir="ltr"]{color:#0369a1}
+#mfNotifSheet .mf-sec-card{
+  background:rgba(15,23,42,.52);border:1px solid rgba(148,163,184,.16);
+  border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;
+}
+body.light #mfNotifSheet .mf-sec-card,:root[data-theme="light"] #mfNotifSheet .mf-sec-card,:root.light #mfNotifSheet .mf-sec-card{
+  background:#ffffff;border-color:rgba(15,23,42,.1);
+}
+#mfNotifSheet .mf-sec-title{font-size:11.5px;font-weight:800;opacity:.76;display:flex;align-items:center;justify-content:space-between}
+#mfNotifSheet .mf-ns-acts{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;padding:0!important;border:0!important;
+}
+#mfNotifSheet .mf-ns-acts button{min-height:40px!important;border-radius:12px!important;font-size:12px!important;font-weight:700!important}
+#mfNotifSheet .mf-ns-acts button.pri{
+  background:linear-gradient(135deg,#2dd4bf,#0ea5e9)!important;color:#041214!important;
+  border-color:transparent!important;font-weight:800!important;
+}
+#mfNotifSheet .mf-ns-prefs{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;padding:0!important;border:0!important;max-height:none!important;opacity:1!important;overflow:visible!important;
+}
+#mfNotifSheet .mf-ns-prefs label{
+  min-height:42px!important;padding:8px 12px!important;border-radius:12px!important;
+  font-size:12px!important;background:rgba(15,23,42,.55)!important;
+  border:1px solid rgba(148,163,184,.16)!important;justify-content:space-between!important;
+}
+body.light #mfNotifSheet .mf-ns-prefs label,:root[data-theme="light"] #mfNotifSheet .mf-ns-prefs label,:root.light #mfNotifSheet .mf-ns-prefs label{
+  background:#f8fafc!important;border-color:rgba(15,23,42,.09)!important;
+}
+#mfNotifSheet .mf-ns-prefs label:last-child:nth-child(odd){grid-column:1 / -1!important}
 
 /* === Mahfazati v342 Dynamic Strategic Allocation Engine === */
 #mfAutoAllocBox{
@@ -883,20 +1031,14 @@ function ensureUI(){
     const sh=document.createElement("div");
     sh.id="mfNotifSheet";
     sh.innerHTML='<div class="mf-ns-box" role="dialog" aria-modal="true" aria-label="مركز التنبيهات والمزامنة">'
-      +'<div class="mf-ns-hd"><div><h3>🔔 مركز التنبيهات والمزامنة</h3><span class="mf-ns-sub">محفظتي الاحترافية — سجل فوري لحالة الاتصال والأسعار</span></div><button type="button" class="ib" id="mfNsClose" aria-label="إغلاق">✕</button></div>'
+      +'<div class="mf-ns-hd"><div><h3>🔔 مركز التنبيهات والمزامنة</h3><span class="mf-ns-sub">محفظتي الاحترافية — سجل منظم لحالة الاتصال والأسعار</span></div><button type="button" class="ib" id="mfNsClose" aria-label="إغلاق">✕</button></div>'
       +'<div class="mf-ns-status" id="mfNsStatus"></div>'
-      +'<div class="mf-ns-acts">'
-      +'<button type="button" class="pri" id="mfNsSyncAll">↻ مزامنة الكل</button>'
-      +'<button type="button" id="mfNsCheckUpd">⬆ التحديث</button>'
-      +'<button type="button" id="mfNsClear" title="مسح السجل">🗑 مسح</button>'
+      +'<div class="mf-ns-tabs" role="tablist" aria-label="أقسام مركز التنبيهات">'
+      +'<button type="button" class="mf-ns-tab active" role="tab" aria-selected="true" data-mf-tab="alerts"><span>🔔 التنبيهات</span><span class="mf-tab-cnt" id="mfTabAlertsCnt">0</span></button>'
+      +'<button type="button" class="mf-ns-tab" role="tab" aria-selected="false" data-mf-tab="sync"><span>🔄 المزامنة</span></button>'
+      +'<button type="button" class="mf-ns-tab" role="tab" aria-selected="false" data-mf-tab="prefs"><span>⚙️ الإعدادات</span></button>'
       +'</div>'
-      +'<button type="button" class="mf-ns-pref-bar" id="mfNsPrefToggle" aria-expanded="false"><span>⚙ تخصيص التنبيهات والأصناف</span><span class="mf-pb-chev">▾</span></button>'+'<div class="mf-ns-prefs" id="mfNsPrefs">'
-      +'<label><input type="checkbox" data-nf-pref="net"> الاتصال والانقطاع</label>'
-      +'<label><input type="checkbox" data-nf-pref="upd"> تحديثات التطبيق</label>'
-      +'<label><input type="checkbox" data-nf-pref="fetch"> الجلب التلقائي</label>'
-      +'<label><input type="checkbox" data-nf-pref="sync"> المزامنة والنوافذ</label>'
-      +'<label><input type="checkbox" data-nf-pref="save"> تأكيد الحفظ المعتاد</label>'
-      +'</div>'
+      +'<div class="mf-ns-pane active" id="mfPaneAlerts" role="tabpanel">'
       +'<div class="mf-ns-flt" id="mfNsFlt">'
       +'<button type="button" data-nf-f="all" class="on">الكل</button>'
       +'<button type="button" data-nf-f="net">الاتصال</button>'
@@ -904,7 +1046,26 @@ function ensureUI(){
       +'<button type="button" data-nf-f="fetch">الجلب التلقائي</button>'
       +'<button type="button" data-nf-f="sync">المزامنة</button>'
       +'</div>'
+      +'<div class="mf-log-toolbar"><span class="mf-ns-hint">المس أي تنبيه لحذفه بعد القراءة</span><button type="button" id="mfNsClear" title="مسح السجل">🗑 مسح السجل</button></div>'
       +'<div class="mf-ns-list" id="mfNsList"></div>'
+      +'</div>'
+      +'<div class="mf-ns-pane" id="mfPaneSync" role="tabpanel"><div class="mf-ns-pane-scroll">'
+      +'<div class="mf-sec-card"><div class="mf-sec-title"><span>⚡ إجراءات المزامنة والتحديث</span></div>'
+      +'<div class="mf-ns-acts">'
+      +'<button type="button" class="pri" id="mfNsSyncAll">↻ مزامنة الكل</button>'
+      +'<button type="button" id="mfNsCheckUpd">⬆ فحص التحديث</button>'
+      +'</div></div>'
+      +'</div></div>'
+      +'<div class="mf-ns-pane" id="mfPanePrefs" role="tabpanel"><div class="mf-ns-pane-scroll">'
+      +'<div class="mf-sec-card"><div class="mf-sec-title"><span>🔔 تخصيص إشعارات الفئات</span></div>'
+      +'<div class="mf-ns-prefs open" id="mfNsPrefs">'
+      +'<label><span>الاتصال والانقطاع</span><input type="checkbox" data-nf-pref="net"></label>'
+      +'<label><span>تحديثات التطبيق</span><input type="checkbox" data-nf-pref="upd"></label>'
+      +'<label><span>الجلب التلقائي</span><input type="checkbox" data-nf-pref="fetch"></label>'
+      +'<label><span>المزامنة والنوافذ</span><input type="checkbox" data-nf-pref="sync"></label>'
+      +'<label><span>تأكيد الحفظ المعتاد</span><input type="checkbox" data-nf-pref="save"></label>'
+      +'</div></div>'
+      +'</div></div>'
       +'</div>';
     document.body.appendChild(sh);
     sh.addEventListener("click",(e)=>{if(e.target===sh)closeSheet()});
@@ -917,7 +1078,8 @@ function ensureUI(){
       runAllSourcesSync();
     };
     sh.querySelector("#mfNsCheckUpd").onclick=()=>checkAppUpdate(true);
-    sh.querySelector("#mfNsPrefToggle").onclick=function(){const p=sh.querySelector("#mfNsPrefs");const op=p.classList.toggle("open");this.setAttribute("aria-expanded",op?"true":"false")};
+    const switchMfTab=window.__mfSwitchTab=(tn)=>{const mp={alerts:"#mfPaneAlerts",sync:"#mfPaneSync",prefs:"#mfPanePrefs"};const k=mp[tn]?tn:"alerts";sh.querySelectorAll("[data-mf-tab]").forEach(tb=>{const on=tb.dataset.mfTab===k;tb.classList.toggle("active",on);tb.setAttribute("aria-selected",on?"true":"false");});Object.keys(mp).forEach(x=>{const p=sh.querySelector(mp[x]);if(p)p.classList.toggle("active",x===k);});if(k==="alerts")renderSheet();};
+    sh.querySelectorAll("[data-mf-tab]").forEach(tb=>tb.addEventListener("click",()=>switchMfTab(tb.dataset.mfTab)));
     sh.querySelector("#mfNsPrefs").addEventListener("change",(e)=>{
       const k=e.target&&e.target.dataset&&e.target.dataset.nfPref;
       if(k){prefs[k]=!!e.target.checked;savePrefs()}
@@ -1073,16 +1235,18 @@ function renderSheet(){
   });
   const rows=curFilter==="all"?log:log.filter(x=>x.cat===curFilter);
   if(!rows.length){
+    const _mtc0=sh.querySelector("#mfTabAlertsCnt");if(_mtc0)_mtc0.textContent=String(log.length);
     list.innerHTML='<div class="mf-ns-empty">لا توجد تنبيهات مسجّلة في هذا التصنيف بعد.</div>';
     return;
   }
   const cleanMsg=s=>String(s||"").replace(/^[\s✔✓☑✅ℹ⚠❌✖↻🔄�️]+/g,"").replace(/[\s✔✓�️]+$/g,"").trim();
-  list.innerHTML='<div class="mf-ns-hint">المس أي تنبيه لحذفه بعد القراءة</div>'+rows.map((x,idx)=>{
+  const _mtc=sh.querySelector("#mfTabAlertsCnt");if(_mtc)_mtc.textContent=String(log.length);
+  list.innerHTML=rows.map((x,idx)=>{
     const ic=x.type==="ok"?"✓":x.type==="warn"?"!":x.type==="err"?"✕":x.type==="sync"?"↻":"i";
     const dly=Math.min(idx*16,120);
     return '<div class="mf-ns-item '+esc(x.type)+'" role="button" tabindex="0" data-mf-ts="'+esc(x.ts)+'" data-mf-idx="'+idx+'" aria-label="حذف التنبيه بعد القراءة" style="animation-delay:'+dly+'ms">'
       +'<span class="mf-ni-ic" aria-hidden="true">'+ic+'</span>'
-      +'<div class="mf-ni-m"><div class="mf-ni-txt">'+esc(cleanMsg(x.msg))+'</div>'
+      +'<div class="mf-ni-m"><div class="mf-ni-txt">'+esc(cleanMsg(x.msg)).replace(/\(([A-Za-z0-9._\-+/]+)\)/g,'(<bdi dir="ltr">$1</bdi>)').replace(/(?<![A-Za-z0-9._\-/>])(gemini-[A-Za-z0-9._\-]+|v\d+\.\d+|EGX30|SW|JSON|API)(?![A-Za-z0-9._\-<])/gi,'<bdi dir="ltr">$1</bdi>')+'</div>'
       +'<div class="mf-ni-meta"><span class="mf-ni-tag">'+esc(CAT_LABEL[x.cat]||"النظام")+'</span><span dir="ltr">'+fmtTime(x.ts)+'</span><span>·</span><span>'+relTime(x.ts)+'</span></div></div>'
       +'<span class="mf-ni-del" aria-hidden="true">✕</span>'
       +'</div>';
@@ -1106,13 +1270,14 @@ function renderSheet(){
   }
 }
 
-function openSheet(){
+function openSheet(initialTab){
   ensureUI();
   const sh=document.getElementById("mfNotifSheet");
   if(!sh)return;
   sheetOpen=true;
   unread=0;
   updateBellStatus();
+  if(typeof window.__mfSwitchTab==="function")window.__mfSwitchTab(typeof initialTab==="string"?initialTab:"alerts");
   renderSheet();
   sh.classList.add("open");
 }

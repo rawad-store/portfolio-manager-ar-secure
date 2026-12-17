@@ -617,7 +617,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .card,.hero,.k,.item,.drow{box-shadow:none;border-color:#cbd5e1}
 }
 
-/* === Daily Companion v4.12 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v4.13 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -875,6 +875,321 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   opacity:.95;background:rgba(244,63,94,.2);color:#fb7185;border-color:rgba(244,63,94,.4);
 }
 
+/* === Daily Companion v4.13 Tabbed Notification & Sync Center Layout === */
+#dlNotifSheet .dl-ns-panel{
+  height:min(86dvh,740px)!important;
+  max-height:92dvh!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  background:linear-gradient(180deg,#0e1a2e 0%,#08111f 100%)!important;
+  border:1px solid rgba(148,163,184,.22)!important;
+  border-bottom:0!important;
+}
+:root[data-theme="light"] #dlNotifSheet .dl-ns-panel{
+  background:linear-gradient(180deg,#ffffff 0%,#f1f5f9 100%)!important;
+  border-color:rgba(15,23,42,.12)!important;
+}
+@media(min-width:640px){
+  #dlNotifSheet .dl-ns-panel{
+    border-radius:24px!important;
+    border-bottom:1px solid rgba(148,163,184,.22)!important;
+    height:min(82vh,680px)!important;
+  }
+}
+#dlNotifSheet .dl-ns-head{
+  padding:12px 16px 10px!important;
+  border-bottom:0!important;
+  flex-shrink:0!important;
+}
+#dlNotifSheet #dlNsClose{
+  width:34px!important;height:34px!important;min-height:34px!important;
+  padding:0!important;border-radius:999px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  font-size:14px!important;font-weight:800!important;
+  background:rgba(148,163,184,.12)!important;border:1px solid rgba(148,163,184,.22)!important;
+  color:var(--tx)!important;cursor:pointer!important;flex-shrink:0!important;
+  transition:background .15s ease,transform .15s ease,border-color .15s ease!important;
+}
+#dlNotifSheet #dlNsClose:hover,#dlNotifSheet #dlNsClose:active{
+  background:rgba(244,63,94,.18)!important;border-color:rgba(244,63,94,.42)!important;color:#fb7185!important;
+}
+#dlNotifSheet .dl-ns-pills{
+  padding:0 16px 10px!important;
+  gap:6px!important;
+  flex-wrap:nowrap!important;
+  overflow-x:auto!important;
+  scrollbar-width:none!important;
+  flex-shrink:0!important;
+}
+#dlNotifSheet .dl-ns-pills::-webkit-scrollbar{display:none}
+#dlNotifSheet .dl-ns-pill{
+  white-space:nowrap!important;
+  flex-shrink:0!important;
+  font-size:10.5px!important;
+  padding:4px 10px!important;
+  border:1px solid rgba(148,163,184,.16)!important;
+}
+
+/* Segmented 3-Tab Switcher */
+#dlNotifSheet .dl-ns-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+  margin:0 16px 10px;
+  padding:4px;
+  border-radius:14px;
+  background:rgba(15,23,42,.62);
+  border:1px solid rgba(148,163,184,.18);
+  flex-shrink:0;
+}
+:root[data-theme="light"] #dlNotifSheet .dl-ns-tabs{
+  background:#e2e8f0;
+  border-color:rgba(15,23,42,.1);
+}
+#dlNotifSheet .dl-ns-tab{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:36px;
+  padding:6px 8px;
+  border-radius:10px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--mu);
+  font-size:11.5px;
+  font-weight:800;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+#dlNotifSheet .dl-ns-tab:hover{color:var(--tx)}
+#dlNotifSheet .dl-ns-tab.active{
+  background:linear-gradient(135deg,rgba(45,212,191,.2),rgba(56,189,248,.16));
+  border-color:rgba(45,212,191,.48);
+  color:#5eead4;
+  box-shadow:0 2px 10px rgba(20,184,166,.16);
+}
+:root[data-theme="light"] #dlNotifSheet .dl-ns-tab.active{
+  background:#ffffff;
+  border-color:rgba(13,148,136,.38);
+  color:#0f766e;
+  box-shadow:0 2px 8px rgba(15,23,42,.08);
+}
+#dlNotifSheet .dl-tab-cnt{
+  min-width:19px;height:18px;padding:0 5px;
+  border-radius:999px;font-size:10px;font-weight:800;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(148,163,184,.22);color:var(--tx);
+  font-variant-numeric:tabular-nums;
+}
+#dlNotifSheet .dl-ns-tab.active .dl-tab-cnt{
+  background:#14b8a6;color:#041214;
+}
+
+/* Tab Panes */
+#dlNotifSheet .dl-ns-pane{
+  display:none;
+  flex:1 1 auto;
+  min-height:0;
+  flex-direction:column;
+  overflow:hidden;
+}
+#dlNotifSheet .dl-ns-pane.active{
+  display:flex;
+  animation:dlPaneFade .16s cubic-bezier(.22,1,.36,1) both;
+}
+#dlNotifSheet .dl-ns-pane-scroll{
+  overflow-y:auto;
+  padding:4px 16px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+@keyframes dlPaneFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Notifications Pane */
+#dlNotifSheet .dl-ns-filters{-webkit-overflow-scrolling:touch;flex-wrap:nowrap!important;
+  min-height:38px!important;
+  padding:2px 16px 8px!important;
+  gap:6px!important;
+  border-bottom:1px solid rgba(148,163,184,.14)!important;
+}
+#dlNotifSheet .dl-ns-flt{
+  min-height:29px!important;
+  padding:4px 11px!important;
+  font-size:11px!important;
+}
+#dlNotifSheet .dl-log-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 16px 4px;
+  flex-shrink:0;
+}
+#dlNotifSheet .dl-log-toolbar .dl-ns-hint{
+  padding:0!important;
+  text-align:start!important;
+  font-size:11px!important;
+  opacity:.72!important;
+}
+#dlNotifSheet #dlActClear{
+  min-height:28px!important;
+  padding:3px 10px!important;
+  border-radius:999px!important;
+  font-size:10.5px!important;
+  font-weight:800!important;
+  background:rgba(244,63,94,.12)!important;
+  border:1px solid rgba(244,63,94,.32)!important;
+  color:#fda4af!important;
+  cursor:pointer!important;
+  white-space:nowrap!important;
+  transition:background .15s ease,transform .15s ease!important;
+}
+:root[data-theme="light"] #dlNotifSheet #dlActClear{
+  background:rgba(225,29,72,.08)!important;
+  color:#be123c!important;
+  border-color:rgba(225,29,72,.28)!important;
+}
+#dlNotifSheet #dlActClear:hover,#dlNotifSheet #dlActClear:active{
+  background:rgba(244,63,94,.24)!important;
+}
+#dlNotifSheet .dl-ns-log{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  padding:6px 16px 18px!important;
+  gap:8px!important;
+}
+#dlNotifSheet .dl-ns-item .dl-ni-txt > div:first-child{
+  font-size:12.5px!important;
+  line-height:1.5!important;
+  word-break:break-word!important;
+}
+#dlNotifSheet .dl-ns-item bdi[dir="ltr"]{
+  unicode-bidi:isolate;
+  direction:ltr;
+  display:inline;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11.5px;
+  font-weight:700;
+  color:#7dd3fc;
+}
+:root[data-theme="light"] #dlNotifSheet .dl-ns-item bdi[dir="ltr"]{
+  color:#0369a1;
+}
+#dlNotifSheet .dl-ns-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:42px 16px;text-align:center;color:var(--mu);
+}
+#dlNotifSheet .dl-ns-empty .em-ico{
+  width:48px;height:48px;border-radius:16px;
+  display:grid;place-items:center;font-size:22px;
+  background:rgba(148,163,184,.1);border:1px solid rgba(148,163,184,.18);
+}
+
+/* Section Cards inside Sync & Settings Tabs */
+#dlNotifSheet .dl-sec-card{
+  background:rgba(15,23,42,.52);
+  border:1px solid rgba(148,163,184,.16);
+  border-radius:16px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+:root[data-theme="light"] #dlNotifSheet .dl-sec-card{
+  background:#ffffff;
+  border-color:rgba(15,23,42,.1);
+  box-shadow:0 2px 10px rgba(15,23,42,.04);
+}
+#dlNotifSheet .dl-sec-title{
+  font-size:11.5px;
+  font-weight:800;
+  color:var(--mu);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+#dlNotifSheet .dl-ns-actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+  padding:0!important;
+}
+#dlNotifSheet .dl-ns-actions button{
+  min-width:0!important;
+  min-height:40px!important;
+  border-radius:12px!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  padding:8px 10px!important;
+}
+#dlNotifSheet .dl-ns-actions button.pri{
+  background:linear-gradient(135deg,#2dd4bf,#0ea5e9)!important;
+  color:#041214!important;
+  border-color:transparent!important;
+  font-weight:800!important;
+}
+#dlNotifSheet .dl-health-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+  padding:0!important;
+  border-bottom:0!important;
+}
+#dlNotifSheet .dl-hitem{
+  padding:9px 11px!important;
+  border-radius:12px!important;
+  font-size:11.5px!important;
+  background:rgba(15,23,42,.6)!important;
+  border:1px solid rgba(148,163,184,.16)!important;
+}
+:root[data-theme="light"] #dlNotifSheet .dl-hitem{
+  background:#f8fafc!important;
+  border-color:rgba(15,23,42,.08)!important;
+}
+#dlNotifSheet .dl-hitem:last-child:nth-child(odd){
+  grid-column:1 / -1!important;
+}
+#dlNotifSheet .dl-pause-row{
+  padding:10px 12px!important;
+  border-radius:12px!important;
+  border:1px solid rgba(148,163,184,.16)!important;
+  border-bottom:1px solid rgba(148,163,184,.16)!important;
+  background:rgba(251,191,36,.07)!important;
+  font-size:11.5px!important;
+  gap:10px!important;
+}
+#dlNotifSheet .dl-pause-row.dl-bk-row{
+  background:rgba(20,184,166,.07)!important;
+  border-color:rgba(20,184,166,.22)!important;
+}
+#dlNotifSheet .dl-ns-prefs{
+  padding:0!important;
+  border:0!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+#dlNotifSheet .dl-ns-prefs label{
+  min-height:42px!important;
+  padding:8px 12px!important;
+  border-radius:12px!important;
+  font-size:12px!important;
+  background:rgba(15,23,42,.55)!important;
+  border:1px solid rgba(148,163,184,.16)!important;
+}
+:root[data-theme="light"] #dlNotifSheet .dl-ns-prefs label{
+  background:#f8fafc!important;
+  border-color:rgba(15,23,42,.09)!important;
+}
+#dlNotifSheet .dl-ns-prefs label:last-child:nth-child(odd){
+  grid-column:1 / -1!important;
+}
+
 </style>
 
 <style id="mfUnifiedNavCss">
@@ -1126,7 +1441,7 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.12</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.13</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -1285,7 +1600,7 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.12</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.13</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -4030,7 +4345,7 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
 })();
 </script>
 
-<!-- === Daily Companion v4.12 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v4.13 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -4040,51 +4355,99 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:14px;font-weight:700">🔔 مركز التنبيهات والمزامنة</div>
-        <div style="font-size:11px;color:var(--mu)">لوحة القرار اليومي v4.12 — مراقبة الاتصال والتزامن والتحليل الذكي</div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v4.13</span></div>
+        <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
-      <button type="button" id="dlNsClose" style="min-height:32px;padding:4px 10px">✕</button>
+      <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
     </div>
+
     <div class="dl-ns-pills">
-      <span class="dl-ns-pill ok" id="dlPillNet">متصل</span>
+      <span class="dl-ns-pill ok" id="dlPillNet">● متصل</span>
       <span class="dl-ns-pill info" id="dlPillSync">التزامن: —</span>
       <span class="dl-ns-pill" id="dlPillTime">آخر تحديث: —</span>
     </div>
-    <div class="dl-ns-actions">
-      <button type="button" class="pri" id="dlActRefresh">↻ تحديث اللوحة</button>
-      <button type="button" id="dlActAi">✨ تشغيل المحلل</button>
-      <button type="button" id="dlActDiag">📋 تقرير الفحص</button>
-      <button type="button" id="dlActBkExp">💾 نسخة موحّدة</button>
-      <button type="button" id="dlActBkImp">📥 استعادة موحّدة</button>
-        <button type="button" id="dlActBkUndo" style="display:none">↶ تراجع</button>
-      <button type="button" id="dlActClear">🗑 مسح السجل</button>
-      <input type="file" id="dlBkFile" accept=".json,application/json" style="display:none">
+
+    <div class="dl-ns-tabs" role="tablist" aria-label="أقسام مركز التنبيهات">
+      <button type="button" class="dl-ns-tab active" role="tab" aria-selected="true" data-dl-tab="alerts">
+        <span>🔔 التنبيهات</span>
+        <span class="dl-tab-cnt" id="dlTabAlertsCnt">0</span>
+      </button>
+      <button type="button" class="dl-ns-tab" role="tab" aria-selected="false" data-dl-tab="sync">
+        <span>🔄 المزامنة</span>
+      </button>
+      <button type="button" class="dl-ns-tab" role="tab" aria-selected="false" data-dl-tab="prefs">
+        <span>⚙️ الإعدادات</span>
+      </button>
     </div>
-    <div class="dl-pause-row">
-      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="dlChkPauseAuto"> إيقاف الجلب التلقائي مؤقتاً (توفير البطارية/البيانات)</label>
-      <span id="dlPauseBadge" style="font-size:10px;opacity:.8">نشط</span>
+
+    <!-- Tab 1: Notifications (Default — Full Reading Height) -->
+    <div class="dl-ns-pane active" id="dlPaneAlerts" role="tabpanel">
+      <div class="dl-ns-filters">
+        <button type="button" class="dl-ns-flt active" data-dl-flt="all">الكل</button>
+        <button type="button" class="dl-ns-flt" data-dl-flt="net">الاتصال</button>
+        <button type="button" class="dl-ns-flt" data-dl-flt="sync">المزامنة</button>
+        <button type="button" class="dl-ns-flt" data-dl-flt="ai">الذكاء</button>
+        <button type="button" class="dl-ns-flt" data-dl-flt="data">البيانات</button>
+        <button type="button" class="dl-ns-flt" data-dl-flt="err">أخطاء</button>
+        <button type="button" class="dl-ns-flt" data-dl-src="mf">محفظتي</button>
+        <button type="button" class="dl-ns-flt" data-dl-src="bs">بصيرة</button>
+        <button type="button" class="dl-ns-flt" data-dl-src="dl">اليومي</button>
+      </div>
+      <div class="dl-log-toolbar">
+        <span class="dl-ns-hint">المس أي تنبيه لحذفه بعد القراءة</span>
+        <button type="button" id="dlActClear">🗑 مسح السجل</button>
+      </div>
+      <div class="dl-ns-log" id="dlNsLog"></div>
     </div>
-    <div class="dl-health-grid" id="dlHealthGrid"></div>
-    <label class="dl-pause-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px;border-bottom:1px solid var(--bd2);font-size:11.5px;font-weight:700;cursor:pointer"><span style="display:inline-flex;align-items:center;gap:8px"><input type="checkbox" id="dlAutoBkChk" style="-webkit-appearance:none;appearance:none;width:36px;height:20px;border-radius:999px;background:rgba(148,163,184,.32);position:relative;flex-shrink:0;cursor:pointer"><span>نسخ احتياطي تلقائي أسبوعياً (كل 7 أيام)</span></span><span id="dlAutoBkState" style="font-size:10.5px;color:var(--up)">مفعّل</span></label>
-    <div class="dl-ns-prefs">
-      <label><input type="checkbox" data-dl-pref="net"> الاتصال</label>
-      <label><input type="checkbox" data-dl-pref="sync"> المزامنة</label>
-      <label><input type="checkbox" data-dl-pref="ai"> الذكاء</label>
-      <label><input type="checkbox" data-dl-pref="data"> البيانات</label>
-      <label><input type="checkbox" data-dl-pref="save"> الحفظ</label>
+
+    <!-- Tab 2: Sync, Health & Backup Actions -->
+    <div class="dl-ns-pane" id="dlPaneSync" role="tabpanel">
+      <div class="dl-ns-pane-scroll">
+        <div class="dl-sec-card">
+          <div class="dl-sec-title"><span>⚡ إجراءات سريعة</span><span style="opacity:.7">مزامنة وفحص ونسخ</span></div>
+          <div class="dl-ns-actions">
+            <button type="button" class="pri" id="dlActRefresh">↻ تحديث اللوحة</button>
+            <button type="button" id="dlActAi">✨ تشغيل المحلل</button>
+            <button type="button" id="dlActBkExp">💾 نسخة موحّدة</button>
+            <button type="button" id="dlActBkImp">📥 استعادة موحّدة</button>
+            <button type="button" id="dlActDiag">📋 تقرير الفحص</button>
+            <button type="button" id="dlActBkUndo" style="display:none">↶ تراجع</button>
+          </div>
+          <input type="file" id="dlBkFile" accept=".json,application/json" style="display:none">
+        </div>
+        <div class="dl-sec-card">
+          <div class="dl-sec-title"><span>🩺 حالة المصادر والتحديثات</span><span style="opacity:.7">آخر قراءة محلية</span></div>
+          <div class="dl-health-grid" id="dlHealthGrid"></div>
+        </div>
+      </div>
     </div>
-    <div class="dl-ns-filters">
-      <button type="button" class="dl-ns-flt active" data-dl-flt="all">الكل</button>
-      <button type="button" class="dl-ns-flt" data-dl-flt="net">الاتصال</button>
-      <button type="button" class="dl-ns-flt" data-dl-flt="sync">المزامنة</button>
-      <button type="button" class="dl-ns-flt" data-dl-flt="ai">الذكاء</button>
-      <button type="button" class="dl-ns-flt" data-dl-flt="data">البيانات</button>
-      <button type="button" class="dl-ns-flt" data-dl-flt="err">أخطاء</button>
-      <button type="button" class="dl-ns-flt" data-dl-src="mf">محفظتي</button>
-      <button type="button" class="dl-ns-flt" data-dl-src="bs">بصيرة</button>
-      <button type="button" class="dl-ns-flt" data-dl-src="dl">اليومي</button>
+
+    <!-- Tab 3: Preferences & Automation -->
+    <div class="dl-ns-pane" id="dlPanePrefs" role="tabpanel">
+      <div class="dl-ns-pane-scroll">
+        <div class="dl-sec-card">
+          <div class="dl-sec-title"><span>🔋 الأتمتة والنسخ الاحتياطي</span></div>
+          <div class="dl-pause-row">
+            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex:1"><input type="checkbox" id="dlChkPauseAuto"> <span>إيقاف الجلب التلقائي مؤقتاً (توفير البطارية/البيانات)</span></label>
+            <span id="dlPauseBadge" style="font-size:10.5px;white-space:nowrap">نشط</span>
+          </div>
+          <label class="dl-pause-row dl-bk-row" style="cursor:pointer">
+            <span style="display:inline-flex;align-items:center;gap:8px;flex:1"><input type="checkbox" id="dlAutoBkChk" style="-webkit-appearance:none;appearance:none;width:36px;height:20px;border-radius:999px;background:rgba(148,163,184,.32);position:relative;flex-shrink:0;cursor:pointer"><span>نسخ احتياطي تلقائي أسبوعياً (كل 7 أيام)</span></span>
+            <span id="dlAutoBkState" style="font-size:10.5px;color:var(--up);white-space:nowrap">مفعّل</span>
+          </label>
+        </div>
+        <div class="dl-sec-card">
+          <div class="dl-sec-title"><span>🔔 إظهار إشعارات الفئات التالية</span></div>
+          <div class="dl-ns-prefs">
+            <label><span>الاتصال</span><input type="checkbox" data-dl-pref="net"></label>
+            <label><span>المزامنة</span><input type="checkbox" data-dl-pref="sync"></label>
+            <label><span>الذكاء</span><input type="checkbox" data-dl-pref="ai"></label>
+            <label><span>البيانات</span><input type="checkbox" data-dl-pref="data"></label>
+            <label><span>الحفظ</span><input type="checkbox" data-dl-pref="save"></label>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="dl-ns-log" id="dlNsLog"></div>
   </div>
 </div>
 
@@ -4235,11 +4598,13 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
       if (activeFilter === 'err') return it.type === 'err' || it.type === 'warn';
       return it.cat === activeFilter;
     });
+    const tabCnt = document.getElementById('dlTabAlertsCnt');
+    if (tabCnt) tabCnt.textContent = String(all.length);
     if (!items.length) {
-      box.innerHTML = '<div style="text-align:center;font-size:12px;color:var(--mu);padding:26px 0">لا توجد تنبيهات مسجّلة ضمن هذا التصنيف بعد.</div>';
+      box.innerHTML = '<div class="dl-ns-empty"><div class="em-ico">✨</div><div style="font-size:13px;font-weight:800;color:var(--tx)">لا توجد تنبيهات ضمن هذا التصنيف</div><div style="font-size:11.5px">ستظهر هنا إشعارات الاتصال والمزامنة والتحليل الذكي تلقائياً.</div></div>';
       return;
     }
-    box.innerHTML = '<div class="dl-ns-hint">المس أي تنبيه لحذفه بعد القراءة</div>';
+    box.innerHTML = '';
     items.forEach(function(it, idx){
       const row = document.createElement('div');
       const tp = it.type || 'info';
@@ -4251,7 +4616,9 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
       const ic = tp === 'ok' ? '✓' : tp === 'warn' ? '!' : tp === 'err' ? '✕' : tp === 'sync' ? '↻' : 'i';
       const cleanMsg = String(it.msg || '').replace(/^[\s✔✓☑✅ℹ⚠❌✖↻🔄�️]+/g,'').replace(/[\s✔✓�️]+$/g,'').trim();
       row.innerHTML = '<span class="dl-ni-ic" aria-hidden="true">' + ic + '</span><div class="dl-ni-txt"><div></div><div class="dl-ni-meta"></div></div><span class="dl-ni-del" aria-hidden="true">✕</span>';
-      row.querySelector('.dl-ni-txt > div').textContent = cleanMsg;
+      const escNi = function(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+      const bidiMsg = escNi(cleanMsg).replace(/\(([A-Za-z0-9._\-+/]+)\)/g, '(<bdi dir="ltr">$1</bdi>)').replace(/(?<![A-Za-z0-9._\-/>])(gemini-[A-Za-z0-9._\-]+|v\d+\.\d+|EGX30|JSON|API)(?![A-Za-z0-9._\-<])/gi, '<bdi dir="ltr">$1</bdi>');
+      row.querySelector('.dl-ni-txt > div').innerHTML = bidiMsg;
       row.querySelector('.dl-ni-meta').textContent = it.appLabel + (it.src && it.src !== it.appLabel ? ' · ' + it.src : '') + ' • ' + fmtTime(it.ts);
       const dismiss = function(){
         if (row.classList.contains('dismissing')) return;
@@ -4305,6 +4672,10 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
       unread++; updateBadge();
     }
     if (isOpen) renderLog();
+    else {
+      const tabCnt = document.getElementById('dlTabAlertsCnt');
+      if (tabCnt) tabCnt.textContent = String(getUnifiedLog().length);
+    }
     updateUI();
 
     const allowed = prefs[cat] !== false || t === 'err';
@@ -4527,7 +4898,7 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v4.12',
+        version: 'v4.13',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -4645,12 +5016,28 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
     reader.readAsText(file, 'utf-8');
   }
 
-  function openSheet(){
+  function switchDlTab(tabName){
+    const map = { alerts: 'dlPaneAlerts', sync: 'dlPaneSync', prefs: 'dlPanePrefs' };
+    const key = map[tabName] ? tabName : 'alerts';
+    document.querySelectorAll('[data-dl-tab]').forEach(function(b){
+      const on = b.getAttribute('data-dl-tab') === key;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(map).forEach(function(k){
+      const pEl = document.getElementById(map[k]);
+      if (pEl) pEl.classList.toggle('active', k === key);
+    });
+    if (key === 'sync') updateHealthGrid();
+    if (key === 'alerts') renderLog();
+  }
+  function openSheet(initialTab){
     updateHealthGrid();
     const sheet = document.getElementById('dlNotifSheet');
     if (!sheet) return;
     sheet.classList.remove('hidden');
-    unread = 0; updateBadge(); updateUI(); renderLog();
+    unread = 0; updateBadge(); updateUI();
+    switchDlTab(typeof initialTab === 'string' ? initialTab : 'alerts');
   }
   function closeSheet(){
     const sheet = document.getElementById('dlNotifSheet');
@@ -4664,6 +5051,10 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
     if (cls) cls.addEventListener('click', closeSheet);
     const sheet = document.getElementById('dlNotifSheet');
     if (sheet) sheet.addEventListener('click', function(e){ if (e.target === sheet) closeSheet(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && sheet && !sheet.classList.contains('hidden')) closeSheet(); });
+    document.querySelectorAll('[data-dl-tab]').forEach(function(tb){
+      tb.addEventListener('click', function(){ switchDlTab(tb.getAttribute('data-dl-tab')); });
+    });
 
     const aRef = document.getElementById('dlActRefresh');
     if (aRef) aRef.addEventListener('click', function(){
@@ -4726,7 +5117,7 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v4.12 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v4.13 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
