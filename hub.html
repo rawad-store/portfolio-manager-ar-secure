@@ -276,6 +276,15 @@ body.pv .priv{filter:blur(7px);user-select:none}
   white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
 }
 .toast.on{opacity:1;transform:translate3d(-50%,0,0)}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 <body>

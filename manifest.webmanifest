@@ -5,7 +5,7 @@
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./hub.html",
-  "scope": "./hub.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#070e22",

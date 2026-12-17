@@ -886,6 +886,31 @@ body.light .mf-unav,html[data-theme="light"] .mf-unav,:root.light .mf-unav{backg
 body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-unav a.on{background:rgba(13,148,136,.12);border-color:rgba(13,148,136,.42);color:#0f766e}
 @media print{.mf-unav{display:none!important}}
 </style>
+<style id="pro-motion-polish">
+.perf-card, .pulse-kpi, .drow, .btn {
+  transition: transform 220ms cubic-bezier(.22,1,.36,1), border-color 220ms ease, box-shadow 220ms ease, background-color 200ms ease;
+}
+.perf-card:hover, .pulse-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+}
+.perf-card.on {
+  box-shadow: 0 0 0 1px rgba(16,185,129,.35), 0 10px 26px rgba(16,185,129,.12);
+}
+.pbar > i {
+  transition: width 550ms cubic-bezier(.22,1,.36,1);
+}
+.perf-spark polyline {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .perf-card, .pulse-kpi, .drow, .btn, .pbar > i {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
@@ -1215,12 +1240,12 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
       ]
     };
     const flows = [
-      { date: d6, egx30: 30120, turnoverB: 3.45, foI: 410, foO: 465, arI: 190, arO: 210 },
-      { date: d5, egx30: 30380, turnoverB: 3.78, foI: 480, foO: 420, arI: 225, arO: 195 },
-      { date: d4, egx30: 30290, turnoverB: 3.60, foI: 390, foO: 440, arI: 210, arO: 180 },
-      { date: d3, egx30: 30610, turnoverB: 4.02, foI: 520, foO: 470, arI: 260, arO: 215 },
-      { date: d2, egx30: 30820, turnoverB: 4.12, foI: 510, foO: 430, arI: 240, arO: 215 },
-      { date: d1, egx30: 31140, turnoverB: 4.65, foI: 620, foO: 495, arI: 280, arO: 250 }
+      { date: d6, egx30: 30120, turnoverB: 3.45, fo: -55,  ar: -20,  foI: -15, foO: -40,  arI: 8,   arO: -28 },
+      { date: d5, egx30: 30380, turnoverB: 3.78, fo: 60,   ar: 30,   foI: 12,  foO: 48,   arI: 10,  arO: 20 },
+      { date: d4, egx30: 30290, turnoverB: 3.60, fo: -50,  ar: 30,   foI: -10, foO: -40,  arI: 12,  arO: 18 },
+      { date: d3, egx30: 30610, turnoverB: 4.02, fo: 50,   ar: 45,   foI: 15,  foO: 35,   arI: 14,  arO: 31 },
+      { date: d2, egx30: 30820, turnoverB: 4.12, fo: 80,   ar: 25,   foI: 20,  foO: 60,   arI: 5,   arO: 20 },
+      { date: d1, egx30: 31140, turnoverB: 4.65, fo: 125,  ar: 30,   foI: 30,  foO: 95,   arI: 10,  arO: 20 }
     ];
     const demoStore = [
       { date: d5, mfTotal: 1625000, bsTotal: 472000, mfGold: 398000, mfCash: 168000, mfCert: 320000, bsMv: 430500, bsPnl: 31000, mfHas: true, bsHas: true },
@@ -1329,8 +1354,14 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
       }
     });
 
+    const dailyObj = calcRange(1, 'اليومي', today);
+    const liveDayWin = dailyObj.retPct !== null && dailyObj.retPct !== undefined ? (dailyObj.retPct > 0 ? 1 : 0) : null;
+    const useDailyWin = dailyRets.length < 2 && liveDayWin !== null;
+    const dWinRate = useDailyWin ? (liveDayWin ? 100 : 0) : winRate;
+    const dWins = useDailyWin ? liveDayWin : wins;
+    const dTotal = useDailyWin ? 1 : (dailyRets.length || (bs.dayPct !== null ? 1 : 0));
     const periods = {
-      daily:   Object.assign(calcRange(1, 'اليومي', today), { winRate, wins, total: dailyRets.length || (bs.dayPct !== null ? 1 : 0), cumPct, avgPct, bestPct: best ? best.pct : bs.dayPct, bestDate: best ? best.date : today, worstPct: worst ? worst.pct : bs.dayPct, worstDate: worst ? worst.date : today, maxDd: maxDd < 0 ? maxDd : null }),
+      daily:   Object.assign(dailyObj, { winRate: dWinRate, wins: dWins, total: dTotal, cumPct, avgPct, bestPct: best ? best.pct : bs.dayPct, bestDate: best ? best.date : today, worstPct: worst ? worst.pct : bs.dayPct, worstDate: worst ? worst.date : today, maxDd: maxDd < 0 ? maxDd : null }),
       weekly:  Object.assign(calcRange(7, 'الأسبوعي', '7 أيام'), { winRate, wins, total: dailyRets.length, cumPct, avgPct, bestPct: best ? best.pct : null, bestDate: best ? best.date : '', worstPct: worst ? worst.pct : null, worstDate: worst ? worst.date : '', maxDd: maxDd < 0 ? maxDd : null }),
       monthly: Object.assign(calcRange(30, 'الشهري', today.slice(0, 7)), { winRate, wins, total: dailyRets.length, cumPct, avgPct, bestPct: best ? best.pct : null, bestDate: best ? best.date : '', worstPct: worst ? worst.pct : null, worstDate: worst ? worst.date : '', maxDd: maxDd < 0 ? maxDd : null }),
       yearly:  Object.assign(calcRange(365, 'السنوي', 'YTD ' + today.slice(0, 4)), { winRate, wins, total: dailyRets.length, cumPct: bs.pnlPct, avgPct: null, bestPct: null, bestDate: '', worstPct: null, worstDate: '', maxDd: maxDd < 0 ? maxDd : null })
@@ -1348,7 +1379,28 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
     } else {
       w = readJson('wlt1');
       b = readJson('basira_egx_state_v1');
-      flows = readJson('u_flows_v1') || readJson('mf_egx_flows_v1') || (b && Array.isArray(b.flows) ? b.flows : []) || [];
+      {
+        const flowSources = [
+          b && Array.isArray(b.flows) ? b.flows : [],
+          Array.isArray(readJson('mf_egx_flows_v1')) ? readJson('mf_egx_flows_v1') : [],
+          Array.isArray(readJson('u_flows_v1')) ? readJson('u_flows_v1') : []
+        ];
+        const fMap = new Map();
+        flowSources.forEach(arr => arr.forEach(row => {
+          if (!row || !row.date) return;
+          const prev = fMap.get(row.date) || {};
+          const merged = Object.assign({}, prev);
+          Object.keys(row).forEach(k => {
+            const v = row[k];
+            if (v !== null && v !== undefined && v !== '') merged[k] = v;
+            else if (!(k in merged)) merged[k] = v;
+          });
+          if ((merged.turnoverB == null || merged.turnoverB === '') && merged.turn != null && Number(merged.turn) > 0) merged.turnoverB = merged.turn;
+          if ((merged.turn == null || merged.turn === '') && merged.turnoverB != null && Number(merged.turnoverB) > 0) merged.turn = merged.turnoverB;
+          fMap.set(row.date, merged);
+        }));
+        flows = [...fMap.values()].sort((a, z) => String(a.date) < String(z.date) ? -1 : 1);
+      }
       lastBkMs = Number(localStorage.getItem('lastBackup') || 0);
       syncTs = Number(localStorage.getItem('mf_basira_sync_ts') || 0);
     }
@@ -1500,16 +1552,19 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
         const prevEgx = prevF ? num(prevF.egx30) : 0;
         const egxDelta = (egx30 > 0 && prevEgx > 0) ? (egx30 - prevEgx) : null;
         const egxPct = (egxDelta !== null && prevEgx > 0) ? (egxDelta / prevEgx) * 100 : null;
+        const hasNum = v => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
         const foI = num(f.foI), foO = num(f.foO), arI = num(f.arI), arO = num(f.arO);
-        const foNet = foI - foO;
-        const arNet = arI - arO;
-        const hasEg = f.egI != null || f.egO != null || f.egNet != null;
         const egI = num(f.egI), egO = num(f.egO);
-        const egNet = f.egNet != null ? num(f.egNet) : (hasEg ? (egI - egO) : -(foNet + arNet));
+        // Schema: foI/arI/egI = Individuals (أفراد), foO/arO/egO = Institutions (مؤسسات). Net = Individuals + Institutions (or direct f.fo/f.ar/f.eg).
+        const foNet = hasNum(f.foNet) ? num(f.foNet) : (hasNum(f.fo) ? num(f.fo) : (foI + foO));
+        const arNet = hasNum(f.arNet) ? num(f.arNet) : (hasNum(f.ar) ? num(f.ar) : (arI + arO));
+        const hasEg = hasNum(f.egNet) || hasNum(f.eg) || hasNum(f.egI) || hasNum(f.egO);
+        const egNet = hasNum(f.egNet) ? num(f.egNet) : (hasNum(f.eg) ? num(f.eg) : ((hasNum(f.egI) || hasNum(f.egO)) ? (egI + egO) : -(foNet + arNet)));
+        const turnVal = hasNum(f.turnoverB) ? num(f.turnoverB) : (hasNum(f.turn) ? num(f.turn) : 0);
         return {
           date: String(f.date),
           egx30, egxDelta, egxPct,
-          turnoverB: num(f.turnoverB),
+          turnoverB: turnVal,
           foI, foO, foNet,
           arI, arO, arNet,
           egI, egO, egNet, hasEg
@@ -2081,7 +2136,7 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
 
     const revSessions = [...sessions].reverse();
     const lastTurnObj = [...sessions].reverse().find(s => s.turnoverB > 0);
-    const turnMain = f.turnoverB > 0 ? (fmt(f.turnoverB, 2) + ' م') : (lastTurnObj ? (fmt(lastTurnObj.turnoverB, 2) + ' م*') : '—');
+    const turnMain = f.turnoverB > 0 ? (fmt(f.turnoverB, 2) + ' مليار') : (lastTurnObj ? (fmt(lastTurnObj.turnoverB, 2) + ' مليار*') : '—');
     const perf = rep.perfData && rep.perfData.periods ? rep.perfData.periods : null;
     const pKeys = ['daily', 'weekly', 'monthly', 'yearly'];
     const activePerf = perf ? (perf[perfPeriod] || perf.daily) : null;
@@ -2134,7 +2189,7 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
             </div>
             <div class="perf-stat">
               <small>أفضل فترة</small>
-              <b class="${activePerf.bestPct !== null && activePerf.bestPct !== undefined ? 'up' : 'mu'}">${activePerf.bestPct !== null && activePerf.bestPct !== undefined ? fmtSgPct(activePerf.bestPct, 2) : '—'}</b>
+              <b class="${activePerf.bestPct !== null && activePerf.bestPct !== undefined ? (activePerf.bestPct >= 0 ? 'up' : 'dn') : 'mu'}">${activePerf.bestPct !== null && activePerf.bestPct !== undefined ? fmtSgPct(activePerf.bestPct, 2) : '—'}</b>
               <span class="mu" style="font-size:10.5px"><bdi dir="ltr">${esc(activePerf.bestDate || '—')}</bdi></span>
             </div>
             <div class="perf-stat">
@@ -2142,7 +2197,8 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
               <b class="${activePerf.worstPct !== null && activePerf.worstPct !== undefined ? 'dn' : 'mu'}">${activePerf.worstPct !== null && activePerf.worstPct !== undefined ? fmtSgPct(activePerf.worstPct, 2) : '—'}</b>
               <span class="mu" style="font-size:10.5px"><bdi dir="ltr">${esc(activePerf.worstDate || '—')}</bdi>${activePerf.maxDd !== null && activePerf.maxDd !== undefined ? ` · DD ${fmtPct(activePerf.maxDd, 1)}` : ''}</span>
             </div>
-          </div>` : ''}
+          </div>
+          ${activePerf.total && activePerf.total < 3 ? `<div class="mu" style="font-size:10.5px;margin-top:8px;padding:6px 10px;border-radius:10px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.22)">ⓘ عدد اللقطات التاريخية المسجّلة قليل (${activePerf.total})؛ ستتخصّص عوائد الأسبوع/الشهر/السنة تلقائياً مع تراكم الجلسات اليومية.</div>` : ''}` : ''}
       </div>` : '';
 
     flowsBox.innerHTML = `
@@ -2160,7 +2216,7 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
         </div>
         <div class="pulse-kpi">
           <small>السيولة (متوسط ${f.sessions} جلسات)</small>
-          <b>${turnMain} <span class="mu" style="font-size:11px">(متوسط ${fmt(f.avgTurn, 2)} م)</span></b>
+          <b>${turnMain} <span class="mu" style="font-size:11px">(متوسط ${fmt(f.avgTurn, 2)} مليار)</span></b>
         </div>
         <div class="pulse-kpi">
           <small>صافي الأجانب (${f.sessions} جلسات)</small>
@@ -2190,7 +2246,7 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
               <div class="drow-main cols-flows">
                 <div class="desk-only dcell-sym">${esc(s.date)}</div>
                 <div class="desk-only dcell-num">${s.egx30 ? fmt(s.egx30, 1) : '—'} ${egxBadge}</div>
-                <div class="desk-only dcell-num">${s.turnoverB ? fmt(s.turnoverB, 2) + ' م' : '—'}</div>
+                <div class="desk-only dcell-num">${s.turnoverB ? fmt(s.turnoverB, 2) + ' مليار' : '—'}</div>
                 <div class="desk-only dcell-num ${s.foNet >= 0 ? 'up' : 'dn'}">${fmtSg(s.foNet, 1)} م</div>
                 <div class="desk-only dcell-num ${s.arNet >= 0 ? 'up' : 'dn'}">${fmtSg(s.arNet, 1)} م</div>
                 <div class="desk-only mu" style="font-size:11px">${isOpen ? '▴' : '▾'}</div>
@@ -2201,7 +2257,7 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
                     <span class="dcell-num">${s.egx30 ? 'EGX30: ' + fmt(s.egx30, 1) : ''} <span class="mu" style="font-size:10px">${isOpen ? '▴' : '▾'}</span></span>
                   </div>
                   <div class="mob-metrics" style="margin-top:6px">
-                    <div class="mob-kv"><small>السيولة</small><b>${s.turnoverB ? fmt(s.turnoverB, 2) + ' م' : '—'}</b></div>
+                    <div class="mob-kv"><small>السيولة</small><b>${s.turnoverB ? fmt(s.turnoverB, 2) + ' مليار' : '—'}</b></div>
                     <div class="mob-kv"><small>الأجانب</small><b class="${s.foNet >= 0 ? 'up' : 'dn'}">${fmtSg(s.foNet, 1)} م</b></div>
                     <div class="mob-kv"><small>العرب</small><b class="${s.arNet >= 0 ? 'up' : 'dn'}">${fmtSg(s.arNet, 1)} م</b></div>
                   </div>
