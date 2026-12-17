@@ -1,6 +1,7 @@
 /* محفظتي الاحترافية — Service Worker v342 — نظام التنبيهات الموحد، حالة الاتصال، دورة التحديث، والمزامنة التلقائية */
-const SW_VERSION = 'v352';
-const CACHE_NAME = 'mahfazati-pro-shell-v352';
+const VERSION = 'v353';
+const SW_VERSION = VERSION;
+const CACHE_NAME = 'mahfazati-pro-shell-v353';
 const BASE_URL = new URL('./', self.location.href);
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_PATHS = ['./', './index.html', './hub.html', './daily.html', './journal.html', './real_return.html', './manifest.json', './manifest.webmanifest'];
