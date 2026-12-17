@@ -4656,9 +4656,9 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
             try {
               const arr = JSON.parse(localStorage.getItem(sk) || '[]');
               if (Array.isArray(arr)) {
-                const pos = arr.findIndex(function(x){ return Number(x.ts) === Number(it.ts) && String(x.msg || '') === String(it.msg || ''); });
+                const pos = arr.findIndex(function(x){ return Number(x.ts || x.t || 0) === Number(it.ts || 0) && String(x.msg || x.text || '') === String(it.msg || ''); });
                 if (pos >= 0) arr.splice(pos, 1);
-                else { const p2 = arr.findIndex(function(x){ return Number(x.ts) === Number(it.ts); }); if (p2 >= 0) arr.splice(p2, 1); }
+                else { const p2 = arr.findIndex(function(x){ return Number(x.ts || x.t || 0) === Number(it.ts || 0); }); if (p2 >= 0) arr.splice(p2, 1); }
                 localStorage.setItem(sk, JSON.stringify(arr));
               }
             } catch(_) {}
@@ -5112,7 +5112,13 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
       push(chkPause.checked ? 'تم إيقاف الجلب التلقائي مؤقتاً عبر التطبيقات' : 'تم استئناف الجلب التلقائي عبر التطبيقات', 'info', { cat: 'sync', src: 'التحكم', toast: true });
     });
     const aClr = document.getElementById('dlActClear');
-    if (aClr) aClr.addEventListener('click', function(){ log = []; unread = 0; saveLog(); updateBadge(); renderLog(); });
+    if (aClr) aClr.addEventListener('click', function(){
+      if (activeSrc === 'all' || activeSrc === 'dl') { log = []; unread = 0; saveLog(); }
+      if (activeSrc === 'all' || activeSrc === 'mf') { try { localStorage.setItem('mf_notif_log_v1', '[]'); } catch(_) {} }
+      if (activeSrc === 'all' || activeSrc === 'bs') { try { localStorage.setItem('bs_notif_log_v1', '[]'); } catch(_) {} }
+      updateBadge();
+      renderLog();
+    });
 
     document.querySelectorAll('[data-dl-pref]').forEach(function(cb){
       const k = cb.getAttribute('data-dl-pref');

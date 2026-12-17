@@ -1,5 +1,5 @@
 /* محفظتي الاحترافية — Service Worker v342 — نظام التنبيهات الموحد، حالة الاتصال، دورة التحديث، والمزامنة التلقائية */
-const VERSION = 'v356';
+const VERSION = 'v358';
 const SW_VERSION = VERSION;
 const CACHE_NAME = 'mahfazati-pro-shell-v355';
 const BASE_URL = new URL('./', self.location.href);
