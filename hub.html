@@ -747,7 +747,27 @@ body.pv .priv{filter:blur(7px);user-select:none}
     try { return localStorage.getItem(EN_KEY) !== '0'; } catch(_) { return true; }
   }
   function hasRealData(){
-    try { return !!(localStorage.getItem('wlt1') || localStorage.getItem('basira_egx_state_v1')); } catch(_) { return false; }
+    try {
+      const wRaw = localStorage.getItem('wlt1');
+      if (wRaw) {
+        const w = JSON.parse(wRaw);
+        if (w && typeof w === 'object') {
+          if (Array.isArray(w.tx) && w.tx.length > 0) return true;
+          if (w.im && (Array.isArray(w.im) ? w.im.length > 0 : Object.keys(w.im).length > 0)) return true;
+          if (Array.isArray(w.snaps) && w.snaps.length > 0) return true;
+          if (w.cert && Number(w.cert.p || w.cert.c || w.cert.amount || 0) > 0) return true;
+        }
+      }
+      const bRaw = localStorage.getItem('basira_egx_state_v1');
+      if (bRaw) {
+        const b = JSON.parse(bRaw);
+        if (b && typeof b === 'object') {
+          if (Array.isArray(b.holdings) && b.holdings.length > 0) return true;
+          if (Array.isArray(b.tradeLog) && b.tradeLog.length > 0) return true;
+        }
+      }
+      return false;
+    } catch(_) { return false; }
   }
   function isDue(){
     if (!isEnabled() || !hasRealData()) return false;
@@ -781,6 +801,11 @@ body.pv .priv{filter:blur(7px);user-select:none}
       const count = Object.keys(data).length;
       if (!count) return false;
       const cs = fnv1aHex(JSON.stringify(sorted));
+      let mfTxCount = 0, bsHoldingsCount = 0, bsTradesCount = 0, journalCount = 0, flowsCount = 0;
+      try { const w = data.wlt1 ? JSON.parse(data.wlt1) : null; if (w && Array.isArray(w.tx)) mfTxCount = w.tx.length; } catch(_) {}
+      try { const b = data.basira_egx_state_v1 ? JSON.parse(data.basira_egx_state_v1) : null; if (b && Array.isArray(b.holdings)) bsHoldingsCount = b.holdings.length; if (b && Array.isArray(b.tradeLog)) bsTradesCount = b.tradeLog.length; } catch(_) {}
+      try { const j = data.mf_decision_journal_v1 ? JSON.parse(data.mf_decision_journal_v1) : null; if (Array.isArray(j)) journalCount = j.length; } catch(_) {}
+      try { const f = data.u_flows_v1 ? JSON.parse(data.u_flows_v1) : null; if (Array.isArray(f)) flowsCount = f.length; else if (f && Array.isArray(f.rows)) flowsCount = f.rows.length; } catch(_) {}
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
@@ -788,6 +813,7 @@ body.pv .priv{filter:blur(7px);user-select:none}
         intervalDays: 7,
         exportedAt: new Date(now).toISOString(),
         keysCount: count,
+        summary: { keysCount: count, mfTxCount: mfTxCount, bsHoldingsCount: bsHoldingsCount, bsTradesCount: bsTradesCount, journalCount: journalCount, flowsCount: flowsCount },
         excludedSecrets: ['mf_daily_ai_key_v1', 'wlt1_lock'],
         checksum: cs,
         data: data
