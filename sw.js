@@ -9,7 +9,7 @@
  */
 'use strict';
 const VERSION = 'v385';
-const CACHE = 'mahfazati-pro-shell-' + VERSION;
+const CACHE = 'mahfazati-pro-shell-v385';
 const PREFIX = 'mahfazati-pro-shell-';
 const LABEL = VERSION;
 const SHELL = [
