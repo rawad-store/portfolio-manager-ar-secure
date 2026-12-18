@@ -1,0 +1,57 @@
+{
+  "name": "محفظتي الاحترافية",
+  "short_name": "محفظتي",
+  "description": "لوحة تحكم مالية شخصية: الثروة والاستثمارات والذهب والزكاة والتوزيع الاستراتيجي",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "https://rawad-store.github.io/portfolio-manager-ar-secure/index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070e22",
+  "theme_color": "#070e22",
+  "shortcuts": [
+    {
+      "name": "حساب الزكاة",
+      "short_name": "الزكاة",
+      "url": "./index.html?t=zk",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "لوحة القرار اليومي",
+      "short_name": "القرار",
+      "url": "./daily.html"
+    },
+    {
+      "name": "البوابة",
+      "short_name": "البوابة",
+      "url": "./hub.html"
+    }
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

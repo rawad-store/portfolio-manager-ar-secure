@@ -1,0 +1,51 @@
+{
+  "name": "لوحة القرار اليومي — محفظتي وبصيرة",
+  "short_name": "القرار اليومي",
+  "description": "الخلاصة التنفيذية ومؤشر الصحة والتنبيهات الموحّدة ومحاكي ضخ السيولة",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "https://rawad-store.github.io/portfolio-manager-ar-secure/daily.html",
+  "start_url": "./daily.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070e22",
+  "theme_color": "#070e22",
+  "shortcuts": [
+    {
+      "name": "محاكي ضخ السيولة",
+      "short_name": "المحاكي",
+      "url": "./daily.html?prefillSim=1"
+    },
+    {
+      "name": "محفظتي الاحترافية",
+      "short_name": "محفظتي",
+      "url": "./index.html"
+    },
+    {
+      "name": "البوابة",
+      "short_name": "البوابة",
+      "url": "./hub.html"
+    }
+  ],
+  "icons": [
+    {
+      "src": "./hub-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./hub-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./hub-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
