@@ -3398,9 +3398,9 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 
     const fSum = rep.bs.flowSummary;
     document.getElementById('mktStrip').innerHTML = [
-      `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-kpi="wealth"><small>الأونصة العالمية</small><b>${rep.mf.oz ? '$' + fmt(rep.mf.oz, 0) : '—'}</b></div>`,
-      `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-kpi="liq"><small>سعر الدولار</small><b>${rep.mf.usd ? fmt(rep.mf.usd, 2) + ' ج.م' : '—'}</b></div>`,
-      `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-sec="#allocWrap"><small>جرام الذهب (24 / 21)</small><b>${rep.mf.gp ? fmt(rep.mf.gp, 0) + ' / ' + fmt(rep.mf.gp21, 0) + ' ج.م' : '—'}</b></div>`,
+      `<a class="mkt-cell is-click" style="text-decoration:none;color:inherit" href="./index.html?t=gold"><small>الأونصة العالمية</small><b>${rep.mf.oz ? '$' + fmt(rep.mf.oz, 0) : '—'}</b></a>`,
+      `<a class="mkt-cell is-click" style="text-decoration:none;color:inherit" href="./index.html?t=cash"><small>سعر الدولار</small><b>${rep.mf.usd ? fmt(rep.mf.usd, 2) + ' ج.م' : '—'}</b></a>`,
+      `<a class="mkt-cell is-click" style="text-decoration:none;color:inherit" href="./index.html?t=gold"><small>جرام الذهب (24 / 21)</small><b>${rep.mf.gp ? fmt(rep.mf.gp, 0) + ' / ' + fmt(rep.mf.gp21, 0) + ' ج.م' : '—'}</b></a>`,
       `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-sec="#secStocks"><small>تغير البورصة اليوم</small><b class="${rep.bs.dayPct >= 0 ? 'up' : 'dn'}">${rep.bs.dayPct !== null ? fmtSgPct(rep.bs.dayPct, 2) : '—'}</b></div>`,
       `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-sec="#flowsBox"><small>مؤشر EGX30</small><b>${fSum && fSum.egx30 ? fmt(fSum.egx30, 0) : '—'} ${fSum && fSum.egxPct !== null ? `<span class="${fSum.egxPct >= 0 ? 'up' : 'dn'}">(${fmtSgPct(fSum.egxPct, 2)})</span>` : ''}</b></div>`,
       `<div class="mkt-cell is-click" role="button" tabindex="0" data-jump-sec="#secSync"><small>الأسعار / النسخة</small><b>${rep.mf.pdAge !== null ? (rep.mf.pdAge === 0 ? 'اليوم' : `${rep.mf.pdAge}ي`) : '—'} / ${rep.mf.bkDays !== null ? (rep.mf.bkDays === 0 ? 'اليوم' : `${rep.mf.bkDays}ي`) : 'لا يوجد'}</b></div>`

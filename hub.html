@@ -564,12 +564,12 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 .hx-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid rgba(148,163,184,.14);background:rgba(2,6,23,.28)}
 [data-theme="light"] .hx-tbl-wrap{background:#fff;border-color:rgba(15,23,42,.08)}
 .hx-tbl{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
-.hx-tbl th{position:sticky;top:0;background:rgba(15,23,42,.88);color:var(--mut,#94a3b8);font-size:10.5px;font-weight:700;padding:8px 8px;text-align:right;border-bottom:1px solid rgba(148,163,184,.16);cursor:pointer;user-select:none;white-space:nowrap;transition:.15s}
+.hx-tbl th{position:sticky;top:0;background:rgba(15,23,42,.88);color:var(--mut,#94a3b8);font-size:10px;font-weight:700;padding:7px 6px;text-align:right;border-bottom:1px solid rgba(148,163,184,.16);cursor:pointer;user-select:none;white-space:nowrap;transition:.15s}
 [data-theme="light"] .hx-tbl th{background:#f1f5f9;color:#475569}
 .hx-tbl th:hover{color:var(--tx)}
 .hx-tbl th .arw{font-size:9px;opacity:.55;margin-right:3px}
 .hx-tbl th.sort .arw{opacity:1;color:#2dd4bf}
-.hx-tbl td{padding:8px 8px;border-bottom:1px solid rgba(148,163,184,.08);vertical-align:middle;white-space:nowrap}
+.hx-tbl td{padding:7px 6px;border-bottom:1px solid rgba(148,163,184,.08);vertical-align:middle;white-space:nowrap;font-size:11.5px}
 .hx-tbl tr:last-child td{border-bottom:0}
 .hx-tbl tbody tr{cursor:pointer;transition:background .15s}
 .hx-tbl tbody tr:hover{background:rgba(45,212,191,.07)}
@@ -598,6 +598,46 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 body.priv .hx-priv{filter:blur(6px);user-select:none}
 </style>
 <!-- HUB_EXEC_STYLE_END -->
+<!-- HUB_V53_STYLE_START -->
+<style id="hubV53Style">
+.hx-apps-top{margin:12px 0 10px}
+.hx-apps-top .sec-hd{margin:0 0 8px}
+.hx-apps-top .grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.hx-apps-top .app{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:10px 6px!important;gap:6px!important;min-height:92px!important;border-radius:16px!important;position:relative;overflow:hidden}
+.hx-apps-top .app-ic{width:40px!important;height:40px!important;font-size:20px!important;border-radius:12px!important;flex:none!important}
+.hx-apps-top .app-bd{width:100%!important;min-width:0!important}
+.hx-apps-top .app-t{justify-content:center!important;flex-direction:column!important;gap:3px!important}
+.hx-apps-top .app-t b{font-size:11.5px!important;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hx-apps-top .app-t .pill{font-size:9px!important;padding:1px 6px!important}
+.hx-apps-top .app p,.hx-apps-top .app-arw{display:none!important}
+.hx-apps-top .grid.cols2{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin-top:8px!important}
+.hx-apps-top .grid.cols2 .app{min-height:68px!important;padding:8px 5px!important}
+.hx-apps-top .grid.cols2 .app-ic{width:32px!important;height:32px!important;font-size:16px!important;border-radius:10px!important}
+/* Flagship AMOC-style card mode inside #hubExecSuite */
+.hx-view-seg{display:inline-flex;border-radius:10px;border:1px solid rgba(148,163,184,.2);overflow:hidden;background:rgba(15,23,42,.45)}
+[data-theme="light"] .hx-view-seg{background:rgba(15,23,42,.05)}
+.hx-view-seg button{border:0;background:transparent;color:var(--mut,#94a3b8);font-size:11px;font-weight:700;padding:4px 9px;cursor:pointer;font-family:inherit;transition:.18s}
+.hx-view-seg button.on{background:rgba(56,189,248,.22);color:#38bdf8}
+[data-theme="light"] .hx-view-seg button.on{background:#0284c7;color:#fff}
+.hx-cards{display:grid;grid-template-columns:1fr;gap:9px}
+@media (min-width:640px){.hx-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hx-fcard{display:block;text-decoration:none;color:var(--tx);border-radius:16px;padding:11px 12px;border:1px solid rgba(148,163,184,.16);background:linear-gradient(145deg,rgba(15,23,42,.78),rgba(8,14,28,.9));border-right:3px solid var(--cc,#38bdf8);transition:transform .16s,border-color .16s}
+[data-theme="light"] .hx-fcard{background:#fff;border-color:rgba(15,23,42,.1);border-right:3px solid var(--cc,#0284c7)}
+.hx-fcard:hover{transform:translateY(-1px);border-color:rgba(45,212,191,.42)}
+.hx-fc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,.18);margin-bottom:8px}
+.hx-fc-id{display:flex;align-items:center;gap:7px;min-width:0}
+.hx-fc-chip{font-size:10px;font-weight:800;padding:3px 7px;border-radius:9px;border:1px solid rgba(45,212,191,.35);background:rgba(45,212,191,.1);color:#5eead4;white-space:nowrap}
+[data-theme="light"] .hx-fc-chip{color:#0f766e}
+.hx-fc-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-fc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.hx-fc-cell{background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.11);border-radius:11px;padding:6px 5px;text-align:center}
+.hx-fc-cell small{display:block;font-size:9.5px;color:var(--mut,#94a3b8);margin-bottom:2px}
+.hx-fc-cell b{display:block;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.hx-fc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:var(--mut,#94a3b8);margin-bottom:4px}
+.hx-fc-track{height:4px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden}
+.hx-fc-track i{display:block;height:100%;border-radius:999px}
+</style>
+<!-- HUB_V53_STYLE_END -->
 </head>
 <body>
 <div class="amb" aria-hidden="true">
@@ -704,6 +744,69 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
   </section>
 
   <!-- Quick Actions Strip -->
+
+  <div class="hx-apps-top">
+  <!-- Core Apps Launchpad -->
+  <section class="apps-sec anim" style="--d:180ms">
+    <div class="sec-hd"><h2>🚀 التطبيقات الأساسية</h2><span class="sec-pill">3 تطبيقات</span></div>
+    <div class="grid">
+      <a class="app pri" href="./daily.html">
+        <div class="app-ic dl">📋</div>
+        <div class="app-bd">
+          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v4.13</bdi></span></div>
+          <p>الخلاصة التنفيذية، مؤشر الصحة، النسخ الموحّد، والتحليل الذكي.</p>
+        </div>
+        <span class="arr">‹</span>
+      </a>
+      <a class="app pri" href="./index.html">
+        <div class="app-ic mf">💼</div>
+        <div class="app-bd">
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v393</bdi></span></div>
+          <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
+        </div>
+        <span class="arr">‹</span>
+      </a>
+      <a class="app pri" href="https://rawad-store.github.io/nawa-portfolio/">
+        <div class="app-ic bs">📈</div>
+        <div class="app-bd">
+          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v172</bdi></span></div>
+          <p>الأسعار الحية، التركّز، التدفقات، وسجل صفقات البورصة المصرية.</p>
+        </div>
+        <span class="arr">‹</span>
+      </a>
+    </div>
+  </section>
+  <!-- Tools Launchpad -->
+  <section class="apps-sec anim" style="--d:210ms">
+    <div class="sec-hd"><h2>🧰 أدوات القرار والتحليل</h2><span class="sec-pill">3 أدوات</span></div>
+    <div class="grid cols2">
+      <a class="app" href="./journal.html">
+        <div class="app-ic jr">📝</div>
+        <div class="app-bd">
+          <div class="app-row"><b>سجل القرارات</b><span class="pill">توثيق</span></div>
+          <p>توثيق قرارات الشراء والبيع وسببها ومراجعتها لاحقاً.</p>
+        </div>
+        <span class="arr">‹</span>
+      </a>
+      <a class="app" href="./real_return.html">
+        <div class="app-ic rr">📉</div>
+        <div class="app-bd">
+          <div class="app-row"><b>العائد الحقيقي</b><span class="pill up"><bdi dir="ltr">v2.0</bdi></span></div>
+          <p>حساب العائد بعد التضخم وسعر الصرف والزكاة مع محاكي القوة الشرائية.</p>
+        </div>
+        <span class="arr">‹</span>
+      </a>
+      <a class="app" href="./daily.html?prefillSim=1">
+        <div class="app-ic sm">⚡</div>
+        <div class="app-bd">
+          <div class="app-row"><b>محاكي ضخ السيولة</b><span class="pill">تفاعلي</span></div>
+          <p>توزيع الفائض الحر الآمن تلقائياً وفق أهداف الخطة.</p>
+        </div>
+        <span class="arr">‹</span>
+      </a>
+    </div>
+  </section>
+  </div>
   <nav class="qbar anim" style="--d:120ms" aria-label="إجراءات سريعة">
     <button type="button" class="qchip pri" id="qRefresh"><span id="qRefIc">↻</span> تحديث الآن</button>
     <button type="button" class="qchip" id="qBackup">💾 نسخة موحّدة</button>
@@ -720,9 +823,15 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
         <span>لوحة الجداول والقرارات التفاعلية</span>
         <span class="hx-badge" id="hxSyncBadge">مباشر</span>
       </div>
-      <div class="hx-cur" role="group" aria-label="عملة العرض">
-        <button type="button" id="hxCurEgp" class="on">ج.م</button>
-        <button type="button" id="hxCurUsd">USD</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <div class="hx-view-seg" role="group" aria-label="نمط العرض">
+          <button type="button" id="hxViewCrd" class="on">بطاقات</button>
+          <button type="button" id="hxViewTbl">جدول</button>
+        </div>
+        <div class="hx-cur" role="group" aria-label="عملة العرض">
+          <button type="button" id="hxCurEgp" class="on">ج.م</button>
+          <button type="button" id="hxCurUsd">USD</button>
+        </div>
       </div>
     </div>
     <div class="hx-tabs" role="tablist">
@@ -758,67 +867,9 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
     <div class="flist" id="fList"><div class="fempty">لا توجد تنبيهات حالياً.</div></div>
   </section>
 
-  <!-- Core Apps Launchpad -->
-  <section class="apps-sec anim" style="--d:180ms">
-    <div class="sec-hd"><h2>🚀 التطبيقات الأساسية</h2><span class="sec-pill">3 تطبيقات</span></div>
-    <div class="grid">
-      <a class="app pri" href="./daily.html">
-        <div class="app-ic dl">📋</div>
-        <div class="app-bd">
-          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v4.13</bdi></span></div>
-          <p>الخلاصة التنفيذية، مؤشر الصحة، النسخ الموحّد، والتحليل الذكي.</p>
-        </div>
-        <span class="arr">‹</span>
-      </a>
-      <a class="app pri" href="./index.html">
-        <div class="app-ic mf">💼</div>
-        <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v388</bdi></span></div>
-          <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
-        </div>
-        <span class="arr">‹</span>
-      </a>
-      <a class="app pri" href="https://rawad-store.github.io/nawa-portfolio/">
-        <div class="app-ic bs">📈</div>
-        <div class="app-bd">
-          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v169</bdi></span></div>
-          <p>الأسعار الحية، التركّز، التدفقات، وسجل صفقات البورصة المصرية.</p>
-        </div>
-        <span class="arr">‹</span>
-      </a>
-    </div>
-  </section>
 
-  <!-- Tools Launchpad -->
-  <section class="apps-sec anim" style="--d:210ms">
-    <div class="sec-hd"><h2>🧰 أدوات القرار والتحليل</h2><span class="sec-pill">3 أدوات</span></div>
-    <div class="grid cols2">
-      <a class="app" href="./journal.html">
-        <div class="app-ic jr">📝</div>
-        <div class="app-bd">
-          <div class="app-row"><b>سجل القرارات</b><span class="pill">توثيق</span></div>
-          <p>توثيق قرارات الشراء والبيع وسببها ومراجعتها لاحقاً.</p>
-        </div>
-        <span class="arr">‹</span>
-      </a>
-      <a class="app" href="./real_return.html">
-        <div class="app-ic rr">📉</div>
-        <div class="app-bd">
-          <div class="app-row"><b>العائد الحقيقي</b><span class="pill up"><bdi dir="ltr">v2.0</bdi></span></div>
-          <p>حساب العائد بعد التضخم وسعر الصرف والزكاة مع محاكي القوة الشرائية.</p>
-        </div>
-        <span class="arr">‹</span>
-      </a>
-      <a class="app" href="./daily.html?prefillSim=1">
-        <div class="app-ic sm">⚡</div>
-        <div class="app-bd">
-          <div class="app-row"><b>محاكي ضخ السيولة</b><span class="pill">تفاعلي</span></div>
-          <p>توزيع الفائض الحر الآمن تلقائياً وفق أهداف الخطة.</p>
-        </div>
-        <span class="arr">‹</span>
-      </a>
-    </div>
-  </section>
+
+
 
   <!-- Live Health & Auto-Backup Strip -->
   <section class="hstrip anim" style="--d:240ms">
@@ -847,7 +898,7 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
     return Math.round(v).toLocaleString('en-US');
   };
   const rj=k=>{try{const s=localStorage.getItem(k);return s&&(s[0]==='{'||s[0]==='[')?JSON.parse(s):null}catch(_){return null}};
-  const cleanMsg=s=>String(s||'').replace(/^[\s✔✓☑✅ℹ⚠❌✖↻🔄\uFFFD\uFE0F]+/g,'').replace(/[\s✔✓\uFFFD\uFE0F]+$/g,'').trim();
+  const cleanMsg=s=>String(s||'').replace(/\uFFFD+/g,'').replace(/^[\s✔✓☑✅ℹ⚠❌✖↻🔄\uFE0F]+/g,'').replace(/[\s✔✓\uFE0F]+$/g,'').trim();
   const escHtml=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
   function toast(m){
@@ -1135,7 +1186,7 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
     }
     hint.style.display='block';
     list.innerHTML='';
-    filtered.slice(0,6).forEach(it=>{
+    filtered.filter((it,idx,arr)=>!idx||cleanMsg(it.msg)!==cleanMsg(arr[idx-1].msg)).slice(0,6).forEach(it=>{
       const row=document.createElement('div');
       const tp=it.type||'info';
       row.className='fitem '+tp;
@@ -1289,7 +1340,7 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
           {n:'مكتبة',v:lib,c:'#94a3b8'}
         ].filter(p=>p.v>0).sort((a,b)=>b.v-a.v);
 
-        renderDonut(parts,tot);
+        try{window.__HUB_DATA__={tot:tot,usd:usd,free:typeof free!=='undefined'?free:0,zkRem:typeof zkRem!=='undefined'?zkRem:0,goldV:goldV,egx:egx,cert:cert,cash:cash,cr:cr,re:re,lib:lib};window.dispatchEvent(new CustomEvent('hub:data'));}catch(_e){} renderDonut(parts,tot);
         document.getElementById('allocWrap').style.display='grid';
         document.getElementById('allocBar').innerHTML=parts.map((p,i)=>
           '<div class="alloc-seg" data-idx="'+i+'" style="width:'+(p.v/tot*100).toFixed(2)+'%;background:'+p.c+'" title="'+escHtml(p.n)+'"></div>'
@@ -1580,7 +1631,7 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
 <script id="hubExecScript">
 (function(){
   'use strict';
-  var state = { tab:'assets', cur:'EGP', sortKey:'val', sortDir:-1, q:'' };
+  var state = { tab:'assets', cur:'EGP', view:'cards', sortKey:'val', sortDir:-1, q:'' };
   var esc = function(s){
     return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   };
@@ -1650,7 +1701,18 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
     var cryptoVal = cryptoUsd * usd;
 
     var alloc = w.alloc || {};
-    var tot = goldVal + stocksVal + certVal + cashVal + libVal + reVal + cryptoVal;
+    var hd = window.__HUB_DATA__;
+    if(hd && Number(hd.tot)>0){
+      usd = Number(hd.usd)||usd;
+      goldVal = Number(hd.goldV)||0;
+      stocksVal = Number(hd.egx)||0;
+      certVal = Number(hd.cert)||0;
+      cashVal = Number(hd.cash)||0;
+      libVal = Number(hd.lib)||0;
+      reVal = Number(hd.re)||0;
+      cryptoVal = Number(hd.cr)||0;
+    }
+    var tot = (hd && Number(hd.tot)>0) ? Number(hd.tot) : (goldVal + stocksVal + certVal + cashVal + libVal + reVal + cryptoVal);
     if(!(tot>0) && b.gold && Number(b.gold.totalWealth)>0) tot = Number(b.gold.totalWealth);
 
     var assets = [
@@ -1658,7 +1720,7 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
       { key:'Stocks', name:'البورصة', val:stocksVal, tgt:Number(alloc.Stocks)||0, color:'#38bdf8', url:bsUrl },
       { key:'Cert', name:'شهادة فيصل', val:certVal, tgt:Number(alloc.Cert)||0, color:'#a78bfa', url:'./index.html?t=cert' },
       { key:'Cash', name:'النقدية', val:cashVal, tgt:Number(alloc.Cash)||0, color:'#34d399', url:'./index.html?t=cash' },
-      { key:'Library', name:'المكتبة', val:libVal, tgt:Number(alloc.Library)||0, color:'#94a3b8', url:'./index.html' },
+      { key:'Library', name:'المكتبة', val:libVal, tgt:Number(alloc.Library)||0, color:'#94a3b8', url:'./index.html?t=library' },
       { key:'RE', name:'العقار', val:reVal, tgt:Number(alloc.RE)||0, color:'#2dd4bf', url:'./index.html?t=re' },
       { key:'Crypto', name:'الكريبتو', val:cryptoVal, tgt:Number(alloc.Crypto)||0, color:'#fb7185', url:'./index.html?t=crypto' }
     ].map(function(a){
@@ -1723,8 +1785,7 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
       var h = '<div class="hx-tbl-wrap"><table class="hx-tbl"><thead><tr>';
       h += '<th data-sort="name">الأصل '+arw('name')+'</th>';
       h += '<th data-sort="val">القيمة '+arw('val')+'</th>';
-      h += '<th data-sort="pct">الفعلي '+arw('pct')+'</th>';
-      h += '<th data-sort="tgt">المستهدف '+arw('tgt')+'</th>';
+      h += '<th data-sort="pct">الوزن / الهدف '+arw('pct')+'</th>';
       h += '<th data-sort="gap">الفجوة '+arw('gap')+'</th>';
       h += '</tr></thead><tbody>';
       rows.forEach(function(a){
@@ -1733,12 +1794,27 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
         h += '<tr data-go="'+esc(a.url)+'">';
         h += '<td><span class="hx-name"><i class="hx-dot" style="background:'+a.color+'"></i>'+esc(a.name)+'</span></td>';
         h += '<td class="hx-priv"><bdi dir="ltr">'+renderMoney(a.val,d.usd)+'</bdi></td>';
-        h += '<td><bdi dir="ltr">'+a.pct.toFixed(1)+'%</bdi><span class="hx-bar"><i style="width:'+Math.min(100,a.pct)+'%;background:'+a.color+'"></i></span></td>';
-        h += '<td><bdi dir="ltr">'+a.tgt.toFixed(0)+'%</bdi></td>';
+        h += '<td><div style="display:flex;align-items:baseline;gap:4px"><bdi dir="ltr">'+a.pct.toFixed(1)+'%</bdi><span style="font-size:9.5px;opacity:.6">/ '+a.tgt.toFixed(0)+'%</span></div><span class="hx-bar"><i style="width:'+Math.min(100,a.pct)+'%;background:'+a.color+'"></i></span></td>';
         h += '<td class="hx-priv"><span class="hx-pill '+gapCls+'"><bdi dir="ltr">'+gapSign+renderMoney(Math.abs(a.gap),d.usd)+'</bdi></span></td>';
         h += '</tr>';
       });
       h += '</tbody></table></div>';
+      if(state.view==='cards'){
+        h = '<div class="hx-cards">' + rows.map(function(a){
+          var gapCls = Math.abs(a.pct-a.tgt)<1.5 ? 'hx-nt' : (a.gap>0 ? 'hx-au' : 'hx-up');
+          var gapSign = a.gap>=0 ? '+' : '-';
+          return '<a class="hx-fcard" style="--cc:'+a.color+'" href="'+esc(a.url)+'">'
+            + '<div class="hx-fc-top"><div class="hx-fc-id"><span class="hx-fc-chip" style="border-color:'+a.color+'55;background:'+a.color+'1a;color:'+a.color+'">'+esc(a.name)+'</span></div><span class="hx-pill '+gapCls+'"><bdi dir="ltr">'+(a.pct-a.tgt>=0?'+':'')+(a.pct-a.tgt).toFixed(1)+'%</bdi></span></div>'
+            + '<div class="hx-fc-grid">'
+            + '<div class="hx-fc-cell"><small>القيمة</small><b class="hx-priv"><bdi dir="ltr">'+renderMoney(a.val,d.usd)+'</bdi></b></div>'
+            + '<div class="hx-fc-cell"><small>الفعلي / الهدف</small><b><bdi dir="ltr">'+a.pct.toFixed(1)+'%</bdi> <span style="opacity:.6;font-size:10px">/ '+a.tgt.toFixed(0)+'%</span></b></div>'
+            + '<div class="hx-fc-cell"><small>الفجوة</small><b class="hx-priv" style="color:'+(a.gap>=0?'#fbbf24':'#34d399')+'"><bdi dir="ltr">'+gapSign+renderMoney(Math.abs(a.gap),d.usd)+'</bdi></b></div>'
+            + '</div>'
+            + '<div class="hx-fc-foot"><span>الوزن النسبي</span><span><bdi dir="ltr">'+a.pct.toFixed(1)+'%</bdi></span></div>'
+            + '<div class="hx-fc-track"><i style="width:'+Math.min(100,a.pct)+'%;background:'+a.color+'"></i></div>'
+            + '</a>';
+        }).join('') + '</div>';
+      }
       body.innerHTML = h;
       if(footR) footR.textContent = '7 فئات · ' + (state.cur==='USD'?'بالدولار':'بالجنيه المصري');
     } else if(state.tab==='stocks'){
@@ -1757,8 +1833,7 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
         var h = '<div class="hx-tbl-wrap"><table class="hx-tbl"><thead><tr>';
         h += '<th data-sort="sym">السهم '+arw('sym')+'</th>';
         h += '<th data-sort="price">السعر '+arw('price')+'</th>';
-        h += '<th data-sort="val">القيمة '+arw('val')+'</th>';
-        h += '<th data-sort="wt">الوزن '+arw('wt')+'</th>';
+        h += '<th data-sort="val">القيمة / الوزن '+arw('val')+'</th>';
         h += '<th data-sort="pnlPct">العائد '+arw('pnlPct')+'</th>';
         h += '</tr></thead><tbody>';
         rows.forEach(function(s){
@@ -1766,14 +1841,30 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
           var pCls = s.pnlPct>=0 ? 'hx-up' : 'hx-dn';
           var dCls = s.dayPct>=0 ? '#34d399' : '#fb7185';
           h += '<tr data-go="'+esc(s.url)+'">';
-          h += '<td><span class="hx-name"><bdi dir="ltr">'+esc(s.sym)+'</bdi>'+(over?' <span class="hx-pill hx-au">تركّز</span>':'')+'</span></td>';
-          h += '<td><bdi dir="ltr">'+s.price.toFixed(2)+'</bdi><div style="font-size:10px;color:'+dCls+'"><bdi dir="ltr">'+(s.dayPct>=0?'+':'')+s.dayPct.toFixed(2)+'%</bdi></div></td>';
-          h += '<td class="hx-priv"><bdi dir="ltr">'+renderMoney(s.val,d.usd)+'</bdi></td>';
-          h += '<td><bdi dir="ltr">'+s.wt.toFixed(1)+'%</bdi><span class="hx-bar"><i style="width:'+Math.min(100,s.wt)+'%;background:'+(over?'#f59e0b':'#38bdf8')+'"></i></span></td>';
+          h += '<td><span class="hx-name"><bdi dir="ltr">'+esc(s.sym)+'</bdi>'+(over?' <span class="hx-pill hx-au" style="font-size:9px;padding:1px 5px">تركّز</span>':'')+'</span></td>';
+          h += '<td><bdi dir="ltr">'+s.price.toFixed(2)+'</bdi><div style="font-size:9.5px;color:'+dCls+'"><bdi dir="ltr">'+(s.dayPct>=0?'+':'')+s.dayPct.toFixed(2)+'%</bdi></div></td>';
+          h += '<td class="hx-priv"><div><bdi dir="ltr">'+renderMoney(s.val,d.usd)+'</bdi> <span style="font-size:9.5px;opacity:.65"><bdi dir="ltr">'+s.wt.toFixed(1)+'%</bdi></span></div><span class="hx-bar"><i style="width:'+Math.min(100,s.wt)+'%;background:'+(over?'#f59e0b':'#38bdf8')+'"></i></span></td>';
           h += '<td><span class="hx-pill '+pCls+'"><bdi dir="ltr">'+(s.pnlPct>=0?'+':'')+s.pnlPct.toFixed(1)+'%</bdi></span></td>';
           h += '</tr>';
         });
         h += '</tbody></table></div>';
+        if(state.view==='cards'){
+          h = '<div class="hx-cards">' + rows.map(function(s){
+            var over = s.wt > d.limPct;
+            var pCls = s.pnlPct>=0 ? 'hx-up' : 'hx-dn';
+            var cc = over ? '#f59e0b' : (s.dayPct>=0 ? '#10b981' : '#f43f5e');
+            return '<a class="hx-fcard" style="--cc:'+cc+'" href="'+esc(s.url)+'">'
+              + '<div class="hx-fc-top"><div class="hx-fc-id"><span class="hx-fc-chip"><bdi dir="ltr">'+esc(s.sym)+'</bdi></span><span class="hx-fc-name">'+esc(s.name)+'</span></div><span class="hx-pill '+(s.dayPct>=0?'hx-up':'hx-dn')+'"><bdi dir="ltr">'+(s.dayPct>=0?'+':'')+s.dayPct.toFixed(2)+'%</bdi></span></div>'
+              + '<div class="hx-fc-grid">'
+              + '<div class="hx-fc-cell"><small>السعر</small><b><bdi dir="ltr">'+s.price.toFixed(2)+'</bdi></b></div>'
+              + '<div class="hx-fc-cell"><small>القيمة ('+s.wt.toFixed(1)+'%)</small><b class="hx-priv"><bdi dir="ltr">'+renderMoney(s.val,d.usd)+'</bdi></b></div>'
+              + '<div class="hx-fc-cell"><small>الربح/الخسارة</small><b style="color:'+(s.pnlPct>=0?'#34d399':'#fb7185')+'"><bdi dir="ltr">'+(s.pnlPct>=0?'+':'')+s.pnlPct.toFixed(1)+'%</bdi></b></div>'
+              + '</div>'
+              + '<div class="hx-fc-foot"><span>'+(over?'⚠ تجاوز سقف التركّز ('+d.limPct+'%)':'الوزن داخل السقف الآمن')+'</span><span><bdi dir="ltr">'+s.wt.toFixed(1)+'%</bdi></span></div>'
+              + '<div class="hx-fc-track"><i style="width:'+Math.min(100,s.wt)+'%;background:'+(over?'#f59e0b':'#38bdf8')+'"></i></div>'
+              + '</a>';
+          }).join('') + '</div>';
+        }
         body.innerHTML = h;
       }
       if(footR) footR.textContent = rows.length + ' / ' + d.stocks.length + ' سهم · سقف التركّز ' + d.limPct + '%';
@@ -1829,6 +1920,11 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
         render();
       });
     });
+    var bTbl = document.getElementById('hxViewTbl'), bCrd = document.getElementById('hxViewCrd');
+    if(bTbl && bCrd){
+      bTbl.addEventListener('click', function(){ state.view='table'; bTbl.classList.add('on'); bCrd.classList.remove('on'); render(); });
+      bCrd.addEventListener('click', function(){ state.view='cards'; bCrd.classList.add('on'); bTbl.classList.remove('on'); render(); });
+    }
     var bEgp = document.getElementById('hxCurEgp'), bUsd = document.getElementById('hxCurUsd');
     if(bEgp && bUsd){
       bEgp.addEventListener('click', function(){ state.cur='EGP'; bEgp.classList.add('on'); bUsd.classList.remove('on'); render(); });
@@ -1860,6 +1956,7 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
     if(qRef) qRef.addEventListener('click', function(){ setTimeout(render, 200); });
     window.addEventListener('storage', function(){ render(); });
     window.addEventListener('focus', function(){ render(); });
+    window.addEventListener('hub:data', function(){ render(); });
   };
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ bind(); render(); });
