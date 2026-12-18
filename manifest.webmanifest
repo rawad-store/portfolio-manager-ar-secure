@@ -110,5 +110,10 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "prefer_related_applications": false
 }

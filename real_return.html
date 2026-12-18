@@ -2,6 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="حاسبة العائد الحقيقي للمحفظة بعد خصم التضخم وتغير سعر الصرف والزكاة.">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="حاسبة العائد الحقيقي — محفظتي">
+  <meta property="og:description" content="حاسبة العائد الحقيقي للمحفظة بعد خصم التضخم وتغير سعر الصرف والزكاة.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
@@ -674,7 +683,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         ? `left:50%;width:${pctW.toFixed(1)}%;background:linear-gradient(90deg,var(--up),var(--ac))`
         : `right:50%;width:${pctW.toFixed(1)}%;background:linear-gradient(270deg,var(--dn),#f97316)`;
       return `
-        <div class="asset-card ${isOpen ? 'is-open' : ''}" data-key="${r.k}">
+        <div class="asset-card ${isOpen ? 'is-open' : ''}" data-key="${(window.mfEscHtml||String)(r.k)}">
           <div class="ac-head">
             <div class="ac-title">
               <div class="ac-ico" style="background:${r.bg}">${r.ico}</div>
@@ -717,7 +726,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     const barP = v => Math.min(100, (Math.max(0, v) / maxScale) * 100).toFixed(1);
     document.getElementById('cmpChart').innerHTML = computed.map(({ r, realEgp, realUsd }) => `
       <div class="cmp-row">
-        <div class="cmp-lbl">${r.ico} ${r.name.split(' ')[0]}</div>
+        <div class="cmp-lbl">${(window.mfEscHtml||String)(r.ico)} ${(window.mfEscHtml||String)(r.name.split(' ')[0])}</div>
         <div class="cmp-bars">
           <div class="cmp-bwrap"><div class="cmp-b" style="width:${barP(r.nom)}%;background:var(--ac2)"></div></div>
           <div class="cmp-bwrap"><div class="cmp-b" style="width:${barP(realEgp)}%;background:${realEgp >= 0 ? 'var(--up)' : 'var(--dn)'}"></div></div>
@@ -1117,5 +1126,7 @@ body.suite-pv .priv,body.suite-pv .sensitive-num,body.suite-pv .hx-priv{filter:b
 })();
 </script>
 <!-- SUITE_PRIV_END -->
+
+<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(function(){});});}</script>
 </body>
 </html>

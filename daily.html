@@ -2,6 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="لوحة القرار اليومي لمتابعة أداء المحفظة والفرص والمؤشرات الرئيسية يومياً.">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="لوحة القرار اليومي — محفظتي وبصيرة">
+  <meta property="og:description" content="لوحة القرار اليومي لمتابعة أداء المحفظة والفرص والمؤشرات الرئيسية يومياً.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
@@ -1470,6 +1478,53 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://generativelanguage.googleapis.com;">
+<style id="dl-perf-overflow-fix">
+/* إصلاح احتواء بطاقات الأداء والرسوم البيانية على الشاشات الصغيرة ومنع تجاوز العرض */
+.perf-wrap,.perf-grid,.perf-stats,.perf-card,.perf-stat,.pulse-kpi,.drow{
+  min-width:0;max-width:100%;box-sizing:border-box;
+}
+.perf-card,.perf-stat,.pulse-kpi,.drow{
+  grid-template-columns:minmax(0,1fr)!important;
+  overflow:hidden!important;
+}
+.perf-top{
+  flex-wrap:wrap!important;
+  align-items:baseline!important;
+  row-gap:2px!important;
+  line-height:1.35!important;
+  min-width:0!important;
+}
+.perf-top > span,.perf-top > bdi,.perf-sub{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.perf-top > .perf-sub{
+  font-size:10px;
+  font-weight:600;
+  opacity:.88;
+}
+.perf-val-row,.perf-egp,.perf-foot{
+  min-width:0;
+  max-width:100%;
+}
+.perf-val-row .badge{
+  max-width:100%;
+  flex-shrink:0;
+}
+.perf-spark{
+  width:100%!important;
+  max-width:100%!important;
+  height:26px!important;
+  display:block!important;
+  overflow:hidden!important;
+}
+.perf-stat small,.perf-stat b,.perf-stat span{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+</style>
 </head>
 <body>
 <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
@@ -2760,14 +2815,14 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
             const alpha = (hasRet && p.egxPct !== null && p.egxPct !== undefined) ? (p.retPct - p.egxPct) : null;
             return `
               <div class="perf-card ${perfPeriod === k ? 'on' : ''}" data-perf-p="${k}">
-                <div class="perf-top"><span>${esc(p.label)}</span><bdi dir="ltr">${esc(p.sub || '')}</bdi></div>
+                <div class="perf-top"><span>${esc(p.label)}</span>${p.sub ? `<bdi dir="${/[\u0600-\u06FF]/.test(p.sub) ? 'rtl' : 'ltr'}" class="perf-sub">${esc(p.sub)}</bdi>` : ''}</div>
                 <div class="perf-val-row">
-                  <b class="${!hasRet ? 'mu' : pos ? 'up' : 'dn'}">${hasRet ? fmtSgPct(p.retPct, 2) : '—'}</b>
-                  ${alpha !== null ? `<span class="badge ${alpha >= 0 ? 'up' : 'au'}">${alpha >= 0 ? '▲' : '▼'} ${fmtSgPct(alpha, 2)}</span>` : ''}
+                  <b class="${!hasRet ? 'mu' : pos ? 'up' : 'dn'}"><bdi dir="ltr">${hasRet ? fmtSgPct(p.retPct, 2) : '—'}</bdi></b>
+                  ${alpha !== null ? `<span class="badge ${alpha >= 0 ? 'up' : 'au'}"><bdi dir="ltr">${fmtSgPct(alpha, 2)}</bdi> ${alpha >= 0 ? '▲' : '▼'}</span>` : ''}
                 </div>
-                <div class="perf-egp ${p.egp !== null && p.egp !== undefined ? (p.egp >= 0 ? 'up' : 'dn') : 'mu'}">${p.egp !== null && p.egp !== undefined ? fmtSg(p.egp) + ' ج.م' : 'بحسب السجل'}</div>
+                <div class="perf-egp ${p.egp !== null && p.egp !== undefined ? (p.egp >= 0 ? 'up' : 'dn') : 'mu'}">${p.egp !== null && p.egp !== undefined ? '<bdi dir="ltr">' + fmtSg(p.egp) + '</bdi> ج.م' : 'بحسب السجل'}</div>
                 ${miniSparkSvg(p.series, pos)}
-                <div class="perf-foot"><span><bdi dir="ltr">EGX30:</bdi></span><span class="${p.egxPct !== null && p.egxPct !== undefined ? (p.egxPct >= 0 ? 'up' : 'dn') : 'mu'}">${p.egxPct !== null && p.egxPct !== undefined ? fmtSgPct(p.egxPct, 2) : '—'}</span></div>
+                <div class="perf-foot"><span><bdi dir="ltr">EGX30:</bdi></span><span class="${p.egxPct !== null && p.egxPct !== undefined ? (p.egxPct >= 0 ? 'up' : 'dn') : 'mu'}"><bdi dir="ltr">${p.egxPct !== null && p.egxPct !== undefined ? fmtSgPct(p.egxPct, 2) : '—'}</bdi></span></div>
               </div>`;
           }).join('')}
         </div>
@@ -2780,8 +2835,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
             </div>
             <div class="perf-stat">
               <small>العائد التراكمي</small>
-              <b class="${activePerf.cumPct !== null && activePerf.cumPct !== undefined ? (activePerf.cumPct >= 0 ? 'up' : 'dn') : 'mu'}">${activePerf.cumPct !== null && activePerf.cumPct !== undefined ? fmtSgPct(activePerf.cumPct, 2) : '—'}</b>
-              <span class="mu" style="font-size:10.5px">${activePerf.avgPct !== null && activePerf.avgPct !== undefined ? 'متوسط: ' + fmtSgPct(activePerf.avgPct, 2) : 'محسوب من السجل'}</span>
+              <b class="${activePerf.cumPct !== null && activePerf.cumPct !== undefined ? (activePerf.cumPct >= 0 ? 'up' : 'dn') : 'mu'}"><bdi dir="ltr">${activePerf.cumPct !== null && activePerf.cumPct !== undefined ? fmtSgPct(activePerf.cumPct, 2) : '—'}</bdi></b>
+              <span class="mu" style="font-size:10.5px">${activePerf.avgPct !== null && activePerf.avgPct !== undefined ? 'متوسط: <bdi dir="ltr">' + fmtSgPct(activePerf.avgPct, 2) + '</bdi>' : 'محسوب من السجل'}</span>
             </div>
             <div class="perf-stat">
               <small>أفضل فترة</small>
@@ -2790,8 +2845,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
             </div>
             <div class="perf-stat">
               <small>أسوأ فترة / التراجع</small>
-              <b class="${activePerf.worstPct !== null && activePerf.worstPct !== undefined ? 'dn' : 'mu'}">${activePerf.worstPct !== null && activePerf.worstPct !== undefined ? fmtSgPct(activePerf.worstPct, 2) : '—'}</b>
-              <span class="mu" style="font-size:10.5px"><bdi dir="ltr">${esc(activePerf.worstDate || '—')}</bdi>${activePerf.maxDd !== null && activePerf.maxDd !== undefined ? ` · DD ${fmtPct(activePerf.maxDd, 1)}` : ''}</span>
+              <b class="${activePerf.worstPct !== null && activePerf.worstPct !== undefined ? 'dn' : 'mu'}"><bdi dir="ltr">${activePerf.worstPct !== null && activePerf.worstPct !== undefined ? fmtSgPct(activePerf.worstPct, 2) : '—'}</bdi></b>
+              <span class="mu" style="font-size:10.5px"><bdi dir="ltr">${esc(activePerf.worstDate || '—')}</bdi>${activePerf.maxDd !== null && activePerf.maxDd !== undefined ? ` · <bdi dir="ltr">DD ${fmtPct(activePerf.maxDd, 1)}</bdi>` : ''}</span>
             </div>
           </div>
           ${activePerf.total && activePerf.total < 3 ? `<div class="mu" style="font-size:10.5px;margin-top:8px;padding:6px 10px;border-radius:10px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.22)">ⓘ عدد اللقطات التاريخية المسجّلة قليل (${activePerf.total})؛ ستتخصّص عوائد الأسبوع/الشهر/السنة تلقائياً مع تراكم الجلسات اليومية.</div>` : ''}` : ''}
@@ -4970,13 +5025,17 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         checksum: checksum,
         data: data
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/octet-stream' });
+      const _dlUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
       const stamp = ((_d)=>new Date(_d.getTime()-6e4*_d.getTimezoneOffset()).toISOString().slice(0,10))(new Date());
-      a.href = URL.createObjectURL(blob);
+      a.href = _dlUrl;
       a.download = 'mahfazati_basira_unified_backup_' + stamp + '.json';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try { a.remove(); } catch(_) {} }, 1000);
+      setTimeout(function(){ try { URL.revokeObjectURL(_dlUrl); } catch(_) {} }, 60000);
       localStorage.setItem('lastBackup', String(Date.now()));
       push('تم تنزيل النسخة الموحّدة v2 (' + summary.keysCount + ' مفتاحاً · بصمة ' + checksum + ')', 'ok', { cat: 'save', src: 'نسخ احتياطي', toast: true });
       updateHealthGrid();
@@ -5346,15 +5405,17 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         data: data
       };
       const stamp = ((_d)=>new Date(_d.getTime()-6e4*_d.getTimezoneOffset()).toISOString().slice(0,10))(new Date(now));
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/octet-stream' });
+      const _autoUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = _autoUrl;
       a.download = 'mahfazati_basira_auto_backup_' + stamp + '.json';
+      a.rel = 'noopener';
       a.style.display = 'none';
       document.body.appendChild(a);
       a.click();
-      a.remove();
-      setTimeout(function(){ try { URL.revokeObjectURL(a.href); } catch(_) {} }, 2000);
+      setTimeout(function(){ try { a.remove(); } catch(_) {} }, 1000);
+      setTimeout(function(){ try { URL.revokeObjectURL(_autoUrl); } catch(_) {} }, 60000);
       localStorage.setItem(LAST_KEY, String(now));
       localStorage.setItem(AUTO_LAST_KEY, String(now));
       notify('تم تصدير النسخة الاحتياطية التلقائية الأسبوعية v2 (' + count + ' مفتاحاً · بصمة ' + cs + ')', 'ok');
@@ -5640,5 +5701,7 @@ body.suite-pv .priv,body.suite-pv .sensitive-num,body.suite-pv .hx-priv{filter:b
 })();
 </script>
 <!-- SUITE_PRIV_END -->
+
+<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(function(){});});}</script>
 </body>
 </html>

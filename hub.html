@@ -2,6 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="بوابة محفظتي وبصيرة الموحدة لإدارة الثروة ومتابعة الأسهم والقرار اليومي في مكان واحد.">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="بوابة محفظتي وبصيرة">
+  <meta property="og:description" content="بوابة محفظتي وبصيرة الموحدة لإدارة الثروة ومتابعة الأسهم والقرار اليومي في مكان واحد.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
@@ -846,7 +854,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v409</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v410</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -1524,12 +1532,15 @@ body.hub-lk #hubLockOverlay{display:flex}
         exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
         excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:cs,data
       };
-      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/octet-stream'});
+      const _u=URL.createObjectURL(blob);
       const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
+      a.href=_u;
       const _nd=new Date();a.download='mahfazati_basira_unified_backup_'+new Date(_nd.getTime()-6e4*_nd.getTimezoneOffset()).toISOString().slice(0,10)+'.json';
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+      a.rel='noopener';a.style.display='none';
+      document.body.appendChild(a);a.click();
+      setTimeout(()=>{try{a.remove();}catch(_){}},1000);
+      setTimeout(()=>{try{URL.revokeObjectURL(_u);}catch(_){}},60000);
       localStorage.setItem('lastBackup',String(Date.now()));
       renderAll();
       toast('✓ تم تنزيل النسخة الموحّدة v2 (بصمة '+cs+')');
@@ -1658,15 +1669,17 @@ body.hub-lk #hubLockOverlay{display:flex}
         data: data
       };
       const stamp = self.mfCairoDateISO ? mfCairoDateISO(now) : new Date(now).toISOString().slice(0, 10);
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/octet-stream' });
+      const _autoUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = _autoUrl;
       a.download = 'mahfazati_basira_auto_backup_' + stamp + '.json';
+      a.rel = 'noopener';
       a.style.display = 'none';
       document.body.appendChild(a);
       a.click();
-      a.remove();
-      setTimeout(function(){ try { URL.revokeObjectURL(a.href); } catch(_) {} }, 2000);
+      setTimeout(function(){ try { a.remove(); } catch(_) {} }, 1000);
+      setTimeout(function(){ try { URL.revokeObjectURL(_autoUrl); } catch(_) {} }, 60000);
       localStorage.setItem(LAST_KEY, String(now));
       localStorage.setItem(AUTO_LAST_KEY, String(now));
       notify('تم تصدير النسخة الاحتياطية التلقائية الأسبوعية v2 (' + count + ' مفتاحاً · بصمة ' + cs + ')', 'ok');
@@ -2592,25 +2605,26 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     }
     Object.keys(data).sort().forEach(k=>{sorted[k]=data[k];});
     return {
-      app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v409',
+      app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v410',
       exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
       excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:fnv(JSON.stringify(sorted)),data
     };
   }
   function directDownload(obj, name){
     const text = JSON.stringify(obj, null, 2);
-    const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
-    lastBlob = blob;
+    const blob = new Blob([text], { type: 'application/octet-stream' });
+    lastBlob = new Blob([text], { type: 'application/json' });
     lastName = name;
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = name;
+    a.rel = 'noopener';
     a.style.display = 'none';
     document.body.appendChild(a);
     a.click();
-    a.remove();
-    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (_) {} }, 10000);
+    setTimeout(function(){ try { a.remove(); } catch (_) {} }, 1000);
+    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (_) {} }, 60000);
 
     const sh = document.getElementById('hbkShareBtn');
     if (sh) {
