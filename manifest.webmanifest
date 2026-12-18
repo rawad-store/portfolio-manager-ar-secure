@@ -40,6 +40,17 @@
       "short_name": "الحقيقي",
       "description": "قياس العائد بعد التضخم وسعر الصرف والزكاة",
       "url": "./real_return.html"
+    },
+    {
+      "name": "حساب الزكاة",
+      "short_name": "الزكاة",
+      "url": "./index.html?t=zk",
+      "icons": [
+        {
+          "src": "./hub-icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ],
   "id": "https://rawad-store.github.io/portfolio-manager-ar-secure/hub.html",

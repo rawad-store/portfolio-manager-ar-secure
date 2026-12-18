@@ -533,12 +533,13 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         let tot = 0;
         const usd = num(w.usd);
         wltUsd = usd;
-        if (w.man) {
-          tot += num(w.man.gold) + num(w.man.egx) + num(w.man.cert) + num(w.man.cash) + num(w.man.re) + num(w.man.cr);
-        }
-        if (!tot && w.snaps && Array.isArray(w.snaps) && w.snaps.length) {
+        if (w.snaps && Array.isArray(w.snaps) && w.snaps.length) {
           const last = w.snaps[w.snaps.length - 1];
           tot = num(last && (last.t || last.total));
+        }
+        if (!tot && w.man) {
+          const crEgp = num(w.man.cr) * (usd > 0 ? usd : 1);
+          tot += num(w.man.gold) + num(w.man.egx) + num(w.man.cert) + num(w.man.cash) + num(w.man.re) + crEgp + num(w.man.lib);
         }
         if (tot > 0) {
           wltTotal = Math.round(tot);
