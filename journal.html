@@ -89,6 +89,7 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
+<script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -200,10 +201,10 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     if(!sym){alert('أدخل رمز السهم أو اسم الأصل');return}
     const hor=num(document.getElementById('jHor').value)||90;
     const now=new Date();
-    const rev=new Date(now.getTime()+hor*86400000).toISOString().slice(0,10);
+    const rev=self.mfCairoDateISO?mfCairoDateISO(now.getTime()+hor*86400000):new Date(now.getTime()+hor*86400000).toISOString().slice(0,10);
     items.unshift({
       id:Date.now(),
-      date:now.toISOString().slice(0,10),
+      date:(self.mfCairoDateISO?mfCairoDateISO(now):now.toISOString().slice(0,10)),
       reviewDate:rev,
       sym:sym,
       act:document.getElementById('jAct').value,
@@ -241,6 +242,6 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   render();
 })();
 </script>
-<script id="suite-v34-format-engine" src="./shared-format.js"></script>
+
 </body>
 </html>
