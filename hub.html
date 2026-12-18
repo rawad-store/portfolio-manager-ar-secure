@@ -650,8 +650,62 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
 .fmeta time,.fmeta .ftime{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
 </style>
 <!-- HUB_V53_STYLE_END -->
+<!-- HUB_LOCK_STYLE_START -->
+<style id="hubLockStyle">
+body.hub-lk{overflow:hidden!important}
+body.hub-lk>.wrap,body.hub-lk>.amb{filter:blur(22px) saturate(.7);pointer-events:none!important;user-select:none!important}
+#hubLockOverlay{
+  position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(circle at 50% 18%,rgba(45,212,191,.16),rgba(2,8,20,.92) 60%);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+[data-theme="light"] #hubLockOverlay{
+  background:radial-gradient(circle at 50% 18%,rgba(2,132,199,.14),rgba(241,245,249,.94) 62%);
+}
+body.hub-lk #hubLockOverlay{display:flex}
+.hlk-card{
+  width:100%;max-width:340px;border-radius:24px;padding:26px 20px 22px;text-align:center;
+  background:linear-gradient(160deg,rgba(15,23,42,.95),rgba(7,14,30,.98));
+  border:1px solid rgba(45,212,191,.3);box-shadow:0 24px 60px rgba(0,0,0,.55);
+}
+[data-theme="light"] .hlk-card{
+  background:#fff;border-color:rgba(2,132,199,.25);box-shadow:0 20px 50px rgba(15,23,42,.16);
+}
+.hlk-ic{
+  width:58px;height:58px;margin:0 auto 14px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  font-size:26px;background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.35);
+}
+.hlk-title{margin:0 0 4px;font-size:18px;font-weight:900;color:var(--tx)}
+.hlk-msg{margin:0 0 16px;font-size:12.5px;line-height:1.5;color:var(--mu,#94a3b8);min-height:19px}
+.hlk-msg.err{color:#fb7185;font-weight:700}
+.hlk-bio{
+  width:100%;min-height:46px;border-radius:14px;border:1px solid rgba(45,212,191,.45);
+  background:linear-gradient(135deg,rgba(20,184,166,.28),rgba(56,189,248,.22));
+  color:var(--tx);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;
+  transition:transform .16s,border-color .16s;
+}
+.hlk-bio[hidden]{display:none!important}
+.hlk-bio:active{transform:scale(.98)}
+.hlk-form{display:grid;gap:9px}
+.hlk-inp{
+  width:100%;min-height:44px;border-radius:13px;padding:0 14px;text-align:center;
+  border:1px solid rgba(148,163,184,.28);background:rgba(2,8,20,.55);color:var(--tx);
+  font-family:inherit;font-size:16px;letter-spacing:.14em;outline:none;
+}
+[data-theme="light"] .hlk-inp{background:#f8fafc;color:#0f172a;border-color:rgba(15,23,42,.18)}
+.hlk-inp:focus{border-color:#2dd4bf}
+.hlk-go{
+  width:100%;min-height:42px;border-radius:13px;border:0;
+  background:linear-gradient(135deg,#0d9488,#0284c7);color:#fff;
+  font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;
+}
+.hlk-go:disabled,.hlk-inp:disabled{opacity:.55;cursor:not-allowed}
+</style>
+<!-- HUB_LOCK_STYLE_END -->
 </head>
 <body>
+<script>try{if(localStorage.getItem('wlt1_lock')&&!sessionStorage.getItem('wlt1_hub_unlocked'))document.body.classList.add('hub-lk');}catch(_){}</script>
 <div class="amb" aria-hidden="true">
   <span class="orb a"></span>
   <span class="orb b"></span>
@@ -676,6 +730,7 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
       </div>
     </div>
     <div class="top-acts">
+      <button class="ibtn" id="btnHubLock" type="button" title="قفل البوابة" aria-label="قفل البوابة" hidden>🔒</button>
       <button class="ibtn" id="btnPv" type="button" title="وضع الخصوصية" aria-label="وضع الخصوصية">👁</button>
       <button class="ibtn" id="btnTh" type="button" title="تبديل المظهر" aria-label="تبديل المظهر">🌓</button>
     </div>
@@ -773,7 +828,7 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v395</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v396</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -1978,5 +2033,192 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
 })();
 </script>
 <!-- HUB_EXEC_JS_END -->
+<!-- HUB_LOCK_START -->
+<div id="hubLockOverlay" role="dialog" aria-modal="true" aria-labelledby="hlkTitle">
+  <div class="hlk-card">
+    <div class="hlk-ic" aria-hidden="true">🔒</div>
+    <h2 class="hlk-title" id="hlkTitle">بوابة محفظتي وبصيرة</h2>
+    <p class="hlk-msg" id="hlkMsg">أدخل كلمة السر لفتح البوابة</p>
+    <button type="button" class="hlk-bio" id="hlkBio" hidden><span>🫆</span><span>فتح بالبصمة</span></button>
+    <form class="hlk-form" id="hlkForm" autocomplete="off">
+      <input class="hlk-inp" id="hlkPw" type="password" inputmode="text" autocomplete="current-password" placeholder="••••" aria-label="كلمة السر">
+      <button type="submit" class="hlk-go" id="hlkGo">فتح البوابة</button>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  const LK = 'wlt1_lock';
+  const SS_KEY = 'wlt1_hub_unlocked';
+  const enc = new TextEncoder();
+  const secure = !!(window.isSecureContext && window.crypto && crypto.subtle);
+  let L = null, locked = false, busy = false, hiddenAt = 0, tmr = null;
+
+  const q = id => document.getElementById(id);
+  const b64 = u => { let s = ''; new Uint8Array(u).forEach(c => s += String.fromCharCode(c)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+  const unb64 = s => { for (s = String(s).replace(/-/g,'+').replace(/_/g,'/'); s.length % 4;) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+  const norm = s => String(s).replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 1632).replace(/[\u06F0-\u06F9]/g, d => d.charCodeAt(0) - 1776);
+  const eq = (a, b) => { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; };
+  const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+  const waitLeft = () => L ? Math.max(0, Math.ceil(((L.until || 0) - Date.now()) / 1000)) : 0;
+  const fmtWait = s => s >= 60 ? Math.ceil(s / 60) + ' دقيقة' : s + ' ثانية';
+  const lockAfter = () => L && Number.isFinite(L.t) ? L.t : 60;
+
+  function load(){
+    try {
+      const j = JSON.parse(localStorage.getItem(LK));
+      L = j && typeof j.h === 'string' && typeof j.s === 'string' && j.it > 0 ? j : null;
+    } catch (_) { L = null; }
+    const btn = q('btnHubLock');
+    if (btn) btn.hidden = !L;
+  }
+  function put(){
+    try { L ? localStorage.setItem(LK, JSON.stringify(L)) : localStorage.removeItem(LK); } catch (_) {}
+  }
+  async function hash(pw, salt, it){
+    const k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+    return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: it }, k, 256));
+  }
+  async function verify(pw){
+    if (!L || !secure) return 'bad';
+    if (waitLeft() > 0) return 'wait';
+    let ok = false;
+    try { ok = eq(await hash(norm(pw), unb64(L.s), L.it), L.h); } catch (_) { ok = false; }
+    if (ok) { L.f = 0; L.until = 0; put(); return 'ok'; }
+    L.f = (L.f || 0) + 1;
+    if (L.f >= 5) L.until = Date.now() + 1000 * Math.min(900, 30 * Math.pow(2, L.f - 5));
+    put();
+    return 'bad';
+  }
+  function msg(t, isErr){
+    const el = q('hlkMsg');
+    if (!el) return;
+    el.textContent = t;
+    el.classList.toggle('err', !!isErr);
+  }
+  function paint(){
+    const w = waitLeft(), go = q('hlkGo'), inp = q('hlkPw'), bio = q('hlkBio');
+    if (bio) bio.hidden = !(L && L.bio && window.PublicKeyCredential && secure);
+    if (!secure) {
+      msg('⚠ يتطلب القفل فتح البوابة عبر اتصال آمن (https).', true);
+      if (go) go.disabled = true;
+      if (inp) inp.disabled = true;
+      return;
+    }
+    if (w > 0) {
+      msg('⚠ محاولات كثيرة خاطئة — أعد المحاولة بعد ' + fmtWait(w), true);
+      if (go) go.disabled = true;
+      if (inp) inp.disabled = true;
+    } else {
+      if (go) go.disabled = false;
+      if (inp) inp.disabled = false;
+      const el = q('hlkMsg');
+      if (el && el.classList.contains('err') && /محاولات كثيرة/.test(el.textContent)) {
+        msg('أدخل كلمة السر لفتح البوابة', false);
+      }
+    }
+  }
+  function unlock(){
+    locked = false;
+    clearInterval(tmr);
+    try { sessionStorage.setItem(SS_KEY, '1'); } catch (_) {}
+    document.body.classList.remove('hub-lk');
+    const wrap = document.querySelector('.wrap');
+    if (wrap) try { wrap.inert = false; } catch (_) {}
+    const inp = q('hlkPw');
+    if (inp) inp.value = '';
+  }
+  function showLock(){
+    load();
+    if (!L) { unlock(); return; }
+    locked = true;
+    try { sessionStorage.removeItem(SS_KEY); } catch (_) {}
+    const wrap = document.querySelector('.wrap');
+    if (wrap) try { wrap.inert = true; } catch (_) {}
+    document.body.classList.add('hub-lk');
+    const inp = q('hlkPw');
+    if (inp) inp.value = '';
+    msg(L.bio && secure ? 'تحقق بالبصمة أو أدخل كلمة السر لفتح البوابة' : 'أدخل كلمة السر لفتح البوابة', false);
+    paint();
+    clearInterval(tmr);
+    tmr = setInterval(() => { locked ? paint() : clearInterval(tmr); }, 1000);
+    if (L.bio && window.PublicKeyCredential && secure && !waitLeft()) {
+      setTimeout(() => { if (locked) bioUnlock(true); }, 280);
+    } else if (inp && !waitLeft()) {
+      try { inp.focus(); } catch (_) {}
+    }
+  }
+  async function bioUnlock(auto){
+    if (!L || !L.bio || busy) return;
+    busy = true;
+    let ok = false;
+    try {
+      const ch = rnd(32);
+      const a = await navigator.credentials.get({
+        publicKey: {
+          challenge: ch,
+          allowCredentials: [{ type: 'public-key', id: unb64(L.bio), transports: ['internal'] }],
+          userVerification: 'required',
+          timeout: 60000
+        }
+      });
+      if (a) {
+        const cd = JSON.parse(new TextDecoder().decode(a.response.clientDataJSON));
+        const flags = new Uint8Array(a.response.authenticatorData)[32];
+        ok = cd.type === 'webauthn.get' && cd.challenge === b64(ch) && cd.origin === location.origin && (flags & 4) === 4;
+      }
+    } catch (_) { ok = false; }
+    busy = false;
+    if (ok && locked) return unlock();
+    if (locked) {
+      msg(auto ? 'أدخل كلمة السر، أو اضغط «فتح بالبصمة»' : '⚠ تعذّر التحقق بالبصمة — استخدم كلمة السر', !auto);
+      const inp = q('hlkPw');
+      if (inp && !waitLeft()) try { inp.focus(); } catch (_) {}
+    }
+  }
+
+  function init(){
+    load();
+    const form = q('hlkForm');
+    if (form) form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const inp = q('hlkPw');
+      if (!inp || !inp.value) return msg('⚠ أدخل كلمة السر', true);
+      const r = await verify(inp.value);
+      if (r === 'ok') return unlock();
+      inp.value = '';
+      if (r === 'wait' || waitLeft() > 0) paint();
+      else msg('⚠ كلمة السر غير صحيحة' + (L && L.f < 5 ? ' (متبقٍ ' + (5 - L.f) + ' محاولات قبل الإيقاف المؤقت)' : ''), true);
+    });
+    const bioBtn = q('hlkBio');
+    if (bioBtn) bioBtn.addEventListener('click', () => bioUnlock(false));
+    const lockBtn = q('btnHubLock');
+    if (lockBtn) lockBtn.addEventListener('click', () => showLock());
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { hiddenAt = Date.now(); return; }
+      if (!hiddenAt) return;
+      const elapsed = (Date.now() - hiddenAt) / 1000;
+      hiddenAt = 0;
+      load();
+      if (L && elapsed >= lockAfter()) showLock();
+    });
+    window.addEventListener('storage', e => {
+      if (e.key === LK) {
+        load();
+        if (!L && locked) unlock();
+      }
+    });
+
+    if (L && !sessionStorage.getItem(SS_KEY)) showLock();
+    else document.body.classList.remove('hub-lk');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- HUB_LOCK_END -->
 </body>
 </html>
