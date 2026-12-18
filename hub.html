@@ -846,7 +846,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./daily.html">
         <div class="app-ic dl">📋</div>
         <div class="app-bd">
-          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v4.13</bdi></span></div>
+          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v4.14</bdi></span></div>
           <p>الخلاصة التنفيذية، مؤشر الصحة، النسخ الموحّد، والتحليل الذكي.</p>
         </div>
         <span class="arr">‹</span>
@@ -854,7 +854,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v410</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v414</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -862,7 +862,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="https://rawad-store.github.io/nawa-portfolio/">
         <div class="app-ic bs">📈</div>
         <div class="app-bd">
-          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v182</bdi></span></div>
+          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v187</bdi></span></div>
           <p>الأسعار الحية، التركّز، التدفقات، وسجل صفقات البورصة المصرية.</p>
         </div>
         <span class="arr">‹</span>
@@ -1463,7 +1463,7 @@ body.hub-lk #hubLockOverlay{display:flex}
         const pPct=(bsMv-bsCost)/bsCost*100;
         pnlTxt=' · <span class="'+(pPct>=0?'up':'dn')+'"><bdi dir="ltr">'+(pPct>=0?'+':'')+pPct.toFixed(1)+'%</bdi></span>';
       }
-      document.getElementById('kBsSub').innerHTML=b.holdings.length+' أسهم · كاش <bdi dir="ltr">'+fmt(bc)+'</bdi>'+pnlTxt;
+      document.getElementById('kBsSub').innerHTML=b.holdings.length+' أسهم · كاش <bdi dir="ltr">'+fmt(bc)+'</bdi> ج.م'+pnlTxt;
       bsTs=b.lastLiveTime?Date.parse(b.lastLiveTime):Number(b.updatedAt||0);
     }
 
@@ -1528,11 +1528,11 @@ body.hub-lk #hubLockOverlay{display:flex}
       Object.keys(data).sort().forEach(k=>{sorted[k]=data[k]});
       const cs=fnv1aHex(JSON.stringify(sorted));
       const payload={
-        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.13',
+        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.14',
         exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
         excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:cs,data
       };
-      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/octet-stream'});
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
       const _u=URL.createObjectURL(blob);
       const a=document.createElement('a');
       a.href=_u;
@@ -1669,7 +1669,7 @@ body.hub-lk #hubLockOverlay{display:flex}
         data: data
       };
       const stamp = self.mfCairoDateISO ? mfCairoDateISO(now) : new Date(now).toISOString().slice(0, 10);
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/octet-stream' });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       const _autoUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = _autoUrl;
@@ -2550,11 +2550,13 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
 </style>
 <div id="hubBkModal" role="dialog" aria-modal="true" aria-labelledby="hbkTitle">
   <div class="hbk-card">
-    <h3 id="hbkTitle">🔒 النسخة المشفّرة والاستعادة المباشرة</h3>
+    <h3 id="hbkTitle">💾 مركز النسخ الاحتياطي والاستعادة الموحد</h3>
     <p>أدخل كلمة سر (4 أحرف فأكثر) لتشفير الملف بصيغة AES-256 قبل تنزيله أو لفك نسخة مشفّرة سابقة.</p>
     <input type="password" class="hbk-inp" id="hbkPw" placeholder="كلمة السر" autocomplete="new-password">
     <div class="hbk-acts">
-      <button type="button" class="hbk-btn pri" id="hbkExpEnc">🔒 تنزيل نسخة مشفّرة</button>
+      <button type="button" class="hbk-btn pri" id="hbkExpPlain">💾 تنزيل نسخة كاملة (JSON)</button>
+      <button type="button" class="hbk-btn" id="hbkExpEnc">🔒 تنزيل نسخة مشفّرة (AES-256)</button>
+      <button type="button" class="hbk-btn" id="hbkCopyBtn">📋 نسخ النسخة احتياطياً (للحافظة)</button>
       <button type="button" class="hbk-btn" id="hbkRestoreBtn">⚡ استعادة مباشرة (مشفّرة أو عادية)</button>
       <button type="button" class="hbk-btn ghost" id="hbkDecBtn">🔓 فك التشفير إلى ملف JSON فقط</button>
       <button type="button" class="hbk-btn" id="hbkShareBtn" hidden>📤 مشاركة / حفظ الملف عبر الهاتف</button>
@@ -2605,14 +2607,14 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     }
     Object.keys(data).sort().forEach(k=>{sorted[k]=data[k];});
     return {
-      app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v410',
+      app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.14',
       exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
       excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:fnv(JSON.stringify(sorted)),data
     };
   }
   function directDownload(obj, name){
     const text = JSON.stringify(obj, null, 2);
-    const blob = new Blob([text], { type: 'application/octet-stream' });
+    const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
     lastBlob = new Blob([text], { type: 'application/json' });
     lastName = name;
     const url = URL.createObjectURL(blob);
@@ -2660,6 +2662,38 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
       modal.classList.add('open');
     });
     document.getElementById('hbkClose').onclick=()=>modal.classList.remove('open');
+    const expPlain=document.getElementById('hbkExpPlain');
+    if(expPlain) expPlain.onclick=function(){
+      try{
+        const qb=document.getElementById('qBackup');
+        const payload = window.mfUnifiedBackup ? window.mfUnifiedBackup.buildPayload('v4.14') : buildPayload();
+        const stamp = (window.mfTodayISO ? window.mfTodayISO() : new Date().toISOString().slice(0,10));
+        const name = 'mahfazati_basira_unified_backup_' + stamp + '.json';
+        if (window.mfUnifiedBackup) {
+          lastBlob = window.mfUnifiedBackup.downloadJson(payload, name);
+          lastName = name;
+        } else {
+          directDownload(payload, name);
+        }
+        try{ localStorage.setItem('lastBackup', new Date().toISOString()); }catch(_){}
+        const sh=document.getElementById('hbkShareBtn');
+        if(sh && lastBlob){
+          let ok=false;
+          try{ const f=new File([lastBlob],name,{type:'application/json'}); ok=!!(navigator.canShare&&navigator.canShare({files:[f]})); }catch(_){}
+          sh.hidden=!ok;
+        }
+        setMsg('✓ تم تجهيز وتنزيل النسخة الكاملة (' + (payload.keysCount||0) + ' مفتاحاً). لو لم تجد الملف، اضغط «مشاركة» أو «نسخ للحافظة».', true);
+      }catch(e){ setMsg('تعذّر التصدير: ' + (e&&e.message||'خطأ')); }
+    };
+    const copyBtn=document.getElementById('hbkCopyBtn');
+    if(copyBtn) copyBtn.onclick=function(){
+      const payload = window.mfUnifiedBackup ? window.mfUnifiedBackup.buildPayload('v4.14') : buildPayload();
+      const text = JSON.stringify(payload);
+      (window.mfUnifiedBackup ? window.mfUnifiedBackup.copyText(text) : Promise.resolve(false)).then(function(ok){
+        setMsg(ok ? '✓ تم نسخ النسخة الاحتياطية كاملة للحافظة (' + (payload.keysCount||0) + ' مفتاحاً) — الصقها في ملاحظة آمنة أو Drive.' : 'تعذّر النسخ التلقائي — استخدم زر التنزيل أو المشاركة.', ok);
+      });
+    };
+    try{ if(new URLSearchParams(location.search).get('backup')==='1') modal.classList.add('open'); }catch(_){}
     modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
 
     document.getElementById('hbkShareBtn').onclick=async()=>{
@@ -2809,5 +2843,49 @@ body.suite-pv .priv,body.suite-pv .sensitive-num,body.suite-pv .hx-priv{filter:b
 })();
 </script>
 <!-- SUITE_PRIV_END -->
+
+<style id="mf-btt-ring-style">
+#mfBackTopBtn{
+  position:fixed;left:14px;bottom:86px;z-index:88;
+  width:46px;height:46px;border-radius:50%;border:0;padding:3px;
+  background:conic-gradient(#14b8a6 calc(var(--scroll-pct,0) * 1%),rgba(148,163,184,0.22) 0);
+  box-shadow:0 8px 22px rgba(0,0,0,0.34);
+  cursor:pointer;opacity:0;pointer-events:none;
+  transform:translateY(12px) scale(0.92);
+  transition:opacity .22s ease,transform .22s ease;
+  display:grid;place-items:center;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+#mfBackTopBtn.show{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+#mfBackTopBtn:active{transform:scale(0.94)}
+#mfBackTopBtn .btt-in{
+  width:100%;height:100%;border-radius:50%;
+  background:#0a1628;color:#f8fafc;
+  display:grid;place-items:center;font-size:18px;font-weight:800;line-height:1;
+}
+body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
+@media (prefers-reduced-motion:reduce){#mfBackTopBtn{transition:none}}
+</style>
+<button type="button" id="mfBackTopBtn" aria-label="العودة لأعلى الصفحة" title="العودة لأعلى الصفحة"><span class="btt-in">↑</span></button>
+<script id="mf-btt-ring-js">
+(function(){
+  'use strict';
+  var btn = document.getElementById('mfBackTopBtn');
+  if (!btn) return;
+  function sync(){
+    var el = document.documentElement;
+    var y = window.scrollY || el.scrollTop || 0;
+    var max = Math.max(1, el.scrollHeight - window.innerHeight);
+    var pct = Math.max(0, Math.min(100, (y / max) * 100));
+    btn.style.setProperty('--scroll-pct', pct.toFixed(1));
+    btn.classList.toggle('show', y > 240);
+  }
+  btn.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync, { passive: true });
+  sync();
+})();
+</script>
 </body>
 </html>
