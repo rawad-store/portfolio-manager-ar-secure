@@ -15,40 +15,77 @@
       "name": "لوحة القرار اليومي",
       "short_name": "اليومي",
       "description": "ملخص القرار اليومي ومؤشر الصحة والتنبيهات الموحّدة",
-      "url": "./daily.html"
+      "url": "./daily.html",
+      "icons": [
+        {
+          "src": "./hub-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "محفظتي الاحترافية",
       "short_name": "محفظتي",
       "description": "إدارة الأصول والزكاة والتوزيع الاستراتيجي",
-      "url": "./index.html"
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "حساب الزكاة",
+      "short_name": "الزكاة",
+      "description": "متابعة حول الزكاة والمتبقي والسداد",
+      "url": "./index.html?t=zk",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "محاكي ضخ السيولة",
       "short_name": "المحاكي",
       "description": "توزيع الفائض الحر الآمن وفق الخطة الاستراتيجية",
-      "url": "./daily.html?prefillSim=1"
+      "url": "./daily.html?prefillSim=1",
+      "icons": [
+        {
+          "src": "./hub-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "سجل القرارات",
       "short_name": "السجل",
       "description": "توثيق ومراجعة قرارات الشراء والبيع",
-      "url": "./journal.html"
+      "url": "./journal.html",
+      "icons": [
+        {
+          "src": "./hub-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "العائد الحقيقي",
       "short_name": "الحقيقي",
       "description": "قياس العائد بعد التضخم وسعر الصرف والزكاة",
-      "url": "./real_return.html"
-    },
-    {
-      "name": "حساب الزكاة",
-      "short_name": "الزكاة",
-      "url": "./index.html?t=zk",
+      "url": "./real_return.html",
       "icons": [
         {
           "src": "./hub-icon-192.png",
-          "sizes": "192x192"
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     }
