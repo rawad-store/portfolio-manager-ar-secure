@@ -103,7 +103,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://generativelanguage.googleapis.com;">
 </head>
 <body>
 <div class="wrap">
@@ -533,5 +533,29 @@ body.suite-pv .priv,body.suite-pv .sensitive-num,body.suite-pv .hx-priv{filter:b
 <!-- SUITE_PRIV_END -->
 
 <script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(function(){});});}</script>
+
+<script id="mf-gemini-mount-journal">
+(function(){
+  function go(){
+    if (!window.mfGemini) return;
+    window.mfGemini.mountPanel({
+      pageId: 'journal',
+      pageLabel: 'سجل القرارات الاستثمارية',
+      title: 'مراجع القرارات الذكي (Gemini)',
+      subtitle: 'يفحص قراراتك المسجلة والقرارات المستحقة للمراجعة لرصد الانحيازات السلوكية وتحسين جودة القرار القادم.',
+      focusPrompt: 'قيّم القرارات المسجلة والقرارات المنتظرة للمراجعة، واستخرج نقاط القوة أو الأخطاء المتكررة وقاعدة انضباط واحدة قابلة للتنفيذ للقرار التالي.',
+      targetSelector: 'main',
+      position: 'append',
+      buildExtraContext: function(){
+        var j = [];
+        try { j = JSON.parse(localStorage.getItem('mf_journal_v1') || '[]'); } catch (_) {}
+        return { loggedDecisionsCount: Array.isArray(j) ? j.length : 0, recentDecisions: Array.isArray(j) ? j.slice(-12) : [] };
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();
+</script>
 </body>
 </html>

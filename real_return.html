@@ -328,7 +328,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://generativelanguage.googleapis.com;">
 </head>
 <body>
 <div class="wrap">
@@ -1128,5 +1128,32 @@ body.suite-pv .priv,body.suite-pv .sensitive-num,body.suite-pv .hx-priv{filter:b
 <!-- SUITE_PRIV_END -->
 
 <script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(function(){});});}</script>
+
+<script id="mf-gemini-mount-realreturn">
+(function(){
+  function go(){
+    if (!window.mfGemini) return;
+    window.mfGemini.mountPanel({
+      pageId: 'real_return',
+      pageLabel: 'حاسبة العائد الحقيقي والتضخم',
+      title: 'المحلل الذكي للعائد الحقيقي (Gemini)',
+      subtitle: 'يقيّم أثر التضخم وسعر الصرف على نمو ثروتك الحقيقي ويقترح التحوّط الأنسب بالأرقام.',
+      focusPrompt: 'حلّل العائد الاسمي مقابل الحقيقي بعد التضخم وسعر الصرف، وحدد الفئات التي تحمي القوة الشرائية مقابل الفئات التي تتآكل قيمتها، مع توصيات رقمية واضحة.',
+      targetSelector: 'main',
+      position: 'append',
+      buildExtraContext: function(){
+        var inputs = {};
+        document.querySelectorAll('input[id], select[id]').forEach(function(el){
+          if (el.type === 'password' || el.type === 'file') return;
+          inputs[el.id] = el.value;
+        });
+        return { calculatorInputs: inputs };
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();
+</script>
 </body>
 </html>
