@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#070e22">
+<meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>لوحة القرار اليومي — محفظتي وبصيرة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5418,7 +5419,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   100%{box-shadow:0 0 0 0 rgba(45,212,191,0);outline:0 solid transparent}
 }
 #suiteRetPill{
-  position:fixed;bottom:84px;left:14px;z-index:9900;
+  position:fixed;bottom:calc(84px + env(safe-area-inset-bottom, 0px));left:14px;z-index:9900;
   display:inline-flex;align-items:center;gap:6px;
   padding:8px 12px 8px 9px;border-radius:999px;
   background:linear-gradient(135deg,rgba(10,22,40,.94),rgba(7,15,28,.96));

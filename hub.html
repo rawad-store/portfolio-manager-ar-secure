@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070e22">
+<meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
 <title>بوابة محفظتي وبصيرة</title>
 <script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -648,7 +649,8 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
 .regime-line .rg-usd{font-size:10.5px;font-weight:700;padding:1.5px 8px;border-radius:999px;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.16);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
 .ftxt{line-height:1.48!important}
 .fmeta time,.fmeta .ftime{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
-.qbar-clean{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
+.qbar-clean{display:grid!important;grid-template-columns:1fr 1.15fr .75fr!important;gap:7px!important;overflow:visible!important}
+.qbar-clean .qchip-enc{font-size:11px!important;padding-inline:6px!important}
 .qbar-clean .qchip{justify-content:center!important;width:100%!important}
 
 .top{gap:8px!important;padding:8px 10px!important}
@@ -844,7 +846,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v403</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v409</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -852,7 +854,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="https://rawad-store.github.io/nawa-portfolio/">
         <div class="app-ic bs">📈</div>
         <div class="app-bd">
-          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v179</bdi></span></div>
+          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v182</bdi></span></div>
           <p>الأسعار الحية، التركّز، التدفقات، وسجل صفقات البورصة المصرية.</p>
         </div>
         <span class="arr">‹</span>
@@ -893,6 +895,7 @@ body.hub-lk #hubLockOverlay{display:flex}
   <nav class="qbar qbar-clean anim" style="--d:120ms" aria-label="إجراءات سريعة">
     <button type="button" class="qchip pri" id="qRefresh"><span id="qRefIc">↻</span> تحديث الآن</button>
     <button type="button" class="qchip" id="qBackup">💾 نسخة موحّدة</button>
+    <button type="button" class="qchip qchip-enc" id="qBackupEnc" title="نسخة مشفّرة بكلمة سر" aria-label="نسخة مشفّرة">🔒 مشفّرة</button>
   </nav>
 
 <!-- HUB_EXEC_HTML_START -->
@@ -2249,7 +2252,7 @@ body.hub-lk #hubLockOverlay{display:flex}
   100%{box-shadow:0 0 0 0 rgba(45,212,191,0);outline:0 solid transparent}
 }
 #suiteRetPill{
-  position:fixed;bottom:84px;left:14px;z-index:9900;
+  position:fixed;bottom:calc(84px + env(safe-area-inset-bottom, 0px));left:14px;z-index:9900;
   display:inline-flex;align-items:center;gap:6px;
   padding:8px 12px 8px 9px;border-radius:999px;
   background:linear-gradient(135deg,rgba(10,22,40,.94),rgba(7,15,28,.96));
@@ -2518,7 +2521,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
 <style id="hubEncBackupStyle">
 #hubBkModal{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,8,20,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #hubBkModal.open{display:flex}
-.hbk-card{width:100%;max-width:360px;border-radius:22px;padding:20px 18px 18px;background:linear-gradient(160deg,rgba(15,23,42,.97),rgba(7,14,30,.99));border:1px solid rgba(45,212,191,.32);box-shadow:0 24px 60px rgba(0,0,0,.55);color:var(--tx);font-family:inherit;text-align:center}
+.hbk-card{width:100%;max-width:340px;border-radius:22px;padding:20px 18px 18px;background:linear-gradient(160deg,rgba(15,23,42,.97),rgba(7,14,30,.99));border:1px solid rgba(45,212,191,.32);box-shadow:0 24px 60px rgba(0,0,0,.55);color:var(--tx);font-family:inherit;text-align:center}
 [data-theme="light"] .hbk-card{background:#fff;border-color:rgba(2,132,199,.25)}
 .hbk-card h3{margin:0 0 6px;font-size:16px;font-weight:900}
 .hbk-card p{margin:0 0 12px;font-size:11.5px;color:var(--mu,#94a3b8);line-height:1.45}
@@ -2528,28 +2531,22 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
 .hbk-acts{display:grid;gap:8px}
 .hbk-btn{width:100%;min-height:42px;border-radius:12px;border:1px solid rgba(148,163,184,.22);background:rgba(148,163,184,.12);color:var(--tx);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .hbk-btn.pri{border:0;background:linear-gradient(135deg,#0d9488,#0284c7);color:#fff}
-.hbk-btn.ok-dl{border:1px solid rgba(52,211,153,.55);background:rgba(16,185,129,.18);color:#6ee7b7}
 .hbk-btn.ghost{background:transparent;color:var(--mu,#94a3b8);font-size:12px;min-height:36px}
-.hbk-ready{display:none;gap:7px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(148,163,184,.22)}
-.hbk-ready.show{display:grid}
 .hbk-msg{font-size:11.5px;margin-top:8px;min-height:16px;color:#fb7185;font-weight:700;line-height:1.4}
 .hbk-msg.ok{color:#34d399}
 </style>
 <div id="hubBkModal" role="dialog" aria-modal="true" aria-labelledby="hbkTitle">
   <div class="hbk-card">
-    <h3 id="hbkTitle">💾 تصدير النسخة الموحّدة</h3>
-    <p>اختر التشفير بكلمة سر (AES-256-GCM) لحماية ملفك عند رفعه على السحابة، أو التصدير العادي بصيغة JSON.</p>
-    <input type="password" class="hbk-inp" id="hbkPw" placeholder="كلمة سر التشفير (4 أحرف فأكثر)" autocomplete="new-password">
+    <h3 id="hbkTitle">🔒 النسخة المشفّرة والاستعادة المباشرة</h3>
+    <p>أدخل كلمة سر (4 أحرف فأكثر) لتشفير الملف بصيغة AES-256 قبل تنزيله أو لفك نسخة مشفّرة سابقة.</p>
+    <input type="password" class="hbk-inp" id="hbkPw" placeholder="كلمة السر" autocomplete="new-password">
     <div class="hbk-acts">
-      <button type="button" class="hbk-btn pri" id="hbkExpEnc">🔒 تجهيز وتنزيل نسخة مشفّرة</button>
-      <button type="button" class="hbk-btn" id="hbkExpPlain">📄 تصدير عادي (JSON)</button>
-      <button type="button" class="hbk-btn" id="hbkDecBtn">🔓 فك وتصدير نسخة مشفّرة</button>
-    </div>
-    <div class="hbk-ready" id="hbkReadyBox">
-      <a class="hbk-btn ok-dl" id="hbkDirectDl" download="">⬇ اضغط هنا لتنزيل الملف الجاهز</a>
+      <button type="button" class="hbk-btn pri" id="hbkExpEnc">🔒 تنزيل نسخة مشفّرة</button>
+      <button type="button" class="hbk-btn" id="hbkRestoreBtn">⚡ استعادة مباشرة (مشفّرة أو عادية)</button>
+      <button type="button" class="hbk-btn ghost" id="hbkDecBtn">🔓 فك التشفير إلى ملف JSON فقط</button>
       <button type="button" class="hbk-btn" id="hbkShareBtn" hidden>📤 مشاركة / حفظ الملف عبر الهاتف</button>
+      <button type="button" class="hbk-btn ghost" id="hbkClose">إغلاق</button>
     </div>
-    <button type="button" class="hbk-btn ghost" id="hbkClose" style="margin-top:6px">إغلاق</button>
     <input type="file" id="hbkFile" accept=".json,application/json" hidden>
     <div class="hbk-msg" id="hbkMsg"></div>
   </div>
@@ -2558,7 +2555,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
 (function(){
   'use strict';
   const enc = new TextEncoder(), dec = new TextDecoder();
-  let lastBlob = null, lastName = '', lastUrl = '';
+  let lastBlob = null, lastName = '';
 
   function toB64(buf){
     const bytes = new Uint8Array(buf);
@@ -2595,42 +2592,35 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     }
     Object.keys(data).sort().forEach(k=>{sorted[k]=data[k];});
     return {
-      app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v403',
+      app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v409',
       exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
       excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:fnv(JSON.stringify(sorted)),data
     };
   }
-  function stageDownload(obj, name){
-    try { if (lastUrl) URL.revokeObjectURL(lastUrl); } catch (_) {}
+  function directDownload(obj, name){
+    const text = JSON.stringify(obj, null, 2);
+    const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+    lastBlob = blob;
     lastName = name;
-    lastBlob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' });
-    lastUrl = URL.createObjectURL(lastBlob);
-    const dl = document.getElementById('hbkDirectDl');
-    const box = document.getElementById('hbkReadyBox');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (_) {} }, 10000);
+
     const sh = document.getElementById('hbkShareBtn');
-    if (dl) {
-      dl.href = lastUrl;
-      dl.download = lastName;
-      dl.textContent = '⬇ اضغط لتنزيل ' + (name.includes('.enc.') ? 'الملف المشفّر' : 'الملف المفكوك');
-    }
     if (sh) {
-      let canShare = false;
+      let ok = false;
       try {
-        const f = new File([lastBlob], lastName, { type: 'application/json' });
-        canShare = !!(navigator.canShare && navigator.canShare({ files: [f] }));
-      } catch (_) { canShare = false; }
-      sh.hidden = !canShare;
+        const f = new File([blob], name, { type: 'application/json' });
+        ok = !!(navigator.canShare && navigator.canShare({ files: [f] }));
+      } catch (_) {}
+      sh.hidden = !ok;
     }
-    if (box) box.classList.add('show');
-    // Best-effort auto click (if Android blocks async click, direct link above stays ready!)
-    try {
-      const a = document.createElement('a');
-      a.href = lastUrl;
-      a.download = lastName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    } catch (_) {}
   }
   async function deriveKey(pw, salt, iter){
     const km=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
@@ -2644,19 +2634,17 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
   }
 
   function init(){
-    const qBtn=document.getElementById('qBackup');
+    const encBtn=document.getElementById('qBackupEnc');
     const modal=document.getElementById('hubBkModal');
-    if(!qBtn || !modal) return;
-    const origClick = qBtn.onclick;
-    qBtn.onclick = function(ev){
-      ev.preventDefault();
+    if(!encBtn || !modal) return;
+    encBtn.addEventListener('click', function(){
       setMsg('', false);
       const pw=document.getElementById('hbkPw');
       if(pw) pw.value='';
-      const box=document.getElementById('hbkReadyBox');
-      if(box) box.classList.remove('show');
+      const sh=document.getElementById('hbkShareBtn');
+      if(sh) sh.hidden = true;
       modal.classList.add('open');
-    };
+    });
     document.getElementById('hbkClose').onclick=()=>modal.classList.remove('open');
     modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
 
@@ -2664,23 +2652,17 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
       if(!lastBlob) return;
       try {
         const f = new File([lastBlob], lastName, { type: 'application/json' });
-        await navigator.share({ files: [f], title: 'نسخة محفظتي وبصيرة الموحّدة' });
+        await navigator.share({ files: [f], title: 'نسخة محفظتي وبصيرة المشفّرة' });
       } catch (_) {}
-    };
-
-    document.getElementById('hbkExpPlain').onclick=()=>{
-      modal.classList.remove('open');
-      if(typeof origClick==='function') origClick();
-      else { stageDownload(buildPayload(),'mahfazati_basira_unified_backup_'+todayStr()+'.json'); try{localStorage.setItem('lastBackup',String(Date.now()));}catch(_){} }
     };
 
     document.getElementById('hbkExpEnc').onclick=async()=>{
       const pw=(document.getElementById('hbkPw').value||'').trim();
-      if(pw.length<4) return setMsg('أدخل كلمة سر من 4 أحرف على الأقل للتشفير',false);
+      if(pw.length<4) return setMsg('أدخل كلمة سر من 4 أحرف على الأقل',false);
       if(!window.crypto||!crypto.subtle) return setMsg('التشفير يتطلب اتصال HTTPS آمن',false);
       const btn=document.getElementById('hbkExpEnc');
       btn.disabled=true;
-      setMsg('جارٍ تشفير النسخة...',true);
+      setMsg('جارٍ التشفير والتنزيل...',true);
       try{
         const payload=buildPayload();
         const salt=crypto.getRandomValues(new Uint8Array(16));
@@ -2693,10 +2675,10 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
           salt:toB64(salt),iv:toB64(iv),ciphertext:toB64(ct),
           exportedAt:payload.exportedAt,keysCount:payload.keysCount
         };
-        const fname='mahfazati_basira_unified_backup_'+todayStr()+'.enc.json';
-        stageDownload(wrapped, fname);
+        const fname='mahfazati_basira_unified_backup_'+todayStr()+'_enc.json';
+        directDownload(wrapped, fname);
         try{localStorage.setItem('lastBackup',String(Date.now()));}catch(_){}
-        setMsg('الملف المشفّر جاهز ✓ إن لم يبدأ التنزيل تلقائياً اضغط الزر الأخضر أو «مشاركة».',true);
+        setMsg('تم تنزيل النسخة المشفّرة ✓',true);
       }catch(err){
         setMsg('تعذّر التشفير: '+(err&&err.message?err.message:'خطأ غير معروف'),false);
       }finally{
@@ -2705,9 +2687,17 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     };
 
     const fileInp=document.getElementById('hbkFile');
+    let fileMode='restore';
+    const restoreBtn=document.getElementById('hbkRestoreBtn');
+    if(restoreBtn) restoreBtn.onclick=()=>{
+      fileMode='restore';
+      fileInp.value='';
+      fileInp.click();
+    };
     document.getElementById('hbkDecBtn').onclick=()=>{
       const pw=(document.getElementById('hbkPw').value||'').trim();
-      if(pw.length<4) return setMsg('اكتب كلمة سر الملف المشفّر أولاً ثم اختر الملف',false);
+      if(pw.length<4) return setMsg('اكتب كلمة سر الملف أولاً ثم اختره',false);
+      fileMode='decrypt';
       fileInp.value='';
       fileInp.click();
     };
@@ -2715,16 +2705,47 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
       const f=fileInp.files&&fileInp.files[0];
       if(!f) return;
       const pw=(document.getElementById('hbkPw').value||'').trim();
-      setMsg('جارٍ فك التشفير...',true);
       try{
-        const j=JSON.parse(await f.text());
-        if(!j||!j.encrypted||!j.ciphertext||!j.salt||!j.iv) return setMsg('هذا الملف ليس نسخة مشفّرة صالحة',false);
-        const key=await deriveKey(pw,fromB64(j.salt),Number(j.iterations)||100000);
-        const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(j.iv)},key,fromB64(j.ciphertext));
-        const obj=JSON.parse(dec.decode(pt));
-        stageDownload(obj,'mahfazati_basira_unified_backup_decrypted_'+todayStr()+'.json');
-        setMsg('تم فك التشفير ✓ اضغط الزر الأخضر للتنزيل إن لم يبدأ تلقائياً.',true);
-      }catch(_){ setMsg('كلمة السر غير صحيحة أو الملف تالف',false); }
+        const raw=JSON.parse(await f.text());
+        let obj=raw;
+        if(raw&&raw.encrypted&&raw.ciphertext&&raw.salt&&raw.iv){
+          if(pw.length<4) return setMsg('هذا الملف مشفّر — اكتب كلمة السر في الأعلى أولاً ثم أعد الاختيار',false);
+          setMsg('جارٍ فك التشفير...',true);
+          const key=await deriveKey(pw,fromB64(raw.salt),Number(raw.iterations)||100000);
+          const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(raw.iv)},key,fromB64(raw.ciphertext));
+          obj=JSON.parse(dec.decode(pt));
+        } else if(fileMode==='decrypt'){
+          return setMsg('هذا الملف ليس نسخة مشفّرة صالحة',false);
+        }
+        if(fileMode==='decrypt'){
+          directDownload(obj,'mahfazati_basira_unified_backup_decrypted_'+todayStr()+'.json');
+          setMsg('تم فك التشفير وتنزيل نسخة JSON ✓',true);
+          return;
+        }
+        const data=obj&&obj.data&&typeof obj.data==='object'?obj.data:null;
+        if(!data) return setMsg('بنية النسخة الاحتياطية غير صالحة (مفتاح data مفقود)',false);
+        const keys=Object.keys(data).filter(k=>k!=='wlt1_lock'&&k!=='mf_daily_ai_key_v1');
+        if(!keys.length) return setMsg('النسخة الاحتياطية فارغة',false);
+        const dt=obj.exportedAt?new Date(obj.exportedAt).toLocaleString('ar-EG'):'غير معروف';
+        if(!confirm('استعادة '+keys.length+' عنصراً من نسخة ('+dt+')؟\nسيتم تحديث بياناتك الحالية في المتصفح مع الإبقاء على القفل ومفتاح AI كما هما.')){
+          return setMsg('تم إلغاء الاستعادة',false);
+        }
+        let okCount=0, failCount=0;
+        keys.forEach(k=>{
+          try{
+            const v=typeof data[k]==='string'?data[k]:JSON.stringify(data[k]);
+            localStorage.setItem(k,v);
+            okCount++;
+          }catch(_){failCount++;}
+        });
+        if(!okCount) return setMsg('تعذّر الحفظ في المتصفح (قد تكون مساحة التخزين ممتلئة)',false);
+        try{localStorage.setItem('lastRestore',String(Date.now()));}catch(_){}
+        setMsg(failCount?('تمت استعادة '+okCount+' عنصراً وتعذّر '+failCount+' (تحقّق من المساحة)'):('تمت الاستعادة بنجاح ('+okCount+' عنصراً) ✓ جارٍ تحديث البوابة...'),true);
+        setTimeout(()=>location.reload(),900);
+      }catch(err){
+        const isQuota=err&&err.name==='QuotaExceededError';
+        setMsg(isQuota?'مساحة تخزين المتصفح ممتلئة — امسح بيانات غير مطلوبة ثم أعد المحاولة':'كلمة السر غير صحيحة أو الملف تالف',false);
+      }
     };
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
