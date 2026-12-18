@@ -8,9 +8,10 @@
  * SW_ACTIVATED, SW_SHELL_REFRESHED, SW_VERSION.
  */
 'use strict';
-const CACHE = 'mahfazati-pro-shell-v381';
+const VERSION = 'v381';
+const CACHE = 'mahfazati-pro-shell-' + VERSION;
 const PREFIX = 'mahfazati-pro-shell-';
-const LABEL = 'v381';
+const LABEL = VERSION;
 const SHELL = [
   "./",
   "./hub.html",
