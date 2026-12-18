@@ -828,7 +828,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v396</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v397</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -836,7 +836,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="https://rawad-store.github.io/nawa-portfolio/">
         <div class="app-ic bs">📈</div>
         <div class="app-bd">
-          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v173</bdi></span></div>
+          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v174</bdi></span></div>
           <p>الأسعار الحية، التركّز، التدفقات، وسجل صفقات البورصة المصرية.</p>
         </div>
         <span class="arr">‹</span>
@@ -1803,7 +1803,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       var dayPct = prev > 0 ? ((price - prev) / prev) * 100 : 0;
       var pnlPct = cb > 0 ? ((val - cb) / cb) * 100 : 0;
       var wt = stocksVal > 0 ? (val / stocksVal) * 100 : 0;
-      return { sym:h.sym||'', name:h.name||h.sym||'', qty:qty, price:price, val:val, dayPct:dayPct, pnlPct:pnlPct, wt:wt, url:bsUrl + '?tab=holdings' };
+      return { sym:h.sym||'', name:h.name||h.sym||'', qty:qty, price:price, val:val, dayPct:dayPct, pnlPct:pnlPct, wt:wt, url:bsUrl + '?tab=holdings&sym=' + encodeURIComponent(h.sym||'') };
     });
 
     var zk = w.zk || {};
@@ -1955,7 +1955,7 @@ body.hub-lk #hubLockOverlay{display:flex}
           cls: 'hx-au',
           title: 'تخفيف تركّز سهم ' + s.sym + ' (' + s.wt.toFixed(1) + '% أعلى من ' + d.limPct + '%)',
           sub: 'فائض عن السقف بنحو ' + renderMoney(excessVal, d.usd) + ' ' + (state.cur==='USD'?'$':'ج.م'),
-          url: d.bsUrl + '?tab=holdings'
+          url: d.bsUrl + '?tab=holdings&sym=' + encodeURIComponent(s.sym)
         });
       });
       var gaps = d.assets.filter(function(a){ return a.tgt>0 && a.pct - a.tgt <= -4; }).sort(function(a,b){ return (a.pct-a.tgt)-(b.pct-b.tgt); });
@@ -2220,5 +2220,173 @@ body.hub-lk #hubLockOverlay{display:flex}
 })();
 </script>
 <!-- HUB_LOCK_END -->
+<!-- SUITE_NAV_START -->
+<style id="suiteNavStyle">
+.mf-focus-pulse,.bs-focus-pulse{
+  animation:suiteFocusPulse 2.1s cubic-bezier(.22,1,.36,1) 1!important;
+}
+@keyframes suiteFocusPulse{
+  0%{box-shadow:0 0 0 0 rgba(45,212,191,.72);outline:2px solid rgba(45,212,191,.85)}
+  55%{box-shadow:0 0 0 10px rgba(45,212,191,0);outline:2px solid rgba(45,212,191,.55)}
+  100%{box-shadow:0 0 0 0 rgba(45,212,191,0);outline:0 solid transparent}
+}
+#suiteRetPill{
+  position:fixed;bottom:84px;left:14px;z-index:9900;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 12px 8px 9px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(10,22,40,.94),rgba(7,15,28,.96));
+  border:1px solid rgba(45,212,191,.5);color:#f1f5f9;
+  font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;
+  box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 1px rgba(45,212,191,.12) inset;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  text-decoration:none;cursor:pointer;
+  animation:suiteRetIn .26s cubic-bezier(.22,1,.36,1);
+}
+#suiteRetPill:active{transform:scale(.96)}
+#suiteRetPill .srp-x{
+  width:20px;height:20px;border-radius:50%;border:0;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(148,163,184,.18);color:#cbd5e1;font-size:12px;cursor:pointer;line-height:1;
+}
+#suiteRetPill .srp-go{
+  display:inline-flex;align-items:center;gap:5px;color:#5eead4;text-decoration:none;white-space:nowrap;
+}
+@keyframes suiteRetIn{
+  from{opacity:0;transform:translateY(12px) scale(.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media print{#suiteRetPill{display:none!important}}
+</style>
+<script id="suiteNavJs">
+(function(){
+  'use strict';
+  const PAGE_LABEL = 'البوابة';
+  const SS_RET = 'suite_ret_ctx_v1';
+  const SS_SCR = 'suite_scroll_restore_v1';
+  const SAFE_HOST = /(^|\.)rawad-store\.github\.io$/i;
+
+  function isSafeUrl(u){
+    try {
+      const p = new URL(u, location.href);
+      return p.origin === location.origin || SAFE_HOST.test(p.hostname);
+    } catch (_) { return false; }
+  }
+  function saveOutgoing(href){
+    try {
+      sessionStorage.setItem(SS_RET, JSON.stringify({
+        url: location.href,
+        label: PAGE_LABEL,
+        scrollY: Math.round(window.scrollY || 0),
+        ts: Date.now()
+      }));
+    } catch (_) {}
+  }
+
+  // Restore scroll when returning back to this page
+  try {
+    const rawS = sessionStorage.getItem(SS_SCR);
+    if (rawS) {
+      const sd = JSON.parse(rawS);
+      if (sd && sd.url && (Date.now() - sd.ts) < 15 * 60 * 1000) {
+        const curKey = location.origin + location.pathname;
+        const tgt = new URL(sd.url, location.href);
+        if (tgt.origin + tgt.pathname === curKey && sd.scrollY > 40) {
+          sessionStorage.removeItem(SS_SCR);
+          const doRest = () => window.scrollTo({ top: sd.scrollY, behavior: 'auto' });
+          setTimeout(doRest, 180);
+          setTimeout(doRest, 520);
+        }
+      }
+    }
+  } catch (_) {}
+
+  // Attach outgoing link capture & cross-page ret params
+  document.addEventListener('click', function(ev){
+    const a = ev.target && ev.target.closest ? ev.target.closest('a[href], tr[data-go]') : null;
+    if (!a) return;
+    if (a.closest && a.closest('#suiteRetPill')) return;
+    const rawHref = a.getAttribute('href') || a.getAttribute('data-go') || '';
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:')) return;
+    let parsed;
+    try { parsed = new URL(rawHref, location.href); } catch (_) { return; }
+    if (!isSafeUrl(parsed.href)) return;
+    if (parsed.origin === location.origin && parsed.pathname === location.pathname) return;
+    saveOutgoing(parsed.href);
+    // For anchor clicks, attach ret & retl & rets so destination always knows where we came from
+    if (a.tagName === 'A' && !parsed.searchParams.get('ret')) {
+      parsed.searchParams.set('ret', location.href.split('#')[0]);
+      parsed.searchParams.set('retl', PAGE_LABEL);
+      parsed.searchParams.set('rets', String(Math.round(window.scrollY || 0)));
+      a.setAttribute('href', parsed.href);
+    }
+  }, true);
+
+  // Render floating Return-to-Source pill if navigated from another suite page
+  function showRetPill(){
+    if (document.getElementById('suiteRetPill')) return;
+    const qp = new URLSearchParams(location.search);
+    let retUrl = qp.get('ret') || '';
+    let retLbl = qp.get('retl') || '';
+    let retScroll = Number(qp.get('rets') || 0);
+    if (!retUrl) {
+      try {
+        const ctx = JSON.parse(sessionStorage.getItem(SS_RET) || 'null');
+        if (ctx && ctx.url && (Date.now() - ctx.ts) < 30 * 60 * 1000) {
+          const u = new URL(ctx.url, location.href);
+          if (!(u.origin === location.origin && u.pathname === location.pathname)) {
+            retUrl = ctx.url;
+            retLbl = ctx.label || 'السابق';
+            retScroll = Number(ctx.scrollY || 0);
+          }
+        }
+      } catch (_) {}
+    }
+    if (!retUrl || !isSafeUrl(retUrl)) return;
+    // Do not show a redundant return pill to self
+    try {
+      const ru = new URL(retUrl, location.href);
+      if (ru.origin === location.origin && ru.pathname === location.pathname) return;
+    } catch (_) { return; }
+    if (!retLbl) retLbl = /hub\.html/i.test(retUrl) ? 'البوابة' : /daily\.html/i.test(retUrl) ? 'اليومي' : /nawa-portfolio/i.test(retUrl) ? 'بصيرة' : /journal\.html/i.test(retUrl) ? 'سجل القرارات' : /real_return\.html/i.test(retUrl) ? 'العائد الحقيقي' : 'محفظتي';
+
+    const pill = document.createElement('div');
+    pill.id = 'suiteRetPill';
+    pill.setAttribute('role', 'navigation');
+    pill.setAttribute('aria-label', 'العودة لآخر موضع');
+
+    const go = document.createElement('a');
+    go.className = 'srp-go';
+    go.href = retUrl;
+    go.textContent = '↩ العودة إلى ' + retLbl;
+    go.addEventListener('click', function(){
+      try {
+        sessionStorage.removeItem(SS_RET);
+        if (retScroll > 40) {
+          sessionStorage.setItem(SS_SCR, JSON.stringify({ url: retUrl, scrollY: retScroll, ts: Date.now() }));
+        }
+      } catch (_) {}
+    });
+
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'srp-x';
+    x.setAttribute('aria-label', 'إخفاء زر العودة');
+    x.textContent = '×';
+    x.addEventListener('click', function(e){
+      e.stopPropagation();
+      try { sessionStorage.removeItem(SS_RET); } catch (_) {}
+      pill.remove();
+    });
+
+    pill.appendChild(go);
+    pill.appendChild(x);
+    document.body.appendChild(pill);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showRetPill);
+  else showRetPill();
+})();
+</script>
+<!-- SUITE_NAV_END -->
 </body>
 </html>
