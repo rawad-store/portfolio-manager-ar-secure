@@ -648,6 +648,8 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
 .regime-line .rg-usd{font-size:10.5px;font-weight:700;padding:1.5px 8px;border-radius:999px;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.16);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
 .ftxt{line-height:1.48!important}
 .fmeta time,.fmeta .ftime{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+.qbar-clean{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
+.qbar-clean .qchip{justify-content:center!important;width:100%!important}
 </style>
 <!-- HUB_V53_STYLE_END -->
 <!-- HUB_LOCK_STYLE_START -->
@@ -828,7 +830,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v397</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v402</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -836,7 +838,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="https://rawad-store.github.io/nawa-portfolio/">
         <div class="app-ic bs">📈</div>
         <div class="app-bd">
-          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v174</bdi></span></div>
+          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v178</bdi></span></div>
           <p>الأسعار الحية، التركّز، التدفقات، وسجل صفقات البورصة المصرية.</p>
         </div>
         <span class="arr">‹</span>
@@ -874,12 +876,9 @@ body.hub-lk #hubLockOverlay{display:flex}
     </div>
   </section>
   </div>
-  <nav class="qbar anim" style="--d:120ms" aria-label="إجراءات سريعة">
+  <nav class="qbar qbar-clean anim" style="--d:120ms" aria-label="إجراءات سريعة">
     <button type="button" class="qchip pri" id="qRefresh"><span id="qRefIc">↻</span> تحديث الآن</button>
     <button type="button" class="qchip" id="qBackup">💾 نسخة موحّدة</button>
-    <a class="qchip" href="./daily.html?prefillSim=1">⚡ محاكي السيولة</a>
-    <a class="qchip" href="./journal.html">📝 سجل القرارات</a>
-    <a class="qchip" href="./real_return.html">📉 العائد الحقيقي</a>
   </nav>
 
 <!-- HUB_EXEC_HTML_START -->
@@ -909,14 +908,14 @@ body.hub-lk #hubLockOverlay{display:flex}
     <input type="search" id="hxSearch" class="hx-search" placeholder="ابحث باسم الأصل أو رمز السهم..." style="display:none" />
     <div id="hxBody"></div>
     <div class="hx-foot">
-      <span id="hxFootLeft">اضغط على عنوان أي عمود للترتيب، أو على الصف للانتقال المباشر</span>
+      <span id="hxFootLeft"><span id="hxFootL">المس أي بطاقة للانتقال المباشر لتبويبها الدقيق</span></span>
       <span id="hxFootRight"></span>
     </div>
   </section>
 <!-- HUB_EXEC_HTML_END -->
 
   <!-- Filterable Interactive Notification Feed -->
-  <section class="feed anim" style="--d:150ms">
+  <section class="feed anim" id="alertsSec" style="--d:150ms">
     <div class="sec-hd">
       <h2>🔔 أحدث التنبيهات <span class="sec-pill" id="fCount" style="padding:1px 8px;font-size:10px">0</span></h2>
       <div class="sec-hd-acts">
@@ -926,6 +925,7 @@ body.hub-lk #hubLockOverlay{display:flex}
     </div>
     <div class="ftabs" id="fTabs" role="tablist" aria-label="تصفية التنبيهات">
       <button type="button" class="ftab on" data-src="all">الكل <em id="fcAll">0</em></button>
+      <button type="button" class="ftab" data-src="important">الأهم <em id="fcImp">0</em></button>
       <button type="button" class="ftab" data-src="mf_notif_log_v1">محفظتي <em id="fcMf">0</em></button>
       <button type="button" class="ftab" data-src="bs_notif_log_v1">بصيرة <em id="fcBs">0</em></button>
       <button type="button" class="ftab" data-src="dl_notif_log_v1">اليومي <em id="fcDl">0</em></button>
@@ -1005,7 +1005,7 @@ body.hub-lk #hubLockOverlay{display:flex}
   };
   document.getElementById('btnPv').onclick=()=>{
     const n=!document.body.classList.contains('pv');
-    setPv(n);try{localStorage.setItem('mf_daily_companion_priv_v1',n?'1':'0')}catch(_){}
+    setPv(n);try{localStorage.setItem('mf_daily_companion_priv_v1',n?'1':'0');localStorage.setItem('suite_privacy_v1',n?'1':'0');document.body.classList.toggle('suite-pv',n);}catch(_){}
     toast(n?'تم إخفاء الأرقام للخصوصية':'تم إظهار الأرقام');
   };
 
@@ -1240,7 +1240,7 @@ body.hub-lk #hubLockOverlay{display:flex}
     document.getElementById('fcAll').textContent=all.length;
     NOTIF_SRCS.forEach(s=>{const el=document.getElementById(s.cId);if(el)el.textContent=counts[s.k]});
 
-    const filtered=notifFilter==='all'?all:all.filter(it=>it.key===notifFilter);
+    const isImp=it=>{const t=it.type||'';const m=String(it.msg||'');if(/تم تحديث \d+ أس|تمت المزامنة تلقائياً|رُصد تحديث/.test(m)&&t!=='err'&&t!=='warn')return false;return t==='warn'||t==='err'||/زكاة|تركّز|تركز|عجز|سقف|فجوة|قسط|تجاوز|خطأ|تعذّر|فشل|متأخر|استحقاق/.test(m);};const impList=all.filter(isImp);const fcImp=document.getElementById('fcImp');if(fcImp)fcImp.textContent=impList.length;const filtered=notifFilter==='all'?all:(notifFilter==='important'?impList:all.filter(it=>it.key===notifFilter));
     const list=document.getElementById('fList');
     const hint=document.getElementById('fHint');
     const clrBtn=document.getElementById('fClearAll');
@@ -1885,6 +1885,7 @@ body.hub-lk #hubLockOverlay{display:flex}
         }).join('') + '</div>';
       }
       body.innerHTML = h;
+      var footL = document.getElementById('hxFootL'); if(footL) footL.textContent = state.view==='cards' ? 'المس أي بطاقة للانتقال المباشر لتبويبها الدقيق' : 'اضغط على عنوان أي عمود للترتيب، أو على الصف للانتقال المباشر';
       if(footR) footR.textContent = '7 فئات · ' + (state.cur==='USD'?'بالدولار':'بالجنيه المصري');
     } else if(state.tab==='stocks'){
       var q = (state.q||'').trim().toLowerCase();
@@ -1936,6 +1937,7 @@ body.hub-lk #hubLockOverlay{display:flex}
         }
         body.innerHTML = h;
       }
+      var footL = document.getElementById('hxFootL'); if(footL) footL.textContent = state.view==='cards' ? 'المس أي سهم للانتقال لبطاقته داخل بصيرة' : 'اضغط على عنوان أي عمود للترتيب، أو على الصف للانتقال المباشر';
       if(footR) footR.textContent = rows.length + ' / ' + d.stocks.length + ' سهم · سقف التركّز ' + d.limPct + '%';
     } else {
       var acts = [];
@@ -1975,6 +1977,7 @@ body.hub-lk #hubLockOverlay{display:flex}
           return '<a class="hx-act" href="'+esc(x.url)+'"><div class="hx-act-l"><div class="hx-act-t"><span class="hx-pill '+x.cls+'">'+esc(x.pill)+'</span><span>'+esc(x.title)+'</span></div><div class="hx-act-s">'+esc(x.sub)+'</div></div><span class="hx-act-go">فتح ←</span></a>';
         }).join('') + '</div>';
       }
+      var footL = document.getElementById('hxFootL'); if(footL) footL.textContent = 'المس أي أولوية للانتقال المباشر لموضع التنفيذ';
       if(footR) footR.textContent = acts.length + ' إجراءات مقترحة';
     }
   };
@@ -2128,6 +2131,7 @@ body.hub-lk #hubLockOverlay{display:flex}
     if (wrap) try { wrap.inert = false; } catch (_) {}
     const inp = q('hlkPw');
     if (inp) inp.value = '';
+    try { if (window.__hubRunDeepLink) setTimeout(window.__hubRunDeepLink, 160); } catch (_) {}
   }
   function showLock(){
     load();
@@ -2388,5 +2392,309 @@ body.hub-lk #hubLockOverlay{display:flex}
 })();
 </script>
 <!-- SUITE_NAV_END -->
+
+<!-- HUB_V61_DEEPLINK_START -->
+<script id="hubV61DeepLink">
+(function(){
+  'use strict';
+  function run(){
+    const qp = new URLSearchParams(location.search);
+    const sec = (qp.get('sec') || (location.hash || '').replace(/^#/, '')).toLowerCase();
+    const nf = (qp.get('nf') || '').toLowerCase();
+    const act = (qp.get('act') || '').toLowerCase();
+    const nfMap = { mf: 'mf_notif_log_v1', bs: 'bs_notif_log_v1', dl: 'dl_notif_log_v1', all: 'all' };
+
+    if (nfMap[nf]) {
+      const btn = document.querySelector('#fTabs button[data-src="' + nfMap[nf] + '"]');
+      if (btn) setTimeout(() => btn.click(), 180);
+    }
+    if (sec === 'alerts' || sec === 'alertssec') {
+      setTimeout(() => {
+        const el = document.getElementById('alertsSec');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.classList.add('mf-focus-pulse');
+          setTimeout(() => el.classList.remove('mf-focus-pulse'), 2400);
+        }
+      }, 280);
+    }
+    if (act === 'backup') {
+      setTimeout(() => {
+        const el = document.getElementById('qBackup');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('mf-focus-pulse');
+          setTimeout(() => el.classList.remove('mf-focus-pulse'), 2400);
+        }
+      }, 280);
+    }
+  }
+  window.__hubRunDeepLink = run;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { if (!document.body.classList.contains('hub-lk')) run(); });
+  else if (!document.body.classList.contains('hub-lk')) run();
+})();
+</script>
+<!-- HUB_V61_DEEPLINK_END -->
+<!-- SUITE_BOTNAV_START -->
+<style id="suiteBotNavStyle">
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+#suiteRetPill{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+#suiteBotNav{
+  position:fixed;inset:auto 0 0 0;z-index:9850;
+  padding:6px 10px calc(7px + env(safe-area-inset-bottom,0px));
+  background:rgba(7,14,28,.86);
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-top:1px solid rgba(148,163,184,.18);
+  box-shadow:0 -10px 30px rgba(0,0,0,.38);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  font-family:inherit;direction:rtl;
+}
+[data-theme="light"] #suiteBotNav{
+  background:rgba(248,250,252,.9);
+  border-top-color:rgba(15,23,42,.1);
+  box-shadow:0 -8px 24px rgba(15,23,42,.08);
+}
+#suiteBotNav a{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:6px 4px 5px;border-radius:14px;text-decoration:none;
+  color:#94a3b8;font-size:10.5px;font-weight:700;line-height:1.2;
+  transition:color .18s,background .18s,transform .14s;
+  -webkit-tap-highlight-color:transparent;
+}
+[data-theme="light"] #suiteBotNav a{color:#475569}
+#suiteBotNav a:active{transform:scale(.94)}
+#suiteBotNav a .sbn-ic{font-size:17px;line-height:1;display:block}
+#suiteBotNav a .sbn-tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#suiteBotNav a.on{
+  color:#5eead4;
+  background:rgba(20,184,166,.14);
+}
+[data-theme="light"] #suiteBotNav a.on{
+  color:#0f766e;
+  background:rgba(13,148,136,.12);
+}
+#suiteBotNav a.on::before{
+  content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);
+  width:24px;height:3px;border-radius:999px;background:#2dd4bf;
+  box-shadow:0 0 10px rgba(45,212,191,.75);
+}
+[data-theme="light"] #suiteBotNav a.on::before{background:#0d9488;box-shadow:none}
+body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:none!important}
+@media print{#suiteBotNav{display:none!important}body{padding-bottom:0!important}}
+</style>
+<nav id="suiteBotNav" aria-label="التنقل الرئيسي">
+  <a href="./hub.html" data-sbn="hub" class="on" aria-current="page"><span class="sbn-ic" aria-hidden="true">🧭</span><span class="sbn-tx">البوابة</span></a>
+  <a href="./index.html" data-sbn="mf"><span class="sbn-ic" aria-hidden="true">💼</span><span class="sbn-tx">محفظتي</span></a>
+  <a href="./daily.html" data-sbn="dl"><span class="sbn-ic" aria-hidden="true">📋</span><span class="sbn-tx">اليومي</span></a>
+  <a href="https://rawad-store.github.io/nawa-portfolio/" data-sbn="bs"><span class="sbn-ic" aria-hidden="true">📈</span><span class="sbn-tx">بصيرة</span></a>
+</nav>
+<script id="suiteBotNavJs">
+(function(){
+  var nav = document.getElementById('suiteBotNav');
+  if (!nav) return;
+  nav.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[data-sbn]') : null;
+    if (!a) return;
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (_) {}
+  });
+})();
+</script>
+<!-- SUITE_BOTNAV_END -->
+<!-- HUB_ENC_BACKUP_START -->
+<style id="hubEncBackupStyle">
+#hubBkModal{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,8,20,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#hubBkModal.open{display:flex}
+.hbk-card{width:100%;max-width:360px;border-radius:22px;padding:20px 18px 18px;background:linear-gradient(160deg,rgba(15,23,42,.97),rgba(7,14,30,.99));border:1px solid rgba(45,212,191,.32);box-shadow:0 24px 60px rgba(0,0,0,.55);color:var(--tx);font-family:inherit;text-align:center}
+[data-theme="light"] .hbk-card{background:#fff;border-color:rgba(2,132,199,.25)}
+.hbk-card h3{margin:0 0 6px;font-size:16px;font-weight:900}
+.hbk-card p{margin:0 0 14px;font-size:11.5px;color:var(--mu,#94a3b8);line-height:1.45}
+.hbk-inp{width:100%;min-height:42px;border-radius:12px;padding:0 12px;text-align:center;border:1px solid rgba(148,163,184,.28);background:rgba(2,8,20,.55);color:var(--tx);font-family:inherit;font-size:14px;margin-bottom:10px;outline:none}
+[data-theme="light"] .hbk-inp{background:#f8fafc;color:#0f172a}
+.hbk-inp:focus{border-color:#2dd4bf}
+.hbk-acts{display:grid;gap:8px}
+.hbk-btn{width:100%;min-height:42px;border-radius:12px;border:1px solid rgba(148,163,184,.22);background:rgba(148,163,184,.12);color:var(--tx);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.hbk-btn.pri{border:0;background:linear-gradient(135deg,#0d9488,#0284c7);color:#fff}
+.hbk-btn.ghost{background:transparent;color:var(--mu,#94a3b8);font-size:12px;min-height:36px}
+.hbk-msg{font-size:11.5px;margin-top:8px;min-height:16px;color:#fb7185;font-weight:700}
+.hbk-msg.ok{color:#34d399}
+</style>
+<div id="hubBkModal" role="dialog" aria-modal="true" aria-labelledby="hbkTitle">
+  <div class="hbk-card">
+    <h3 id="hbkTitle">💾 تصدير النسخة الموحّدة</h3>
+    <p>اختر التشفير بكلمة سر (AES-256-GCM) لحماية ملفك عند رفعه على السحابة، أو التصدير العادي بصيغة JSON.</p>
+    <input type="password" class="hbk-inp" id="hbkPw" placeholder="كلمة سر التشفير (4 أحرف فأكثر)" autocomplete="new-password">
+    <div class="hbk-acts">
+      <button type="button" class="hbk-btn pri" id="hbkExpEnc">🔒 تصدير مشفّر (AES-256)</button>
+      <button type="button" class="hbk-btn" id="hbkExpPlain">📄 تصدير عادي (JSON)</button>
+      <button type="button" class="hbk-btn" id="hbkDecBtn">🔓 فك وتصدير نسخة مشفّرة</button>
+      <button type="button" class="hbk-btn ghost" id="hbkClose">إغلاق</button>
+    </div>
+    <input type="file" id="hbkFile" accept=".json,application/json" hidden>
+    <div class="hbk-msg" id="hbkMsg"></div>
+  </div>
+</div>
+<script id="hubEncBackupJs">
+(function(){
+  'use strict';
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const toB64 = u8 => { let s=''; new Uint8Array(u8).forEach(b=>s+=String.fromCharCode(b)); return btoa(s); };
+  const fromB64 = b64 => Uint8Array.from(atob(b64), c=>c.charCodeAt(0));
+  const todayStr = () => { const d=new Date(); return new Date(d.getTime()-6e4*d.getTimezoneOffset()).toISOString().slice(0,10); };
+
+  function fnv(str){
+    let h=0x811c9dc5;
+    for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193);}
+    return ('00000000'+(h>>>0).toString(16)).slice(-8);
+  }
+  function buildPayload(){
+    const KEYS=['wlt1','basira_egx_state_v1','mf_egx_flows_v1','u_flows_v1','mf_daily_companion_v1','mf_journal_v1','mf_notif_log_v1','bs_notif_log_v1','dl_notif_log_v1','lastBackup','lastRestore','basira_url','mahfazati_url','mf_auto_pause_v1','mf_basira_sync_ts','theme','mf_daily_companion_priv_v1','suite_privacy_v1'];
+    const data={}, sorted={};
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(!k || k==='wlt1_lock' || k==='mf_daily_ai_key_v1') continue;
+      if(KEYS.includes(k) || /^(wlt1|mf_|bs_|basira_|dl_|u_flows)/.test(k)){
+        const v=localStorage.getItem(k);
+        if(v!==null) data[k]=v;
+      }
+    }
+    Object.keys(data).sort().forEach(k=>{sorted[k]=data[k];});
+    return {
+      app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v402',
+      exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
+      excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:fnv(JSON.stringify(sorted)),data
+    };
+  }
+  function dlJson(obj, name){
+    const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  }
+  async function deriveKey(pw, salt, iter){
+    const km=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  }
+  function setMsg(t, ok){
+    const el=document.getElementById('hbkMsg');
+    if(!el) return;
+    el.textContent=t;
+    el.classList.toggle('ok',!!ok);
+  }
+
+  function init(){
+    const qBtn=document.getElementById('qBackup');
+    const modal=document.getElementById('hubBkModal');
+    if(!qBtn || !modal) return;
+    const origClick = qBtn.onclick;
+    qBtn.onclick = function(ev){
+      ev.preventDefault();
+      setMsg('', false);
+      const pw=document.getElementById('hbkPw');
+      if(pw) pw.value='';
+      modal.classList.add('open');
+    };
+    document.getElementById('hbkClose').onclick=()=>modal.classList.remove('open');
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
+
+    document.getElementById('hbkExpPlain').onclick=()=>{
+      modal.classList.remove('open');
+      if(typeof origClick==='function') origClick();
+      else { dlJson(buildPayload(),'mahfazati_basira_unified_backup_'+todayStr()+'.json'); try{localStorage.setItem('lastBackup',String(Date.now()));}catch(_){} }
+    };
+
+    document.getElementById('hbkExpEnc').onclick=async()=>{
+      const pw=(document.getElementById('hbkPw').value||'').trim();
+      if(pw.length<4) return setMsg('أدخل كلمة سر من 4 أحرف على الأقل للتشفير',false);
+      if(!window.crypto||!crypto.subtle) return setMsg('التشفير يتطلب اتصال HTTPS آمن',false);
+      try{
+        const payload=buildPayload();
+        const salt=crypto.getRandomValues(new Uint8Array(16));
+        const iv=crypto.getRandomValues(new Uint8Array(12));
+        const iter=150000;
+        const key=await deriveKey(pw,salt,iter);
+        const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(payload)));
+        const wrapped={
+          encrypted:true,format:'AES-256-GCM-PBKDF2',iterations:iter,
+          salt:toB64(salt),iv:toB64(iv),ciphertext:toB64(ct),
+          exportedAt:payload.exportedAt,keysCount:payload.keysCount
+        };
+        dlJson(wrapped,'mahfazati_basira_unified_backup_'+todayStr()+'.enc.json');
+        localStorage.setItem('lastBackup',String(Date.now()));
+        setMsg('تم تنزيل النسخة المشفّرة بنجاح ✓',true);
+        setTimeout(()=>modal.classList.remove('open'),900);
+      }catch(_){ setMsg('تعذّر إنشاء النسخة المشفّرة',false); }
+    };
+
+    const fileInp=document.getElementById('hbkFile');
+    document.getElementById('hbkDecBtn').onclick=()=>{
+      const pw=(document.getElementById('hbkPw').value||'').trim();
+      if(pw.length<4) return setMsg('اكتب كلمة سر الملف المشفّر أولاً ثم اختر الملف',false);
+      fileInp.value='';
+      fileInp.click();
+    };
+    fileInp.onchange=async()=>{
+      const f=fileInp.files&&fileInp.files[0];
+      if(!f) return;
+      const pw=(document.getElementById('hbkPw').value||'').trim();
+      try{
+        const j=JSON.parse(await f.text());
+        if(!j||!j.encrypted||!j.ciphertext||!j.salt||!j.iv) return setMsg('هذا الملف ليس نسخة مشفّرة صالحة',false);
+        const key=await deriveKey(pw,fromB64(j.salt),Number(j.iterations)||150000);
+        const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(j.iv)},key,fromB64(j.ciphertext));
+        const obj=JSON.parse(dec.decode(pt));
+        dlJson(obj,'mahfazati_basira_unified_backup_decrypted_'+todayStr()+'.json');
+        setMsg('تم فك التشفير وتنزيل نسخة JSON صالحة للاستعادة ✓',true);
+      }catch(_){ setMsg('كلمة السر غير صحيحة أو الملف تالف',false); }
+    };
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
+})();
+</script>
+<!-- HUB_ENC_BACKUP_END -->
+<!-- SUITE_PRIV_START -->
+<style id="suitePrivStyle">
+body.suite-pv .priv,body.suite-pv .sensitive-num,body.suite-pv .hx-priv{filter:blur(8px)!important;user-select:none!important;transition:filter .18s ease}
+</style>
+<script id="suitePrivJs">
+(function(){
+  'use strict';
+  const PK='suite_privacy_v1';
+  const LP='mf_daily_companion_priv_v1';
+  function applyPv(on){
+    document.body.classList.toggle('suite-pv',!!on);
+    document.body.classList.toggle('pv',!!on);
+  }
+  try{
+    const qp=new URLSearchParams(location.search);
+    if(qp.has('pv')){
+      const v=qp.get('pv')==='1'?'1':'0';
+      localStorage.setItem(PK,v);
+      localStorage.setItem(LP,v);
+    }
+    const val=localStorage.getItem(PK);
+    if(val==='1'||val==='0') applyPv(val==='1');
+    else if(localStorage.getItem(LP)==='1') applyPv(true);
+  }catch(_){}
+  window.addEventListener('storage',function(e){
+    if(e.key===PK||e.key===LP) applyPv(e.newValue==='1');
+  });
+  document.addEventListener('click',function(ev){
+    const a=ev.target&&ev.target.closest?ev.target.closest('#suiteBotNav a'):null;
+    if(!a) return;
+    try{
+      const v=localStorage.getItem(PK)||localStorage.getItem(LP)||'0';
+      const u=new URL(a.getAttribute('href'),location.href);
+      if(u.origin!==location.origin){
+        u.searchParams.set('pv',v);
+        a.setAttribute('href',u.href);
+      }
+    }catch(_){}
+  },true);
+})();
+</script>
+<!-- SUITE_PRIV_END -->
 </body>
 </html>

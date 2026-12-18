@@ -5575,5 +5575,134 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 })();
 </script>
 <!-- SUITE_NAV_END -->
+
+<script id="suiteUnifiedBar_dlNotifSheet">
+(function(){
+  function inject(){
+    const sh = document.getElementById('dlNotifSheet');
+    if (!sh || sh.querySelector('.suite-hub-bar')) return;
+    const hd = sh.querySelector('.dl-ns-head');
+    if (!hd || !hd.parentNode) return;
+    const bar = document.createElement('a');
+    bar.className = 'suite-hub-bar';
+    bar.href = './hub.html?sec=alerts&nf=dl';
+    bar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 14px 2px;padding:8px 12px;border-radius:12px;text-decoration:none;font-size:11.5px;font-weight:800;color:#5eead4;background:rgba(20,184,166,.12);border:1px solid rgba(45,212,191,.32);';
+    bar.innerHTML = '<span>✨ كل التنبيهات المجمّعة (المركز الموحّد في البوابة)</span><span style="opacity:.85">فتح ←</span>';
+    hd.insertAdjacentElement('afterend', bar);
+    try { if (typeof obs !== 'undefined' && obs) obs.disconnect(); } catch (_) {}
+  }
+  const obs = new MutationObserver(inject);
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inject);
+  else inject();
+})();
+</script>
+<!-- SUITE_BOTNAV_START -->
+<style id="suiteBotNavStyle">
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+#suiteRetPill{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+#suiteBotNav{
+  position:fixed;inset:auto 0 0 0;z-index:9850;
+  padding:6px 10px calc(7px + env(safe-area-inset-bottom,0px));
+  background:rgba(7,14,28,.86);
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-top:1px solid rgba(148,163,184,.18);
+  box-shadow:0 -10px 30px rgba(0,0,0,.38);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  font-family:inherit;direction:rtl;
+}
+[data-theme="light"] #suiteBotNav{
+  background:rgba(248,250,252,.9);
+  border-top-color:rgba(15,23,42,.1);
+  box-shadow:0 -8px 24px rgba(15,23,42,.08);
+}
+#suiteBotNav a{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:6px 4px 5px;border-radius:14px;text-decoration:none;
+  color:#94a3b8;font-size:10.5px;font-weight:700;line-height:1.2;
+  transition:color .18s,background .18s,transform .14s;
+  -webkit-tap-highlight-color:transparent;
+}
+[data-theme="light"] #suiteBotNav a{color:#475569}
+#suiteBotNav a:active{transform:scale(.94)}
+#suiteBotNav a .sbn-ic{font-size:17px;line-height:1;display:block}
+#suiteBotNav a .sbn-tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#suiteBotNav a.on{
+  color:#5eead4;
+  background:rgba(20,184,166,.14);
+}
+[data-theme="light"] #suiteBotNav a.on{
+  color:#0f766e;
+  background:rgba(13,148,136,.12);
+}
+#suiteBotNav a.on::before{
+  content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);
+  width:24px;height:3px;border-radius:999px;background:#2dd4bf;
+  box-shadow:0 0 10px rgba(45,212,191,.75);
+}
+[data-theme="light"] #suiteBotNav a.on::before{background:#0d9488;box-shadow:none}
+body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:none!important}
+@media print{#suiteBotNav{display:none!important}body{padding-bottom:0!important}}
+</style>
+<nav id="suiteBotNav" aria-label="التنقل الرئيسي">
+  <a href="./hub.html" data-sbn="hub"><span class="sbn-ic" aria-hidden="true">🧭</span><span class="sbn-tx">البوابة</span></a>
+  <a href="./index.html" data-sbn="mf"><span class="sbn-ic" aria-hidden="true">💼</span><span class="sbn-tx">محفظتي</span></a>
+  <a href="./daily.html" data-sbn="dl" class="on" aria-current="page"><span class="sbn-ic" aria-hidden="true">📋</span><span class="sbn-tx">اليومي</span></a>
+  <a href="https://rawad-store.github.io/nawa-portfolio/" data-sbn="bs"><span class="sbn-ic" aria-hidden="true">📈</span><span class="sbn-tx">بصيرة</span></a>
+</nav>
+<script id="suiteBotNavJs">
+(function(){
+  var nav = document.getElementById('suiteBotNav');
+  if (!nav) return;
+  nav.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[data-sbn]') : null;
+    if (!a) return;
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (_) {}
+  });
+})();
+</script>
+<!-- SUITE_BOTNAV_END -->
+<!-- SUITE_PRIV_START -->
+<style id="suitePrivStyle">
+body.suite-pv .priv,body.suite-pv .sensitive-num,body.suite-pv .hx-priv{filter:blur(8px)!important;user-select:none!important;transition:filter .18s ease}
+</style>
+<script id="suitePrivJs">
+(function(){
+  'use strict';
+  const PK='suite_privacy_v1';
+  const LP='mf_daily_companion_priv_v1';
+  function applyPv(on){
+    document.body.classList.toggle('suite-pv',!!on);
+    document.body.classList.toggle('pv',!!on);
+  }
+  try{
+    const qp=new URLSearchParams(location.search);
+    if(qp.has('pv')){
+      const v=qp.get('pv')==='1'?'1':'0';
+      localStorage.setItem(PK,v);
+      localStorage.setItem(LP,v);
+    }
+    const val=localStorage.getItem(PK);
+    if(val==='1'||val==='0') applyPv(val==='1');
+    else if(localStorage.getItem(LP)==='1') applyPv(true);
+  }catch(_){}
+  window.addEventListener('storage',function(e){
+    if(e.key===PK||e.key===LP) applyPv(e.newValue==='1');
+  });
+  document.addEventListener('click',function(ev){
+    const a=ev.target&&ev.target.closest?ev.target.closest('#suiteBotNav a'):null;
+    if(!a) return;
+    try{
+      const v=localStorage.getItem(PK)||localStorage.getItem(LP)||'0';
+      const u=new URL(a.getAttribute('href'),location.href);
+      if(u.origin!==location.origin){
+        u.searchParams.set('pv',v);
+        a.setAttribute('href',u.href);
+      }
+    }catch(_){}
+  },true);
+})();
+</script>
+<!-- SUITE_PRIV_END -->
 </body>
 </html>
