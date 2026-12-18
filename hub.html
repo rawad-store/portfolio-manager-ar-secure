@@ -691,7 +691,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v342</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v386</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -699,7 +699,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       <a class="app pri" href="https://rawad-store.github.io/nawa-portfolio/">
         <div class="app-ic bs">📈</div>
         <div class="app-bd">
-          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v139</bdi></span></div>
+          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v169</bdi></span></div>
           <p>الأسعار الحية، التركّز، التدفقات، وسجل صفقات البورصة المصرية.</p>
         </div>
         <span class="arr">‹</span>
@@ -1061,7 +1061,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       row.setAttribute('tabindex','0');
       const ic=tp==='ok'?'✓':tp==='warn'?'!':tp==='err'?'✕':tp==='sync'?'↻':'i';
       row.innerHTML='<span class="fic" aria-hidden="true">'+ic+'</span><div class="fbd"><div class="ftxt"><bdi></bdi></div><div class="fmeta"><span class="ftag"></span><span></span></div></div><span class="fdel" aria-hidden="true">✕</span>';
-      (function(el,txt){el.textContent='';String(txt||'').split(/([A-Za-z][A-Za-z0-9._-]*[0-9A-Za-z]|[0-9][0-9.,]*%?|https?:\/\/\S+|[0-9a-f]{7,})/g).forEach(function(p,i){if(!p)return;if(i%2===1){var b=document.createElement('bdi');b.setAttribute('dir','ltr');b.style.unicodeBidi='isolate';b.textContent=p;el.appendChild(b);}else{el.appendChild(document.createTextNode(p));}});})(row.querySelector('.ftxt bdi'),cleanMsg(it.msg));
+      (function(el,txt){el.textContent='';String(txt||'').split(/([A-Za-z][A-Za-z0-9._-]*[0-9A-Za-z]|[0-9][0-9.,]*%?|https?:\/\/\S+|[0-9a-f]{7,})/g).forEach(function(p,i){if(!p)return;if(i%2===1){var b=document.createElement('bdi');b.setAttribute('dir','ltr');b.style.unicodeBidi='isolate';if(/^[A-Za-z][A-Za-z0-9._-]{2,}$/.test(p))b.style.whiteSpace='nowrap';b.textContent=p;el.appendChild(b);}else{el.appendChild(document.createTextNode(p));}});})(row.querySelector('.ftxt bdi'),cleanMsg(it.msg));
       row.querySelector('.ftag').textContent=it.lbl;
       row.querySelectorAll('.fmeta span')[1].textContent=fmtTime(it.ts);
       const dismiss=()=>{
