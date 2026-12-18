@@ -242,9 +242,15 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     if(t){const it=items.find(x=>String(x.id)===t.dataset.tog);if(it){it.done=!it.done;save();render()}}
   };
   document.getElementById('btnExp').onclick=()=>{
-    const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),decisions:items},null,2)],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='decision_journal_'+((_d)=>new Date(_d.getTime()-6e4*_d.getTimezoneOffset()).toISOString().slice(0,10))(new Date())+'.json';
-    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    const payload={exportedAt:new Date().toISOString(),decisions:items};
+    const fname='decision_journal_'+((_d)=>new Date(_d.getTime()-6e4*_d.getTimezoneOffset()).toISOString().slice(0,10))(new Date())+'.json';
+    if(window.mfUnifiedBackup&&window.mfUnifiedBackup.downloadJson){
+      window.mfUnifiedBackup.downloadJson(payload,fname);
+    }else{
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;
+      document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),2500);
+    }setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   };
   render();
 })();

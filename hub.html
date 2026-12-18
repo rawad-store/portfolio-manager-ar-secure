@@ -846,7 +846,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./daily.html">
         <div class="app-ic dl">📋</div>
         <div class="app-bd">
-          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v4.14</bdi></span></div>
+          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v4.16</bdi></span></div>
           <p>الخلاصة التنفيذية، مؤشر الصحة، النسخ الموحّد، والتحليل الذكي.</p>
         </div>
         <span class="arr">‹</span>
@@ -854,7 +854,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v414</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v416</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -862,7 +862,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="https://rawad-store.github.io/nawa-portfolio/">
         <div class="app-ic bs">📈</div>
         <div class="app-bd">
-          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v187</bdi></span></div>
+          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v189</bdi></span></div>
           <p>الأسعار الحية، التركّز، التدفقات، وسجل صفقات البورصة المصرية.</p>
         </div>
         <span class="arr">‹</span>
@@ -1528,7 +1528,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       Object.keys(data).sort().forEach(k=>{sorted[k]=data[k]});
       const cs=fnv1aHex(JSON.stringify(sorted));
       const payload={
-        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.14',
+        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.16',
         exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
         excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:cs,data
       };
@@ -2607,26 +2607,25 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     }
     Object.keys(data).sort().forEach(k=>{sorted[k]=data[k];});
     return {
-      app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.14',
+      app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.16',
       exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
       excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:fnv(JSON.stringify(sorted)),data
     };
   }
   function directDownload(obj, name){
     const text = JSON.stringify(obj, null, 2);
-    const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
-    lastBlob = new Blob([text], { type: 'application/json' });
+    const blob = window.mfUnifiedBackup
+      ? window.mfUnifiedBackup.downloadJson(text, name)
+      : new Blob([text], { type: 'application/json;charset=utf-8' });
+    lastBlob = blob;
     lastName = name;
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = name;
-    a.rel = 'noopener';
-    a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function(){ try { a.remove(); } catch (_) {} }, 1000);
-    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (_) {} }, 60000);
+    if (!window.mfUnifiedBackup) {
+      const a = document.createElement('a');
+      a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(text);
+      a.download = name; a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try { a.remove(); } catch (_) {} }, 2500);
+    }
 
     const sh = document.getElementById('hbkShareBtn');
     if (sh) {
@@ -2666,7 +2665,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     if(expPlain) expPlain.onclick=function(){
       try{
         const qb=document.getElementById('qBackup');
-        const payload = window.mfUnifiedBackup ? window.mfUnifiedBackup.buildPayload('v4.14') : buildPayload();
+        const payload = window.mfUnifiedBackup ? window.mfUnifiedBackup.buildPayload('v4.16') : buildPayload();
         const stamp = (window.mfTodayISO ? window.mfTodayISO() : new Date().toISOString().slice(0,10));
         const name = 'mahfazati_basira_unified_backup_' + stamp + '.json';
         if (window.mfUnifiedBackup) {
@@ -2687,7 +2686,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     };
     const copyBtn=document.getElementById('hbkCopyBtn');
     if(copyBtn) copyBtn.onclick=function(){
-      const payload = window.mfUnifiedBackup ? window.mfUnifiedBackup.buildPayload('v4.14') : buildPayload();
+      const payload = window.mfUnifiedBackup ? window.mfUnifiedBackup.buildPayload('v4.16') : buildPayload();
       const text = JSON.stringify(payload);
       (window.mfUnifiedBackup ? window.mfUnifiedBackup.copyText(text) : Promise.resolve(false)).then(function(ok){
         setMsg(ok ? '✓ تم نسخ النسخة الاحتياطية كاملة للحافظة (' + (payload.keysCount||0) + ' مفتاحاً) — الصقها في ملاحظة آمنة أو Drive.' : 'تعذّر النسخ التلقائي — استخدم زر التنزيل أو المشاركة.', ok);
