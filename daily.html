@@ -621,12 +621,20 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .dock{bottom:max(10px,env(safe-area-inset-bottom))}
 }
 @media print{
-  body::before,body::after,.acts,.pills,.btn-ack,.toast,.dock,#secApps,#secAi,#simBox,.demo-bar{display:none!important}
-  body{background:#fff;color:#000}
-  .card,.hero,.k,.item,.drow{box-shadow:none;border-color:#cbd5e1}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body::before,body::after,.acts,.pills,.btn-ack,.toast,.dock,#secApps,#secAi,#simBox,.demo-bar,.mfg-panel,#dlConnBanner,#dlToastStack,.search-bar,input[type="search"],a.btn,.ai-refresh,button.btn-refresh,#btnRunAi,#btnCopyAi,#btnClearAi,#btnAiAuto,#btnClearAiKey{display:none!important}
+  body{background:#fff!important;color:#0f172a!important;margin:0!important;padding:0!important}
+  .wrap{padding:6px 8px!important;max-width:100%!important;gap:10px!important}
+  .card,.hero,.k,.item,.drow{box-shadow:none!important;border-color:#cbd5e1!important}
+  .kgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .k,.item,.drow,.perf-card,.subbox,.alloc-wrap,.mkt-grid,.drawer-kv,.spark-wrap,tr,.ai-out,.hero,.score-card{break-inside:avoid!important;page-break-inside:avoid!important}
+  .alloc-bar{display:flex!important;height:14px!important;background:#e2e8f0!important;border-radius:999px!important;overflow:hidden!important}
+  .alloc-seg{display:block!important;height:100%!important}
+  .perf-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .hdr{position:static!important;box-shadow:none!important;backdrop-filter:none!important}
 }
 
-/* === Daily Companion v4.45 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v4.58 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -741,7 +749,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 }
 
 
-/* === Pro Notification Reading Center v4.45 (Daily) === */
+/* === Pro Notification Reading Center v4.58 (Daily) === */
 #dlNotifSheet{background:rgba(2,6,23,.72)!important;}
 #dlNotifSheet .dl-ns-panel{
   border-radius:24px 24px 0 0!important;
@@ -884,7 +892,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   opacity:.95;background:rgba(244,63,94,.2);color:#fb7185;border-color:rgba(244,63,94,.4);
 }
 
-/* === Daily Companion v4.45 Tabbed Notification & Sync Center Layout === */
+/* === Daily Companion v4.58 Tabbed Notification & Sync Center Layout === */
 #dlNotifSheet .dl-ns-panel{
   height:min(86dvh,740px)!important;
   max-height:92dvh!important;
@@ -1543,7 +1551,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.45</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.58</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -1703,7 +1711,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.45</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.58</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -4130,7 +4138,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       type: 'OBJECT',
       required: ['executiveVerdict', 'confidenceLevel', 'immediateDecisions', 'liquidityPlan', 'stockByStockActions', 'marketPulseVerdict', 'riskAlerts', 'rebalancePlan', 'cautionNote'],
       properties: {
-        executiveVerdict: { type: 'STRING', description: 'حكم تنفيذي حاسم يربط الثروة والسيولة والبورصة والسوق بالأرقام الدقيقة.' },
+        executiveVerdict: { type: 'STRING', description: 'ملاحظات مشروطة وموجزة تربط الثروة والسيولة والبورصة والسوق بالأرقام الدقيقة دون جزم.' },
         confidenceLevel: { type: 'STRING', enum: ['عالية', 'متوسطة (بيانات تحتاج تحديث)', 'منخفضة (بيانات ناقصة)'] },
         immediateDecisions: {
           type: 'ARRAY',
@@ -4315,12 +4323,14 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         'قواعد الدقة والاحترافية الإلزامية:',
         '1) اقرأ جميع أقسام JSON المرفقة (الثروة، الالتزامات، توزيع الأصول، جميع الأسهم الفردية، حركة المستثمرين وزخم الأجانب والعرب والمصريين، أداء الفترات Alpha، والتغيرات اليومية) واربطها معاً.',
         '2) يُمنع منعاً باتاً اختلاق أي رقم أو سعر أو نسبة غير موجودة في البيانات المرفقة.',
-        '3) قدّم في immediateDecisions قرارات تنفيذية مرتبة بالأولوية بأرقامها الدقيقة (مبالغ بالجنيه وعدد أسهم ونسب مئوية).',
+        '3) قدّم في immediateDecisions ملاحظات مشروطة ومقترحات مرتبة بالأولوية بأرقامها الدقيقة (لا تصفها بأنها قرارات حاسمة).',
         '4) أعطِ الأولوية القصوى لحماية الزكاة المتبقية وغطاء 3 أقساط عقار قبل اقتراح أي استثمار أو ضخ للفائض.',
         '5) في stockByStockActions قيّم الأسهم المتجاوزة للسقف أو التي ضربت تنبيه السعر أو تحركت بحدة مع تحديد السعر/الكمية.',
         '6) في marketPulseVerdict اربط اتجاه EGX30 وزخم الأجانب/العرب/المصريين بأداء محفظتك مقابل المؤشر (Alpha).',
         '7) إذا احتوت dataQuality.warnings على تحذيرات، اعكس ذلك في confidenceLevel ونبّه لعدم البناء على أسعار قديمة.',
-        '8) اكتب بالعربية الفصحى الخالصة فقط دون إدخال كلمات إنجليزية (باستثناء رموز الأسهم مثل AMOC أو مؤشر EGX30)، وبيّن الترابط بين السيولة والادخار الشهري وتوازن الفئات.'
+        '8) اكتب بالعربية الفصحى الخالصة فقط دون إدخال كلمات إنجليزية (باستثناء رموز الأسهم مثل AMOC أو مؤشر EGX30)، وبيّن الترابط بين السيولة والادخار الشهري وتوازن الفئات.',
+        '9) لا توصِ ببيع أي أصل لتغطية التزام تغطيه النقدية المتاحة فعلاً.',
+        '10) لا تصف وضع السيولة بأنه حرج إذا كانت السيولة الشاملة أو التغطية الموسّعة تتجاوز 3× الالتزامات، ونبّه بوضوح قبل اقتراح أي زيادة في الكريبتو إذا كانت خسارته التراكمية أكبر من 50%.'
       ].join('\n');
 
       const chosen = aiModelEl.value || 'gemini-3.1-pro-preview';
@@ -4448,7 +4458,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 })();
 </script>
 
-<!-- === Daily Companion v4.45 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v4.58 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -4458,7 +4468,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v4.45</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v4.58</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5026,7 +5036,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v4.45',
+        version: 'v4.58',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5255,7 +5265,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v4.45 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v4.58 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -5781,7 +5791,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
-<script id="mf-daily-ai-clear-v451">
+<script id="mf-daily-ai-clear-v458">
 (function(){
   function syncClear(){
     var out = document.getElementById('aiOut');
@@ -5813,5 +5823,130 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
   else bind();
 })();
 </script>
+
+<style id="mfDqStyleV458">
+  .mf-dq-bar{max-width:1100px;margin:14px auto;padding:12px 14px;border-radius:14px;border:1px solid rgba(56,189,248,.28);background:rgba(15,23,42,.82);color:#e2e8f0;font-family:inherit;font-size:13px;line-height:1.55;direction:rtl}
+  .mf-dq-hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .mf-dq-ttl{font-weight:800;font-size:14px;color:#38bdf8}
+  .mf-dq-acts{display:flex;flex-wrap:wrap;gap:6px}
+  .mf-dq-btn{appearance:none;border:1px solid rgba(148,163,184,.35);background:rgba(30,41,59,.9);color:#f8fafc;border-radius:8px;padding:5px 10px;font:700 12px/1.2 inherit;cursor:pointer}
+  .mf-dq-btn:hover{border-color:#38bdf8;color:#38bdf8}
+  .mf-dq-list{margin:0;padding:0 18px 0 0;display:grid;gap:4px}
+  .mf-dq-ok{color:#34d399;font-weight:700}
+  .mf-dq-warn{color:#fbbf24}
+  .mf-dq-bad{color:#fb7185}
+  @media print{.mf-dq-acts{display:none!important}.mf-dq-bar{background:#fff!important;color:#0f172a!important;border-color:#cbd5e1!important;break-inside:avoid!important;page-break-inside:avoid!important}}
+</style>
+<script id="mfDqWidgetV458">
+(function(){
+  'use strict';
+  if (document.getElementById('mfDqPanelV458')) return;
+  function esc(s){ return window.mfEscHtml ? window.mfEscHtml(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function safeJson(k, fb){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } }
+  function dlText(text, name, mime){
+    if (window.mfUnifiedBackup && typeof window.mfUnifiedBackup.downloadJson === 'function' && mime.indexOf('json') !== -1) {
+      window.mfUnifiedBackup.downloadJson(text, name);
+      return;
+    }
+    var blob = new Blob([text], { type: mime + ';charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try { a.remove(); URL.revokeObjectURL(url); } catch (_) {} }, 2500);
+  }
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function buildReportObj(){
+    var dq = window.mfDataQuality;
+    var wlt = safeJson('wlt1', {}) || {};
+    var bs = safeJson('basira_egx_state_v1', {}) || {};
+    var flows = safeJson('u_flows_v1', null) || safeJson('mf_egx_flows_v1', []) || [];
+    var hist = safeJson('mf_egx_hist_v1', {}) || {};
+    var snaps = Array.isArray(wlt.snaps) ? wlt.snaps : [];
+    var latestSnap = snaps.length ? snaps[snaps.length - 1] : null;
+    var gross = latestSnap && latestSnap.t ? +latestSnap.t : 0;
+    var reVal = latestSnap && latestSnap.comp && latestSnap.comp.re ? +latestSnap.comp.re : 0;
+    var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
+    return {
+      generatedAt: new Date().toISOString(),
+      version: 'v4.58',
+      flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
+      alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows) : null,
+      zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
+      holdingsRisk: (Array.isArray(bs.holdings) ? bs.holdings : []).map(function(h){
+        var pnlPct = (+h.cost > 0) ? (((+h.price - +h.cost) / +h.cost) * 100) : 0;
+        return {
+          sym: h.sym, qty: h.qty, cost: h.cost, price: h.price,
+          pnlPct: +pnlPct.toFixed(2),
+          risk: dq ? dq.holdingRiskAlert(h.cost, h.price, 'stock') : 'ok',
+          historyGaps: (dq && hist[h.sym] && hist[h.sym].bars) ? dq.detectHistoryGaps(hist[h.sym].bars).gaps : [],
+          priceJumps: (dq && hist[h.sym] && hist[h.sym].bars) ? dq.detectPriceJumps(hist[h.sym].bars) : []
+        };
+      }),
+      planVsAlloc: { plan: wlt.plan || null, alloc: wlt.alloc || null, goldActualPct: bs.gold ? bs.gold.weightPct : null }
+    };
+  }
+  function render(){
+    if (!window.mfDataQuality) return;
+    var r = buildReportObj();
+    var items = [];
+    if (r.alphaWindow) {
+      items.push('<li class="mf-dq-ok">ألفا (' + esc(r.alphaWindow.label) + '): المحفظة ' + esc(r.alphaWindow.portPct) + '% مقابل المؤشر ' + esc(r.alphaWindow.idxPct == null ? '—' : r.alphaWindow.idxPct + '%') + ' ← <strong>' + esc(r.alphaWindow.alphaPct == null ? '—' : r.alphaWindow.alphaPct + '%') + '</strong></li>');
+    }
+    if (r.zakatBreakdown && r.zakatBreakdown.grossTotal > 0) {
+      items.push('<li>أساس الزكاة: الإجمالي ' + esc(r.zakatBreakdown.grossTotal.toLocaleString('en-US')) + ' − العقار غير السائل ' + esc(r.zakatBreakdown.nonZakatableRe.toLocaleString('en-US')) + (r.zakatBreakdown.debts ? (' − الديون ' + esc(r.zakatBreakdown.debts.toLocaleString('en-US'))) : '') + ' = <strong>' + esc(r.zakatBreakdown.base.toLocaleString('en-US')) + ' ج.م</strong></li>');
+    }
+    if (r.flowsAudit && r.flowsAudit.flagged.length) {
+      items.push('<li class="mf-dq-warn">قيم تدفقات شاذة (مستبعدة من المتوسط): ' + r.flowsAudit.flagged.map(function(x){ return esc(x.date) + ' (' + esc(x.fields.join('/')) + ')'; }).join('، ') + '</li>');
+    }
+    if (r.flowsAudit && r.flowsAudit.missingDates.length) {
+      items.push('<li class="mf-dq-warn">جلسات تدفقات مفقودة (لا بيانات): ' + r.flowsAudit.missingDates.slice(-5).map(esc).join('، ') + '</li>');
+    }
+    r.holdingsRisk.forEach(function(h){
+      if (h.historyGaps.length) items.push('<li class="mf-dq-warn">فجوة سجل تاريخي في ' + esc(h.sym) + ': ' + h.historyGaps.map(function(g){ return esc(g.days) + ' يوماً (' + esc(g.from) + ' → ' + esc(g.to) + ')'; }).join('، ') + ' — يُفضّل تعليق المؤشرات الفنية</li>');
+      if (h.priceJumps.length) {
+        var lastJ = h.priceJumps[h.priceJumps.length - 1];
+        items.push('<li class="mf-dq-warn">قفزة سعرية في ' + esc(h.sym) + ' (' + esc(lastJ.pct) + '% يوم ' + esc(lastJ.date) + ') — ' + esc(lastJ.prompt) + '</li>');
+      }
+      if (h.risk === 'alert') items.push('<li class="mf-dq-bad">تنبيه خسارة تراكمية في ' + esc(h.sym) + ': ' + esc(h.pnlPct) + '%</li>');
+      else if (h.risk === 'watch') items.push('<li class="mf-dq-warn">مراقبة تراجع في ' + esc(h.sym) + ': ' + esc(h.pnlPct) + '%</li>');
+    });
+    if (!items.length) items.push('<li class="mf-dq-ok">لا توجد تنبيهات جودة بيانات حالياً ✓</li>');
+
+    var wrap = document.createElement('section');
+    wrap.id = 'mfDqPanelV458';
+    wrap.className = 'mf-dq-bar';
+    wrap.innerHTML = '<div class="mf-dq-hdr"><div class="mf-dq-ttl">🛡️ ملخص جودة البيانات والتحقق (تلقائي)</div>'
+      + '<div class="mf-dq-acts">'
+      + '<button type="button" class="mf-dq-btn" id="mfDqExpJson">⬇ تصدير JSON للتحليل</button>'
+      + '<button type="button" class="mf-dq-btn" id="mfDqExpCsv">⬇ CSV الأسهم</button>'
+      + '</div></div>'
+      + '<ul class="mf-dq-list">' + items.join('') + '</ul>';
+    var anchor = document.querySelector('.wrap') || document.body;
+    anchor.appendChild(wrap);
+
+    var bJson = document.getElementById('mfDqExpJson');
+    if (bJson) bJson.onclick = function(){
+      dlText(JSON.stringify(buildReportObj(), null, 2), 'mahfazati_analysis_' + new Date().toISOString().slice(0,10) + '.json', 'application/json');
+    };
+    var bCsv = document.getElementById('mfDqExpCsv');
+    if (bCsv) bCsv.onclick = function(){
+      var cur = buildReportObj();
+      var rows = [['sym','qty','cost','price','pnlPct','risk','gapsCount','jumpsCount']];
+      cur.holdingsRisk.forEach(function(h){
+        rows.push([h.sym, h.qty, h.cost, h.price, h.pnlPct, h.risk, h.historyGaps.length, h.priceJumps.length]);
+      });
+      var csv = '\uFEFF' + rows.map(function(row){ return row.map(csvCell).join(','); }).join('\r\n');
+      dlText(csv, 'mahfazati_holdings_' + new Date().toISOString().slice(0,10) + '.csv', 'text/csv');
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+  else render();
+})();
+</script>
+
 </body>
 </html>

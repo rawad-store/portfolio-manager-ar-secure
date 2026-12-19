@@ -846,7 +846,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./daily.html">
         <div class="app-ic dl">📋</div>
         <div class="app-bd">
-          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v4.45</bdi></span></div>
+          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v4.58</bdi></span></div>
           <p>الخلاصة التنفيذية، مؤشر الصحة، النسخ الموحّد، والتحليل الذكي.</p>
         </div>
         <span class="arr">‹</span>
@@ -854,7 +854,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v451</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v458</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -1528,7 +1528,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       Object.keys(data).sort().forEach(k=>{sorted[k]=data[k]});
       const cs=fnv1aHex(JSON.stringify(sorted));
       const payload={
-        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.45',
+        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.58',
         exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
         excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:cs,data
       };
@@ -2551,8 +2551,9 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
 <div id="hubBkModal" role="dialog" aria-modal="true" aria-labelledby="hbkTitle">
   <div class="hbk-card">
     <h3 id="hbkTitle">💾 مركز النسخ الاحتياطي والاستعادة الموحد</h3>
-    <p>أدخل كلمة سر (4 أحرف فأكثر) لتشفير الملف بصيغة AES-256 قبل تنزيله أو لفك نسخة مشفّرة سابقة.</p>
+    <p>للتصدير المشفّر الجديد أدخل كلمة سر من <strong>8 أحرف فأكثر</strong> وأكّدها (PBKDF2 600,000 تكرار / AES-256). لفك النسخ القديمة تكفي كلمة السر الأصلية (4 أحرف فأكثر).</p>
     <input type="password" class="hbk-inp" id="hbkPw" placeholder="كلمة السر" autocomplete="new-password">
+    <input type="password" class="hbk-inp" id="hbkPw2" placeholder="تأكيد كلمة السر (مطلوب للتصدير المشفّر الجديد)" autocomplete="new-password">
     <div class="hbk-acts">
       <button type="button" class="hbk-btn pri" id="hbkExpPlain">💾 تنزيل نسخة كاملة (JSON)</button>
       <button type="button" class="hbk-btn" id="hbkExpEnc">🔒 تنزيل نسخة مشفّرة (AES-256)</button>
@@ -2589,28 +2590,45 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
   }
   const todayStr = () => { const d=new Date(); return new Date(d.getTime()-6e4*d.getTimezoneOffset()).toISOString().slice(0,10); };
 
-  function fnv(str){
-    let h=0x811c9dc5;
-    for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193);}
-    return ('00000000'+(h>>>0).toString(16)).slice(-8);
-  }
-  function buildPayload(){
-    const KEYS=['wlt1','basira_egx_state_v1','mf_egx_flows_v1','u_flows_v1','mf_daily_companion_v1','mf_journal_v1','mf_notif_log_v1','bs_notif_log_v1','dl_notif_log_v1','lastBackup','lastRestore','basira_url','mahfazati_url','mf_auto_pause_v1','mf_basira_sync_ts','theme','mf_daily_companion_priv_v1','suite_privacy_v1'];
-    const data={}, sorted={};
-    for(let i=0;i<localStorage.length;i++){
-      const k=localStorage.key(i);
-      if(!k || k==='wlt1_lock' || k==='mf_daily_ai_key_v1') continue;
-      if(KEYS.includes(k) || /^(wlt1|mf_|bs_|basira_|dl_|u_flows)/.test(k)){
-        const v=localStorage.getItem(k);
-        if(v!==null) data[k]=v;
-      }
+  const APP_VER_LABEL='v4.58';
+  const PBKDF2_EXPORT_ITER=600000;
+  const PBKDF2_MIN_ITER=100000;
+  const PBKDF2_MAX_ITER=2000000;
+  function getUnifiedPayload(){
+    if(!window.mfUnifiedBackup || typeof window.mfUnifiedBackup.buildPayload!=='function'){
+      throw new Error('محرك النسخ الاحتياطي الموحد (shared-format.js) غير محمّل');
     }
-    Object.keys(data).sort().forEach(k=>{sorted[k]=data[k];});
-    return {
-      app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.45',
-      exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
-      excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:fnv(JSON.stringify(sorted)),data
-    };
+    return window.mfUnifiedBackup.buildPayload(APP_VER_LABEL);
+  }
+  function calcChecksum(data){
+    if(window.mfUnifiedBackup && window.mfUnifiedBackup.fnv1aHex && window.mfUnifiedBackup.canonicalJson){
+      return window.mfUnifiedBackup.fnv1aHex(window.mfUnifiedBackup.canonicalJson(data));
+    }
+    return null;
+  }
+  function isAllowedRestoreKey(k){
+    if(window.mfUnifiedBackup && typeof window.mfUnifiedBackup.isAllowedKey==='function'){
+      return window.mfUnifiedBackup.isAllowedKey(k);
+    }
+    if(!k || k==='wlt1_lock' || k==='mf_daily_ai_key_v1' || /_notif_log_v\d+$/.test(k)) return false;
+    return /^(wlt1|mf_|bs_|basira_|dl_|u_flows)/.test(k);
+  }
+  function validateJsonKey(k, rawVal){
+    const needsObj = (k==='wlt1' || k==='basira_egx_state_v1');
+    const needsArr = /_flows_v1$/.test(k);
+    if(!needsObj && !needsArr) return null;
+    try{
+      const parsed = (typeof rawVal==='string') ? JSON.parse(rawVal) : rawVal;
+      if(needsObj && (!parsed || typeof parsed!=='object' || Array.isArray(parsed))){
+        return 'المفتاح '+k+' يجب أن يكون كائن JSON صالحاً';
+      }
+      if(needsArr && !Array.isArray(parsed)){
+        return 'المفتاح '+k+' يجب أن يكون مصفوفة JSON صالحة';
+      }
+      return null;
+    }catch(_){
+      return 'تعذّر تحليل JSON للمفتاح '+k;
+    }
   }
   function directDownload(obj, name){
     const text = JSON.stringify(obj, null, 2);
@@ -2641,6 +2659,16 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     const km=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
     return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
   }
+  function logCriticalErr(scope, err){
+    try{
+      const k='mf_err_log_v1';
+      let arr=[];
+      try{ arr=JSON.parse(localStorage.getItem(k)||'[]'); if(!Array.isArray(arr)) arr=[]; }catch(_){ arr=[]; }
+      arr.unshift({ts:new Date().toISOString(),scope:scope,msg:String(err&&err.message?err.message:err||'unknown').slice(0,200),page:'hub'});
+      if(arr.length>50) arr=arr.slice(0,50);
+      localStorage.setItem(k,JSON.stringify(arr));
+    }catch(_){}
+  }
   function setMsg(t, ok){
     const el=document.getElementById('hbkMsg');
     if(!el) return;
@@ -2656,6 +2684,8 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
       setMsg('', false);
       const pw=document.getElementById('hbkPw');
       if(pw) pw.value='';
+      const pw2=document.getElementById('hbkPw2');
+      if(pw2) pw2.value='';
       const sh=document.getElementById('hbkShareBtn');
       if(sh) sh.hidden = true;
       modal.classList.add('open');
@@ -2665,7 +2695,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     if(expPlain) expPlain.onclick=function(){
       try{
         const qb=document.getElementById('qBackup');
-        const payload = window.mfUnifiedBackup ? window.mfUnifiedBackup.buildPayload('v4.45') : buildPayload();
+        const payload = getUnifiedPayload();
         const stamp = (window.mfTodayISO ? window.mfTodayISO() : new Date().toISOString().slice(0,10));
         const name = 'mahfazati_basira_unified_backup_' + stamp + '.json';
         if (window.mfUnifiedBackup) {
@@ -2686,7 +2716,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     };
     const copyBtn=document.getElementById('hbkCopyBtn');
     if(copyBtn) copyBtn.onclick=function(){
-      const payload = window.mfUnifiedBackup ? window.mfUnifiedBackup.buildPayload('v4.45') : buildPayload();
+      const payload = getUnifiedPayload();
       const text = JSON.stringify(payload);
       (window.mfUnifiedBackup ? window.mfUnifiedBackup.copyText(text) : Promise.resolve(false)).then(function(ok){
         setMsg(ok ? '✓ تم نسخ النسخة الاحتياطية كاملة للحافظة (' + (payload.keysCount||0) + ' مفتاحاً) — الصقها في ملاحظة آمنة أو Drive.' : 'تعذّر النسخ التلقائي — استخدم زر التنزيل أو المشاركة.', ok);
@@ -2704,17 +2734,19 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     };
 
     document.getElementById('hbkExpEnc').onclick=async()=>{
-      const pw=(document.getElementById('hbkPw').value||'').trim();
-      if(pw.length<4) return setMsg('أدخل كلمة سر من 4 أحرف على الأقل',false);
+      const pw=document.getElementById('hbkPw').value||'';
+      const pw2=document.getElementById('hbkPw2')?(document.getElementById('hbkPw2').value||''):'';
+      if(pw.length<8) return setMsg('أدخل كلمة سر من 8 أحرف على الأقل للتصدير المشفّر الجديد',false);
+      if(pw!==pw2) return setMsg('كلمتا السر غير متطابقتين — يرجى التأكيد بدقة',false);
       if(!window.crypto||!crypto.subtle) return setMsg('التشفير يتطلب اتصال HTTPS آمن',false);
       const btn=document.getElementById('hbkExpEnc');
       btn.disabled=true;
-      setMsg('جارٍ التشفير والتنزيل...',true);
+      setMsg('جارٍ التشفير (600,000 تكرار)...',true);
       try{
-        const payload=buildPayload();
+        const payload=getUnifiedPayload();
         const salt=crypto.getRandomValues(new Uint8Array(16));
         const iv=crypto.getRandomValues(new Uint8Array(12));
-        const iter=100000;
+        const iter=PBKDF2_EXPORT_ITER;
         const key=await deriveKey(pw,salt,iter);
         const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(payload)));
         const wrapped={
@@ -2742,8 +2774,8 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
       fileInp.click();
     };
     document.getElementById('hbkDecBtn').onclick=()=>{
-      const pw=(document.getElementById('hbkPw').value||'').trim();
-      if(pw.length<4) return setMsg('اكتب كلمة سر الملف أولاً ثم اختره',false);
+      const pw=document.getElementById('hbkPw').value||'';
+      if(pw.length<4) return setMsg('اكتب كلمة سر الملف أولاً (4 أحرف فأكثر للملفات القديمة) ثم اختره',false);
       fileMode='decrypt';
       fileInp.value='';
       fileInp.click();
@@ -2751,15 +2783,31 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
     fileInp.onchange=async()=>{
       const f=fileInp.files&&fileInp.files[0];
       if(!f) return;
-      const pw=(document.getElementById('hbkPw').value||'').trim();
+      const pw=document.getElementById('hbkPw').value||'';
       try{
         const raw=JSON.parse(await f.text());
         let obj=raw;
         if(raw&&raw.encrypted&&raw.ciphertext&&raw.salt&&raw.iv){
           if(pw.length<4) return setMsg('هذا الملف مشفّر — اكتب كلمة السر في الأعلى أولاً ثم أعد الاختيار',false);
+          const rawIter=raw.iterations==null?PBKDF2_MIN_ITER:Number(raw.iterations);
+          if(!Number.isInteger(rawIter)||rawIter<PBKDF2_MIN_ITER||rawIter>PBKDF2_MAX_ITER){
+            return setMsg('عدد تكرارات التشفير في الملف غير آمن أو خارج النطاق المسموح ('+PBKDF2_MIN_ITER+'–'+PBKDF2_MAX_ITER+')',false);
+          }
           setMsg('جارٍ فك التشفير...',true);
-          const key=await deriveKey(pw,fromB64(raw.salt),Number(raw.iterations)||100000);
-          const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(raw.iv)},key,fromB64(raw.ciphertext));
+          const saltBytes=fromB64(raw.salt), ivBytes=fromB64(raw.iv), ctBytes=fromB64(raw.ciphertext);
+          let pt;
+          try{
+            const key=await deriveKey(pw,saltBytes,rawIter);
+            pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ivBytes},key,ctBytes);
+          }catch(decErr){
+            const trimmed=pw.trim();
+            if(trimmed!==pw && trimmed.length>=4){
+              const keyTrim=await deriveKey(trimmed,saltBytes,rawIter);
+              pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ivBytes},keyTrim,ctBytes);
+            } else {
+              throw decErr;
+            }
+          }
           obj=JSON.parse(dec.decode(pt));
         } else if(fileMode==='decrypt'){
           return setMsg('هذا الملف ليس نسخة مشفّرة صالحة',false);
@@ -2769,27 +2817,78 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
           setMsg('تم فك التشفير وتنزيل نسخة JSON ✓',true);
           return;
         }
-        const data=obj&&obj.data&&typeof obj.data==='object'?obj.data:null;
+        if(!obj||obj.app!=='mahfazati_basira_daily_unified'){
+          return setMsg('ملف غير مدعوم: معرّف التطبيق (app) غير مطابق لنسخة محفظتي وبصيرة الموحدة',false);
+        }
+        const sv=Number(obj.schemaVersion);
+        if(!Number.isInteger(sv)||sv<1||sv>2){
+          return setMsg('إصدار المخطط (schemaVersion) غير مدعوم: '+String(obj.schemaVersion),false);
+        }
+        const data=obj.data&&typeof obj.data==='object'&&!Array.isArray(obj.data)?obj.data:null;
         if(!data) return setMsg('بنية النسخة الاحتياطية غير صالحة (مفتاح data مفقود)',false);
-        const keys=Object.keys(data).filter(k=>k!=='wlt1_lock'&&k!=='mf_daily_ai_key_v1');
-        if(!keys.length) return setMsg('النسخة الاحتياطية فارغة',false);
+        const calcCk=calcChecksum(data);
+        const fileCk=typeof obj.checksum==='string'?obj.checksum.toLowerCase():'';
+        let ckStatus='مطابق ✓';
+        if(!fileCk||!calcCk||fileCk!==calcCk){
+          ckStatus='تحذير: مختلف';
+          const warnMsg='⚠ تحذير سلامة الملف: المجموع الاختباري (checksum) غير مطابق!\n'
+            +'المسجّل بالملف: '+(fileCk||'غير موجود')+'\n'
+            +'المحسوب حالياً: '+(calcCk||'غير متاح')+'\n\n'
+            +'هل تريد المتابعة رغم التحذير؟';
+          if(!confirm(warnMsg)) return setMsg('تم إلغاء الاستعادة بسبب اختلاف المجموع الاختباري',false);
+        }
+        const allKeys=Object.keys(data);
+        const keys=allKeys.filter(isAllowedRestoreKey);
+        const skipped=allKeys.length-keys.length;
+        if(!keys.length) return setMsg('النسخة الاحتياطية لا تحتوي على أي مفاتيح مسموحة للاستعادة',false);
+        for(let i=0;i<keys.length;i++){
+          const k=keys[i];
+          const errMsg=validateJsonKey(k,data[k]);
+          if(errMsg) return setMsg('تم إيقاف الاستعادة لحماية بياناتك: '+errMsg,false);
+        }
         const dt=obj.exportedAt?new Date(obj.exportedAt).toLocaleString('ar-EG'):'غير معروف';
-        if(!confirm('استعادة '+keys.length+' عنصراً من نسخة ('+dt+')؟\nسيتم تحديث بياناتك الحالية في المتصفح مع الإبقاء على القفل ومفتاح AI كما هما.')){
+        const fVer=obj.version||'غير محدد';
+        const summary='ملخص الاستعادة قبل التنفيذ:\n'
+          +'• عدد المفاتيح المقبولة: '+keys.length+(skipped?' (تم تجاهل '+skipped+' مفتاحاً غير مسموح/سجل/سري)':'')+'\n'
+          +'• تاريخ التصدير: '+dt+'\n'
+          +'• إصدار الملف: '+fVer+' | إصدار التطبيق: '+APP_VER_LABEL+'\n'
+          +'• المجموع الاختباري: '+ckStatus+'\n\n'
+          +'سيتم أخذ لقطة مؤقتة والتراجع تلقائياً عند أي خطأ في الكتابة. هل تريد المتابعة؟';
+        if(!confirm(summary)){
           return setMsg('تم إلغاء الاستعادة',false);
         }
-        let okCount=0, failCount=0;
-        keys.forEach(k=>{
-          try{
+        // Atomic snapshot before writing
+        const snapshot=new Map();
+        const touched=[];
+        keys.forEach(k=>{ snapshot.set(k, localStorage.getItem(k)); });
+        snapshot.set('lastRestore', localStorage.getItem('lastRestore'));
+        try{
+          for(let i=0;i<keys.length;i++){
+            const k=keys[i];
             const v=typeof data[k]==='string'?data[k]:JSON.stringify(data[k]);
             localStorage.setItem(k,v);
-            okCount++;
-          }catch(_){failCount++;}
-        });
-        if(!okCount) return setMsg('تعذّر الحفظ في المتصفح (قد تكون مساحة التخزين ممتلئة)',false);
-        try{localStorage.setItem('lastRestore',String(Date.now()));}catch(_){}
-        setMsg(failCount?('تمت استعادة '+okCount+' عنصراً وتعذّر '+failCount+' (تحقّق من المساحة)'):('تمت الاستعادة بنجاح ('+okCount+' عنصراً) ✓ جارٍ تحديث البوابة...'),true);
+            touched.push(k);
+          }
+          localStorage.setItem('lastRestore',String(Date.now()));
+          touched.push('lastRestore');
+        }catch(writeErr){
+          logCriticalErr('hub_restore_write', writeErr);
+          // Full rollback of touched keys
+          for(let i=touched.length-1;i>=0;i--){
+            const rk=touched[i];
+            const prev=snapshot.get(rk);
+            try{
+              if(prev===null) localStorage.removeItem(rk);
+              else localStorage.setItem(rk,prev);
+            }catch(_){}
+          }
+          const isQuota=writeErr&&writeErr.name==='QuotaExceededError';
+          return setMsg(isQuota?'فشلت الاستعادة بسبب امتلاء مساحة التخزين — تم التراجع الكامل عن كل التغييرات ✓':'فشلت الاستعادة في منتصف الكتابة — تم التراجع الكامل عن كل التغييرات ✓',false);
+        }
+        setMsg('تمت الاستعادة بنجاح ('+keys.length+' عنصراً'+(skipped?'، وتجاهل '+skipped:'')+') ✓ جارٍ تحديث البوابة...',true);
         setTimeout(()=>location.reload(),900);
       }catch(err){
+        logCriticalErr('hub_restore_or_decrypt', err);
         const isQuota=err&&err.name==='QuotaExceededError';
         setMsg(isQuota?'مساحة تخزين المتصفح ممتلئة — امسح بيانات غير مطلوبة ثم أعد المحاولة':'كلمة السر غير صحيحة أو الملف تالف',false);
       }
