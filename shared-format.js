@@ -2054,3 +2054,33 @@
   ].join('\n');
   document.head.appendChild(st);
 })();
+/* === v98 Interactive Card Spotlight Controller (passive, rAF-throttled) === */
+(function () {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.__mfCardSpotlightV98) return;
+  window.__mfCardSpotlightV98 = true;
+  try {
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+  } catch (_) {}
+  var SEL = '.card, .c, .kpi, .mf-sec-card, .mf-stat, .bs-kpi';
+  var rafId = 0, lastEvt = null;
+  function paint() {
+    rafId = 0;
+    if (!lastEvt || !lastEvt.target || !lastEvt.target.closest) return;
+    var el = lastEvt.target.closest(SEL);
+    if (!el || !el.getBoundingClientRect) return;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty('--mx', (lastEvt.clientX - r.left).toFixed(1) + 'px');
+    el.style.setProperty('--my', (lastEvt.clientY - r.top).toFixed(1) + 'px');
+  }
+  if (typeof document.addEventListener === 'function') {
+    document.addEventListener('pointermove', function (e) {
+      if (e && e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      lastEvt = e;
+      if (!rafId && typeof window.requestAnimationFrame === 'function') {
+        rafId = window.requestAnimationFrame(paint);
+      }
+    }, { passive: true });
+  }
+})();
