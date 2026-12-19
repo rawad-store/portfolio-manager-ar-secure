@@ -626,7 +626,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .card,.hero,.k,.item,.drow{box-shadow:none;border-color:#cbd5e1}
 }
 
-/* === Daily Companion v4.21 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v4.22 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -741,7 +741,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 }
 
 
-/* === Pro Notification Reading Center v4.21 (Daily) === */
+/* === Pro Notification Reading Center v4.22 (Daily) === */
 #dlNotifSheet{background:rgba(2,6,23,.72)!important;}
 #dlNotifSheet .dl-ns-panel{
   border-radius:24px 24px 0 0!important;
@@ -884,7 +884,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   opacity:.95;background:rgba(244,63,94,.2);color:#fb7185;border-color:rgba(244,63,94,.4);
 }
 
-/* === Daily Companion v4.21 Tabbed Notification & Sync Center Layout === */
+/* === Daily Companion v4.22 Tabbed Notification & Sync Center Layout === */
 #dlNotifSheet .dl-ns-panel{
   height:min(86dvh,740px)!important;
   max-height:92dvh!important;
@@ -1543,7 +1543,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.21</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.22</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -1679,7 +1679,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         <div class="card-sub">يعمل تلقائيًا فور فتح اللوحة (بالمحرك الكمي المحلي، ويتحول تلقائيًا إلى Google Gemini API عند حفظ مفتاحك محليًا على جهازك). يقرأ تلقائيًا جميع تقارير اللوحة (الثروة، السيولة والزكاة، توزيع الأصول، جميع الأسهم الفردية، حركة المستثمرين، أداء الفترات، والتغيرات اليومية) لإصدار قرارات وتوصيات رقمية دقيقة.</div>
         <div class="ai-row">
           <select id="aiModel" class="ai-sel" aria-label="نموذج الذكاء الاصطناعي">
-            <option value="gemini-3-pro-preview">Gemini 3 Pro Preview (أقصى دقة وعمق استراتيجي)</option>
+            <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro Preview (أقصى دقة وعمق استراتيجي)</option>
             <option value="gemini-3-flash-preview">Gemini 3 Flash Preview (دقة عالية وسرعة ممتازة)</option>
             <option value="gemini-2.5-pro">Gemini 2.5 Pro (تحليل كمّي عميق)</option>
             <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (فائق السرعة ومستقر)</option>
@@ -1702,7 +1702,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.21</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.22</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -4322,8 +4322,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         '8) اكتب بالعربية الفصحى الخالصة فقط دون إدخال كلمات إنجليزية (باستثناء رموز الأسهم مثل AMOC أو مؤشر EGX30)، وبيّن الترابط بين السيولة والادخار الشهري وتوازن الفئات.'
       ].join('\n');
 
-      const chosen = aiModelEl.value || 'gemini-3-pro-preview';
-      const chain = [chosen, 'gemini-3-flash-preview', 'gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-3.5-flash-lite'].filter((v, i, a) => v && a.indexOf(v) === i);
+      const chosen = aiModelEl.value || 'gemini-3.1-pro-preview';
+      const chain = [chosen, 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-3.5-flash-lite'].filter((v, i, a) => v && a.indexOf(v) === i);
       let usedModel = chain[0];
       let structured = null;
       let lastErr = null;
@@ -4447,7 +4447,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 })();
 </script>
 
-<!-- === Daily Companion v4.21 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v4.22 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -4457,7 +4457,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v4.21</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v4.22</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5023,7 +5023,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v4.21',
+        version: 'v4.22',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5252,7 +5252,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v4.21 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v4.22 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
