@@ -426,7 +426,16 @@ td,th{
   white-space:nowrap!important;
   margin:2px 0 4px!important;
 }
-.fsx label input,.fsx label select{
+.fsx label input:not([type="checkbox"]):not([type="radio"]),.fsx label select{
   width:100%;
   box-sizing:border-box;
+}
+.fsx label input[type="checkbox"],.fsx label input[type="radio"]{
+  width:auto!important;
+  flex:0 0 auto!important;
+}
+.fsx label input[type="date"]{
+  font-size:13px!important;
+  padding-inline:8px!important;
+  min-width:0!important;
 }
