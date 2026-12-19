@@ -1690,6 +1690,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
           <button type="button" class="pri" id="btnRunAi">✨ تحديث التحليل الآن</button>
           <button type="button" id="btnAiAuto">⚡ تلقائي: مفعّل</button>
           <button type="button" id="btnCopyAi" style="display:none">📋 نسخ التحليل</button>
+          <button type="button" id="btnClearAi" style="display:none;color:#fb7185;border-color:rgba(244,63,94,.38)">🗑️ مسح الإجابة</button>
           <button type="button" id="btnClearAiKey">🗑 مسح المفتاح</button>
         </div>
         <div class="ai-out" id="aiOut"></div>
@@ -5777,6 +5778,39 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountDailyGemini);
   else mountDailyGemini();
+})();
+</script>
+
+<script id="mf-daily-ai-clear-v451">
+(function(){
+  function syncClear(){
+    var out = document.getElementById('aiOut');
+    var cpy = document.getElementById('btnCopyAi');
+    var clr = document.getElementById('btnClearAi');
+    if (!clr) return;
+    var has = !!(out && out.textContent && out.textContent.trim().length > 0);
+    clr.style.display = has ? '' : 'none';
+    if (!has && cpy) cpy.style.display = 'none';
+  }
+  function bind(){
+    var clr = document.getElementById('btnClearAi');
+    var out = document.getElementById('aiOut');
+    var cpy = document.getElementById('btnCopyAi');
+    if (!clr || clr.dataset.boundV451) return;
+    clr.dataset.boundV451 = '1';
+    clr.addEventListener('click', function(){
+      try { localStorage.removeItem('mf_daily_ai_last_v1'); } catch(_) {}
+      if (out) out.innerHTML = '';
+      if (cpy) cpy.style.display = 'none';
+      clr.style.display = 'none';
+    });
+    if (out && typeof MutationObserver === 'function') {
+      try { new MutationObserver(syncClear).observe(out, { childList: true, subtree: true }); } catch(_) {}
+    }
+    syncClear();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
 })();
 </script>
 </body>
