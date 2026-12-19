@@ -391,3 +391,42 @@ td,th{
     animation:none!important;
   }
 }
+/* === v104 Fix RTL Horizontal Scroll Table Header Desync (Mobile / WebView) === */
+@media (max-width:900px){
+  .twrap thead th,.tbl-wrap thead th,.overflow-x-auto thead th{
+    position:static!important;
+  }
+}
+/* === v105 Add-Income Form Polish: Wrap Quick Chips + Compact Auto Tags === */
+.fsx .chips,[aria-label="أدوات إدخال سريعة"]{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:6px!important;
+  overflow:visible!important;
+  width:100%!important;
+}
+.fsx .chips button,[aria-label="أدوات إدخال سريعة"] button{
+  flex:0 1 auto!important;
+  white-space:nowrap!important;
+  padding:6px 12px!important;
+  font-size:12px!important;
+  min-height:34px!important;
+}
+.tagA,.fsx label .tagA{
+  align-self:flex-start!important;
+  width:auto!important;
+  max-width:fit-content!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:2px 10px!important;
+  border-radius:999px!important;
+  font-size:11px!important;
+  line-height:1.4!important;
+  white-space:nowrap!important;
+  margin:2px 0 4px!important;
+}
+.fsx label input,.fsx label select{
+  width:100%;
+  box-sizing:border-box;
+}
