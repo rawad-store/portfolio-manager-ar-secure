@@ -2810,8 +2810,11 @@ body.suite-pv .priv,body.suite-pv .sensitive-num,body.suite-pv .hx-priv{filter:b
   const PK='suite_privacy_v1';
   const LP='mf_daily_companion_priv_v1';
   function applyPv(on){
-    document.body.classList.toggle('suite-pv',!!on);
-    document.body.classList.toggle('pv',!!on);
+    const v=!!on;
+    document.body.classList.toggle('suite-pv',v);
+    document.body.classList.toggle('pv',v);
+    const pb=document.getElementById('pbtn');
+    if(pb){pb.setAttribute('aria-pressed',String(v));pb.title=v?'إظهار الأرقام':'إخفاء الأرقام';pb.textContent=v?'🙈':'👁';}
   }
   try{
     const qp=new URLSearchParams(location.search);
