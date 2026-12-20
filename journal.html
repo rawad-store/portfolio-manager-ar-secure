@@ -99,7 +99,7 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v468";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v483";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -122,7 +122,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     <div class="form">
       <label>الأصل / الرمز<input id="jSym" placeholder="مثال: COMI أو الذهب"></label>
       <label>نوع القرار<select id="jAct"><option value="buy">شراء / تعزيز</option><option value="sell">بيع / تخفيف</option><option value="rebalance">إعادة توازن</option><option value="hold">احتفاظ / مراقبة</option></select></label>
-      <label>السعر وقت القرار<input id="jPx" type="number" step="0.01" inputmode="decimal" dir="ltr" placeholder="0.00"></label>
+      <label>السعر وقت القرار<input id="jPx" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0.00"></label>
       <label>الكمية أو المبلغ<input id="jAmt" placeholder="مثال: 500 سهم أو 20,000 ج.م"></label>
       <label>فترة المراجعة<select id="jHor"><option value="30">بعد 30 يوماً</option><option value="90" selected>بعد 90 يوماً</option><option value="180">بعد 180 يوماً</option></select></label>
       <label>درجة الثقة<select id="jConf"><option value="high">عالية</option><option value="med" selected>متوسطة</option><option value="low">تجريبية / بحذر</option></select></label>
@@ -156,7 +156,17 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   try{const r=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(r))items=r}catch(_){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(_){}};
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+  const num = v => {
+    if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+    const s = String(v == null ? '' : v).trim()
+      .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 1632))
+      .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 1776))
+      .replace(/\u066B/g, '.')
+      .replace(/[\u066C,\s\u00A0\u202F]/g, '')
+      .replace(/\u060C/g, '.');
+    const n = Number(s);
+    return Number.isFinite(n) ? n : 0;
+  };
 
   function getLivePrices(){
     const map={};
@@ -166,7 +176,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     }catch(_){}
     try{
       const w=JSON.parse(localStorage.getItem('wlt1')||'null');
-      if(w&&num(w.oz)>0&&num(w.usd)>0){const gp=(num(w.oz)/31.1034768)*num(w.usd);map['الذهب']=gp;map['GOLD']=gp}
+      if(w&&w.egx&&w.egx.q&&typeof w.egx.q==='object'){Object.keys(w.egx.q).forEach(k=>{const px=num(w.egx.q[k]&&w.egx.q[k].price);if(px>0&&!map[k.toUpperCase()])map[k.toUpperCase()]=px})}
+      if(w&&num(w.oz)>0&&num(w.usd)>0){const gp=(num(w.oz)/31.1034768)*num(w.usd);map['الذهب']=gp;map['ذهب']=gp;map['GOLD']=gp}
     }catch(_){}
     return map;
   }
@@ -206,6 +217,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   document.getElementById('btnAdd').onclick=()=>{
     const sym=(document.getElementById('jSym').value||'').trim();
     if(!sym){alert('أدخل رمز السهم أو اسم الأصل');return}
+    const rawPx=document.getElementById('jPx').value.trim();const px=rawPx?num(rawPx):0;if(rawPx&&px<0){alert('السعر لا يمكن أن يكون سالبًا');return}
     const hor=num(document.getElementById('jHor').value)||90;
     const now=new Date();
     const rev=self.mfCairoDateISO?mfCairoDateISO(now.getTime()+hor*86400000):new Date(now.getTime()+hor*86400000).toISOString().slice(0,10);
@@ -215,7 +227,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       reviewDate:rev,
       sym:sym,
       act:document.getElementById('jAct').value,
-      px:num(document.getElementById('jPx').value)||'',
+      px:px>0?px:'',
       amt:(document.getElementById('jAmt').value||'').trim(),
       conf:document.getElementById('jConf').value,
       why:(document.getElementById('jWhy').value||'').trim(),
@@ -237,20 +249,23 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   };
   document.getElementById('listBox').onclick=e=>{
     const d=e.target.closest('[data-del]');
-    if(d){items=items.filter(x=>String(x.id)!==d.dataset.del);save();render();return}
+    if(d){const tgt=items.find(x=>String(x.id)===d.dataset.del);if(!tgt)return;if(!confirm('حذف قرار "'+(tgt.sym||'')+'" من السجل نهائيًا؟'))return;items=items.filter(x=>String(x.id)!==d.dataset.del);save();render();return}
     const t=e.target.closest('[data-tog]');
     if(t){const it=items.find(x=>String(x.id)===t.dataset.tog);if(it){it.done=!it.done;save();render()}}
   };
   document.getElementById('btnExp').onclick=()=>{
+    if(!items.length){alert('لا توجد قرارات لتصديرها');return}
     const payload={exportedAt:new Date().toISOString(),decisions:items};
     const fname='decision_journal_'+((_d)=>new Date(_d.getTime()-6e4*_d.getTimezoneOffset()).toISOString().slice(0,10))(new Date())+'.json';
     if(window.mfUnifiedBackup&&window.mfUnifiedBackup.downloadJson){
       window.mfUnifiedBackup.downloadJson(payload,fname);
     }else{
       const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
-      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download=fname;
       document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),2500);
-    }setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+    }
   };
   render();
 })();

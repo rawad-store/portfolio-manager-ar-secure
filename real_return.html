@@ -174,7 +174,7 @@ bdi[dir="ltr"]{unicode-bidi:isolate;direction:ltr;display:inline-block;white-spa
 .inp-box:focus-within{border-color:var(--ac)}
 .inp-lbl{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:700;color:var(--mu)}
 .inp-ctrl{display:flex;align-items:center;gap:8px}
-.inp-ctrl input[type="number"]{
+.inp-ctrl input[type="text"],.inp-ctrl input[inputmode="decimal"]{
   width:78px;background:var(--sf);border:1px solid var(--bd2);border-radius:9px;
   padding:6px 8px;font-size:14px;font-weight:800;text-align:center;direction:ltr;color:var(--tx);
 }
@@ -324,7 +324,7 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v468";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v483";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -376,21 +376,21 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       <div class="inp-box">
         <div class="inp-lbl"><span>التضخم السنوي في مصر</span><bdi dir="ltr">%</bdi></div>
         <div class="inp-ctrl">
-          <input id="inInf" type="number" step="0.1" min="0" max="100" value="14.3">
+          <input id="inInf" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="14.3">
           <input id="rgInf" type="range" min="0" max="45" step="0.1" value="14.3" aria-label="شريط التضخم">
         </div>
       </div>
       <div class="inp-box">
         <div class="inp-lbl"><span>تغيّر الدولار / الجنيه سنوياً</span><bdi dir="ltr">%</bdi></div>
         <div class="inp-ctrl">
-          <input id="inFx" type="number" step="0.1" min="-30" max="120" value="14.0">
+          <input id="inFx" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="14.0">
           <input id="rgFx" type="range" min="-10" max="60" step="0.1" value="14.0" aria-label="شريط تغير الدولار">
         </div>
       </div>
       <div class="inp-box">
         <div class="inp-lbl"><span>نسبة الزكاة السنوية</span><bdi dir="ltr">%</bdi></div>
         <div class="inp-ctrl">
-          <input id="inZk" type="number" step="0.1" min="0" max="10" value="2.5">
+          <input id="inZk" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="2.5">
           <input id="rgZk" type="range" min="0" max="5" step="0.1" value="2.5" aria-label="شريط الزكاة">
         </div>
       </div>
@@ -433,7 +433,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     <div class="inp-box">
       <div class="inp-lbl"><span>رأس المال المراد محاكاته (ج.م) — يُسحب تلقائياً من محفظتك عند توفره</span><bdi dir="ltr">EGP</bdi></div>
       <div class="inp-ctrl">
-        <input id="inCap" type="number" step="1000" min="0" value="100000" style="width:140px">
+        <input id="inCap" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="100000" style="width:140px">
         <button type="button" class="btn sm" id="btnUseWlt">استخدم ثروتي</button>
       </div>
     </div>
@@ -447,7 +447,17 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 (function(){
   'use strict';
   const SAVE_KEY = 'rr_calc_state_v2';
-  const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const num = v => {
+    if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+    const s = String(v == null ? '' : v).trim()
+      .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 1632))
+      .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 1776))
+      .replace(/\u066B/g, '.')
+      .replace(/[\u066C,\s\u00A0\u202F]/g, '')
+      .replace(/\u060C/g, '.');
+    const n = Number(s);
+    return Number.isFinite(n) ? n : 0;
+  };
   const fmtPct = (v, d = 1) => `<bdi dir="ltr">${v >= 0 ? '+' : '-'}${Math.abs(v).toFixed(d)}%</bdi>`;
   const fmtPlainPct = (v, d = 1) => `<bdi dir="ltr">${v.toFixed(d)}%</bdi>`;
   const fmtEgp = v => `<bdi dir="ltr">${Math.round(v).toLocaleString('en-US')}</bdi>`;
@@ -700,8 +710,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
             </div>
           </div>
           <div class="ac-inputs">
-            <label class="ac-inp"><span>الوزن (%)</span><input type="number" step="0.5" min="0" value="${r.w}" data-i="${i}" data-f="w"></label>
-            <label class="ac-inp"><span>العائد الاسمي (%)</span><input type="number" step="0.5" value="${r.nom}" data-i="${i}" data-f="nom"></label>
+            <label class="ac-inp"><span>الوزن (%)</span><input type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${r.w}" data-i="${i}" data-f="w"></label>
+            <label class="ac-inp"><span>العائد الاسمي (%)</span><input type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${r.nom}" data-i="${i}" data-f="nom"></label>
           </div>
           <div class="ac-metrics">
             <div class="ac-m"><small>بعد الزكاة</small><b class="${cls(afterZkPct)}">${fmtPct(afterZkPct, 1)}</b></div>

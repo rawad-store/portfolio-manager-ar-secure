@@ -1488,7 +1488,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v468";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v483";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1639,7 +1639,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         <span class="mu">يقترح التوزيع وفق خطتك</span>
       </div>
       <div class="sim-row">
-        <input id="simAmt" class="sim-inp" type="number" inputmode="decimal" dir="ltr" min="0" placeholder="أدخل مبلغاً بالجنيه (مثال: 20000)">
+        <input id="simAmt" class="sim-inp" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="أدخل مبلغاً بالجنيه (مثال: 20000)">
         <button type="button" id="btnSimUseFree">استخدم الفائض الحر</button>
       </div>
       <div class="pills" id="simPresets">
@@ -1744,7 +1744,17 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   const PRIO_RANK = { 'عاجل': 0, 'مهم': 1, 'للعلم': 2 };
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const num = v => {
+    if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+    const s = String(v == null ? '' : v).trim()
+      .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 1632))
+      .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 1776))
+      .replace(/\u066B/g, '.')
+      .replace(/[\u066C,\s\u00A0\u202F]/g, '')
+      .replace(/\u060C/g, '.');
+    const n = Number(s);
+    return Number.isFinite(n) ? n : 0;
+  };
   const fmt = (v, d = 0) => `<bdi dir="ltr">${num(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}</bdi>`;
   const fmtSg = (v, d = 0) => `<bdi dir="ltr">${num(v) >= 0 ? '+' : '-'}${Math.abs(num(v)).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}</bdi>`;
   const fmtPct = (v, d = 1) => `<bdi dir="ltr">${num(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}%</bdi>`;
@@ -1756,7 +1766,12 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     catch (_) { return (window.mfTodayISO?window.mfTodayISO():(self.mfTodayISO?mfTodayISO():new Date().toISOString().slice(0,10))); }
   }
   function daysDiff(a, b) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(a || '') || !/^\d{4}-\d{2}-\d{2}$/.test(b || '')) return null;
+    const isReal = s => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false;
+      const p = s.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+      return d.getUTCFullYear() === p[0] && d.getUTCMonth() === p[1] - 1 && d.getUTCDate() === p[2];
+    };
+    if (!isReal(a) || !isReal(b)) return null;
     return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
   }
   function shiftDate(iso, deltaDays) {
@@ -2095,7 +2110,10 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       while (ei < certTx.length) { certV += certTx[ei].a; ei++; }
 
       const total = goldV + egxApp + certV + crV + cash + re + lib;
-      const zkBase = (w.zk && w.zk.base != null) ? num(w.zk.base) : Math.max(0, total - re);
+      const zkDebtsList = (w.zk && Array.isArray(w.zk.debts)) ? w.zk.debts : [];
+      const zkDed = zkDebtsList.reduce((s, d) => s + (d && d.on !== false ? Math.max(0, num(d.a)) : 0), 0);
+      const zkAuto = Math.max(0, total - re - zkDed);
+      const zkBase = (w.zk && w.zk.base !== undefined && w.zk.base !== null && w.zk.base !== '') ? Math.max(0, num(w.zk.base)) : zkAuto;
       const zkPaid = num(w.zk && w.zk.paid);
       const zkRem = Math.max(0, zkBase * 0.025 - zkPaid);
       const zkDue = (w.zk && w.zk.due) || w.due || '';
@@ -2663,7 +2681,9 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const note = r.gapVal < 0 ? `لسد ${fmtPct(pctCov, 0)} من النقص` + (surPart > 0 ? ` + ${fmt(surPart)} ج.م وفق الوزن` : '') : 'توزيع الفائض وفق الوزن المستهدف';
       return `<div class="sim-item"><span><i class="alloc-dot" style="background:${r.color};margin-inline-end:6px"></i><b>${esc(r.name)}</b> <span class="mu">(${note})</span></span><b class="up">${fmt(share)} ج.م</b></div>`;
     }).filter(Boolean);
-    simOut.innerHTML = rows.join('');
+    const warnNote = Math.abs(tgSum - 100) >= 0.1 ? `<div class="mu" style="font-size:11.5px;margin-bottom:4px">⚠ مجموع الأوزان المستهدفة ${fmt(tgSum, 1)}% وليس 100% — النتائج تقريبية.</div>` : '';
+    const stageNote = stage2 >= 1 ? `<div class="mu" style="font-size:11.5px;margin-bottom:4px">✓ تم سد كامل النقص (${fmt(stage1)} ج.م)، والفائض (${fmt(stage2)} ج.م) موزّع وفق الأوزان المستهدفة.</div>` : '';
+    simOut.innerHTML = warnNote + stageNote + rows.join('');
   }
 
   function categoryExtraDrawer(name, mf, bs) {
@@ -3402,7 +3422,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       badge = `<span class="badge ${mf.zkRem === 0 ? 'up' : mf.cash >= mf.zkRem ? 'au' : 'dn'}">${mf.zkRem === 0 ? 'مسددة بالكامل ✓' : `تغطية ${fmtPct(covPct, 0)}`}</span>`;
       kvs = [
         ['الوعاء الزكوي', `${fmt(mf.zkBase)} ج.م`, ''],
-        ['الزكاة المتبقية', `${fmt(mf.zkRem)} ج.م`, mf.zkRem > 0 ? 'au' : 'up'],
+        ['الزكاة المتبقية', mf.zkPaid > mf.zkBase * 0.025 + 0.05 ? `0 ج.م (فائض +${fmt(mf.zkPaid - mf.zkBase * 0.025)} ج.م)` : `${fmt(mf.zkRem)} ج.م`, mf.zkRem > 0 ? 'au' : 'up'],
         ['المسدد حتى الآن', `${fmt(mf.zkPaid)} ج.م`, 'up'],
         ['موعد الاستحقاق', mf.zkDue ? `${esc(mf.zkDue)} (${mf.zkDays !== null ? mf.zkDays + ' يوم' : '—'})` : 'غير محدد', mf.zkDays !== null && mf.zkDays <= 30 ? 'dn' : ''],
         ['السيولة المتاحة للسداد', `${fmt(mf.cash)} ج.م`, ''],
@@ -5812,7 +5832,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
-<script id="mf-daily-ai-clear-v468">
+<script id="mf-daily-ai-clear-v483">
 (function(){
   function syncClear(){
     var out = document.getElementById('aiOut');
@@ -5878,6 +5898,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
   }
   function csvCell(v){
     var s = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(?:\.\d+)?$/.test(s)) s = "'" + s;
     return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
   function buildReportObj(){
@@ -5970,7 +5991,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 </script>
 
 
-<script id="mf-computed-confidence-v468">
+<script id="mf-computed-confidence-v483">
 (function(){
   'use strict';
   window.mfGetComputedConfidence = function(opts){

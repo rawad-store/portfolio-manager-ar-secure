@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
 <title>بوابة محفظتي وبصيرة</title>
-<script>window.APP_VER="v468";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v483";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -854,7 +854,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v468</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v483</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -1372,7 +1372,9 @@ body.hub-lk #hubLockOverlay{display:flex}
       lib=num(w.man&&w.man.lv);
       tot=goldV+cash+re+egx+cr+cert+lib;
 
-      const zkBase=w.zk&&w.zk.base!=null?num(w.zk.base):Math.max(0,tot-re);
+      const zkDebts=w.zk&&Array.isArray(w.zk.debts)?w.zk.debts:[];
+      const zkDed=zkDebts.reduce((s,d)=>s+(d&&d.on!==false?Math.max(0,num(d.a)):0),0);
+      const zkBase=w.zk&&w.zk.base!==undefined&&w.zk.base!==null&&w.zk.base!==''?Math.max(0,num(w.zk.base)):Math.max(0,tot-re-zkDed);
       zkDue=Math.max(0,zkBase*0.025);
       zkPaid=Math.max(0,num(w.zk&&w.zk.paid));
       zkRem=Math.max(0,zkDue-zkPaid);
@@ -1837,7 +1839,9 @@ body.hub-lk #hubLockOverlay{display:flex}
     });
 
     var zk = w.zk || {};
-    var zkBase = Number(zk.base) || Math.max(0, tot - reVal);
+    var zkDebts = Array.isArray(zk.debts) ? zk.debts : [];
+    var zkDed = zkDebts.reduce(function(s, d){ return s + (d && d.on !== false ? Math.max(0, Number(d.a) || 0) : 0); }, 0);
+    var zkBase = (zk.base !== undefined && zk.base !== null && zk.base !== '' && Number.isFinite(Number(zk.base))) ? Math.max(0, Number(zk.base)) : Math.max(0, tot - reVal - zkDed);
     var zkPaid = Number(zk.paid) || 0;
     var zkRem = Math.max(0, zkBase * 0.025 - zkPaid);
     if(b.gold && Number(b.gold.zkRem)>=0) zkRem = Number(b.gold.zkRem);
