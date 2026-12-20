@@ -663,3 +663,281 @@ td,th{
     radial-gradient(900px 520px at 88% -6%, rgba(45,212,191,0.055), transparent 62%),
     radial-gradient(760px 460px at 10% 108%, rgba(99,102,241,0.045), transparent 62%) !important;
 }
+
+
+/* === v498: Mobile Visual Craft, Eye Comfort & Layout Refinement === */
+:root:not([data-theme="light"]){
+  color-scheme:dark;
+}
+:root:not([data-theme="light"]) .notice{
+  background:rgba(245,158,11,0.075) !important;
+  border:1px solid rgba(245,158,11,0.28) !important;
+  border-inline-start:3px solid rgba(251,191,36,0.85) !important;
+  line-height:1.78 !important;
+  border-radius:14px !important;
+}
+:root:not([data-theme="light"]) input[type="date"]{
+  color-scheme:dark;
+}
+.k .v, .pvn, td.mf-num-cell{
+  font-variant-numeric:tabular-nums;
+}
+/* Compact Basira sync notice banner (single sleek row on mobile) */
+#basira-sync-banner, .bs-sync-bar, .mf-bs-bar{
+  padding:9px 12px !important;
+  border-radius:14px !important;
+}
+@media (max-width: 640px){
+  html{
+    scroll-padding-top:76px;
+    scroll-padding-bottom:108px;
+  }
+  #app{
+    padding-bottom:112px !important;
+  }
+  /* Balanced, calm mobile card padding & breathing room */
+  section.c, .c{
+    padding:14px 13px !important;
+    border-radius:16px !important;
+    margin:11px 0 !important;
+  }
+  .c h2{
+    font-size:15.5px !important;
+    line-height:1.4 !important;
+    margin-bottom:10px !important;
+  }
+  /* Refined, less-intrusive floating action button */
+  #fab{
+    width:46px !important;
+    height:46px !important;
+    font-size:22px !important;
+    bottom:calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow:0 8px 20px -6px rgba(20,184,166,0.48), 0 0 0 1px rgba(255,255,255,0.12) inset !important;
+  }
+  /* Full-width readable search field inside transaction filters */
+  #txFlt label:has(input[type="search"]),
+  .g label:has(input[type="search"]){
+    grid-column:1 / -1 !important;
+  }
+  /* Prevent ugly cramped select truncation on mobile */
+  .c .g select, .c .g input[type="text"], .c .g input[type="search"], .c .g input[type="date"]{
+    font-size:13.5px !important;
+    min-height:42px !important;
+    border-radius:11px !important;
+  }
+  /* Calm amber notice box typography on mobile */
+  .notice{
+    padding:12px 13px !important;
+    font-size:13px !important;
+  }
+  /* Subtle visual polish on progress meters */
+  .pb, .bar{
+    border-radius:999px !important;
+    overflow:hidden !important;
+  }
+}
+
+
+/* === v499: Porcelain Fintech Slate Light Theme (Mahfazati) === */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f3f6fb !important;
+  --sf:#ffffff !important;
+  --sf2:#f6f8fc !important;
+  --card:#ffffff !important;
+  --ink:#0f172a !important;
+  --ink2:#334155 !important;
+  --mu:#5b6b80 !important;
+  --ln:rgba(15,23,42,0.09) !important;
+  --ln-strong:rgba(15,23,42,0.16) !important;
+  --ac:#0f766e !important;
+  --ac-ink:#ffffff !important;
+  --ac-soft:rgba(15,118,110,0.10) !important;
+  --up:#047857 !important;
+  --dn:#be123c !important;
+  --au:#b45309 !important;
+}
+:root[data-theme="light"] body{
+  background-color:#f3f6fb !important;
+  background-image:
+    radial-gradient(900px 460px at 88% -8%, rgba(13,148,136,0.06), transparent 62%),
+    radial-gradient(760px 400px at 10% 6%, rgba(79,70,229,0.045), transparent 58%) !important;
+  color:#0f172a !important;
+}
+:root[data-theme="light"] :is(section.c, .c, .card){
+  background:#ffffff !important;
+  border-color:rgba(15,23,42,0.09) !important;
+  box-shadow:0 1px 2px rgba(15,23,42,0.04), 0 10px 26px -14px rgba(15,23,42,0.10) !important;
+}
+:root[data-theme="light"] :is(.k, .kpi){
+  background:#f8fafc !important;
+  border-color:rgba(15,23,42,0.08) !important;
+}
+:root[data-theme="light"] .notice{
+  background:rgba(245,158,11,0.08) !important;
+  border:1px solid rgba(180,83,9,0.22) !important;
+  border-inline-start:3px solid #d97706 !important;
+  color:#451a03 !important;
+}
+:root[data-theme="light"] :is(input, select, textarea){
+  background:#ffffff !important;
+  color:#0f172a !important;
+  border-color:rgba(15,23,42,0.15) !important;
+}
+:root[data-theme="light"] #mfMobNav{
+  background:rgba(255,255,255,0.92) !important;
+  backdrop-filter:blur(14px);
+  border-top:1px solid rgba(15,23,42,0.09) !important;
+}
+:root[data-theme="light"] .mf-tbl-bar{
+  background:#f6f8fc !important;
+  border-color:rgba(15,23,42,0.10) !important;
+}
+:root[data-theme="light"] .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row){
+  background:#ffffff !important;
+  border-color:rgba(15,23,42,0.10) !important;
+  box-shadow:0 4px 14px -8px rgba(15,23,42,0.10) !important;
+}
+:root[data-theme="light"] .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:first-child{
+  background:#f6f8fc !important;
+  border-bottom-color:rgba(15,23,42,0.09) !important;
+}
+
+/* =====================================================================
+   v501 — Premium Fintech Design System
+   Layered visual refinement. Existing component classes and JS contracts
+   are intentionally preserved; this layer only styles presentation.
+   ===================================================================== */
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #080f1a;
+  --sf: #101b2a;
+  --sf2: #162437;
+  --card: #101b2a;
+  --ink: #edf4fb;
+  --ink2: #c1cfdf;
+  --mu: #91a2b8;
+  --ac: #35c6b2;
+  --ac-ink: #062522;
+  --ac-soft: rgba(53,198,178,.13);
+  --up: #34d399;
+  --dn: #fb7185;
+  --au: #f2c879;
+  --ln: rgba(160,180,205,.13);
+  --ln-strong: rgba(160,180,205,.23);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f5fa;
+  --sf: #ffffff;
+  --sf2: #f7f9fc;
+  --card: #ffffff;
+  --ink: #142235;
+  --ink2: #34465c;
+  --mu: #5b6b80;
+  --ac: #0f766e;
+  --ac-ink: #ffffff;
+  --ac-soft: rgba(8,127,120,.09);
+  --up: #087a55;
+  --dn: #c0264b;
+  --au: #98600a;
+  --ln: rgba(24,43,67,.10);
+  --ln-strong: rgba(24,43,67,.17);
+}
+html { color-scheme: dark; scroll-behavior: smooth; }
+body {
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-color: var(--bg);
+  transition: background-color .22s ease, color .22s ease;
+}
+::selection { background: rgba(20,184,166,.24); color: inherit; }
+:where(.w) { isolation: isolate; }
+:where(.c,.hero,.k,.bx,.mf-v3-card,.mf-sec-card,.mf-ns-box,.sheet,.sh) {
+  border-color: var(--ln);
+}
+.c, .bx, .mf-v3-card {
+  box-shadow: 0 8px 24px -18px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.025);
+}
+:root[data-theme="light"] .c,
+:root[data-theme="light"] .bx,
+:root[data-theme="light"] .mf-v3-card {
+  box-shadow: 0 5px 18px -14px rgba(22,42,67,.18), 0 1px 2px rgba(22,42,67,.035);
+}
+.hero {
+  border: 1px solid color-mix(in srgb, var(--ac) 20%, var(--ln));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ac-soft) 90%, var(--sf)), var(--sf));
+}
+.hero:after { border-color: color-mix(in srgb, var(--ac) 12%, transparent); }
+.k { background: color-mix(in srgb, var(--sf2) 72%, transparent); }
+:root[data-theme="light"] .k { background: #f8fafd; }
+nav { background: color-mix(in srgb, var(--sf) 92%, transparent); }
+nav button.on, nav button.active,
+#tabs button.on, #tabs button.active {
+  background: var(--ac-soft);
+  color: var(--ac);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 22%, transparent);
+}
+button, .btn, .pill, .chip, input, select, textarea {
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+button:not(:disabled):active { transform: translateY(1px); }
+button:disabled { cursor: not-allowed; opacity: .56; }
+:where(input,select,textarea) {
+  color: var(--ink);
+  background-color: var(--sf2);
+  border-color: var(--ln-strong);
+  accent-color: var(--ac);
+}
+:where(input,select,textarea)::placeholder { color: var(--mu); opacity: .82; }
+:where(input,select,textarea):focus-visible {
+  outline: 2px solid var(--ac) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--ac-soft);
+}
+:where(button,a,[role="button"]):focus-visible {
+  outline: 2px solid var(--ac) !important;
+  outline-offset: 3px;
+}
+table { border-color: var(--ln); }
+th { color: var(--mu); }
+tbody tr:nth-child(even) { background: color-mix(in srgb, var(--sf2) 38%, transparent); }
+tbody tr:hover { background: var(--ac-soft); }
+.notice { overflow-wrap: anywhere; }
+#fab {
+  box-shadow: 0 9px 24px -8px color-mix(in srgb, var(--ac) 58%, transparent), inset 0 1px 0 rgba(255,255,255,.22);
+}
+#mfMobNav, .mf-bnav, .mf-mob-nav {
+  padding-bottom: max(7px, env(safe-area-inset-bottom, 0px));
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+:root:not([data-theme="light"]) #mfMobNav,
+:root:not([data-theme="light"]) .mf-bnav,
+:root:not([data-theme="light"]) .mf-mob-nav {
+  background: rgba(10,19,32,.94);
+  border-top-color: rgba(160,180,205,.14);
+}
+:root[data-theme="light"] #mfMobNav,
+:root[data-theme="light"] .mf-bnav,
+:root[data-theme="light"] .mf-mob-nav {
+  background: rgba(255,255,255,.94);
+  border-top-color: rgba(24,43,67,.10);
+  box-shadow: 0 -8px 24px -18px rgba(22,42,67,.28);
+}
+@media (max-width: 640px) {
+  html { scroll-padding-top: 72px; }
+  .w { padding-inline: 12px; }
+  .c { border-radius: 15px; }
+  button, .btn, .chip, .pill { min-height: 38px; }
+  #fab { width: 48px; height: 48px; }
+  .tb { overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .c:hover, .bx:hover { border-color: var(--ln-strong); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

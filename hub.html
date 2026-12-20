@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
 <title>بوابة محفظتي وبصيرة</title>
-<script>window.APP_VER="v497";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v501";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -729,7 +729,7 @@ body.hub-lk #hubLockOverlay{display:flex}
 .hlk-go:disabled,.hlk-inp:disabled{opacity:.55;cursor:not-allowed}
 </style>
 <!-- HUB_LOCK_STYLE_END -->
-<style id="hub-obsidian-v497">:root:not([data-theme="light"]){--bg:#070c14!important;--sf:#0d1522!important;--sf2:#131f31!important;--ln:rgba(148,163,184,0.14)!important}:root:not([data-theme="light"]) body{background-color:#070c14!important;background-image:radial-gradient(900px 520px at 88% -6%,rgba(45,212,191,0.055),transparent 62%),radial-gradient(760px 460px at 10% 108%,rgba(99,102,241,0.045),transparent 62%)!important}</style></head>
+<style id="hub-obsidian-v500">:root:not([data-theme="light"]){--bg:#070c14!important;--sf:#0d1522!important;--sf2:#131f31!important;--ln:rgba(148,163,184,0.14)!important}:root:not([data-theme="light"]) body{background-color:#070c14!important;background-image:radial-gradient(900px 520px at 88% -6%,rgba(45,212,191,0.055),transparent 62%),radial-gradient(760px 460px at 10% 108%,rgba(99,102,241,0.045),transparent 62%)!important}</style><style id="hub-porcelain-v500">:root[data-theme="light"]{color-scheme:light;--bg:#f3f6fb!important;--sf:#ffffff!important;--sf2:#f6f8fc!important;--ink:#0f172a!important;--mu:#5b6b80!important;--ln:rgba(15,23,42,0.09)!important}:root[data-theme="light"] body{background-color:#f3f6fb!important;background-image:radial-gradient(900px 460px at 88% -8%,rgba(13,148,136,0.06),transparent 62%),radial-gradient(760px 400px at 10% 6%,rgba(79,70,229,0.045),transparent 58%)!important;color:#0f172a!important}</style></head>
 <body>
 <script>try{if(localStorage.getItem('wlt1_lock')&&!sessionStorage.getItem('wlt1_hub_unlocked'))document.body.classList.add('hub-lk');}catch(_){}</script>
 <div class="amb" aria-hidden="true">
@@ -846,7 +846,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./daily.html">
         <div class="app-ic dl">📋</div>
         <div class="app-bd">
-          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v4.97</bdi></span></div>
+          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v5.00</bdi></span></div>
           <p>الخلاصة التنفيذية، مؤشر الصحة، النسخ الموحّد، والتحليل الذكي.</p>
         </div>
         <span class="arr">‹</span>
@@ -854,7 +854,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v497</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v501</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -1530,7 +1530,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       Object.keys(data).sort().forEach(k=>{sorted[k]=data[k]});
       const cs=fnv1aHex(JSON.stringify(sorted));
       const payload={
-        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.97',
+        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v5.00',
         exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
         excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:cs,data
       };
@@ -2595,7 +2595,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
   }
   const todayStr = () => { const d=new Date(); return new Date(d.getTime()-6e4*d.getTimezoneOffset()).toISOString().slice(0,10); };
 
-  const APP_VER_LABEL='v4.97';
+  const APP_VER_LABEL='v5.00';
   const PBKDF2_EXPORT_ITER=600000;
   const PBKDF2_MIN_ITER=100000;
   const PBKDF2_MAX_ITER=2000000;
