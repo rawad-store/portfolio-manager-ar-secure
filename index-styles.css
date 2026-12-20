@@ -804,7 +804,7 @@ td,th{
 }
 
 
-/* === Unified Design System v503 (Obsidian Slate / Porcelain Fintech Slate) === */
+/* === Unified Design System v504 (Obsidian Slate / Porcelain Fintech Slate) === */
 :root{
   --ds-radius-sm:10px;
   --ds-radius-md:14px;
@@ -879,7 +879,7 @@ td,th{
   }
 }
 
-/* === Mobile & Pointer UX Polish merged into v503 (from visual upgrade 115) === */
+/* === Mobile & Pointer UX Polish merged into v504 (from visual upgrade 115) === */
 :root:not([data-theme="light"]) :is(#mfMobNav, .mf-bnav, .mf-mob-nav){
   background:rgba(10,19,32,0.94);
   border-top-color:rgba(148,163,184,0.14);
