@@ -639,7 +639,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .mf-empty-print,section:empty,div.card:empty{display:none!important}
 }
 
-/* === Daily Companion v4.61 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v4.65 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -754,7 +754,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 }
 
 
-/* === Pro Notification Reading Center v4.61 (Daily) === */
+/* === Pro Notification Reading Center v4.65 (Daily) === */
 #dlNotifSheet{background:rgba(2,6,23,.72)!important;}
 #dlNotifSheet .dl-ns-panel{
   border-radius:24px 24px 0 0!important;
@@ -897,7 +897,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   opacity:.95;background:rgba(244,63,94,.2);color:#fb7185;border-color:rgba(244,63,94,.4);
 }
 
-/* === Daily Companion v4.61 Tabbed Notification & Sync Center Layout === */
+/* === Daily Companion v4.65 Tabbed Notification & Sync Center Layout === */
 #dlNotifSheet .dl-ns-panel{
   height:min(86dvh,740px)!important;
   max-height:92dvh!important;
@@ -1486,7 +1486,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v465";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1556,7 +1556,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.61</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.65</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -1716,7 +1716,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.61</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.65</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -4010,7 +4010,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   function formatAiPlain(obj, meta) {
     if (!obj || typeof obj !== 'object') return String(obj || '');
     const lines = [
-      `🤖 التقرير التنفيذي الذكي (${meta.date} · ${meta.model} · موثوقية البيانات: ${obj.confidenceLevel || meta.dq})`,
+      `🤖 التقرير التنفيذي الذكي (${meta.date} · ${meta.model} · موثوقية البيانات: ${meta.dq || (typeof window.mfGetComputedConfidence==='function' ? window.mfGetComputedConfidence({}) : '') || obj.confidenceLevel || '—'})`,
       `الخلاصة التنفيذية: ${obj.executiveVerdict || '—'}`,
       `خطة السيولة والالتزامات: ${obj.liquidityPlan || '—'}`
     ];
@@ -4041,7 +4041,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const o = payload.structured;
       const sevCls = s => (s === 'عاجل' || s === 'عاجل الآن') ? 'dn' : (s === 'مهم' || s === 'اليوم') ? 'au' : 'ac';
       const dirCls = d => (d === 'زيادة' || d === 'تعزيز بحذر') ? 'up' : (d === 'تخفيف' || d === 'تخفيف جزئي') ? 'dn' : 'ac';
-      const dqCls = String(o.confidenceLevel || '').startsWith('عالية') ? 'up' : 'au';
+      const _calcConf = (payload && payload.dq) || (typeof window.mfGetComputedConfidence==='function' ? window.mfGetComputedConfidence({ warnings: (payload && payload.dqWarnings) || [] }) : '') || o.confidenceLevel || '—';
+      const dqCls = String(_calcConf).startsWith('عالية') ? 'up' : 'au';
 
       const decHtml = (Array.isArray(o.immediateDecisions) ? o.immediateDecisions : []).map((d, idx) => {
         const sc = sevCls(d.priority);
@@ -4086,7 +4087,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
             <div class="ai-card-head">
               <b>🎯 الخلاصة التنفيذية الشاملة</b>
               <div class="ai-meta">
-                <span class="badge ${dqCls}">موثوقية: ${esc(o.confidenceLevel || payload.dq || '—')}</span>
+                <span class="badge ${dqCls}">موثوقية محسوبة: ${esc(_calcConf)}</span>
                 <span>${esc(payload.model || '')} · ${esc(payload.time || '')}</span>
               </div>
             </div>
@@ -4149,7 +4150,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         confidenceLevel: { type: 'STRING', enum: ['عالية', 'متوسطة (بيانات تحتاج تحديث)', 'منخفضة (بيانات ناقصة)'] },
         immediateDecisions: {
           type: 'ARRAY',
-          description: 'قرارات عملية مرتبة بالأولوية (3 إلى 5 قرارات حاسمة).',
+          description: 'ملاحظات عملية مشروطة مرتبة بالأولوية (3 إلى 5 ملاحظات مشروطة بالبيانات والسيولة).',
           items: {
             type: 'OBJECT',
             required: ['priority', 'domain', 'decision', 'exactNumbers', 'impact'],
@@ -4465,7 +4466,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 })();
 </script>
 
-<!-- === Daily Companion v4.61 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v4.65 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -4475,7 +4476,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v4.61</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v4.65</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5043,7 +5044,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v4.61',
+        version: 'v4.65',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5272,7 +5273,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v4.61 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v4.65 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -5798,7 +5799,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
-<script id="mf-daily-ai-clear-v461">
+<script id="mf-daily-ai-clear-v465">
 (function(){
   function syncClear(){
     var out = document.getElementById('aiOut');
@@ -5879,7 +5880,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v4.61',
+      version: 'v4.65',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
@@ -5955,5 +5956,17 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
+
+<script id="mf-computed-confidence-v465">
+(function(){
+  'use strict';
+  window.mfGetComputedConfidence = function(opts){
+    if (window.mfDataQuality && typeof window.mfDataQuality.computeConfidence === 'function') {
+      return window.mfDataQuality.computeConfidence(opts || {});
+    }
+    return 'متوسطة (بيانات تحتاج تحديث)';
+  };
+})();
+</script>
 </body>
 </html>

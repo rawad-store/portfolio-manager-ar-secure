@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
 <title>بوابة محفظتي وبصيرة</title>
-<script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v465";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -846,7 +846,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./daily.html">
         <div class="app-ic dl">📋</div>
         <div class="app-bd">
-          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v4.61</bdi></span></div>
+          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v4.65</bdi></span></div>
           <p>الخلاصة التنفيذية، مؤشر الصحة، النسخ الموحّد، والتحليل الذكي.</p>
         </div>
         <span class="arr">‹</span>
@@ -854,7 +854,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v461</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v465</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -1528,7 +1528,7 @@ body.hub-lk #hubLockOverlay{display:flex}
       Object.keys(data).sort().forEach(k=>{sorted[k]=data[k]});
       const cs=fnv1aHex(JSON.stringify(sorted));
       const payload={
-        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.61',
+        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v4.65',
         exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
         excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:cs,data
       };
@@ -2558,6 +2558,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
       <button type="button" class="hbk-btn pri" id="hbkExpPlain">💾 تنزيل نسخة كاملة (JSON)</button>
       <button type="button" class="hbk-btn" id="hbkExpEnc">🔒 تنزيل نسخة مشفّرة (AES-256)</button>
       <button type="button" class="hbk-btn" id="hbkCopyBtn">📋 نسخ النسخة احتياطياً (للحافظة)</button>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;opacity:.9;margin:2px 0;cursor:pointer"><input type="checkbox" id="hbkReplaceAll"> استبدال كامل (مسح المفاتيح الغائبة من الملف مع حماية المفتاح وكلمة القفل)</label>
       <button type="button" class="hbk-btn" id="hbkRestoreBtn">⚡ استعادة مباشرة (مشفّرة أو عادية)</button>
       <button type="button" class="hbk-btn ghost" id="hbkDecBtn">🔓 فك التشفير إلى ملف JSON فقط</button>
       <button type="button" class="hbk-btn" id="hbkShareBtn" hidden>📤 مشاركة / حفظ الملف عبر الهاتف</button>
@@ -2590,7 +2591,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
   }
   const todayStr = () => { const d=new Date(); return new Date(d.getTime()-6e4*d.getTimezoneOffset()).toISOString().slice(0,10); };
 
-  const APP_VER_LABEL='v4.61';
+  const APP_VER_LABEL='v4.65';
   const PBKDF2_EXPORT_ITER=600000;
   const PBKDF2_MIN_ITER=100000;
   const PBKDF2_MAX_ITER=2000000;
@@ -2611,7 +2612,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
       return window.mfUnifiedBackup.isAllowedKey(k);
     }
     if(!k || k==='wlt1_lock' || k==='mf_daily_ai_key_v1' || /_notif_log_v\d+$/.test(k)) return false;
-    return /^(wlt1|mf_|bs_|basira_|dl_|u_flows)/.test(k);
+    return false;
   }
   function validateJsonKey(k, rawVal){
     const needsObj = (k==='wlt1' || k==='basira_egx_state_v1');
@@ -2857,10 +2858,21 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
         if(!confirm(summary)){
           return setMsg('تم إلغاء الاستعادة',false);
         }
+        // Optional full replace (unchecked by default for safety)
+        const replaceChk=document.getElementById('hbkReplaceAll');
+        const replaceAll=!!(replaceChk&&replaceChk.checked);
+        const allowList=(window.mfUnifiedBackup&&Array.isArray(window.mfUnifiedBackup.KEYS))?window.mfUnifiedBackup.KEYS:[];
+        const removeKeys=replaceAll?allowList.filter(k=>keys.indexOf(k)===-1&&k!=='mf_daily_ai_key_v1'&&k!=='wlt1_lock'&&!/_notif_log_v\d+$/.test(k)&&k!=='lastRestore'&&localStorage.getItem(k)!==null):[];
+        if(replaceAll&&removeKeys.length){
+          if(!confirm('وضع الاستبدال الكامل مفعّل: سيتم أيضاً مسح '+removeKeys.length+' مفتاحاً غير موجود في ملف النسخة (مع إبقاء مفتاح Gemini وكلمة القفل). هل تريد المتابعة؟')){
+            return setMsg('تم إلغاء الاستعادة',false);
+          }
+        }
         // Atomic snapshot before writing
         const snapshot=new Map();
         const touched=[];
         keys.forEach(k=>{ snapshot.set(k, localStorage.getItem(k)); });
+        removeKeys.forEach(k=>{ snapshot.set(k, localStorage.getItem(k)); });
         snapshot.set('lastRestore', localStorage.getItem('lastRestore'));
         try{
           for(let i=0;i<keys.length;i++){
@@ -2868,6 +2880,11 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
             const v=typeof data[k]==='string'?data[k]:JSON.stringify(data[k]);
             localStorage.setItem(k,v);
             touched.push(k);
+          }
+          for(let i=0;i<removeKeys.length;i++){
+            const rk=removeKeys[i];
+            localStorage.removeItem(rk);
+            touched.push(rk);
           }
           localStorage.setItem('lastRestore',String(Date.now()));
           touched.push('lastRestore');
@@ -2998,7 +3015,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
       pageLabel: 'بوابة محفظتي وبصيرة التنفيذية',
       title: 'المحلل الذكي الموحد للبوابة (Gemini)',
       subtitle: 'يجمع قراءة الثروة والسيولة والزكاة والأسهم وحركة السوق لإصدار قرارات وتنبيهات البوابة بأدق أرقام.',
-      focusPrompt: 'قدّم خلاصة تنفيذية تربط إجمالي الثروة، توزيع الفئات الـ7، الزكاة المتبقية، تركز الأسهم (سقف 30%)، ونبض السوق مع أولويات فورية حاسمة.',
+      focusPrompt: 'قدّم خلاصة تنفيذية تربط إجمالي الثروة، توزيع الفئات الـ7، الزكاة المتبقية، تركز الأسهم (سقف 30%)، ونبض السوق مع أولويات فورية مشروطة.',
       targetSelector: '.tools-card, .health-card, main',
       position: 'after',
       buildExtraContext: function(){
