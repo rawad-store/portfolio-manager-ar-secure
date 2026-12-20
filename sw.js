@@ -1,4 +1,4 @@
-/* محفظتي وبوابة الثروة — Service Worker v488
+/* محفظتي وبوابة الثروة — Service Worker v495
  * استراتيجية العمل:
  *  - الصفحات (HTML): الشبكة أولاً مع مهلة قصيرة ثم النسخة المحفوظة عند انقطاع الاتصال.
  *  - الملفات الثابتة المحلية (CSS/JS/أيقونات): من الذاكرة فوراً مع تحديثها في الخلفية.
@@ -8,8 +8,8 @@
  * SW_ACTIVATED, SW_SHELL_REFRESHED, SW_VERSION.
  */
 'use strict';
-const VERSION = 'v488';
-const CACHE = 'mahfazati-pro-shell-v488';
+const VERSION = 'v495';
+const CACHE = 'mahfazati-pro-shell-v495';
 const PREFIX = 'mahfazati-pro-shell-';
 const LABEL = VERSION;
 const SHELL = [
@@ -97,7 +97,12 @@ async function networkFirst(request) {
   const timer = setTimeout(function () { ctrl.abort(); }, NAV_TIMEOUT_MS);
   try {
     const res = await fetch(request, { signal: ctrl.signal });
-    if (res && res.ok) cache.put(normNavReq(request), res.clone()).catch(function () {});
+    if (res && res.ok) {
+      cache.put(normNavReq(request), res.clone()).catch(function () {});
+      return res;
+    }
+    const stale = await cache.match(request, { ignoreSearch: true });
+    if (stale) return stale;
     return res;
   } catch (_) {
     const hit = await cache.match(request, { ignoreSearch: true });
@@ -105,6 +110,29 @@ async function networkFirst(request) {
     const home = await cache.match(abs('./hub.html')) || await cache.match(abs('./index.html')) || await cache.match(abs('./'));
     if (home) return home;
     return new Response('<!doctype html><meta charset="utf-8"><title>غير متصل</title><body dir="rtl" style="font-family:sans-serif;padding:2rem">لا يوجد اتصال بالإنترنت ولا نسخة محفوظة بعد. افتح التطبيق مرة واحدة أثناء الاتصال.</body>', { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function networkFirstAsset(request) {
+  const cache = await caches.open(CACHE);
+  const ctrl = new AbortController();
+  const timer = setTimeout(function () { ctrl.abort(); }, 3000);
+  try {
+    const res = await fetch(request, { signal: ctrl.signal });
+    if (res && res.ok) {
+      const cleanUrl = request.url.split('#')[0].split('?')[0];
+      cache.put(cleanUrl, res.clone()).catch(function () {});
+      return res;
+    }
+    const stale = await cache.match(request, { ignoreSearch: true });
+    if (stale) return stale;
+    return res;
+  } catch (_) {
+    const hit = await cache.match(request, { ignoreSearch: true });
+    if (hit) return hit;
+    return Response.error();
   } finally {
     clearTimeout(timer);
   }
@@ -146,6 +174,10 @@ self.addEventListener('fetch', function (event) {
   if (url.origin === self.location.origin) {
     if (url.pathname.endsWith('/sw.js')) return;
     if (req.mode === 'navigate' || /\.html?$/.test(url.pathname) || url.pathname.endsWith('/')) { event.respondWith(networkFirst(req)); return; }
+    if (/\.(js|css)$/i.test(url.pathname) && !/(?:vendor-chart\.js|tailwind\.min\.css)$/i.test(url.pathname)) {
+      event.respondWith(networkFirstAsset(req));
+      return;
+    }
     event.respondWith(staleWhileRevalidate(req, event));
     return;
   }

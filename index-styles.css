@@ -614,3 +614,31 @@ td,th{
 .qe-acts button[data-a="qx"]{
   grid-column:1 / -1;
 }
+
+/* v491: Fix stretched .txb badge & orphan amount cell before .mf-act-cell in mobile card view */
+@media (max-width: 640px){
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:not(:first-child):not(.mf-act-cell):not(.mf-num-cell){
+    align-items:flex-start !important;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td .txb{
+    align-self:flex-start !important;
+    width:fit-content !important;
+    max-width:100% !important;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:nth-child(even):has(+ td.mf-act-cell){
+    grid-column:1 / -1 !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:10px !important;
+    padding:10px 12px !important;
+    border-radius:12px !important;
+    border:1px solid color-mix(in srgb,var(--ac) 28%,var(--ln-strong)) !important;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--ac-soft) 45%,transparent),color-mix(in srgb,var(--sf2) 55%,transparent)) !important;
+    direction:rtl !important;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:nth-child(even):has(+ td.mf-act-cell)::before{
+    width:auto !important;
+    margin-bottom:0 !important;
+  }
+}
