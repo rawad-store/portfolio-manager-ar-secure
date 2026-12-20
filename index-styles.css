@@ -804,7 +804,7 @@ td,th{
 }
 
 
-/* === Unified Design System v506 (Obsidian Slate / Porcelain Fintech Slate) === */
+/* === Unified Design System v507 (Obsidian Slate / Porcelain Fintech Slate) === */
 :root{
   --ds-radius-sm:10px;
   --ds-radius-md:14px;
@@ -879,7 +879,7 @@ td,th{
   }
 }
 
-/* === Mobile & Pointer UX Polish merged into v506 (from visual upgrade 115) === */
+/* === Mobile & Pointer UX Polish merged into v507 (from visual upgrade 115) === */
 :root:not([data-theme="light"]) :is(#mfMobNav, .mf-bnav, .mf-mob-nav){
   background:rgba(10,19,32,0.94);
   border-top-color:rgba(148,163,184,0.14);
@@ -898,4 +898,39 @@ td,th{
 @media (hover:hover) and (pointer:fine){
   :is(.c, .bx):hover{border-color:rgba(45,212,191,0.28)}
   :root[data-theme="light"] :is(.c, .bx):hover{border-color:rgba(15,118,110,0.24)}
+}
+
+/* === Print & PDF Excellence v507 === */
+@media print{
+  @page{size:A4;margin:10mm}
+  html,body{height:auto !important;min-height:0 !important;overflow:visible !important}
+  #app{padding-bottom:0 !important;margin-bottom:0 !important}
+  .c,section.c{
+    break-inside:auto !important;
+    page-break-inside:auto !important;
+    margin-bottom:10px !important;
+  }
+  .k,.kpi,.an-chart-box,.tb tr,tbody tr{
+    break-inside:avoid !important;
+    page-break-inside:avoid !important;
+  }
+  h1,h2,h3,.ct,summary{
+    break-after:avoid !important;
+    page-break-after:avoid !important;
+  }
+  .tb table{
+    width:100% !important;
+    table-layout:auto !important;
+    font-size:10.5px !important;
+  }
+  .tb th,.tb td{
+    padding:5px 6px !important;
+    word-break:normal !important;
+    overflow-wrap:normal !important;
+  }
+  .tb td.n,.tb td.num,.tb td.val,.tb th.n,.tb td:not(:first-child):not(:last-child){
+    white-space:nowrap !important;
+    font-variant-numeric:tabular-nums !important;
+  }
+  #app > *:empty{display:none !important}
 }
