@@ -554,3 +554,21 @@ td,th{
     font-size:10.8px;
   }
 }
+
+/* v468: tx-log card action buttons tap fix */
+.tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row):has(.mf-act-cell):active{
+  transform:none !important;
+}
+.tb[data-mf-view="cards"] > table > tbody > tr > td.mf-act-cell{
+  position:relative !important;
+  z-index:2 !important;
+  pointer-events:auto !important;
+}
+.tb[data-mf-view="cards"] > table > tbody > tr > td.mf-act-cell button{
+  position:relative !important;
+  z-index:3 !important;
+  pointer-events:auto !important;
+  touch-action:manipulation !important;
+  min-height:38px !important;
+  padding:6px 14px !important;
+}

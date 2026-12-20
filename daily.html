@@ -264,7 +264,7 @@ button:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .k:hover{transform:translateY(-2px);border-color:var(--bd);box-shadow:var(--sh-sm)}
 .k::after{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:3.5px;background:var(--ac);opacity:.85}
 .k.k-au::after{background:var(--au)}.k.k-up::after{background:var(--up)}.k.k-dn::after{background:var(--dn)}
-.k-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.k-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
 .k small{font-size:11.5px;color:var(--mu);font-weight:600}
 .k-ic{font-size:14px;opacity:.82}
 .k b{font-size:17.5px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
@@ -272,7 +272,7 @@ button:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .k.is-click{cursor:pointer;user-select:none}
 .k.is-click:active{transform:translateY(0) scale(.99)}
 .k.is-open{border-color:var(--ac);background:linear-gradient(155deg,var(--sf2),rgba(45,212,191,.09));box-shadow:0 0 0 1px rgba(45,212,191,.28),var(--sh-sm)}
-.k-chev{font-size:10px;font-weight:700;color:var(--mu);padding:2px 7px;border-radius:999px;background:rgba(148,163,184,.12);transition:color .2s ease,background .2s ease,transform .2s ease;display:inline-flex;align-items:center;gap:3px}
+.k-chev{font-size:10px;font-weight:700;color:var(--mu);padding:3px 9px;border-radius:999px;background:rgba(148,163,184,.12);transition:color .2s ease,background .2s ease,transform .2s ease;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0;line-height:1.2}
 .k.is-click:hover .k-chev{color:var(--ac);background:rgba(45,212,191,.14)}
 .k.is-open .k-chev{color:var(--bg);background:var(--ac)}
 .kpi-drawer{
@@ -641,7 +641,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .mf-empty-print,section:empty,div.card:empty{display:none!important}
 }
 
-/* === Daily Companion v4.66 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v4.68 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -756,7 +756,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 }
 
 
-/* === Pro Notification Reading Center v4.66 (Daily) === */
+/* === Pro Notification Reading Center v4.68 (Daily) === */
 #dlNotifSheet{background:rgba(2,6,23,.72)!important;}
 #dlNotifSheet .dl-ns-panel{
   border-radius:24px 24px 0 0!important;
@@ -899,7 +899,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   opacity:.95;background:rgba(244,63,94,.2);color:#fb7185;border-color:rgba(244,63,94,.4);
 }
 
-/* === Daily Companion v4.66 Tabbed Notification & Sync Center Layout === */
+/* === Daily Companion v4.68 Tabbed Notification & Sync Center Layout === */
 #dlNotifSheet .dl-ns-panel{
   height:min(86dvh,740px)!important;
   max-height:92dvh!important;
@@ -1488,7 +1488,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v466";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v468";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1558,7 +1558,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.66</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v4.68</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -1718,7 +1718,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.66</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v4.68</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -2265,7 +2265,10 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         dayPnl, dayPct: prevMv > 0 ? (dayPnl / prevMv) * 100 : null, prevMv, winnersCount, losersCount,
         cashPct: bTot > 0 ? (bCash / bTot) * 100 : 0,
         lim, over, effStocks, topHoldings, alertsHit, movers, flowSummary, flowSessions,
-        deposited: num(b.capital && (b.capital.deposited ?? b.capital.initial ?? b.capital.netDeposited)),
+        deposited: num(b.capital && (b.capital.deposited ?? b.capital.initial ?? b.capital.netDeposited)) || (num(b.capital && b.capital.ops) + num(b.capital && b.capital.monthly)),
+        divs: num(b.capital && b.capital.divs),
+        fees: num(b.capital && b.capital.fees),
+        purif: num(b.capital && b.capital.purif),
         realizedPnl: num(b.capital && (b.capital.realizedPnl ?? b.capital.realized)),
         liveAgeMin: liveMs > 0 ? Math.round((Date.now() - liveMs) / 60000) : null,
         updatedAt: num(b.updatedAt),
@@ -3300,8 +3303,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         id: 'basira', cls: rep.bs.pnl >= 0 ? 'k-up' : 'k-dn', ic: '📈', title: 'محفظة البورصة (بصيرة)',
         val: `${fmt(rep.bs.total)} ج.م`, valCls: '',
         subs: [
-          `<span class="k-sub ${pnlCls}">تراكمي: ${fmtSg(rep.bs.pnl)} (${fmtSgPct(rep.bs.pnlPct, 1)})</span>`,
-          `<span class="k-sub ${dayCls}">${rep.bs.dayPct !== null ? `اليوم: ${fmtSg(rep.bs.dayPnl)} (${fmtSgPct(rep.bs.dayPct, 2)}) · كاش ${fmtPct(rep.bs.cashPct, 1)}` : `كاش الوساطة: ${fmtPct(rep.bs.cashPct, 1)}`}</span>`
+          `<span class="k-sub ${pnlCls}">تراكمي: <bdi dir="ltr" style="white-space:nowrap">${fmtSg(rep.bs.pnl)} (${fmtSgPct(rep.bs.pnlPct, 1)})</bdi></span>`,
+          `<span class="k-sub ${dayCls}">${rep.bs.dayPct !== null ? `اليوم: <bdi dir="ltr" style="white-space:nowrap">${fmtSg(rep.bs.dayPnl)} (${fmtSgPct(rep.bs.dayPct, 2)})</bdi> · كاش <bdi dir="ltr" style="white-space:nowrap">${fmtPct(rep.bs.cashPct, 1)}</bdi>` : `كاش الوساطة: <bdi dir="ltr" style="white-space:nowrap">${fmtPct(rep.bs.cashPct, 1)}</bdi>`}</span>`
         ]
       },
       {
@@ -3367,8 +3370,9 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         ['رأس المال المودع', bs.deposited > 0 ? `${fmt(bs.deposited)} ج.م` : 'غير محدد', ''],
         ['ربح/خسارة غير محققة', `${fmtSg(bs.pnl)} ج.م`, bs.pnl >= 0 ? 'up' : 'dn'],
         ['ربح/خسارة محققة', `${fmtSg(bs.realizedPnl)} ج.م`, bs.realizedPnl >= 0 ? 'up' : 'dn'],
+        ['التوزيعات / التطهير والعمولات', `${fmt(bs.divs)} / ${fmt(bs.fees + bs.purif)} ج.م`, ''],
         ['عدد الأسهم / التنويع', `${bs.holdingsCount} أسهم · ${fmt(bs.effStocks, 1)} فعلي`, ''],
-        ['أكبر وزن سهمي', topH ? `${esc(topH.sym)} (${fmtPct(topH.w, 1)})` : '—', topH && topH.w > bs.lim ? 'dn' : '']
+        ['أكبر وزن سهمي', topH ? `<bdi dir="ltr">${esc(topH.sym)} (${fmtPct(topH.w, 1)})</bdi>` : '—', topH && topH.w > bs.lim ? 'dn' : '']
       ];
       acts = [
         `<button type="button" class="btn" data-jump-sec="#secStocks">📈 نبض الأسهم الفردية ↓</button>`,
@@ -4335,7 +4339,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         '2) يُمنع منعاً باتاً اختلاق أي رقم أو سعر أو نسبة غير موجودة في البيانات المرفقة.',
         '3) قدّم في immediateDecisions ملاحظات مشروطة ومقترحات مرتبة بالأولوية بأرقامها الدقيقة (لا تصفها بأنها قرارات حاسمة).',
         '4) أعطِ الأولوية القصوى لحماية الزكاة المتبقية وغطاء 3 أقساط عقار قبل اقتراح أي استثمار أو ضخ للفائض.',
-        '5) في stockByStockActions قيّم الأسهم المتجاوزة للسقف أو التي ضربت تنبيه السعر أو تحركت بحدة مع تحديد السعر/الكمية.',
+        '5) في stockByStockActions قيّم جميع الأسهم الموجودة في المحفظة (كل سهم بقرار موجز ومحدد) مع إعطاء أولوية وتفصيل أكبر للأسهم المتجاوزة للسقف أو التي ضربت تنبيه السعر أو تحركت بحدة.',
         '6) في marketPulseVerdict اربط اتجاه EGX30 وزخم الأجانب/العرب/المصريين بأداء محفظتك مقابل المؤشر (Alpha).',
         '7) إذا احتوت dataQuality.warnings على تحذيرات، اعكس ذلك في confidenceLevel ونبّه لعدم البناء على أسعار قديمة.',
         '8) اكتب بالعربية الفصحى الخالصة فقط دون إدخال كلمات إنجليزية (باستثناء رموز الأسهم مثل AMOC أو مؤشر EGX30)، وبيّن الترابط بين السيولة والادخار الشهري وتوازن الفئات.',
@@ -4371,7 +4375,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         }
       }
       const nowTime = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }).format(new Date());
-      const payload = { date: rep.today, time: nowTime, model: usedModel, dq: rep.dataQuality.level, fp: reportFingerprint(rep), structured };
+      const payload = { date: rep.today, time: nowTime, ts: Date.now(), model: usedModel, dq: rep.dataQuality.level, fp: reportFingerprint(rep), structured };
       renderAiResult(payload);
       try { localStorage.setItem(AI_LAST_STORE, JSON.stringify(payload)); } catch (_) {}
       if (aiModeBadge) aiModeBadge.textContent = 'Gemini تلقائي ✓';
@@ -4411,7 +4415,14 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       return;
     }
     const prevAi = readJson(AI_LAST_STORE);
-    if (prevAi && prevAi.date === rep.today && prevAi.fp === fp && prevAi.structured) {
+    const AI_STALE_MS = 2 * 60 * 60 * 1000;
+    const AI_PARTIAL_COOLDOWN_MS = 15 * 60 * 1000;
+    const prevTs = Number(prevAi && prevAi.ts) || 0;
+    const prevAgeMs = prevTs > 0 ? (Date.now() - prevTs) : Infinity;
+    const prevStocksLen = prevAi && prevAi.structured && Array.isArray(prevAi.structured.stockByStockActions) ? prevAi.structured.stockByStockActions.length : 0;
+    const holdingsCnt = Number(rep.bs && rep.bs.holdingsCount) || 0;
+    const isPartial = holdingsCnt >= 4 && prevStocksLen < holdingsCnt && prevAgeMs > AI_PARTIAL_COOLDOWN_MS;
+    if (prevAi && prevAi.date === rep.today && prevAi.fp === fp && prevAi.structured && prevAgeMs < AI_STALE_MS && !isPartial) {
       if (aiModeBadge) aiModeBadge.textContent = 'Gemini محدث ✓';
       renderAiResult(prevAi);
       return;
@@ -4468,7 +4479,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 })();
 </script>
 
-<!-- === Daily Companion v4.66 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v4.68 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -4478,7 +4489,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v4.66</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v4.68</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5046,7 +5057,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v4.66',
+        version: 'v4.68',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5275,7 +5286,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v4.66 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v4.68 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -5801,7 +5812,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
-<script id="mf-daily-ai-clear-v466">
+<script id="mf-daily-ai-clear-v468">
 (function(){
   function syncClear(){
     var out = document.getElementById('aiOut');
@@ -5882,7 +5893,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v4.66',
+      version: 'v4.68',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
@@ -5959,7 +5970,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 </script>
 
 
-<script id="mf-computed-confidence-v466">
+<script id="mf-computed-confidence-v468">
 (function(){
   'use strict';
   window.mfGetComputedConfidence = function(opts){
