@@ -1,4 +1,4 @@
-/* محفظتي وبوابة الثروة — Service Worker v504
+/* بصيرة — البورصة المصرية — Service Worker v251
  * استراتيجية العمل:
  *  - الصفحات (HTML): الشبكة أولاً مع مهلة قصيرة ثم النسخة المحفوظة عند انقطاع الاتصال.
  *  - الملفات الثابتة المحلية (CSS/JS/أيقونات): من الذاكرة فوراً مع تحديثها في الخلفية.
@@ -8,30 +8,29 @@
  * SW_ACTIVATED, SW_SHELL_REFRESHED, SW_VERSION.
  */
 'use strict';
-const VERSION = 'v504';
-const CACHE = 'mahfazati-pro-shell-v504';
-const PREFIX = 'mahfazati-pro-shell-';
+const VERSION = 'v251';
+const CACHE = 'basira-egx-shell-v251';
+const PREFIX = 'basira-egx-shell-';
 const LABEL = VERSION;
 const SHELL = [
   "./",
-  "./hub.html",
   "./index.html",
-  "./daily.html",
-  "./journal.html",
-  "./real_return.html",
-  "./index-styles.css",
+  "./basira-styles.css",
+  "./tailwind.min.css",
   "./shared-format.js",
+  "./app.js",
+  "./sync.js",
+  "./backups.js",
+  "./flows.js",
+  "./alerts.js",
   "./vendor-chart.js",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-maskable-512.png",
-  "./manifest.webmanifest", "./manifest-mahfazati.webmanifest", "./manifest-daily.webmanifest",
-  "./hub-icon-192.png",
-  "./hub-icon-512.png",
-  "./hub-icon-maskable-512.png",
-  "./apple-touch-icon.png"
+  "./manifest.webmanifest",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon.png"
 ];
-const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'cdn.tailwindcss.com'];
+const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 const NAV_TIMEOUT_MS = 4000;
 let lastRefreshNote = 0;
 function abs(u) { return new URL(u, self.location.href).href; }
@@ -107,7 +106,7 @@ async function networkFirst(request) {
   } catch (_) {
     const hit = await cache.match(request, { ignoreSearch: true });
     if (hit) return hit;
-    const home = await cache.match(abs('./hub.html')) || await cache.match(abs('./index.html')) || await cache.match(abs('./'));
+    const home = await cache.match(abs('./index.html')) || await cache.match(abs('./'));
     if (home) return home;
     return new Response('<!doctype html><meta charset="utf-8"><title>غير متصل</title><body dir="rtl" style="font-family:sans-serif;padding:2rem">لا يوجد اتصال بالإنترنت ولا نسخة محفوظة بعد. افتح التطبيق مرة واحدة أثناء الاتصال.</body>', { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   } finally {
