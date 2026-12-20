@@ -803,141 +803,99 @@ td,th{
   border-bottom-color:rgba(15,23,42,0.09) !important;
 }
 
-/* =====================================================================
-   v501 — Premium Fintech Design System
-   Layered visual refinement. Existing component classes and JS contracts
-   are intentionally preserved; this layer only styles presentation.
-   ===================================================================== */
-:root:not([data-theme="light"]) {
-  color-scheme: dark;
-  --bg: #080f1a;
-  --sf: #101b2a;
-  --sf2: #162437;
-  --card: #101b2a;
-  --ink: #edf4fb;
-  --ink2: #c1cfdf;
-  --mu: #91a2b8;
-  --ac: #35c6b2;
-  --ac-ink: #062522;
-  --ac-soft: rgba(53,198,178,.13);
-  --up: #34d399;
-  --dn: #fb7185;
-  --au: #f2c879;
-  --ln: rgba(160,180,205,.13);
-  --ln-strong: rgba(160,180,205,.23);
+
+/* === Unified Design System v503 (Obsidian Slate / Porcelain Fintech Slate) === */
+:root{
+  --ds-radius-sm:10px;
+  --ds-radius-md:14px;
+  --ds-radius-lg:18px;
+  --ds-radius-pill:999px;
+  --ds-ease:cubic-bezier(0.22,1,0.36,1);
+  --ds-focus-ring:rgba(45,212,191,0.72);
+  --ds-focus-glow:0 0 0 3px rgba(45,212,191,0.18);
+  --ds-th-bg:#101a2a;
+  --ds-th-ink:#94a3b8;
+  --ds-row-hover:rgba(45,212,191,0.055);
+  --ds-empty-bg:rgba(19,31,49,0.62);
+  --ds-empty-border:rgba(148,163,184,0.22);
+  --ds-shadow-card:0 1px 0 rgba(255,255,255,0.03) inset, 0 12px 30px -18px rgba(2,6,23,0.72);
+  --ds-shadow-elev:0 18px 42px -20px rgba(2,6,23,0.85);
 }
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f2f5fa;
-  --sf: #ffffff;
-  --sf2: #f7f9fc;
-  --card: #ffffff;
-  --ink: #142235;
-  --ink2: #34465c;
-  --mu: #5b6b80;
-  --ac: #0f766e;
-  --ac-ink: #ffffff;
-  --ac-soft: rgba(8,127,120,.09);
-  --up: #087a55;
-  --dn: #c0264b;
-  --au: #98600a;
-  --ln: rgba(24,43,67,.10);
-  --ln-strong: rgba(24,43,67,.17);
+:root[data-theme="light"]{
+  --ds-focus-ring:rgba(15,118,110,0.78);
+  --ds-focus-glow:0 0 0 3px rgba(15,118,110,0.16);
+  --ds-th-bg:#f1f5fb;
+  --ds-th-ink:#475569;
+  --ds-row-hover:rgba(15,118,110,0.055);
+  --ds-empty-bg:#f8fafc;
+  --ds-empty-border:rgba(15,23,42,0.14);
+  --ds-shadow-card:0 1px 2px rgba(15,23,42,0.04), 0 10px 26px -16px rgba(15,23,42,0.10);
+  --ds-shadow-elev:0 14px 34px -18px rgba(15,23,42,0.16);
 }
-html { color-scheme: dark; scroll-behavior: smooth; }
-body {
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  background-color: var(--bg);
-  transition: background-color .22s ease, color .22s ease;
+:is(button, a, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible{
+  outline:2px solid var(--ds-focus-ring);
+  outline-offset:2px;
+  box-shadow:var(--ds-focus-glow);
 }
-::selection { background: rgba(20,184,166,.24); color: inherit; }
-:where(.w) { isolation: isolate; }
-:where(.c,.hero,.k,.bx,.mf-v3-card,.mf-sec-card,.mf-ns-box,.sheet,.sh) {
-  border-color: var(--ln);
+.tb thead th{
+  background:var(--ds-th-bg);
+  color:var(--ds-th-ink);
+  font-weight:700;
+  letter-spacing:0.01em;
 }
-.c, .bx, .mf-v3-card {
-  box-shadow: 0 8px 24px -18px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.025);
+.tb tbody tr:not(.mf-grp-row){
+  transition:background-color 140ms var(--ds-ease);
 }
-:root[data-theme="light"] .c,
-:root[data-theme="light"] .bx,
-:root[data-theme="light"] .mf-v3-card {
-  box-shadow: 0 5px 18px -14px rgba(22,42,67,.18), 0 1px 2px rgba(22,42,67,.035);
+@media (hover:hover){
+  .tb:not([data-mf-view="cards"]) tbody tr:not(.mf-grp-row):hover{
+    background:var(--ds-row-hover);
+  }
 }
-.hero {
-  border: 1px solid color-mix(in srgb, var(--ac) 20%, var(--ln));
-  background: linear-gradient(135deg, color-mix(in srgb, var(--ac-soft) 90%, var(--sf)), var(--sf));
+:is(.empty, .mf-empty){
+  background:var(--ds-empty-bg);
+  border:1px dashed var(--ds-empty-border);
+  border-radius:var(--ds-radius-md);
+  padding:20px 16px;
+  text-align:center;
+  line-height:1.7;
 }
-.hero:after { border-color: color-mix(in srgb, var(--ac) 12%, transparent); }
-.k { background: color-mix(in srgb, var(--sf2) 72%, transparent); }
-:root[data-theme="light"] .k { background: #f8fafd; }
-nav { background: color-mix(in srgb, var(--sf) 92%, transparent); }
-nav button.on, nav button.active,
-#tabs button.on, #tabs button.active {
-  background: var(--ac-soft);
-  color: var(--ac);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 22%, transparent);
+:is(.num, .n, .val, td.n, .kpi .v){
+  font-variant-numeric:tabular-nums;
 }
-button, .btn, .pill, .chip, input, select, textarea {
-  transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+@media (max-width:640px){
+  :is(.mf-tbl-seg button, .tb .btn, .tb button){
+    min-height:40px;
+  }
+  #mfMobNav{
+    padding-bottom:max(8px, env(safe-area-inset-bottom));
+  }
 }
-button:not(:disabled):active { transform: translateY(1px); }
-button:disabled { cursor: not-allowed; opacity: .56; }
-:where(input,select,textarea) {
-  color: var(--ink);
-  background-color: var(--sf2);
-  border-color: var(--ln-strong);
-  accent-color: var(--ac);
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after{
+    scroll-behavior:auto !important;
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+  }
 }
-:where(input,select,textarea)::placeholder { color: var(--mu); opacity: .82; }
-:where(input,select,textarea):focus-visible {
-  outline: 2px solid var(--ac) !important;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 3px var(--ac-soft);
+
+/* === Mobile & Pointer UX Polish merged into v503 (from visual upgrade 115) === */
+:root:not([data-theme="light"]) :is(#mfMobNav, .mf-bnav, .mf-mob-nav){
+  background:rgba(10,19,32,0.94);
+  border-top-color:rgba(148,163,184,0.14);
 }
-:where(button,a,[role="button"]):focus-visible {
-  outline: 2px solid var(--ac) !important;
-  outline-offset: 3px;
+:root[data-theme="light"] :is(#mfMobNav, .mf-bnav, .mf-mob-nav){
+  background:rgba(255,255,255,0.94);
+  border-top-color:rgba(15,23,42,0.09);
+  box-shadow:0 -8px 24px -18px rgba(15,23,42,0.22);
 }
-table { border-color: var(--ln); }
-th { color: var(--mu); }
-tbody tr:nth-child(even) { background: color-mix(in srgb, var(--sf2) 38%, transparent); }
-tbody tr:hover { background: var(--ac-soft); }
-.notice { overflow-wrap: anywhere; }
-#fab {
-  box-shadow: 0 9px 24px -8px color-mix(in srgb, var(--ac) 58%, transparent), inset 0 1px 0 rgba(255,255,255,.22);
+@media (max-width:640px){
+  html{scroll-padding-top:72px}
+  .w{padding-inline:12px}
+  .c{border-radius:15px}
+  .tb{overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
 }
-#mfMobNav, .mf-bnav, .mf-mob-nav {
-  padding-bottom: max(7px, env(safe-area-inset-bottom, 0px));
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-}
-:root:not([data-theme="light"]) #mfMobNav,
-:root:not([data-theme="light"]) .mf-bnav,
-:root:not([data-theme="light"]) .mf-mob-nav {
-  background: rgba(10,19,32,.94);
-  border-top-color: rgba(160,180,205,.14);
-}
-:root[data-theme="light"] #mfMobNav,
-:root[data-theme="light"] .mf-bnav,
-:root[data-theme="light"] .mf-mob-nav {
-  background: rgba(255,255,255,.94);
-  border-top-color: rgba(24,43,67,.10);
-  box-shadow: 0 -8px 24px -18px rgba(22,42,67,.28);
-}
-@media (max-width: 640px) {
-  html { scroll-padding-top: 72px; }
-  .w { padding-inline: 12px; }
-  .c { border-radius: 15px; }
-  button, .btn, .chip, .pill { min-height: 38px; }
-  #fab { width: 48px; height: 48px; }
-  .tb { overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
-}
-@media (hover: hover) and (pointer: fine) {
-  .c:hover, .bx:hover { border-color: var(--ln-strong); }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+@media (hover:hover) and (pointer:fine){
+  :is(.c, .bx):hover{border-color:rgba(45,212,191,0.28)}
+  :root[data-theme="light"] :is(.c, .bx):hover{border-color:rgba(15,118,110,0.24)}
 }

@@ -641,7 +641,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .mf-empty-print,section:empty,div.card:empty{display:none!important}
 }
 
-/* === Daily Companion v5.00 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v5.03 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -756,7 +756,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 }
 
 
-/* === Pro Notification Reading Center v5.00 (Daily) === */
+/* === Pro Notification Reading Center v5.03 (Daily) === */
 #dlNotifSheet{background:rgba(2,6,23,.72)!important;}
 #dlNotifSheet .dl-ns-panel{
   border-radius:24px 24px 0 0!important;
@@ -899,7 +899,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   opacity:.95;background:rgba(244,63,94,.2);color:#fb7185;border-color:rgba(244,63,94,.4);
 }
 
-/* === Daily Companion v5.00 Tabbed Notification & Sync Center Layout === */
+/* === Daily Companion v5.03 Tabbed Notification & Sync Center Layout === */
 #dlNotifSheet .dl-ns-panel{
   height:min(86dvh,740px)!important;
   max-height:92dvh!important;
@@ -1488,7 +1488,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v501";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v503";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1558,7 +1558,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v5.00</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v5.03</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -1718,7 +1718,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v5.00</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v5.03</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -2071,7 +2071,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       syncTs = Number(localStorage.getItem('mf_basira_sync_ts') || 0);
     }
 
-    let mf = { has: false, total: 0, netWorth: 0, freeBuffer: 0, re3Mo: 0, usd: 0, oz: 0, gp: 0, gp21: 0, goldGrams: 0, goldV: 0, egxApp: 0, egxMv: 0, egxCash: 0, certV: 0, crV: 0, crUsd: 0, cash: 0, cashItems: [], re: 0, zkBase: 0, zkPaid: 0, zkRem: 0, zkDue: '', zkDays: null, reLiab: 0, reMo: 0, reN: 0, pdAge: null, sdAge: null, cdAge: null, bkDays: lastBkMs ? Math.round((Date.now() - lastBkMs) / 86400000) : null, allocRows: [], allocTargetSum: 0, allocAuto: null, drifts: [], missMonth: false, holdingsCount: 0, egxSaveTs: 0 };
+    let mf = { has: false, total: 0, netWorth: 0, freeBuffer: 0, re3Mo: 0, usd: 0, oz: 0, gp: 0, gp21: 0, goldGrams: 0, goldV: 0, egxApp: 0, egxMv: 0, egxCash: 0, certV: 0, crV: 0, crUsd: 0, cash: 0, cashItems: [], re: 0, zkBase: 0, zkPaid: 0, zkRem: 0, zkAmt: 0, zkDue: '', zkDays: null, reLiab: 0, reMo: 0, reN: 0, pdAge: null, sdAge: null, cdAge: null, bkDays: lastBkMs ? Math.round((Date.now() - lastBkMs) / 86400000) : null, allocRows: [], allocTargetSum: 0, allocAuto: null, drifts: [], missMonth: false, holdingsCount: 0, egxSaveTs: 0 };
     if (w && typeof w === 'object') {
       const tx = Array.isArray(w.tx) ? w.tx : [];
       const im = Array.isArray(w.im) ? w.im : [];
@@ -2115,7 +2115,9 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const zkAuto = Math.max(0, total - re - zkDed);
       const zkBase = (w.zk && w.zk.base !== undefined && w.zk.base !== null && w.zk.base !== '') ? Math.max(0, num(w.zk.base)) : zkAuto;
       const zkPaid = num(w.zk && w.zk.paid);
-      const zkRem = Math.max(0, zkBase * 0.025 - zkPaid);
+      const _nsGp = (num(w.oz) > 0 && num(w.usd) > 0) ? num(w.oz) / OZ_G * num(w.usd) : 0;
+      const zkAmt = (_nsGp > 0 && zkBase < 85 * _nsGp) ? 0 : zkBase * 0.025;
+      const zkRem = Math.max(0, zkAmt - zkPaid);
       const zkDue = (w.zk && w.zk.due) || w.due || '';
       const zkDays = zkDue ? daysDiff(today, zkDue) : null;
       const reUp = num(w.re && w.re.up), reMo = num(w.re && w.re.mo), reN = num(w.re && w.re.n);
@@ -2160,7 +2162,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         has: tx.length > 0 || im.length > 0 || total > 0,
         total, netWorth, freeBuffer, re3Mo, usd, oz, gp, gp21, goldGrams, goldV, goldCostTotal,
         egxApp, egxMv, egxCash, certV, certStart: bd, lastCertRate, crV, crUsd, cash, cashItems, re,
-        zkBase, zkPaid, zkRem, zkDue, zkDays, reLiab, reMo, reN,
+        zkBase, zkPaid, zkRem, zkAmt, zkDue, zkDays, reLiab, reMo, reN,
         avgMonthlySaved, recentImCount: im.length,
         pdDate: (w.pd && /^\d{4}-\d{2}-\d{2}/.test(String(w.pd))) ? String(w.pd).slice(0, 10) : '', pdAge: daysDiff(w.pd, today), sdAge: daysDiff(w.man && w.man.sd, today), cdAge: daysDiff(w.man && w.man.cd, today),
         bkDays: mf.bkDays, allocRows, allocTargetSum, allocAuto, drifts, missMonth,
@@ -3422,7 +3424,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       badge = `<span class="badge ${mf.zkRem === 0 ? 'up' : mf.cash >= mf.zkRem ? 'au' : 'dn'}">${mf.zkRem === 0 ? 'مسددة بالكامل ✓' : `تغطية ${fmtPct(covPct, 0)}`}</span>`;
       kvs = [
         ['الوعاء الزكوي', `${fmt(mf.zkBase)} ج.م`, ''],
-        ['الزكاة المتبقية', mf.zkPaid > mf.zkBase * 0.025 + 0.05 ? `0 ج.م (فائض +${fmt(mf.zkPaid - mf.zkBase * 0.025)} ج.م)` : `${fmt(mf.zkRem)} ج.م`, mf.zkRem > 0 ? 'au' : 'up'],
+        ['الزكاة المتبقية', mf.zkPaid > mf.zkAmt + 0.05 ? `0 ج.م (فائض +${fmt(mf.zkPaid - mf.zkAmt)} ج.م)` : `${fmt(mf.zkRem)} ج.م`, mf.zkRem > 0 ? 'au' : 'up'],
         ['المسدد حتى الآن', `${fmt(mf.zkPaid)} ج.م`, 'up'],
         ['موعد الاستحقاق', mf.zkDue ? `${esc(mf.zkDue)} (${mf.zkDays !== null ? mf.zkDays + ' يوم' : '—'})` : 'غير محدد', mf.zkDays !== null && mf.zkDays <= 30 ? 'dn' : ''],
         ['السيولة المتاحة للسداد', `${fmt(mf.cash)} ج.م`, ''],
@@ -4499,7 +4501,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 })();
 </script>
 
-<!-- === Daily Companion v5.00 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v5.03 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -4509,7 +4511,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v5.00</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v5.03</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -4878,19 +4880,15 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 
 
   const UNIFIED_KEYS = [
-    // Core portfolio & stocks
     'wlt1','basira_egx_state_v1','mf_decision_journal_v1',
-    // Market flows, history & inflation
     'u_flows_v1','mf_egx_flows_v1','mf_egx_flows_ts_v1','mf_egx_hist_v1',
     'mf_wealth_snaps_v1','mf_inf_v1','mf_inf_auto_v1','mf_inf_manual_v1','u_inf_v1',
     'mf_fx_tv_src_v1','mf_fx_tv_ts_v1',
-    // Daily companion & AI metadata (NO API keys / NO lock hashes)
     'mf_daily_companion_v1','mf_daily_companion_priv_v1','mf_daily_ai_auto_v1',
     'mf_daily_ai_model_v1','mf_daily_ai_last_v1',
-    // Sync, backup & notification preferences
     'mf_basira_sync_ts','mf_auto_pause_v1','lastBackup','lastRestore',
-    'mf_notif_prefs_v1','bs_notif_prefs_v1','dl_notif_prefs_v1','mf_notif_prefs_v2','bs_notif_prefs_v2','dl_notif_prefs_v2',
-    // UI preferences & app links
+    'mf_auto_bk_enabled_v1','mf_auto_bk_last_v1',
+    'mf_notif_prefs_v1','bs_notif_prefs_v1','dl_notif_prefs_v1','mf_notif_prefs_v2','bs_notif_prefs_v2','dl_notif_prefs_v2','suite_privacy_v1',
     'theme','pv','mf_hero_cur','mf_ov_layer_v1','mf_v3_alerts_open','mf_v3_spark_mode',
     'mahfazati_url','basira_url'
   ];
@@ -5077,7 +5075,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v5.00',
+        version: 'v5.03',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5306,7 +5304,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v5.00 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v5.03 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -5376,7 +5374,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     'mf_daily_ai_model_v1','mf_daily_ai_last_v1',
     'mf_basira_sync_ts','mf_auto_pause_v1','lastBackup','lastRestore',
     'mf_auto_bk_enabled_v1','mf_auto_bk_last_v1',
-    'mf_notif_prefs_v1','bs_notif_prefs_v1','dl_notif_prefs_v1','mf_notif_prefs_v2','bs_notif_prefs_v2','dl_notif_prefs_v2',
+    'mf_notif_prefs_v1','bs_notif_prefs_v1','dl_notif_prefs_v1','mf_notif_prefs_v2','bs_notif_prefs_v2','dl_notif_prefs_v2','suite_privacy_v1',
     'theme','pv','mf_hero_cur','mf_ov_layer_v1','mf_v3_alerts_open','mf_v3_spark_mode',
     'mahfazati_url','basira_url'
   ];
@@ -5832,7 +5830,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
-<script id="mf-daily-ai-clear-v500">
+<script id="mf-daily-ai-clear-v503">
 (function(){
   function syncClear(){
     var out = document.getElementById('aiOut');
@@ -5914,7 +5912,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v5.00',
+      version: 'v5.03',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows, wlt.tx || []) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
@@ -5991,7 +5989,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 </script>
 
 
-<script id="mf-computed-confidence-v500">
+<script id="mf-computed-confidence-v503">
 (function(){
   'use strict';
   window.mfGetComputedConfidence = function(opts){
