@@ -804,7 +804,7 @@ td,th{
 }
 
 
-/* === Unified Design System v519 (Obsidian Slate / Porcelain Fintech Slate) === */
+/* === Unified Design System v523 (Obsidian Slate / Porcelain Fintech Slate) === */
 :root{
   --ds-radius-sm:10px;
   --ds-radius-md:14px;
@@ -879,7 +879,7 @@ td,th{
   }
 }
 
-/* === Mobile & Pointer UX Polish merged into v519 (from visual upgrade 115) === */
+/* === Mobile & Pointer UX Polish merged into v523 (from visual upgrade 115) === */
 :root:not([data-theme="light"]) :is(#mfMobNav, .mf-bnav, .mf-mob-nav){
   background:rgba(10,19,32,0.94);
   border-top-color:rgba(148,163,184,0.14);
@@ -901,7 +901,7 @@ td,th{
 }
 
 
-/* === Visual Craft & WCAG AA+/AAA Polish v519 (Dark & Light Harmony) === */
+/* === Visual Craft & WCAG AA+/AAA Polish v523 (Dark & Light Harmony) === */
 :root:not([data-theme="light"]){
   --ink:#f8fafc !important;
   --mu:#94a3b8 !important;
@@ -948,7 +948,7 @@ td,th{
 }
 
 
-/* === Crisp Unified Borders & Table Grid System v519 (Dark & Light) === */
+/* === Crisp Unified Borders & Table Grid System v523 (Dark & Light) === */
 :root:not([data-theme="light"]){
   --bd-outer:rgba(148,163,184,0.26);
   --bd-inner:rgba(148,163,184,0.20);
@@ -1035,7 +1035,7 @@ td,th{
   }
 }
 
-/* === Print & PDF Excellence v519 === */
+/* === Print & PDF Excellence v523 === */
 @media print{
   @page{size:A4;margin:10mm}
   html,body{height:auto !important;min-height:0 !important;overflow:visible !important}
@@ -1069,7 +1069,7 @@ td,th{
   }
   #app > *:empty{display:none !important}
 }
-/* === v519 Polish: Quick Add destination alignment, Card header spacing, Badges & RTL === */
+/* === v523 Polish: Quick Add destination alignment, Card header spacing, Badges & RTL === */
 .qe-prev{
   display:flex !important;
   flex-wrap:wrap !important;
@@ -1117,7 +1117,7 @@ td,th{
   padding:9px 14px !important;
   margin:0 -12px 2px !important;
 }
-/* === v519 Mobile Table & Card Harmony System === */
+/* === v523 Mobile Table & Card Harmony System === */
 bdi[dir="ltr"]{
   unicode-bidi:isolate;
   font-variant-numeric:tabular-nums;
@@ -1181,7 +1181,7 @@ bdi[dir="ltr"]{
     border-radius:14px !important;
   }
 }
-/* === v519 Screenshot Polish: Snug Quick Add destination pill & KPI bidi === */
+/* === v523 Screenshot Polish: Snug Quick Add destination pill & KPI bidi === */
 .qe-prev .qp-lbl{
   flex:0 0 auto !important;
   width:auto !important;
@@ -1210,7 +1210,7 @@ bdi[dir="ltr"]{
   direction:ltr !important;
   unicode-bidi:isolate !important;
 }
-/* v519: clean mobile alignment for Zakat liabilities (.zdr) add button */
+/* v523: clean mobile alignment for Zakat liabilities (.zdr) add button */
 @media (max-width:640px){
   .zdr{
     display:grid !important;
@@ -1222,4 +1222,100 @@ bdi[dir="ltr"]{
     width:100% !important;
     min-height:42px !important;
   }
+}
+
+
+/* === v523 Editorial Color Balance, Box Typography & Table Elevation === */
+:root:not([data-theme="light"]){
+  --bd-outer:rgba(148,163,184,0.24);
+  --bd-inner:rgba(148,163,184,0.16);
+  --bd-cell:rgba(148,163,184,0.12);
+  --bd-th:rgba(45,212,191,0.36);
+  --bd-focus:rgba(45,212,191,0.62);
+  --ds-tfoot-bg:rgba(45,212,191,0.06);
+  --ds-zebra:rgba(148,163,184,0.028);
+}
+:root[data-theme="light"]{
+  --bd-outer:#c7d2e0;
+  --bd-inner:#d6e0ec;
+  --bd-cell:#e5ebf3;
+  --bd-th:rgba(15,118,110,0.34);
+  --bd-focus:rgba(15,118,110,0.60);
+  --ds-tfoot-bg:rgba(15,118,110,0.055);
+  --ds-zebra:rgba(15,23,42,0.022);
+}
+@media screen{
+  /* Prevent nested tables from clipping sticky headers */
+  :is(.tb, section.c, .card) table{
+    overflow:visible !important;
+  }
+  :is(.tb, section.c, .card) table thead th{
+    font-weight:700;
+    line-height:1.35;
+    vertical-align:middle;
+    padding:9px 10px;
+  }
+  :is(.tb, section.c, .card) table tbody td{
+    line-height:1.5;
+    vertical-align:middle;
+    word-break:normal;
+    overflow-wrap:break-word;
+  }
+  :is(.tb, section.c, .card) table tbody tr:nth-child(even):not(.mf-grp-row){
+    background:var(--ds-zebra) !important;
+  }
+  :is(.tb, section.c, .card) table tfoot :is(td, th){
+    background:var(--ds-tfoot-bg) !important;
+    border-top:2px solid var(--bd-th) !important;
+    font-weight:700 !important;
+    font-variant-numeric:tabular-nums;
+    padding:9px 10px;
+  }
+  :is(.tb, section.c, .card) table :is(td.n, td.num, td.val, td.mf-num-cell, th.n){
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  /* Balanced Arabic headings & crisp text rhythm inside cards/boxes */
+  :is(h1, h2, h3, .ct, summary){
+    text-wrap:balance;
+    line-height:1.38;
+  }
+  :is(.k, .kpi, .bx > div, .mf-stat, .notice, .subcard, .ox-card){
+    word-break:normal;
+    overflow-wrap:break-word;
+    line-height:1.52;
+  }
+  :is(.k, .kpi) :is(small, .t, .l, .lbl){
+    line-height:1.4;
+    text-wrap:balance;
+  }
+  :is(.k, .kpi) :is(b, .v, .val){
+    font-variant-numeric:tabular-nums;
+    line-height:1.28;
+  }
+  :is(.badge, .pill, .txb, .tagG, .tagY){
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    line-height:1.35;
+    vertical-align:middle;
+    white-space:nowrap;
+  }
+  .notice{
+    border-inline-start-width:3px !important;
+    padding:10px 13px;
+    line-height:1.6;
+  }
+}
+
+
+/* === v523 Anti-Shake Shield: Zero Jump / Zero Replay During Auto-Refresh === */
+@media (hover:hover) and (pointer:fine){
+  html{scrollbar-gutter:stable;}
+}
+html[data-hydrated="1"] :is(#app > .c, #app > .hero, #app > .bx, #app > details.c, #app > section.c, .c, .k, .dv svg, .mf-anim-enter, #app[data-ov-layer] [data-ov-layer]){
+  animation:none !important;
+}
+html[data-hydrated="1"] :is(.c, section.c, .bx, .k, .kpi, .tb){
+  overflow-anchor:none !important;
 }
