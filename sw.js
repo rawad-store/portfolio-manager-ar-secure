@@ -1,4 +1,4 @@
-/* محفظتي وبوابة الثروة — Service Worker v507
+/* محفظتي وبوابة الثروة — Service Worker v514
  * استراتيجية العمل:
  *  - الصفحات (HTML): الشبكة أولاً مع مهلة قصيرة ثم النسخة المحفوظة عند انقطاع الاتصال.
  *  - الملفات الثابتة المحلية (CSS/JS/أيقونات): من الذاكرة فوراً مع تحديثها في الخلفية.
@@ -8,8 +8,8 @@
  * SW_ACTIVATED, SW_SHELL_REFRESHED, SW_VERSION.
  */
 'use strict';
-const VERSION = 'v507';
-const CACHE = 'mahfazati-pro-shell-v507';
+const VERSION = 'v514';
+const CACHE = 'mahfazati-pro-shell-v514';
 const PREFIX = 'mahfazati-pro-shell-';
 const LABEL = VERSION;
 const SHELL = [

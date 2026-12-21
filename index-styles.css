@@ -747,7 +747,7 @@ td,th{
   --card:#ffffff !important;
   --ink:#0f172a !important;
   --ink2:#334155 !important;
-  --mu:#5b6b80 !important;
+  --mu:#475569 !important;
   --ln:rgba(15,23,42,0.09) !important;
   --ln-strong:rgba(15,23,42,0.16) !important;
   --ac:#0f766e !important;
@@ -804,7 +804,7 @@ td,th{
 }
 
 
-/* === Unified Design System v507 (Obsidian Slate / Porcelain Fintech Slate) === */
+/* === Unified Design System v514 (Obsidian Slate / Porcelain Fintech Slate) === */
 :root{
   --ds-radius-sm:10px;
   --ds-radius-md:14px;
@@ -879,7 +879,7 @@ td,th{
   }
 }
 
-/* === Mobile & Pointer UX Polish merged into v507 (from visual upgrade 115) === */
+/* === Mobile & Pointer UX Polish merged into v514 (from visual upgrade 115) === */
 :root:not([data-theme="light"]) :is(#mfMobNav, .mf-bnav, .mf-mob-nav){
   background:rgba(10,19,32,0.94);
   border-top-color:rgba(148,163,184,0.14);
@@ -900,7 +900,54 @@ td,th{
   :root[data-theme="light"] :is(.c, .bx):hover{border-color:rgba(15,118,110,0.24)}
 }
 
-/* === Print & PDF Excellence v507 === */
+
+/* === Visual Craft & WCAG AA+/AAA Polish v514 (Dark & Light Harmony) === */
+:root:not([data-theme="light"]){
+  --ink:#f8fafc !important;
+  --mu:#94a3b8 !important;
+  --ac:#2dd4bf !important;
+  --up:#34d399 !important;
+  --dn:#fb7185 !important;
+  --au:#fbbf24 !important;
+  scrollbar-color:rgba(148,163,184,0.34) #070c14;
+  scrollbar-width:thin;
+}
+:root[data-theme="light"]{
+  scrollbar-color:rgba(15,23,42,0.24) #f3f6fb;
+  scrollbar-width:thin;
+}
+:root:not([data-theme="light"]) ::selection{background:rgba(45,212,191,0.28);color:#f8fafc}
+:root[data-theme="light"] ::selection{background:rgba(15,118,110,0.18);color:#0f172a}
+:root:not([data-theme="light"]) :is(input,textarea)::placeholder{color:rgba(148,163,184,0.68)}
+:root[data-theme="light"] :is(input,textarea)::placeholder{color:rgba(71,85,105,0.65)}
+:root[data-theme="light"] :is(.c, section.c, .bx){
+  box-shadow:0 1px 2px rgba(15,23,42,0.04), 0 10px 24px -16px rgba(15,23,42,0.11);
+}
+:root:not([data-theme="light"]) :is(.c, section.c, .bx){
+  box-shadow:0 1px 0 rgba(255,255,255,0.03) inset, 0 12px 28px -18px rgba(2,6,23,0.72);
+}
+:root[data-theme="light"] .txb-au{
+  background:rgba(180,83,9,0.10);
+  border-color:rgba(180,83,9,0.32);
+  color:#92400e;
+}
+:root:not([data-theme="light"]) .txb-au{
+  background:rgba(251,191,36,0.14);
+  border-color:rgba(251,191,36,0.38);
+  color:#fde68a;
+}
+@media screen{
+  :root[data-theme="light"] :is(header, .top, .mf-hdr){
+    backdrop-filter:saturate(150%) blur(12px);
+    -webkit-backdrop-filter:saturate(150%) blur(12px);
+  }
+  :root:not([data-theme="light"]) :is(header, .top, .mf-hdr){
+    backdrop-filter:saturate(140%) blur(12px);
+    -webkit-backdrop-filter:saturate(140%) blur(12px);
+  }
+}
+
+/* === Print & PDF Excellence v514 === */
 @media print{
   @page{size:A4;margin:10mm}
   html,body{height:auto !important;min-height:0 !important;overflow:visible !important}
