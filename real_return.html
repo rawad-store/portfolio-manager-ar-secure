@@ -20,7 +20,7 @@
   --bg:#040914;--bg2:#071020;--sf:#0b1528;--sf2:#111f3a;--sf3:#182b4d;
   --bd:rgba(45,212,191,.26);--bd2:rgba(148,163,184,.16);
   --tx:#f1f5f9;--mu:#94a3b8;--ac:#2dd4bf;--ac2:#38bdf8;
-  --up:#34d399;--au:#fbbf24;--dn:#fb7185;
+  --up:#34d399;--au:#fbbf24;--dn:#f87171;
   --r-lg:20px;--r-md:14px;--r-sm:10px;
   --ease:cubic-bezier(.22,1,.36,1);
   --sh:0 14px 36px rgba(0,0,0,.38);
@@ -29,7 +29,7 @@
   --bg:#f2f6fb;--bg2:#e8eef6;--sf:#ffffff;--sf2:#f1f5f9;--sf3:#e2e8f0;
   --bd:rgba(13,148,136,.28);--bd2:rgba(15,23,42,.1);
   --tx:#0f172a;--mu:#64748b;--ac:#0d9488;--ac2:#0284c7;
-  --up:#059669;--au:#b45309;--dn:#e11d48;
+  --up:#059669;--au:#b45309;--dn:#b91c1c;
   --sh:0 10px 26px rgba(15,23,42,.08);
 }
 *{box-sizing:border-box}
@@ -143,13 +143,13 @@ bdi[dir="ltr"]{unicode-bidi:isolate;direction:ltr;display:inline-block;white-spa
   border:1px solid rgba(52,211,153,.32);background:rgba(16,185,129,.10);
 }
 .verdict.warn{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.10)}
-.verdict.bad{border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.10)}
+.verdict.bad{border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.10)}
 .v-badge{
   font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;
   background:rgba(52,211,153,.18);color:var(--up);white-space:nowrap;
 }
 .verdict.warn .v-badge{background:rgba(251,191,36,.2);color:var(--au)}
-.verdict.bad .v-badge{background:rgba(251,113,133,.2);color:var(--dn)}
+.verdict.bad .v-badge{background:rgba(248,113,113,.2);color:var(--dn)}
 
 /* Scenarios Strip */
 .pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -324,12 +324,12 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v530";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v532";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://generativelanguage.googleapis.com;">
-<style id="mf-borders-v530">
+<style id="mf-borders-v532">
 :root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
 :root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
 @media screen{
@@ -353,8 +353,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 }
 </style>
 
-<style id="mf-mobile-tbl-v530">
-/* v530: Unified mobile table ergonomics & visual harmony */
+<style id="mf-mobile-tbl-v532">
+/* v532: Unified mobile table ergonomics & visual harmony */
 bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .tbl,.table-wrap,.overflow-x-auto{
   -webkit-overflow-scrolling:touch;

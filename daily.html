@@ -35,11 +35,11 @@
   --ac2:#38bdf8;
   --ac-ink:#04201f;
   --up:#34d399;
-  --dn:#fb7185;
+  --dn:#f87171;
   --au:#fbbf24;
   --pu:#a78bfa;
   --up-bg:rgba(52,211,153,.13);
-  --dn-bg:rgba(251,113,133,.13);
+  --dn-bg:rgba(248,113,113,.13);
   --au-bg:rgba(251,191,36,.13);
   --ac-bg:rgba(45,212,191,.13);
   --sh:0 18px 42px rgba(2,6,23,.58);
@@ -64,11 +64,11 @@
   --ac2:#0284c7;
   --ac-ink:#ffffff;
   --up:#059669;
-  --dn:#e11d48;
+  --dn:#b91c1c;
   --au:#b45309;
   --pu:#7c3aed;
   --up-bg:rgba(5,150,105,.10);
-  --dn-bg:rgba(225,29,72,.10);
+  --dn-bg:rgba(185,28,28,.10);
   --au-bg:rgba(180,83,9,.10);
   --ac-bg:rgba(13,148,136,.10);
   --sh:0 12px 32px rgba(15,23,42,.08);
@@ -144,8 +144,8 @@ body::after{
 @keyframes barGrow{from{transform:scaleX(0);transform-origin:right center}to{transform:scaleX(1);transform-origin:right center}}
 .meter-fill{animation:barGrow .65s var(--ease) both}
 .drow.is-click:focus-visible,.perf-card:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-#urgBadge.dn{box-shadow:0 0 0 0 rgba(251,113,133,.45);animation:urgPulse 2.4s ease-out infinite}
-@keyframes urgPulse{0%{box-shadow:0 0 0 0 rgba(251,113,133,.4)}70%{box-shadow:0 0 0 7px rgba(251,113,133,0)}100%{box-shadow:0 0 0 0 rgba(251,113,133,0)}}
+#urgBadge.dn{box-shadow:0 0 0 0 rgba(248,113,113,.45);animation:urgPulse 2.4s ease-out infinite}
+@keyframes urgPulse{0%{box-shadow:0 0 0 0 rgba(248,113,113,.4)}70%{box-shadow:0 0 0 7px rgba(248,113,113,0)}100%{box-shadow:0 0 0 0 rgba(248,113,113,0)}}
 .apps-strip{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   padding:11px 16px;
@@ -210,7 +210,7 @@ button:disabled{opacity:.6;cursor:not-allowed;transform:none}
   padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;
   border:1px solid var(--bd);background:var(--sf2);white-space:nowrap;
 }
-.badge.dn{background:var(--dn-bg);color:var(--dn);border-color:rgba(251,113,133,.42)}
+.badge.dn{background:var(--dn-bg);color:var(--dn);border-color:rgba(248,113,113,.42)}
 .badge.au{background:var(--au-bg);color:var(--au);border-color:rgba(251,191,36,.42)}
 .badge.up{background:var(--up-bg);color:var(--up);border-color:rgba(52,211,153,.42)}
 .badge.ac{background:var(--ac-bg);color:var(--ac);border-color:rgba(45,212,191,.42)}
@@ -521,7 +521,7 @@ button:disabled{opacity:.6;cursor:not-allowed;transform:none}
   flex-wrap:wrap;transition:border-color .18s ease,transform .18s var(--ease),opacity .2s ease;
 }
 .item:hover{border-color:var(--bd)}
-.item.urg{border-color:rgba(251,113,133,.4);background:linear-gradient(135deg,var(--dn-bg),var(--sf2) 55%)}
+.item.urg{border-color:rgba(248,113,113,.4);background:linear-gradient(135deg,var(--dn-bg),var(--sf2) 55%)}
 .item.done-dim{opacity:.54}
 .item.done-dim .item-title span:last-child{text-decoration:line-through;text-decoration-color:var(--mu)}
 .item-main{flex:1;min-width:210px;display:grid;gap:4px}
@@ -641,7 +641,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .mf-empty-print,section:empty,div.card:empty{display:none!important}
 }
 
-/* === Daily Companion v5.30 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v5.32 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -688,7 +688,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 .dl-toast.t-sync{border-right-color:#38bdf8}
 .dl-toast.t-info{border-right-color:#2dd4bf}
 .dl-toast.t-warn{border-right-color:#fbbf24}
-.dl-toast.t-err{border-right-color:#fb7185}
+.dl-toast.t-err{border-right-color:#f87171}
 :root[data-theme="light"] .dl-toast{
   background:rgba(255,255,255,.98);color:#0f172a;
   border-color:rgba(15,23,42,.12);box-shadow:0 10px 24px rgba(15,23,42,.14);
@@ -706,7 +706,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 #dlNotifBtn .dl-nbadge{
   position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;
   border-radius:999px;font-size:10px;font-weight:800;line-height:1;
-  background:#fb7185;color:#fff;display:none;align-items:center;justify-content:center;
+  background:#f87171;color:#fff;display:none;align-items:center;justify-content:center;
 }
 #dlNotifBtn .dl-nbadge.show{display:inline-flex}
 #dlNotifSheet{
@@ -756,7 +756,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 }
 
 
-/* === Pro Notification Reading Center v5.30 (Daily) === */
+/* === Pro Notification Reading Center v5.32 (Daily) === */
 #dlNotifSheet{background:rgba(2,6,23,.72)!important;}
 #dlNotifSheet .dl-ns-panel{
   border-radius:24px 24px 0 0!important;
@@ -784,7 +784,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 #dlNotifSheet .dl-ns-item.ok{border-inline-start-color:#10b981!important;border-color:rgba(16,185,129,.22)!important;background:rgba(6,44,34,.28)!important;}
 #dlNotifSheet .dl-ns-item.sync{border-inline-start-color:#14b8a6!important;border-color:rgba(20,184,166,.22)!important;background:rgba(10,40,42,.28)!important;}
 #dlNotifSheet .dl-ns-item.warn{border-inline-start-color:#f59e0b!important;border-color:rgba(245,158,11,.3)!important;background:rgba(50,30,6,.28)!important;}
-#dlNotifSheet .dl-ns-item.err{border-inline-start-color:#f43f5e!important;border-color:rgba(244,63,94,.32)!important;background:rgba(52,14,24,.32)!important;}
+#dlNotifSheet .dl-ns-item.err{border-inline-start-color:#ef4444!important;border-color:rgba(239,68,68,.32)!important;background:rgba(52,14,24,.32)!important;}
 #dlNotifSheet .dl-ni-ic{
   flex-shrink:0;width:28px;height:28px;border-radius:10px;
   display:inline-flex;align-items:center;justify-content:center;
@@ -794,7 +794,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 #dlNotifSheet .dl-ns-item.ok .dl-ni-ic{background:rgba(16,185,129,.18);color:#34d399;}
 #dlNotifSheet .dl-ns-item.sync .dl-ni-ic{background:rgba(20,184,166,.18);color:#2dd4bf;}
 #dlNotifSheet .dl-ns-item.warn .dl-ni-ic{background:rgba(245,158,11,.2);color:#fbbf24;}
-#dlNotifSheet .dl-ns-item.err .dl-ni-ic{background:rgba(244,63,94,.2);color:#fb7185;}
+#dlNotifSheet .dl-ns-item.err .dl-ni-ic{background:rgba(239,68,68,.2);color:#f87171;}
 #dlNotifSheet .dl-ns-prefs input[type="checkbox"]{
   -webkit-appearance:none!important;appearance:none!important;
   flex-shrink:0!important;position:relative!important;
@@ -896,10 +896,10 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
 }
 #dlNotifSheet .dl-ns-item:active .dl-ni-del,
 #dlNotifSheet .dl-ns-item:hover .dl-ni-del{
-  opacity:.95;background:rgba(244,63,94,.2);color:#fb7185;border-color:rgba(244,63,94,.4);
+  opacity:.95;background:rgba(239,68,68,.2);color:#f87171;border-color:rgba(239,68,68,.4);
 }
 
-/* === Daily Companion v5.30 Tabbed Notification & Sync Center Layout === */
+/* === Daily Companion v5.32 Tabbed Notification & Sync Center Layout === */
 #dlNotifSheet .dl-ns-panel{
   height:min(86dvh,740px)!important;
   max-height:92dvh!important;
@@ -936,7 +936,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   transition:background .15s ease,transform .15s ease,border-color .15s ease!important;
 }
 #dlNotifSheet #dlNsClose:hover,#dlNotifSheet #dlNsClose:active{
-  background:rgba(244,63,94,.18)!important;border-color:rgba(244,63,94,.42)!important;color:#fb7185!important;
+  background:rgba(239,68,68,.18)!important;border-color:rgba(239,68,68,.42)!important;color:#f87171!important;
 }
 #dlNotifSheet .dl-ns-pills{
   padding:0 16px 10px!important;
@@ -1065,20 +1065,20 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   border-radius:999px!important;
   font-size:10.5px!important;
   font-weight:800!important;
-  background:rgba(244,63,94,.12)!important;
-  border:1px solid rgba(244,63,94,.32)!important;
-  color:#fda4af!important;
+  background:rgba(239,68,68,.12)!important;
+  border:1px solid rgba(239,68,68,.32)!important;
+  color:#f87171!important;
   cursor:pointer!important;
   white-space:nowrap!important;
   transition:background .15s ease,transform .15s ease!important;
 }
 :root[data-theme="light"] #dlNotifSheet #dlActClear{
-  background:rgba(225,29,72,.08)!important;
-  color:#be123c!important;
-  border-color:rgba(225,29,72,.28)!important;
+  background:rgba(185,28,28,.08)!important;
+  color:#b91c1c!important;
+  border-color:rgba(185,28,28,.28)!important;
 }
 #dlNotifSheet #dlActClear:hover,#dlNotifSheet #dlActClear:active{
-  background:rgba(244,63,94,.24)!important;
+  background:rgba(239,68,68,.24)!important;
 }
 #dlNotifSheet .dl-ns-log{
   flex:1 1 auto!important;
@@ -1412,7 +1412,7 @@ body.light .mf-unav a.on,html[data-theme="light"] .mf-unav a.on,:root.light .mf-
 }
 #dlNotifSheet .dl-ns-item.ok   { border-inline-start-color: #10b981 !important; }
 #dlNotifSheet .dl-ns-item.warn { border-inline-start-color: #f59e0b !important; }
-#dlNotifSheet .dl-ns-item.err  { border-inline-start-color: #f43f5e !important; }
+#dlNotifSheet .dl-ns-item.err  { border-inline-start-color: #ef4444 !important; }
 #dlNotifSheet .dl-ns-item.info { border-inline-start-color: #38bdf8 !important; }
 @media (prefers-reduced-motion: reduce) {
   #dlNotifSheet .dl-ns-panel,
@@ -1488,7 +1488,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v530";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v532";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1546,7 +1546,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   padding:3px 9px!important;line-height:1.2!important;display:inline-flex!important;align-items:center!important;gap:3px!important;
 }
 </style>
-<style id="mf-borders-v530">
+<style id="mf-borders-v532">
 :root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
 :root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
 @media screen{
@@ -1570,8 +1570,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 }
 </style>
 
-<style id="mf-mobile-tbl-v530">
-/* v530: Unified mobile table ergonomics & visual harmony */
+<style id="mf-mobile-tbl-v532">
+/* v532: Unified mobile table ergonomics & visual harmony */
 bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .tbl,.table-wrap,.overflow-x-auto{
   -webkit-overflow-scrolling:touch;
@@ -1625,7 +1625,7 @@ table thead th{
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v5.30</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v5.32</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -1772,7 +1772,7 @@ table thead th{
           <button type="button" class="pri" id="btnRunAi">✨ تحديث التحليل الآن</button>
           <button type="button" id="btnAiAuto">⚡ تلقائي: مفعّل</button>
           <button type="button" id="btnCopyAi" style="display:none">📋 نسخ التحليل</button>
-          <button type="button" id="btnClearAi" style="display:none;color:#fb7185;border-color:rgba(244,63,94,.38)">🗑️ مسح الإجابة</button>
+          <button type="button" id="btnClearAi" style="display:none;color:#f87171;border-color:rgba(239,68,68,.38)">🗑️ مسح الإجابة</button>
           <button type="button" id="btnClearAiKey">🗑 مسح المفتاح</button>
         </div>
         <div class="ai-out" id="aiOut"></div>
@@ -1785,7 +1785,7 @@ table thead th{
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v5.30</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v5.32</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -2907,8 +2907,8 @@ table thead th{
       const baseY = xy[0][1].toFixed(1);
       const areaD = `${d} L ${last[0].toFixed(1)} ${H} L ${xy[0][0].toFixed(1)} ${H} Z`;
       const gid = 'spg' + (++__sparkSeq);
-      const stroke = isPos ? '#10b981' : '#f43f5e';
-      const fillTop = isPos ? 'rgba(16,185,129,0.34)' : 'rgba(244,63,94,0.32)';
+      const stroke = isPos ? '#10b981' : '#ef4444';
+      const fillTop = isPos ? 'rgba(16,185,129,0.34)' : 'rgba(239,68,68,0.32)';
       const pctChg = clean[0] > 0 ? ((clean[clean.length - 1] - clean[0]) / clean[0] * 100) : 0;
       const tip = `بداية: ${Math.round(clean[0]).toLocaleString('en-US')} → نهاية: ${Math.round(clean[clean.length - 1]).toLocaleString('en-US')} (${pctChg >= 0 ? '+' : ''}${pctChg.toFixed(2)}%)`;
       return `<svg class="perf-spark pro-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${tip}"><title>${tip}</title><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${fillTop}"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></linearGradient></defs><line x1="${padX}" y1="${baseY}" x2="${W - padX}" y2="${baseY}" stroke="rgba(148,163,184,0.28)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/><path d="${areaD}" fill="url(#${gid})"/><path class="spark-line" d="${d}" fill="none" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle class="spark-halo" cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.2" fill="${stroke}" opacity="0.28"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.2" fill="${stroke}" stroke="#06101b" stroke-width="0.8"/></svg>`;
@@ -3218,7 +3218,7 @@ table thead th{
     if (dockLink) dockLink.style.display = 'inline-block';
     document.getElementById('stocksBadge').textContent = `${bs.topHoldings.length} أسهم`;
 
-    const stripColors = ['#2dd4bf', '#38bdf8', '#a78bfa', '#fbbf24', '#34d399', '#f472b6', '#fb7185', '#94a3b8'];
+    const stripColors = ['#2dd4bf', '#38bdf8', '#a78bfa', '#fbbf24', '#34d399', '#f472b6', '#f87171', '#94a3b8'];
     document.getElementById('stocksStripWrap').innerHTML = `
       <div class="stk-strip-wrap">
         <div class="spark-head">
@@ -4568,7 +4568,7 @@ table thead th{
 })();
 </script>
 
-<!-- === Daily Companion v5.30 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v5.32 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -4578,7 +4578,7 @@ table thead th{
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v5.30</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v5.32</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5141,7 +5141,7 @@ table thead th{
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v5.30',
+        version: 'v5.32',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5370,7 +5370,7 @@ table thead th{
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v5.30 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v5.32 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -5895,7 +5895,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
-<script id="mf-daily-ai-clear-v530">
+<script id="mf-daily-ai-clear-v532">
 (function(){
   function syncClear(){
     var out = document.getElementById('aiOut');
@@ -5938,7 +5938,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
   .mf-dq-list{margin:0;padding:0 18px 0 0;display:grid;gap:4px}
   .mf-dq-ok{color:#34d399;font-weight:700}
   .mf-dq-warn{color:#fbbf24}
-  .mf-dq-bad{color:#fb7185}
+  .mf-dq-bad{color:#f87171}
   @media print{.mf-dq-acts{display:none!important}.mf-dq-bar{background:#fff!important;color:#0f172a!important;border-color:#cbd5e1!important;break-inside:avoid!important;page-break-inside:avoid!important}}
 </style>
 <script id="mfDqWidgetV458">
@@ -5977,7 +5977,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v5.30',
+      version: 'v5.32',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows, wlt.tx || []) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
@@ -6054,7 +6054,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 </script>
 
 
-<script id="mf-computed-confidence-v530">
+<script id="mf-computed-confidence-v532">
 (function(){
   'use strict';
   window.mfGetComputedConfidence = function(opts){

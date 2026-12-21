@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
 <title>بوابة محفظتي وبصيرة</title>
-<script>window.APP_VER="v530";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v532";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -36,7 +36,7 @@
   --ac2:#38bdf8;
   --up:#34d399;
   --au:#fbbf24;
-  --dn:#fb7185;
+  --dn:#f87171;
   --pu:#a78bfa;
   --sh:0 18px 44px rgba(0,0,0,.46);
   --sh-sm:0 8px 22px rgba(0,0,0,.28);
@@ -59,7 +59,7 @@
   --ac2:#0284c7;
   --up:#059669;
   --au:#b45309;
-  --dn:#e11d48;
+  --dn:#b91c1c;
   --pu:#6d28d9;
   --sh:0 14px 36px rgba(15,23,42,.09);
   --sh-sm:0 6px 18px rgba(15,23,42,.06);
@@ -216,7 +216,7 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;color
   white-space:nowrap;display:inline-flex;align-items:center;gap:4px;
 }
 .hero-badge.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.12);color:var(--au)}
-.hero-badge.err{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.14);color:var(--dn)}
+.hero-badge.err{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.14);color:var(--dn)}
 .hero-val{
   font-size:32px;font-weight:900;letter-spacing:-.025em;line-height:1.12;
   font-variant-numeric:tabular-nums;
@@ -239,7 +239,7 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;color
   background:rgba(52,211,153,.12);color:var(--up);border:1px solid rgba(52,211,153,.24);
   font-variant-numeric:tabular-nums;
 }
-.hero-pill.dn{background:rgba(251,113,133,.12);color:var(--dn);border-color:rgba(251,113,133,.28)}
+.hero-pill.dn{background:rgba(248,113,113,.12);color:var(--dn);border-color:rgba(248,113,113,.28)}
 .hero-pill.mu{background:rgba(148,163,184,.12);color:var(--mu);border-color:var(--bd2)}
 
 /* Interactive SVG Donut Chart */
@@ -395,11 +395,11 @@ body.pv .priv{filter:blur(8px);user-select:none;transition:filter .2s ease}
 .sec-link:hover{background:rgba(45,212,191,.2)}
 .sec-btn{
   font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;
-  border:1px solid rgba(251,113,133,.32);background:rgba(251,113,133,.08);color:var(--dn);
+  border:1px solid rgba(248,113,113,.32);background:rgba(248,113,113,.08);color:var(--dn);
   cursor:pointer;white-space:nowrap;flex-shrink:0;
   transition:background .15s ease;
 }
-.sec-btn:hover{background:rgba(251,113,133,.18)}
+.sec-btn:hover{background:rgba(248,113,113,.18)}
 .ftabs{
   display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px;
 }
@@ -435,7 +435,7 @@ body.pv .priv{filter:blur(8px);user-select:none;transition:filter .2s ease}
 .fitem.ok .fic{background:rgba(52,211,153,.16);color:var(--up)}
 .fitem.sync .fic{background:rgba(45,212,191,.16);color:var(--ac)}
 .fitem.warn .fic{background:rgba(251,191,36,.18);color:var(--au)}
-.fitem.err .fic{background:rgba(251,113,133,.18);color:var(--dn)}
+.fitem.err .fic{background:rgba(248,113,113,.18);color:var(--dn)}
 .fbd{flex:1;min-width:0;display:grid;gap:3px}
 .ftxt{font-size:12px;font-weight:700;line-height:1.45;overflow-wrap:anywhere;word-break:break-word;unicode-bidi:isolate}
 .fmeta{font-size:10px;color:var(--mu);font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -477,7 +477,7 @@ body.pv .priv{filter:blur(8px);user-select:none;transition:filter .2s ease}
 .app-ic.dl{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.34)}
 .app-ic.jr{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.34)}
 .app-ic.rr{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.34)}
-.app-ic.sm{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.34)}
+.app-ic.sm{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.34)}
 .app-bd{flex:1;min-width:0;display:grid;gap:3px}
 .app-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .app-row b{font-size:14.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -588,7 +588,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 .hx-bar i{display:block;height:100%;border-radius:999px;transition:width .35s ease}
 .hx-pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
 .hx-up{background:rgba(16,185,129,.14);color:#34d399}
-.hx-dn{background:rgba(244,63,94,.14);color:#fb7185}
+.hx-dn{background:rgba(239,68,68,.14);color:#f87171}
 .hx-au{background:rgba(245,158,11,.15);color:#fbbf24}
 .hx-nt{background:rgba(148,163,184,.14);color:#94a3b8}
 .hx-acts{display:flex;flex-direction:column;gap:8px}
@@ -703,7 +703,7 @@ body.hub-lk #hubLockOverlay{display:flex}
 }
 .hlk-title{margin:0 0 4px;font-size:18px;font-weight:900;color:var(--tx)}
 .hlk-msg{margin:0 0 16px;font-size:12.5px;line-height:1.5;color:var(--mu,#94a3b8);min-height:19px}
-.hlk-msg.err{color:#fb7185;font-weight:700}
+.hlk-msg.err{color:#f87171;font-weight:700}
 .hlk-bio{
   width:100%;min-height:46px;border-radius:14px;border:1px solid rgba(45,212,191,.45);
   background:linear-gradient(135deg,rgba(20,184,166,.28),rgba(56,189,248,.22));
@@ -729,7 +729,7 @@ body.hub-lk #hubLockOverlay{display:flex}
 .hlk-go:disabled,.hlk-inp:disabled{opacity:.55;cursor:not-allowed}
 </style>
 <!-- HUB_LOCK_STYLE_END -->
-<style id="hub-obsidian-v530">:root:not([data-theme="light"]){--bg:#070c14!important;--sf:#0d1522!important;--sf2:#131f31!important;--ln:rgba(148,163,184,0.14)!important}:root:not([data-theme="light"]) body{background-color:#070c14!important;background-image:radial-gradient(900px 520px at 88% -6%,rgba(45,212,191,0.055),transparent 62%),radial-gradient(760px 460px at 10% 108%,rgba(99,102,241,0.045),transparent 62%)!important}</style><style id="hub-porcelain-v530">:root[data-theme="light"]{color-scheme:light;--bg:#f3f6fb!important;--sf:#ffffff!important;--sf2:#f6f8fc!important;--ink:#0f172a!important;--mu:#5b6b80!important;--ln:rgba(15,23,42,0.09)!important}:root[data-theme="light"] body{background-color:#f3f6fb!important;background-image:radial-gradient(900px 460px at 88% -8%,rgba(13,148,136,0.06),transparent 62%),radial-gradient(760px 400px at 10% 6%,rgba(79,70,229,0.045),transparent 58%)!important;color:#0f172a!important}</style><style id="hub-ds-v530">:root{--ds-focus-ring:rgba(45,212,191,0.75);--ds-focus-glow:0 0 0 3px rgba(45,212,191,0.18);--ds-ease:cubic-bezier(0.22,1,0.36,1)}:root[data-theme="light"]{--ds-focus-ring:rgba(15,118,110,0.78);--ds-focus-glow:0 0 0 3px rgba(15,118,110,0.16)}:is(button,a,input,select,textarea,summary,[role="button"],[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid var(--ds-focus-ring);outline-offset:2px;box-shadow:var(--ds-focus-glow)}@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}</style><style id="mf-borders-v530">
+<style id="hub-obsidian-v532">:root:not([data-theme="light"]){--bg:#070c14!important;--sf:#0d1522!important;--sf2:#131f31!important;--ln:rgba(148,163,184,0.14)!important}:root:not([data-theme="light"]) body{background-color:#070c14!important;background-image:radial-gradient(900px 520px at 88% -6%,rgba(45,212,191,0.055),transparent 62%),radial-gradient(760px 460px at 10% 108%,rgba(99,102,241,0.045),transparent 62%)!important}</style><style id="hub-porcelain-v532">:root[data-theme="light"]{color-scheme:light;--bg:#f3f6fb!important;--sf:#ffffff!important;--sf2:#f6f8fc!important;--ink:#0f172a!important;--mu:#5b6b80!important;--ln:rgba(15,23,42,0.09)!important}:root[data-theme="light"] body{background-color:#f3f6fb!important;background-image:radial-gradient(900px 460px at 88% -8%,rgba(13,148,136,0.06),transparent 62%),radial-gradient(760px 400px at 10% 6%,rgba(79,70,229,0.045),transparent 58%)!important;color:#0f172a!important}</style><style id="hub-ds-v532">:root{--ds-focus-ring:rgba(45,212,191,0.75);--ds-focus-glow:0 0 0 3px rgba(45,212,191,0.18);--ds-ease:cubic-bezier(0.22,1,0.36,1)}:root[data-theme="light"]{--ds-focus-ring:rgba(15,118,110,0.78);--ds-focus-glow:0 0 0 3px rgba(15,118,110,0.16)}:is(button,a,input,select,textarea,summary,[role="button"],[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid var(--ds-focus-ring);outline-offset:2px;box-shadow:var(--ds-focus-glow)}@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}</style><style id="mf-borders-v532">
 :root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
 :root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
 @media screen{
@@ -753,8 +753,8 @@ body.hub-lk #hubLockOverlay{display:flex}
 }
 </style>
 
-<style id="mf-mobile-tbl-v530">
-/* v530: Unified mobile table ergonomics & visual harmony */
+<style id="mf-mobile-tbl-v532">
+/* v532: Unified mobile table ergonomics & visual harmony */
 bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .tbl,.table-wrap,.overflow-x-auto{
   -webkit-overflow-scrolling:touch;
@@ -913,7 +913,7 @@ table thead th{
       <a class="app pri" href="./daily.html">
         <div class="app-ic dl">📋</div>
         <div class="app-bd">
-          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v5.30</bdi></span></div>
+          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v5.32</bdi></span></div>
           <p>الخلاصة التنفيذية، مؤشر الصحة، النسخ الموحّد، والتحليل الذكي.</p>
         </div>
         <span class="arr">‹</span>
@@ -921,7 +921,7 @@ table thead th{
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v530</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v532</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -929,7 +929,7 @@ table thead th{
       <a class="app pri" href="https://rawad-store.github.io/nawa-portfolio/">
         <div class="app-ic bs">📈</div>
         <div class="app-bd">
-          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v276</bdi></span></div>
+          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v278</bdi></span></div>
           <p>الأسعار الحية، التركّز، التدفقات، وسجل صفقات البورصة المصرية.</p>
         </div>
         <span class="arr">‹</span>
@@ -1270,7 +1270,7 @@ table thead th{
     });
     const lineD=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
     const areaD=lineD+' L'+pts[pts.length-1].x.toFixed(1)+','+(H-1)+' L'+pts[0].x.toFixed(1)+','+(H-1)+' Z';
-    const strokeCol=chg>=0?'#34d399':'#fb7185';
+    const strokeCol=chg>=0?'#34d399':'#f87171';
     const gid='spGrad_'+(chg>=0?'up':'dn');
 
     svg.innerHTML=
@@ -1597,7 +1597,7 @@ table thead th{
       Object.keys(data).sort().forEach(k=>{sorted[k]=data[k]});
       const cs=fnv1aHex(JSON.stringify(sorted));
       const payload={
-        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v5.30',
+        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v5.32',
         exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
         excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:cs,data
       };
@@ -1889,7 +1889,7 @@ table thead th{
       { key:'Cash', name:'النقدية', val:cashVal, tgt:Number(alloc.Cash)||0, color:'#34d399', url:'./index.html?t=cash' },
       { key:'Library', name:'المكتبة', val:libVal, tgt:Number(alloc.Library)||0, color:'#94a3b8', url:'./index.html?t=library' },
       { key:'RE', name:'العقار', val:reVal, tgt:Number(alloc.RE)||0, color:'#2dd4bf', url:'./index.html?t=re' },
-      { key:'Crypto', name:'الكريبتو', val:cryptoVal, tgt:Number(alloc.Crypto)||0, color:'#fb7185', url:'./index.html?t=crypto' }
+      { key:'Crypto', name:'الكريبتو', val:cryptoVal, tgt:Number(alloc.Crypto)||0, color:'#f87171', url:'./index.html?t=crypto' }
     ].map(function(a){
       a.pct = tot > 0 ? (a.val / tot) * 100 : 0;
       a.tgtVal = tot * (a.tgt / 100);
@@ -2012,7 +2012,7 @@ table thead th{
         rows.forEach(function(s){
           var over = s.wt > d.limPct;
           var pCls = s.pnlPct>=0 ? 'hx-up' : 'hx-dn';
-          var dCls = s.dayPct>=0 ? '#34d399' : '#fb7185';
+          var dCls = s.dayPct>=0 ? '#34d399' : '#f87171';
           h += '<tr data-go="'+esc(s.url)+'">';
           h += '<td><span class="hx-name"><bdi dir="ltr">'+esc(s.sym)+'</bdi>'+(over?' <span class="hx-pill hx-au" style="font-size:9px;padding:1px 5px">تركّز</span>':'')+'</span></td>';
           h += '<td><bdi dir="ltr">'+s.price.toFixed(2)+'</bdi><div style="font-size:9.5px;color:'+dCls+'"><bdi dir="ltr">'+(s.dayPct>=0?'+':'')+s.dayPct.toFixed(2)+'%</bdi></div></td>';
@@ -2025,13 +2025,13 @@ table thead th{
           h = '<div class="hx-cards">' + rows.map(function(s){
             var over = s.wt > d.limPct;
             var pCls = s.pnlPct>=0 ? 'hx-up' : 'hx-dn';
-            var cc = over ? '#f59e0b' : (s.dayPct>=0 ? '#10b981' : '#f43f5e');
+            var cc = over ? '#f59e0b' : (s.dayPct>=0 ? '#10b981' : '#ef4444');
             return '<a class="hx-fcard" style="--cc:'+cc+'" href="'+esc(s.url)+'">'
               + '<div class="hx-fc-top"><div class="hx-fc-id"><span class="hx-fc-chip"><bdi dir="ltr">'+esc(s.sym)+'</bdi></span><span class="hx-fc-name">'+esc(s.name)+'</span></div><span class="hx-pill '+(s.dayPct>=0?'hx-up':'hx-dn')+'"><bdi dir="ltr">'+(s.dayPct>=0?'+':'')+s.dayPct.toFixed(2)+'%</bdi></span></div>'
               + '<div class="hx-fc-grid">'
               + '<div class="hx-fc-cell"><small>السعر</small><b><bdi dir="ltr">'+s.price.toFixed(2)+'</bdi></b></div>'
               + '<div class="hx-fc-cell"><small>القيمة ('+s.wt.toFixed(1)+'%)</small><b class="hx-priv"><bdi dir="ltr">'+renderMoney(s.val,d.usd)+'</bdi></b></div>'
-              + '<div class="hx-fc-cell"><small>الربح/الخسارة</small><b style="color:'+(s.pnlPct>=0?'#34d399':'#fb7185')+'"><bdi dir="ltr">'+(s.pnlPct>=0?'+':'')+s.pnlPct.toFixed(1)+'%</bdi></b></div>'
+              + '<div class="hx-fc-cell"><small>الربح/الخسارة</small><b style="color:'+(s.pnlPct>=0?'#34d399':'#f87171')+'"><bdi dir="ltr">'+(s.pnlPct>=0?'+':'')+s.pnlPct.toFixed(1)+'%</bdi></b></div>'
               + '</div>'
               + '<div class="hx-fc-foot"><span>'+(over?'⚠ تجاوز سقف التركّز ('+d.limPct+'%)':'الوزن داخل السقف الآمن')+'</span><span><bdi dir="ltr">'+s.wt.toFixed(1)+'%</bdi></span></div>'
               + '<div class="hx-fc-track"><i style="width:'+Math.min(100,s.wt)+'%;background:'+(over?'#f59e0b':'#38bdf8')+'"></i></div>'
@@ -2620,7 +2620,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
 .hbk-btn{width:100%;min-height:42px;border-radius:12px;border:1px solid rgba(148,163,184,.22);background:rgba(148,163,184,.12);color:var(--tx);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .hbk-btn.pri{border:0;background:linear-gradient(135deg,#0d9488,#0284c7);color:#fff}
 .hbk-btn.ghost{background:transparent;color:var(--mu,#94a3b8);font-size:12px;min-height:36px}
-.hbk-msg{font-size:11.5px;margin-top:8px;min-height:16px;color:#fb7185;font-weight:700;line-height:1.4}
+.hbk-msg{font-size:11.5px;margin-top:8px;min-height:16px;color:#f87171;font-weight:700;line-height:1.4}
 .hbk-msg.ok{color:#34d399}
 </style>
 <div id="hubBkModal" role="dialog" aria-modal="true" aria-labelledby="hbkTitle">
@@ -2666,7 +2666,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
   }
   const todayStr = () => { const d=new Date(); return new Date(d.getTime()-6e4*d.getTimezoneOffset()).toISOString().slice(0,10); };
 
-  const APP_VER_LABEL='v5.30';
+  const APP_VER_LABEL='v5.32';
   const PBKDF2_EXPORT_ITER=600000;
   const PBKDF2_MIN_ITER=100000;
   const PBKDF2_MAX_ITER=2000000;
