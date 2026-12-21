@@ -804,7 +804,7 @@ td,th{
 }
 
 
-/* === Unified Design System v516 (Obsidian Slate / Porcelain Fintech Slate) === */
+/* === Unified Design System v518 (Obsidian Slate / Porcelain Fintech Slate) === */
 :root{
   --ds-radius-sm:10px;
   --ds-radius-md:14px;
@@ -879,7 +879,7 @@ td,th{
   }
 }
 
-/* === Mobile & Pointer UX Polish merged into v516 (from visual upgrade 115) === */
+/* === Mobile & Pointer UX Polish merged into v518 (from visual upgrade 115) === */
 :root:not([data-theme="light"]) :is(#mfMobNav, .mf-bnav, .mf-mob-nav){
   background:rgba(10,19,32,0.94);
   border-top-color:rgba(148,163,184,0.14);
@@ -901,7 +901,7 @@ td,th{
 }
 
 
-/* === Visual Craft & WCAG AA+/AAA Polish v516 (Dark & Light Harmony) === */
+/* === Visual Craft & WCAG AA+/AAA Polish v518 (Dark & Light Harmony) === */
 :root:not([data-theme="light"]){
   --ink:#f8fafc !important;
   --mu:#94a3b8 !important;
@@ -948,7 +948,7 @@ td,th{
 }
 
 
-/* === Crisp Unified Borders & Table Grid System v516 (Dark & Light) === */
+/* === Crisp Unified Borders & Table Grid System v518 (Dark & Light) === */
 :root:not([data-theme="light"]){
   --bd-outer:rgba(148,163,184,0.26);
   --bd-inner:rgba(148,163,184,0.20);
@@ -1035,7 +1035,7 @@ td,th{
   }
 }
 
-/* === Print & PDF Excellence v516 === */
+/* === Print & PDF Excellence v518 === */
 @media print{
   @page{size:A4;margin:10mm}
   html,body{height:auto !important;min-height:0 !important;overflow:visible !important}
@@ -1068,4 +1068,116 @@ td,th{
     font-variant-numeric:tabular-nums !important;
   }
   #app > *:empty{display:none !important}
+}
+/* === v518 Polish: Quick Add destination alignment, Card header spacing, Badges & RTL === */
+.qe-prev{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:4px 7px !important;
+  line-height:1.55 !important;
+}
+.qe-prev .qp-lbl{
+  color:var(--mu);
+  font-weight:600;
+  white-space:nowrap;
+}
+.qe-prev .qp-dst{
+  color:var(--ink);
+  background:color-mix(in srgb,var(--ac) 14%,var(--sf));
+  border:1px solid color-mix(in srgb,var(--ac) 34%,transparent);
+  border-radius:999px;
+  padding:1px 9px;
+  font-size:12px;
+  white-space:nowrap;
+}
+.qe-prev .qp-ext{
+  color:var(--ink);
+  font-size:12px;
+  opacity:.92;
+  flex:1 1 100%;
+  min-width:0;
+}
+.qe-prev .qp-ext:empty{display:none !important;}
+.bx .tagG,.bx .tagY{
+  margin-inline-start:0 !important;
+  margin-top:4px !important;
+}
+.bx > div > span:first-child{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:4px 8px !important;
+}
+.txb{
+  padding:2px 9px !important;
+  line-height:1.45 !important;
+}
+.tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:first-child{
+  padding:9px 14px !important;
+  margin:0 -12px 2px !important;
+}
+/* === v518 Mobile Table & Card Harmony System === */
+bdi[dir="ltr"]{
+  unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;
+}
+.tb{
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+}
+.tb > table th,
+.tb > table td{
+  font-variant-numeric:tabular-nums;
+  vertical-align:middle;
+}
+.tb:not([data-mf-view="cards"]) > table th{
+  white-space:nowrap;
+  letter-spacing:.01em;
+}
+@media (max-width:640px){
+  .tb:not([data-mf-view="cards"]){
+    border-radius:14px !important;
+  }
+  .tb:not([data-mf-view="cards"]) > table th{
+    padding:9px 8px !important;
+    font-size:11px !important;
+    line-height:1.35 !important;
+  }
+  .tb:not([data-mf-view="cards"]) > table td{
+    padding:8px 8px !important;
+    font-size:12px !important;
+    line-height:1.45 !important;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row),
+  .tb[data-mf-view="cards"] > table > tfoot > tr{
+    border-radius:14px !important;
+    gap:7px !important;
+    padding:0 10px 10px !important;
+    margin-bottom:10px !important;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:first-child,
+  .tb[data-mf-view="cards"] > table > tfoot > tr > td:first-child{
+    margin:0 -10px 3px !important;
+    padding:10px 12px !important;
+    min-height:42px;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td:not(:first-child):not(.mf-act-cell),
+  .tb[data-mf-view="cards"] > table > tfoot > tr > td:not(:first-child){
+    border-radius:10px !important;
+    padding:8px 9px !important;
+  }
+  .tb[data-mf-view="cards"] > table > tbody > tr:not(.mf-grp-row) > td.mf-num-cell:not(:first-child){
+    font-size:13.5px !important;
+  }
+  .bx > div{
+    padding:10px 11px !important;
+  }
+  .ks{
+    gap:8px !important;
+  }
+  .kpi{
+    border-radius:14px !important;
+  }
 }

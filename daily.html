@@ -641,7 +641,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .mf-empty-print,section:empty,div.card:empty{display:none!important}
 }
 
-/* === Daily Companion v5.16 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v5.18 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -756,7 +756,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 }
 
 
-/* === Pro Notification Reading Center v5.16 (Daily) === */
+/* === Pro Notification Reading Center v5.18 (Daily) === */
 #dlNotifSheet{background:rgba(2,6,23,.72)!important;}
 #dlNotifSheet .dl-ns-panel{
   border-radius:24px 24px 0 0!important;
@@ -899,7 +899,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   opacity:.95;background:rgba(244,63,94,.2);color:#fb7185;border-color:rgba(244,63,94,.4);
 }
 
-/* === Daily Companion v5.16 Tabbed Notification & Sync Center Layout === */
+/* === Daily Companion v5.18 Tabbed Notification & Sync Center Layout === */
 #dlNotifSheet .dl-ns-panel{
   height:min(86dvh,740px)!important;
   max-height:92dvh!important;
@@ -1488,7 +1488,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v516";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v518";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1546,7 +1546,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   padding:3px 9px!important;line-height:1.2!important;display:inline-flex!important;align-items:center!important;gap:3px!important;
 }
 </style>
-<style id="mf-borders-v516">
+<style id="mf-borders-v518">
 :root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.26);--bd-inner:rgba(148,163,184,0.20);--bd-cell:rgba(148,163,184,0.16);--bd-th:rgba(45,212,191,0.34);--bd-focus:rgba(45,212,191,0.58)}
 :root[data-theme="light"]{--bd-outer:#cbd5e1;--bd-inner:#d1dbe8;--bd-cell:#e2e8f0;--bd-th:rgba(15,118,110,0.32);--bd-focus:rgba(15,118,110,0.58)}
 @media screen{
@@ -1569,6 +1569,50 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   :root[data-theme="light"] table tbody tr:nth-child(even){background:rgba(15,23,42,0.02)}
 }
 </style>
+
+<style id="mf-mobile-tbl-v518">
+/* v518: Unified mobile table ergonomics & visual harmony */
+bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.tbl,.table-wrap,.overflow-x-auto{
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+}
+table th,table td{
+  font-variant-numeric:tabular-nums;
+  vertical-align:middle;
+}
+table thead th{
+  white-space:nowrap;
+  letter-spacing:.01em;
+}
+@media (max-width:640px){
+  .tbl,.table-wrap{
+    border-radius:12px !important;
+  }
+  table thead th{
+    padding:8px 8px !important;
+    font-size:11px !important;
+    line-height:1.35 !important;
+  }
+  table tbody td,table tfoot td{
+    padding:8px 8px !important;
+    font-size:12px !important;
+    line-height:1.45 !important;
+  }
+  table tbody tr:active{
+    background:rgba(45,212,191,0.08) !important;
+  }
+  html[data-theme="light"] table tbody tr:active,
+  :root[data-theme="light"] table tbody tr:active{
+    background:rgba(15,118,110,0.07) !important;
+  }
+  .card,.panel,.kpi{
+    border-radius:14px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
@@ -1581,7 +1625,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v5.16</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v5.18</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -1732,7 +1776,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
           <button type="button" id="btnClearAiKey">🗑 مسح المفتاح</button>
         </div>
         <div class="ai-out" id="aiOut"></div>
-        <div class="card-sub">تنبيه: هذا تحليل آلي للمتابعة والتنظيم فقط وليس نصيحة استثمارية، ولا يحمل أي وعود بأرباح.</div>
+        <div class="card-sub"><bdi dir="rtl">تنبيه:</bdi> هذا تحليل آلي للمتابعة والتنظيم فقط وليس نصيحة استثمارية، ولا يحمل أي وعود بأرباح.</div>
       </div>
     </details>
   </section>
@@ -1741,7 +1785,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v5.16</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v5.18</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -2344,7 +2388,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
         todos.push({
           id: 'mf_zk', app: 'mahfazati', prio: isUrg ? 'عاجل' : 'مهم',
           title: `زكاة مستحقة: ${fmt(mf.zkRem)} ج.م`,
-          sub: (mf.zkDays !== null ? (mf.zkDays >= 0 ? `متبقٍ ${mf.zkDays} يوم (${esc(mf.zkDue)})` : `متأخر ${Math.abs(mf.zkDays)} يوم`) : 'حدد موعد الحول') + ' · ' + cov,
+          sub: (mf.zkDays !== null ? (mf.zkDays >= 0 ? `متبقٍ ${mf.zkDays>=3&&mf.zkDays<=10?mf.zkDays+' أيام':mf.zkDays+' يومًا'} (${esc(mf.zkDue)})` : `متأخر ${Math.abs(mf.zkDays)>=3&&Math.abs(mf.zkDays)<=10?Math.abs(mf.zkDays)+' أيام':Math.abs(mf.zkDays)+' يومًا'}`) : 'حدد موعد الحول') + ' · ' + cov,
           href: mfLink('zk'), btn: 'فتح الزكاة'
         });
       }
@@ -4524,7 +4568,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 })();
 </script>
 
-<!-- === Daily Companion v5.16 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v5.18 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -4534,7 +4578,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v5.16</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v5.18</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5097,7 +5141,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v5.16',
+        version: 'v5.18',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5326,7 +5370,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v5.16 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v5.18 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -5851,7 +5895,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
-<script id="mf-daily-ai-clear-v516">
+<script id="mf-daily-ai-clear-v518">
 (function(){
   function syncClear(){
     var out = document.getElementById('aiOut');
@@ -5933,7 +5977,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v5.16',
+      version: 'v5.18',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows, wlt.tx || []) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
@@ -6010,7 +6054,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 </script>
 
 
-<script id="mf-computed-confidence-v516">
+<script id="mf-computed-confidence-v518">
 (function(){
   'use strict';
   window.mfGetComputedConfidence = function(opts){
