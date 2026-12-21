@@ -804,7 +804,7 @@ td,th{
 }
 
 
-/* === Unified Design System v518 (Obsidian Slate / Porcelain Fintech Slate) === */
+/* === Unified Design System v519 (Obsidian Slate / Porcelain Fintech Slate) === */
 :root{
   --ds-radius-sm:10px;
   --ds-radius-md:14px;
@@ -879,7 +879,7 @@ td,th{
   }
 }
 
-/* === Mobile & Pointer UX Polish merged into v518 (from visual upgrade 115) === */
+/* === Mobile & Pointer UX Polish merged into v519 (from visual upgrade 115) === */
 :root:not([data-theme="light"]) :is(#mfMobNav, .mf-bnav, .mf-mob-nav){
   background:rgba(10,19,32,0.94);
   border-top-color:rgba(148,163,184,0.14);
@@ -901,7 +901,7 @@ td,th{
 }
 
 
-/* === Visual Craft & WCAG AA+/AAA Polish v518 (Dark & Light Harmony) === */
+/* === Visual Craft & WCAG AA+/AAA Polish v519 (Dark & Light Harmony) === */
 :root:not([data-theme="light"]){
   --ink:#f8fafc !important;
   --mu:#94a3b8 !important;
@@ -948,7 +948,7 @@ td,th{
 }
 
 
-/* === Crisp Unified Borders & Table Grid System v518 (Dark & Light) === */
+/* === Crisp Unified Borders & Table Grid System v519 (Dark & Light) === */
 :root:not([data-theme="light"]){
   --bd-outer:rgba(148,163,184,0.26);
   --bd-inner:rgba(148,163,184,0.20);
@@ -1035,7 +1035,7 @@ td,th{
   }
 }
 
-/* === Print & PDF Excellence v518 === */
+/* === Print & PDF Excellence v519 === */
 @media print{
   @page{size:A4;margin:10mm}
   html,body{height:auto !important;min-height:0 !important;overflow:visible !important}
@@ -1069,7 +1069,7 @@ td,th{
   }
   #app > *:empty{display:none !important}
 }
-/* === v518 Polish: Quick Add destination alignment, Card header spacing, Badges & RTL === */
+/* === v519 Polish: Quick Add destination alignment, Card header spacing, Badges & RTL === */
 .qe-prev{
   display:flex !important;
   flex-wrap:wrap !important;
@@ -1117,7 +1117,7 @@ td,th{
   padding:9px 14px !important;
   margin:0 -12px 2px !important;
 }
-/* === v518 Mobile Table & Card Harmony System === */
+/* === v519 Mobile Table & Card Harmony System === */
 bdi[dir="ltr"]{
   unicode-bidi:isolate;
   font-variant-numeric:tabular-nums;
@@ -1179,5 +1179,47 @@ bdi[dir="ltr"]{
   }
   .kpi{
     border-radius:14px !important;
+  }
+}
+/* === v519 Screenshot Polish: Snug Quick Add destination pill & KPI bidi === */
+.qe-prev .qp-lbl{
+  flex:0 0 auto !important;
+  width:auto !important;
+}
+.qe-prev .qp-dst{
+  display:inline-flex !important;
+  align-items:center !important;
+  flex:0 0 auto !important;
+  width:fit-content !important;
+  max-width:100% !important;
+  margin-inline-start:2px !important;
+  padding:2px 10px !important;
+}
+.qe-prev .qp-ext{
+  flex:1 1 100% !important;
+  margin-top:2px !important;
+  line-height:1.5 !important;
+}
+.ks .k > b,
+.k > b{
+  unicode-bidi:plaintext !important;
+  direction:rtl !important;
+}
+.ks .k > b bdi[dir="ltr"],
+.k > b bdi[dir="ltr"]{
+  direction:ltr !important;
+  unicode-bidi:isolate !important;
+}
+/* v519: clean mobile alignment for Zakat liabilities (.zdr) add button */
+@media (max-width:640px){
+  .zdr{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+  .zdr > button[data-zd="add"]{
+    grid-column:1 / -1 !important;
+    width:100% !important;
+    min-height:42px !important;
   }
 }
