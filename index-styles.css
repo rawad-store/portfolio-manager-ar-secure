@@ -804,7 +804,7 @@ td,th{
 }
 
 
-/* === Unified Design System v514 (Obsidian Slate / Porcelain Fintech Slate) === */
+/* === Unified Design System v516 (Obsidian Slate / Porcelain Fintech Slate) === */
 :root{
   --ds-radius-sm:10px;
   --ds-radius-md:14px;
@@ -879,7 +879,7 @@ td,th{
   }
 }
 
-/* === Mobile & Pointer UX Polish merged into v514 (from visual upgrade 115) === */
+/* === Mobile & Pointer UX Polish merged into v516 (from visual upgrade 115) === */
 :root:not([data-theme="light"]) :is(#mfMobNav, .mf-bnav, .mf-mob-nav){
   background:rgba(10,19,32,0.94);
   border-top-color:rgba(148,163,184,0.14);
@@ -901,7 +901,7 @@ td,th{
 }
 
 
-/* === Visual Craft & WCAG AA+/AAA Polish v514 (Dark & Light Harmony) === */
+/* === Visual Craft & WCAG AA+/AAA Polish v516 (Dark & Light Harmony) === */
 :root:not([data-theme="light"]){
   --ink:#f8fafc !important;
   --mu:#94a3b8 !important;
@@ -947,7 +947,95 @@ td,th{
   }
 }
 
-/* === Print & PDF Excellence v514 === */
+
+/* === Crisp Unified Borders & Table Grid System v516 (Dark & Light) === */
+:root:not([data-theme="light"]){
+  --bd-outer:rgba(148,163,184,0.26);
+  --bd-inner:rgba(148,163,184,0.20);
+  --bd-cell:rgba(148,163,184,0.16);
+  --bd-th:rgba(45,212,191,0.34);
+  --bd-focus:rgba(45,212,191,0.58);
+  --ln:rgba(148,163,184,0.22) !important;
+  --ln-strong:rgba(148,163,184,0.32) !important;
+}
+:root[data-theme="light"]{
+  --bd-outer:#cbd5e1;
+  --bd-inner:#d1dbe8;
+  --bd-cell:#e2e8f0;
+  --bd-th:rgba(15,118,110,0.32);
+  --bd-focus:rgba(15,118,110,0.58);
+  --ln:#d1dbe8 !important;
+  --ln-strong:#94a3b8 !important;
+}
+@media screen{
+  /* Outer cards, sections & panels */
+  :is(section.c, .c, .card, .bx, .fsx){
+    border:1px solid var(--bd-outer) !important;
+  }
+  /* Inner boxes & KPI tiles */
+  :is(.k, .kpi, .mf-stat, .mf-sec-card, .subcard, .ox-card){
+    border:1px solid var(--bd-inner) !important;
+  }
+  /* Form inputs, selects & textareas */
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea){
+    border:1px solid var(--bd-inner) !important;
+  }
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus{
+    border-color:var(--bd-focus) !important;
+  }
+  /* Unified crisp table outer frame + inner cell grid */
+  .tb{
+    border:1px solid var(--bd-outer);
+    border-radius:12px;
+    overflow-x:auto;
+  }
+  .tb > table, table.tb-in, section.c table, .card table{
+    border-collapse:separate;
+    border-spacing:0;
+  }
+  :is(.tb, section.c, .card) table{
+    border:1px solid var(--bd-outer);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .tb > table{
+    border:none;
+    border-radius:0;
+  }
+  :is(.tb, section.c, .card) table thead th{
+    border-bottom:1.5px solid var(--bd-th) !important;
+    border-inline-end:1px solid var(--bd-cell);
+  }
+  :is(.tb, section.c, .card) table thead th:last-child{
+    border-inline-end:none;
+  }
+  :is(.tb, section.c, .card) table tbody td{
+    border-bottom:1px solid var(--bd-cell) !important;
+    border-inline-end:1px solid var(--bd-cell);
+  }
+  :is(.tb, section.c, .card) table tbody td:last-child{
+    border-inline-end:none;
+  }
+  :is(.tb, section.c, .card) table tbody tr:last-child td{
+    border-bottom:none !important;
+  }
+  :root:not([data-theme="light"]) :is(.tb, section.c, .card) table tbody tr:nth-child(even):not(.mf-grp-row){
+    background:rgba(148,163,184,0.03);
+  }
+  :root[data-theme="light"] :is(.tb, section.c, .card) table tbody tr:nth-child(even):not(.mf-grp-row){
+    background:rgba(15,23,42,0.02);
+  }
+  :root[data-theme="light"] :is(.tb, section.c, .card) table thead th{
+    background:#f1f5f9 !important;
+    color:#334155 !important;
+  }
+  :root:not([data-theme="light"]) :is(.tb, section.c, .card) table thead th{
+    background:#101b2e !important;
+    color:#cbd5e1 !important;
+  }
+}
+
+/* === Print & PDF Excellence v516 === */
 @media print{
   @page{size:A4;margin:10mm}
   html,body{height:auto !important;min-height:0 !important;overflow:visible !important}
