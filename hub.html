@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
 <title>بوابة محفظتي وبصيرة</title>
-<script>window.APP_VER="v538";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v545";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -640,13 +640,14 @@ body.priv .hx-priv{filter:blur(6px);user-select:none}
 [data-theme="light"] .hx-fc-chip{color:#0f766e}
 .hx-fc-name{font-size:12.5px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hx-fc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px}
-.hx-fc-cell{background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.11);border-radius:11px;padding:7px 4px 6px;text-align:center;min-width:0}
+.hx-fc-cell{background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.11);border-radius:11px;padding:7px 4px 6px;text-align:center;min-width:0;overflow:hidden}
 .hx-fc-cell small{display:block;font-size:10px;line-height:1.3;font-weight:600;color:var(--mut,#94a3b8);margin-bottom:3px;white-space:nowrap}
 .hx-fc-cell b{display:block;font-size:12px;line-height:1.3;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hx-fc-cell b bdi,.hx-pill bdi{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
-.hx-fc-cell .hx-fc-pair{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;direction:rtl;white-space:nowrap}
-.hx-fc-cell .hx-fc-pair .sep{opacity:.48;font-size:10px;font-weight:600}
-.hx-fc-cell .hx-fc-pair .tgt{opacity:.7;font-size:10.5px;font-weight:700}
+.hx-fc-cell .hx-fc-pair{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;direction:rtl;white-space:nowrap;line-height:1.25}
+.hx-fc-cell .hx-fc-pair .sep{display:none}
+.hx-fc-cell .hx-fc-pair .act{font-size:11.5px;font-weight:800;direction:rtl;unicode-bidi:isolate}
+.hx-fc-cell .hx-fc-pair .tgt{opacity:.78;font-size:10px;font-weight:700;direction:rtl;unicode-bidi:isolate}
 .hx-fc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;line-height:1.35;color:var(--mut,#94a3b8);margin-bottom:5px}
 .hx-fc-foot bdi{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .hx-fc-track{height:5px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden}
@@ -729,7 +730,7 @@ body.hub-lk #hubLockOverlay{display:flex}
 .hlk-go:disabled,.hlk-inp:disabled{opacity:.55;cursor:not-allowed}
 </style>
 <!-- HUB_LOCK_STYLE_END -->
-<style id="hub-obsidian-v538">:root:not([data-theme="light"]){--bg:#070c14!important;--sf:#0d1522!important;--sf2:#131f31!important;--ln:rgba(148,163,184,0.14)!important}:root:not([data-theme="light"]) body{background-color:#070c14!important;background-image:radial-gradient(900px 520px at 88% -6%,rgba(45,212,191,0.055),transparent 62%),radial-gradient(760px 460px at 10% 108%,rgba(99,102,241,0.045),transparent 62%)!important}</style><style id="hub-porcelain-v538">:root[data-theme="light"]{color-scheme:light;--bg:#f3f6fb!important;--sf:#ffffff!important;--sf2:#f6f8fc!important;--ink:#0f172a!important;--mu:#5b6b80!important;--ln:rgba(15,23,42,0.09)!important}:root[data-theme="light"] body{background-color:#f3f6fb!important;background-image:radial-gradient(900px 460px at 88% -8%,rgba(13,148,136,0.06),transparent 62%),radial-gradient(760px 400px at 10% 6%,rgba(79,70,229,0.045),transparent 58%)!important;color:#0f172a!important}</style><style id="hub-ds-v538">:root{--ds-focus-ring:rgba(45,212,191,0.75);--ds-focus-glow:0 0 0 3px rgba(45,212,191,0.18);--ds-ease:cubic-bezier(0.22,1,0.36,1)}:root[data-theme="light"]{--ds-focus-ring:rgba(15,118,110,0.78);--ds-focus-glow:0 0 0 3px rgba(15,118,110,0.16)}:is(button,a,input,select,textarea,summary,[role="button"],[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid var(--ds-focus-ring);outline-offset:2px;box-shadow:var(--ds-focus-glow)}@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}</style><style id="mf-borders-v538">
+<style id="hub-obsidian-v545">:root:not([data-theme="light"]){--bg:#070c14!important;--sf:#0d1522!important;--sf2:#131f31!important;--ln:rgba(148,163,184,0.14)!important}:root:not([data-theme="light"]) body{background-color:#070c14!important;background-image:radial-gradient(900px 520px at 88% -6%,rgba(45,212,191,0.055),transparent 62%),radial-gradient(760px 460px at 10% 108%,rgba(99,102,241,0.045),transparent 62%)!important}</style><style id="hub-porcelain-v545">:root[data-theme="light"]{color-scheme:light;--bg:#f3f6fb!important;--sf:#ffffff!important;--sf2:#f6f8fc!important;--ink:#0f172a!important;--mu:#5b6b80!important;--ln:rgba(15,23,42,0.09)!important}:root[data-theme="light"] body{background-color:#f3f6fb!important;background-image:radial-gradient(900px 460px at 88% -8%,rgba(13,148,136,0.06),transparent 62%),radial-gradient(760px 400px at 10% 6%,rgba(79,70,229,0.045),transparent 58%)!important;color:#0f172a!important}</style><style id="hub-ds-v545">:root{--ds-focus-ring:rgba(45,212,191,0.75);--ds-focus-glow:0 0 0 3px rgba(45,212,191,0.18);--ds-ease:cubic-bezier(0.22,1,0.36,1)}:root[data-theme="light"]{--ds-focus-ring:rgba(15,118,110,0.78);--ds-focus-glow:0 0 0 3px rgba(15,118,110,0.16)}:is(button,a,input,select,textarea,summary,[role="button"],[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid var(--ds-focus-ring);outline-offset:2px;box-shadow:var(--ds-focus-glow)}@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}</style><style id="mf-borders-v545">
 :root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
 :root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
 @media screen{
@@ -753,8 +754,8 @@ body.hub-lk #hubLockOverlay{display:flex}
 }
 </style>
 
-<style id="mf-mobile-tbl-v538">
-/* v538: Unified mobile table ergonomics & visual harmony */
+<style id="mf-mobile-tbl-v545">
+/* v545: Unified mobile table ergonomics & visual harmony */
 bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .tbl,.table-wrap,.overflow-x-auto{
   -webkit-overflow-scrolling:touch;
@@ -796,7 +797,7 @@ table thead th{
 }
 </style>
 
-<style id="hub-nextgen-v538">
+<style id="hub-nextgen-v545">
 /* === البوابة: تصميم تنفيذي حديث عالي الدقة (Obsidian Dark & Porcelain Light) === */
 :root{
   --nx-hair:linear-gradient(90deg,rgba(45,212,191,.85),rgba(56,189,248,.65) 52%,rgba(129,140,248,.55));
@@ -1111,7 +1112,7 @@ section.hero::before{
       <a class="app pri" href="./daily.html">
         <div class="app-ic dl">📋</div>
         <div class="app-bd">
-          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v5.38</bdi></span></div>
+          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v5.45</bdi></span></div>
           <p>الخلاصة التنفيذية، مؤشر الصحة، النسخ الموحّد، والتحليل الذكي.</p>
         </div>
         <span class="arr">‹</span>
@@ -1119,7 +1120,7 @@ section.hero::before{
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v538</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v545</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -1127,7 +1128,7 @@ section.hero::before{
       <a class="app pri" href="https://rawad-store.github.io/nawa-portfolio/">
         <div class="app-ic bs">📈</div>
         <div class="app-bd">
-          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v284</bdi></span></div>
+          <div class="app-row"><b>بصيرة للبورصة</b><span class="pill ac"><bdi dir="ltr">v291</bdi></span></div>
           <p>الأسعار الحية، التركّز، التدفقات، وسجل صفقات البورصة المصرية.</p>
         </div>
         <span class="arr">‹</span>
@@ -1371,7 +1372,7 @@ section.hero::before{
     }else{
       lbl.textContent='إجمالي الأصول';
       val.innerHTML=lastTot>0?'<bdi dir="ltr">'+fmtShort(lastTot)+'</bdi>':'—';
-      sub.textContent=lastParts.length?lastParts.length+' فئات · المس':'لا توجد أصول';
+      sub.textContent=lastParts.length?lastParts.length+' فئات':'لا توجد أصول';
       sub.style.color='var(--ac)';
     }
   }
@@ -1795,7 +1796,7 @@ section.hero::before{
       Object.keys(data).sort().forEach(k=>{sorted[k]=data[k]});
       const cs=fnv1aHex(JSON.stringify(sorted));
       const payload={
-        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v5.38',
+        app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v5.45',
         exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
         excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:cs,data
       };
@@ -2177,7 +2178,7 @@ section.hero::before{
             + '<div class="hx-fc-top"><div class="hx-fc-id"><span class="hx-fc-chip" style="border-color:'+a.color+'55;background:'+a.color+'1a;color:'+a.color+'">'+esc(a.name)+'</span></div><span class="hx-pill '+gapCls+'"><bdi dir="ltr">'+diffStr+'</bdi></span></div>'
             + '<div class="hx-fc-grid">'
             + '<div class="hx-fc-cell"><small>القيمة</small><b class="hx-priv"><bdi dir="ltr">'+renderMoney(a.val,d.usd)+'</bdi></b></div>'
-            + '<div class="hx-fc-cell"><small>الفعلي · الهدف</small><b><span class="hx-fc-pair"><bdi dir="rtl">فعلي <span dir="ltr">'+a.pct.toFixed(1)+'%</span></bdi><span class="sep">·</span><bdi dir="rtl" class="tgt">هدف <span dir="ltr">'+a.tgt.toFixed(0)+'%</span></bdi></span></b></div>'
+            + '<div class="hx-fc-cell"><small>الفعلي / الهدف</small><b><span class="hx-fc-pair"><span class="act">فعلي <bdi dir="ltr">'+a.pct.toFixed(1)+'%</bdi></span><span class="tgt">هدف <bdi dir="ltr">'+a.tgt.toFixed(0)+'%</bdi></span></span></b></div>'
             + '<div class="hx-fc-cell"><small>الفجوة</small><b class="hx-priv" style="color:'+(a.gap>=0?'var(--au)':'var(--up)')+'"><bdi dir="ltr">'+gapSign+renderMoney(Math.abs(a.gap),d.usd)+'</bdi></b></div>'
             + '</div>'
             + '<div class="hx-fc-foot"><span>الوزن النسبي</span><span><bdi dir="ltr">'+a.pct.toFixed(1)+'%</bdi></span></div>'
@@ -2210,7 +2211,7 @@ section.hero::before{
         rows.forEach(function(s){
           var over = s.wt > d.limPct;
           var pCls = s.pnlPct>=0 ? 'hx-up' : 'hx-dn';
-          var dCls = s.dayPct>=0 ? 'var(--up)' : '#f87171';
+          var dCls = s.dayPct>=0 ? 'var(--up)' : 'var(--dn)';
           h += '<tr data-go="'+esc(s.url)+'">';
           h += '<td><span class="hx-name"><bdi dir="ltr">'+esc(s.sym)+'</bdi>'+(over?' <span class="hx-pill hx-au" style="font-size:9px;padding:1px 5px">تركّز</span>':'')+'</span></td>';
           h += '<td><bdi dir="ltr">'+s.price.toFixed(2)+'</bdi><div style="font-size:9.5px;color:'+dCls+'"><bdi dir="ltr">'+(s.dayPct>=0?'+':'')+s.dayPct.toFixed(2)+'%</bdi></div></td>';
@@ -2229,7 +2230,7 @@ section.hero::before{
               + '<div class="hx-fc-grid">'
               + '<div class="hx-fc-cell"><small>السعر</small><b><bdi dir="ltr">'+s.price.toFixed(2)+'</bdi></b></div>'
               + '<div class="hx-fc-cell"><small>القيمة ('+s.wt.toFixed(1)+'%)</small><b class="hx-priv"><bdi dir="ltr">'+renderMoney(s.val,d.usd)+'</bdi></b></div>'
-              + '<div class="hx-fc-cell"><small>الربح/الخسارة</small><b style="color:'+(s.pnlPct>=0?'var(--up)':'#f87171')+'"><bdi dir="ltr">'+(s.pnlPct>=0?'+':'')+s.pnlPct.toFixed(1)+'%</bdi></b></div>'
+              + '<div class="hx-fc-cell"><small>الربح/الخسارة</small><b style="color:'+(s.pnlPct>=0?'var(--up)':'var(--dn)')+'"><bdi dir="ltr">'+(s.pnlPct>=0?'+':'')+s.pnlPct.toFixed(1)+'%</bdi></b></div>'
               + '</div>'
               + '<div class="hx-fc-foot"><span>'+(over?'⚠ تجاوز سقف التركّز ('+d.limPct+'%)':'الوزن داخل السقف الآمن')+'</span><span><bdi dir="ltr">'+s.wt.toFixed(1)+'%</bdi></span></div>'
               + '<div class="hx-fc-track"><i style="width:'+Math.min(100,s.wt)+'%;background:'+(over?'#f59e0b':'#38bdf8')+'"></i></div>'
@@ -2864,7 +2865,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
   }
   const todayStr = () => { const d=new Date(); return new Date(d.getTime()-6e4*d.getTimezoneOffset()).toISOString().slice(0,10); };
 
-  const APP_VER_LABEL='v5.38';
+  const APP_VER_LABEL='v5.45';
   const PBKDF2_EXPORT_ITER=600000;
   const PBKDF2_MIN_ITER=100000;
   const PBKDF2_MAX_ITER=2000000;
@@ -3104,12 +3105,7 @@ body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:n
         const fileCk=typeof obj.checksum==='string'?obj.checksum.toLowerCase():'';
         let ckStatus='مطابق ✓';
         if(!fileCk||!calcCk||fileCk!==calcCk){
-          ckStatus='تحذير: مختلف';
-          const warnMsg='⚠ تحذير سلامة الملف: المجموع الاختباري (checksum) غير مطابق!\n'
-            +'المسجّل بالملف: '+(fileCk||'غير موجود')+'\n'
-            +'المحسوب حالياً: '+(calcCk||'غير متاح')+'\n\n'
-            +'هل تريد المتابعة رغم التحذير؟';
-          if(!confirm(warnMsg)) return setMsg('تم إلغاء الاستعادة بسبب اختلاف المجموع الاختباري',false);
+          return setMsg('⛔ رُفضت الاستعادة: بصمة سلامة الملف (checksum) غير مطابقة أو مفقودة ('+(fileCk||'غير موجود')+' ≠ '+(calcCk||'غير متاح')+'). تأكد من أن الملف لم يُعدَّل.',false);
         }
         const allKeys=Object.keys(data);
         const keys=allKeys.filter(isAllowedRestoreKey);
