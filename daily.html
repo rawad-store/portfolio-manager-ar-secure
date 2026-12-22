@@ -611,9 +611,9 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .hdr h1 .badge{margin-inline-start:auto}
   .hdr .acts{width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
   .hdr .acts button:nth-child(1),.hdr .acts button:nth-child(2){grid-column:span 6}
-  .hdr .acts button:nth-child(3){grid-column:span 3}
+  .hdr .acts button:nth-child(3){grid-column:span 4;padding-inline:10px}
   .hdr .acts button:nth-child(4){grid-column:span 3}
-  .hdr .acts button:nth-child(5){grid-column:span 3}
+  .hdr .acts button:nth-child(5){grid-column:span 2}
   .hdr .acts button:nth-child(6){grid-column:span 3}
   #secApps .acts{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .card{padding:14px 13px}
@@ -641,7 +641,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .mf-empty-print,section:empty,div.card:empty{display:none!important}
 }
 
-/* === Daily Companion v5.37 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v5.38 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -684,10 +684,10 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   animation:dlToastIn .22s ease-out;transition:opacity .2s ease,transform .2s ease;
 }
 .dl-toast.dl-out{opacity:0;transform:translateY(8px)}
-.dl-toast.t-ok{border-right-color:#34d399}
+.dl-toast.t-ok{border-right-color:var(--up)}
 .dl-toast.t-sync{border-right-color:#38bdf8}
 .dl-toast.t-info{border-right-color:#2dd4bf}
-.dl-toast.t-warn{border-right-color:#fbbf24}
+.dl-toast.t-warn{border-right-color:var(--au)}
 .dl-toast.t-err{border-right-color:#f87171}
 :root[data-theme="light"] .dl-toast{
   background:rgba(255,255,255,.98);color:#0f172a;
@@ -700,9 +700,9 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 #dlNotifBtn{position:relative}
 #dlNotifBtn .dl-ndot{
   position:absolute;top:5px;left:6px;width:7px;height:7px;border-radius:999px;
-  background:#34d399;box-shadow:0 0 0 2px var(--bg);
+  background:var(--up);box-shadow:0 0 0 2px var(--bg);
 }
-#dlNotifBtn .dl-ndot.off{background:#fbbf24}
+#dlNotifBtn .dl-ndot.off{background:var(--au)}
 #dlNotifBtn .dl-nbadge{
   position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;
   border-radius:999px;font-size:10px;font-weight:800;line-height:1;
@@ -756,7 +756,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 }
 
 
-/* === Pro Notification Reading Center v5.37 (Daily) === */
+/* === Pro Notification Reading Center v5.38 (Daily) === */
 #dlNotifSheet{background:rgba(2,6,23,.72)!important;}
 #dlNotifSheet .dl-ns-panel{
   border-radius:24px 24px 0 0!important;
@@ -791,9 +791,9 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   font-size:13px;font-weight:800;
   background:rgba(56,189,248,.16);color:#38bdf8;
 }
-#dlNotifSheet .dl-ns-item.ok .dl-ni-ic{background:rgba(16,185,129,.18);color:#34d399;}
+#dlNotifSheet .dl-ns-item.ok .dl-ni-ic{background:var(--up-bg);color:var(--up);}
 #dlNotifSheet .dl-ns-item.sync .dl-ni-ic{background:rgba(20,184,166,.18);color:#2dd4bf;}
-#dlNotifSheet .dl-ns-item.warn .dl-ni-ic{background:rgba(245,158,11,.2);color:#fbbf24;}
+#dlNotifSheet .dl-ns-item.warn .dl-ni-ic{background:var(--au-bg);color:var(--au);}
 #dlNotifSheet .dl-ns-item.err .dl-ni-ic{background:rgba(239,68,68,.2);color:#f87171;}
 #dlNotifSheet .dl-ns-prefs input[type="checkbox"]{
   -webkit-appearance:none!important;appearance:none!important;
@@ -899,7 +899,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   opacity:.95;background:rgba(239,68,68,.2);color:#f87171;border-color:rgba(239,68,68,.4);
 }
 
-/* === Daily Companion v5.37 Tabbed Notification & Sync Center Layout === */
+/* === Daily Companion v5.38 Tabbed Notification & Sync Center Layout === */
 #dlNotifSheet .dl-ns-panel{
   height:min(86dvh,740px)!important;
   max-height:92dvh!important;
@@ -1219,6 +1219,8 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
 .acts button{white-space:nowrap!important}
 .kpi .kh,.kcard .kh{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
 .kpi .more,.kcard .more,.kpi-act,.kpi .go{white-space:nowrap;flex-shrink:0}
+
+:root[data-theme="light"]{--up:#047857;--au:#b45309;--gold:#b45309;--up-bg:rgba(4,120,87,.12);--au-bg:rgba(180,83,9,.12)}
 </style>
 
 <style id="mfUnifiedNavCss">
@@ -1488,7 +1490,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v537";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v538";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1546,7 +1548,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   padding:3px 9px!important;line-height:1.2!important;display:inline-flex!important;align-items:center!important;gap:3px!important;
 }
 </style>
-<style id="mf-borders-v537">
+<style id="mf-borders-v538">
 :root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
 :root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
 @media screen{
@@ -1570,8 +1572,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 }
 </style>
 
-<style id="mf-mobile-tbl-v537">
-/* v537: Unified mobile table ergonomics & visual harmony */
+<style id="mf-mobile-tbl-v538">
+/* v538: Unified mobile table ergonomics & visual harmony */
 bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .tbl,.table-wrap,.overflow-x-auto{
   -webkit-overflow-scrolling:touch;
@@ -1625,7 +1627,7 @@ table thead th{
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v5.37</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v5.38</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -1785,7 +1787,7 @@ table thead th{
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v5.37</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v5.38</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -2986,6 +2988,15 @@ table thead th{
         <div class="pulse-kpi">
           <small>صافي الأجانب (${f.sessions} جلسات)</small>
           <b class="${f.fo5 >= 0 ? 'up' : 'dn'}">${fmtSg(f.fo5, 1)} م <span class="mu" style="font-size:11px">(آخر: ${fmtSg(f.foLast, 1)})</span></b>
+          ${(() => {
+            const mx = revSessions.reduce((a, s) => Math.abs(s.foNet || 0) > Math.abs(a.foNet || 0) ? s : a, {});
+            if (!mx || !mx.date) return '';
+            const net = Number(mx.foNet) || 0;
+            if (Math.abs(net) >= 1500 && Math.abs(f.fo5) > 0 && (Math.abs(net) / Math.max(1, Math.abs(f.fo5))) >= 0.7) {
+              return `<div class="mu" style="font-size:10px;margin-top:3px;color:var(--au)">ⓘ يتضمن قفزة/صفقة كبرى (${esc(mx.date)}: <bdi dir="ltr">${fmtSg(net, 1)}</bdi> م)</div>`;
+            }
+            return '';
+          })()}
         </div>
         <div class="pulse-kpi">
           <small>صافي العرب (${f.sessions} جلسات)</small>
@@ -4568,7 +4579,7 @@ table thead th{
 })();
 </script>
 
-<!-- === Daily Companion v5.37 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v5.38 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -4578,7 +4589,7 @@ table thead th{
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v5.37</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v5.38</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5141,7 +5152,7 @@ table thead th{
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v5.37',
+        version: 'v5.38',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5370,7 +5381,7 @@ table thead th{
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v5.37 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v5.38 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -5895,7 +5906,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
-<script id="mf-daily-ai-clear-v537">
+<script id="mf-daily-ai-clear-v538">
 (function(){
   function syncClear(){
     var out = document.getElementById('aiOut');
@@ -5936,8 +5947,8 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
   .mf-dq-btn{appearance:none;border:1px solid rgba(148,163,184,.35);background:rgba(30,41,59,.9);color:#f8fafc;border-radius:8px;padding:5px 10px;font:700 12px/1.2 inherit;cursor:pointer}
   .mf-dq-btn:hover{border-color:#38bdf8;color:#38bdf8}
   .mf-dq-list{margin:0;padding:0 18px 0 0;display:grid;gap:4px}
-  .mf-dq-ok{color:#34d399;font-weight:700}
-  .mf-dq-warn{color:#fbbf24}
+  .mf-dq-ok{color:var(--up);font-weight:700}
+  .mf-dq-warn{color:var(--au)}
   .mf-dq-bad{color:#f87171}
   @media print{.mf-dq-acts{display:none!important}.mf-dq-bar{background:#fff!important;color:#0f172a!important;border-color:#cbd5e1!important;break-inside:avoid!important;page-break-inside:avoid!important}}
 </style>
@@ -5977,7 +5988,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v5.37',
+      version: 'v5.38',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows, wlt.tx || []) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
@@ -6054,7 +6065,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 </script>
 
 
-<script id="mf-computed-confidence-v537">
+<script id="mf-computed-confidence-v538">
 (function(){
   'use strict';
   window.mfGetComputedConfidence = function(opts){
