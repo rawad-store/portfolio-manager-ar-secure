@@ -641,7 +641,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .mf-empty-print,section:empty,div.card:empty{display:none!important}
 }
 
-/* === Daily Companion v5.45 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v546 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -756,7 +756,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 }
 
 
-/* === Pro Notification Reading Center v5.45 (Daily) === */
+/* === Pro Notification Reading Center v546 (Daily) === */
 #dlNotifSheet{background:rgba(2,6,23,.72)!important;}
 #dlNotifSheet .dl-ns-panel{
   border-radius:24px 24px 0 0!important;
@@ -899,7 +899,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   opacity:.95;background:rgba(239,68,68,.2);color:#f87171;border-color:rgba(239,68,68,.4);
 }
 
-/* === Daily Companion v5.45 Tabbed Notification & Sync Center Layout === */
+/* === Daily Companion v546 Tabbed Notification & Sync Center Layout === */
 #dlNotifSheet .dl-ns-panel{
   height:min(86dvh,740px)!important;
   max-height:92dvh!important;
@@ -1490,7 +1490,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v545";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v546";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1548,7 +1548,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   padding:3px 9px!important;line-height:1.2!important;display:inline-flex!important;align-items:center!important;gap:3px!important;
 }
 </style>
-<style id="mf-borders-v545">
+<style id="mf-borders-v546">
 :root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
 :root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
 @media screen{
@@ -1572,8 +1572,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 }
 </style>
 
-<style id="mf-mobile-tbl-v545">
-/* v545: Unified mobile table ergonomics & visual harmony */
+<style id="mf-mobile-tbl-v546">
+/* v546: Unified mobile table ergonomics & visual harmony */
 bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .tbl,.table-wrap,.overflow-x-auto{
   -webkit-overflow-scrolling:touch;
@@ -1627,7 +1627,7 @@ table thead th{
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v5.45</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v546</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -1787,7 +1787,7 @@ table thead th{
     <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
     <div class="list" id="syncList"></div>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v5.45</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v546</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -2987,20 +2987,20 @@ table thead th{
         </div>
         <div class="pulse-kpi">
           <small>صافي الأجانب (${f.sessions} جلسات)</small>
-          <b class="${f.fo5 >= 0 ? 'up' : 'dn'}">${fmtSg(f.fo5, 1)} م <span class="mu" style="font-size:11px">(آخر: ${fmtSg(f.foLast, 1)})</span></b>
+          <b class="${f.fo5 >= 0 ? 'up' : 'dn'}"><bdi dir="ltr">${fmtSg(f.fo5, 1)}</bdi> م <span class="mu" style="font-size:11px;white-space:nowrap">(آخر: <bdi dir="ltr">${fmtSg(f.foLast, 1)}</bdi>)</span></b>
           ${(() => {
             const mx = revSessions.reduce((a, s) => Math.abs(s.foNet || 0) > Math.abs(a.foNet || 0) ? s : a, {});
             if (!mx || !mx.date) return '';
             const net = Number(mx.foNet) || 0;
             if (Math.abs(net) >= 1500 && Math.abs(f.fo5) > 0 && (Math.abs(net) / Math.max(1, Math.abs(f.fo5))) >= 0.7) {
-              return `<div class="mu" style="font-size:10px;margin-top:3px;color:var(--au)">ⓘ يتضمن قفزة/صفقة كبرى (${esc(mx.date)}: <bdi dir="ltr">${fmtSg(net, 1)}</bdi> م)</div>`;
+              return `<div class="mu" style="font-size:10px;margin-top:3px;color:var(--au)">ⓘ يتضمن قفزة/صفقة كبرى (<bdi dir="ltr">${esc(mx.date)}: ${fmtSg(net, 1)}</bdi> م)</div>`;
             }
             return '';
           })()}
         </div>
         <div class="pulse-kpi">
           <small>صافي العرب (${f.sessions} جلسات)</small>
-          <b class="${f.ar5 >= 0 ? 'up' : 'dn'}">${fmtSg(f.ar5, 1)} م <span class="mu" style="font-size:11px">(آخر: ${fmtSg(f.arLast, 1)})</span></b>
+          <b class="${f.ar5 >= 0 ? 'up' : 'dn'}"><bdi dir="ltr">${fmtSg(f.ar5, 1)}</bdi> م <span class="mu" style="font-size:11px;white-space:nowrap">(آخر: <bdi dir="ltr">${fmtSg(f.arLast, 1)}</bdi>)</span></b>
         </div>
       </div>
       <div class="pills" style="justify-content:space-between">
@@ -3047,7 +3047,7 @@ table thead th{
                 <div class="drawer-kv"><small>بيع العرب</small><b class="${s.arO > 0 ? 'dn' : 'mu'}">${s.arO > 0 ? fmt(s.arO, 1) + ' م' : '—'}</b></div>
                 <div class="drawer-kv"><small>صافي العرب</small><b class="${s.arNet >= 0 ? 'up' : 'dn'}">${fmtSg(s.arNet, 1)} م</b></div>
                 <div class="drawer-kv"><small>${s.hasEg ? 'صافي المصريين' : 'المصريون (الصافي المقابل)'}</small><b class="${s.egNet >= 0 ? 'up' : 'dn'}">${fmtSg(s.egNet, 1)} م</b></div>
-                ${s.egxDelta !== null ? `<div class="drawer-kv"><small>تغير المؤشر</small><b class="${s.egxDelta >= 0 ? 'up' : 'dn'}">${fmtSg(s.egxDelta, 1)} نقطة (${fmtSgPct(s.egxPct, 2)})</b></div>` : ''}${(s.turn > 0 && Math.max(Math.abs(s.foNet||0), Math.abs(s.arNet||0), Math.abs(s.egNet||0)) / (s.turn * 1000) > 0.30) ? `<div class="drawer-kv" style="grid-column:1/-1;color:#fcd34d"><small>⚠ تنبيه دقة</small><b>صافي تدفق يتجاوز 30% من سيولة الجلسة — راجع المصدر</b></div>` : ''}
+                ${s.egxDelta !== null ? `<div class="drawer-kv"><small>تغير المؤشر</small><b class="${s.egxDelta >= 0 ? 'up' : 'dn'}"><bdi dir="ltr">${fmtSg(s.egxDelta, 1)}</bdi> نقطة <span style="white-space:nowrap">(<bdi dir="ltr">${fmtSgPct(s.egxPct, 2)}</bdi>)</span></b></div>` : ''}${(s.turn > 0 && Math.max(Math.abs(s.foNet||0), Math.abs(s.arNet||0), Math.abs(s.egNet||0)) / (s.turn * 1000) > 0.30) ? `<div class="drawer-kv" style="grid-column:1/-1;color:#fcd34d"><small>⚠ تنبيه دقة</small><b>صافي تدفق يتجاوز 30% من سيولة الجلسة — راجع المصدر</b></div>` : ''}
               </div>
             </div>`;
         }).join('')}
@@ -4579,7 +4579,7 @@ table thead th{
 })();
 </script>
 
-<!-- === Daily Companion v5.45 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v546 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -4589,7 +4589,7 @@ table thead th{
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v5.45</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v546</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5152,7 +5152,7 @@ table thead th{
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v5.45',
+        version: 'v546',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5382,7 +5382,7 @@ table thead th{
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v5.45 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v546 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -5698,7 +5698,7 @@ table thead th{
     saveOutgoing(parsed.href);
     // For anchor clicks, attach ret & retl & rets so destination always knows where we came from
     if (a.tagName === 'A' && !parsed.searchParams.get('ret')) {
-      parsed.searchParams.set('ret', location.href.split('#')[0]);
+      parsed.searchParams.set('ret', (function(){var _u=new URL(location.href.split('#')[0]);_u.searchParams.delete('ret');_u.searchParams.delete('retl');_u.searchParams.delete('rets');return _u.href;})());
       parsed.searchParams.set('retl', PAGE_LABEL);
       parsed.searchParams.set('rets', String(Math.round(window.scrollY || 0)));
       a.setAttribute('href', parsed.href);
@@ -5907,7 +5907,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
-<script id="mf-daily-ai-clear-v545">
+<script id="mf-daily-ai-clear-v546">
 (function(){
   function syncClear(){
     var out = document.getElementById('aiOut');
@@ -5990,7 +5990,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v5.45',
+      version: 'v546',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows, wlt.tx || []) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
@@ -6067,7 +6067,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 </script>
 
 
-<script id="mf-computed-confidence-v545">
+<script id="mf-computed-confidence-v546">
 (function(){
   'use strict';
   window.mfGetComputedConfidence = function(opts){

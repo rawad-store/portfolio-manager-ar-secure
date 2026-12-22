@@ -99,12 +99,12 @@ section,.card,.kpi,.st,.item{overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v545";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v546";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://generativelanguage.googleapis.com;">
-<style id="mf-borders-v545">
+<style id="mf-borders-v546">
 :root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
 :root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
 @media screen{
@@ -128,8 +128,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 }
 </style>
 
-<style id="mf-mobile-tbl-v545">
-/* v545: Unified mobile table ergonomics & visual harmony */
+<style id="mf-mobile-tbl-v546">
+/* v546: Unified mobile table ergonomics & visual harmony */
 bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .tbl,.table-wrap,.overflow-x-auto{
   -webkit-overflow-scrolling:touch;
@@ -432,7 +432,7 @@ table thead th{
     saveOutgoing(parsed.href);
     // For anchor clicks, attach ret & retl & rets so destination always knows where we came from
     if (a.tagName === 'A' && !parsed.searchParams.get('ret')) {
-      parsed.searchParams.set('ret', location.href.split('#')[0]);
+      parsed.searchParams.set('ret', (function(){var _u=new URL(location.href.split('#')[0]);_u.searchParams.delete('ret');_u.searchParams.delete('retl');_u.searchParams.delete('rets');return _u.href;})());
       parsed.searchParams.set('retl', PAGE_LABEL);
       parsed.searchParams.set('rets', String(Math.round(window.scrollY || 0)));
       a.setAttribute('href', parsed.href);
