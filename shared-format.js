@@ -1,4 +1,4 @@
-/* === MF_PROXY_CONFIG — مصدر مركزي موحّد لرابط البروكسي (v534/v280) === */
+/* === MF_PROXY_CONFIG — مصدر مركزي موحّد لرابط البروكسي (v535/v281) === */
 (function(){
   'use strict';
   var PRIMARY_BASE = 'https://yahoo-proxy.tarek500500.workers.dev';
@@ -394,7 +394,7 @@
     return {
       app: 'mahfazati_basira_daily_unified',
       schemaVersion: 2,
-      version: ver || 'v5.34',
+      version: ver || 'v5.35',
       exportedAt: new Date().toISOString(),
       keysCount: keys.length,
       excludedSecrets: EXCLUDED_SECRETS,
@@ -1093,8 +1093,10 @@
           if (res.status === 429 && /quota|rate.?limit/i.test(rawMsg)) {
             markModelCooldown(modelName, parseRetryMs(rawMsg), '429');
             rawMsg = 'تم بلوغ حد الحصة لنموذج Gemini (' + modelName + ') وتمت تجربة النماذج الاحتياطية تلقائيًا.';
-          } else if (res.status === 404 || res.status === 400) {
-            markModelCooldown(modelName, 6 * 3600 * 1000, 'http-' + res.status);
+          } else if (res.status === 404) {
+            markModelCooldown(modelName, 30 * 60 * 1000, 'http-404');
+          } else if (res.status === 400) {
+            /* HTTP 400 indicates a request/parameter issue, not model unavailability — do not cool down */
           }
           var err = new Error(rawMsg);
           err.status = res.status;
@@ -1509,8 +1511,10 @@
           if (res.status === 429 && /quota|rate.?limit/i.test(rawMsg)) {
             markModelCooldown(mName, parseRetryMs(rawMsg), '429');
             rawMsg = 'تم بلوغ حد الحصة لنموذج Gemini (' + mName + ') وتمت تجربة النماذج الاحتياطية تلقائيًا.';
-          } else if (res.status === 404 || res.status === 400) {
-            markModelCooldown(mName, 6 * 3600 * 1000, 'http-' + res.status);
+          } else if (res.status === 404) {
+            markModelCooldown(mName, 30 * 60 * 1000, 'http-404');
+          } else if (res.status === 400) {
+            /* HTTP 400 indicates a request/parameter issue, not model unavailability — do not cool down */
           }
           var err = new Error(rawMsg);
           err.status = res.status;
@@ -2740,7 +2744,7 @@
   };
 })();
 
-/* === Centralized Zakat Nisab Helper (v534/v280) === */
+/* === Centralized Zakat Nisab Helper (v535/v281) === */
 (function(){
   'use strict';
   var NISAB_GOLD_GRAMS = 85;
@@ -2769,7 +2773,7 @@
 })();
 
 
-/* === v534/v280 Anti-Shake Hydration Shield === */
+/* === v535/v281 Anti-Shake Hydration Shield === */
 (function(){
   try {
     function mark(){

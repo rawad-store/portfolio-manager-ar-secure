@@ -1,4 +1,4 @@
-/* محفظتي وبوابة الثروة — Service Worker v534
+/* محفظتي وبوابة الثروة — Service Worker v535
  * استراتيجية العمل:
  *  - الصفحات (HTML): الشبكة أولاً مع مهلة قصيرة ثم النسخة المحفوظة عند انقطاع الاتصال.
  *  - الملفات الثابتة المحلية (CSS/JS/أيقونات): من الذاكرة فوراً مع تحديثها في الخلفية.
@@ -8,8 +8,8 @@
  * SW_ACTIVATED, SW_SHELL_REFRESHED, SW_VERSION.
  */
 'use strict';
-const VERSION = 'v534';
-const CACHE = 'mahfazati-pro-shell-v534';
+const VERSION = 'v535';
+const CACHE = 'mahfazati-pro-shell-v535';
 const PREFIX = 'mahfazati-pro-shell-';
 const LABEL = VERSION;
 const SHELL = ["stable-render.js","polish.css",
@@ -64,6 +64,7 @@ self.addEventListener('install', function (event) {
         await broadcast('SW_UPDATE_READY', failed.length ? { warnings: failed } : undefined);
       } else {
         await broadcast('SW_UPDATE_PARTIAL', { failed: criticalFailed });
+        throw new Error('Critical shell update failed: ' + criticalFailed.join(', '));
       }
     }
   })());
