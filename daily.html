@@ -641,7 +641,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .mf-empty-print,section:empty,div.card:empty{display:none!important}
 }
 
-/* === Daily Companion v546 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v550 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -756,7 +756,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 }
 
 
-/* === Pro Notification Reading Center v546 (Daily) === */
+/* === Pro Notification Reading Center v550 (Daily) === */
 #dlNotifSheet{background:rgba(2,6,23,.72)!important;}
 #dlNotifSheet .dl-ns-panel{
   border-radius:24px 24px 0 0!important;
@@ -899,7 +899,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   opacity:.95;background:rgba(239,68,68,.2);color:#f87171;border-color:rgba(239,68,68,.4);
 }
 
-/* === Daily Companion v546 Tabbed Notification & Sync Center Layout === */
+/* === Daily Companion v550 Tabbed Notification & Sync Center Layout === */
 #dlNotifSheet .dl-ns-panel{
   height:min(86dvh,740px)!important;
   max-height:92dvh!important;
@@ -1490,7 +1490,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v546";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v550";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1548,7 +1548,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   padding:3px 9px!important;line-height:1.2!important;display:inline-flex!important;align-items:center!important;gap:3px!important;
 }
 </style>
-<style id="mf-borders-v546">
+<style id="mf-borders-v550">
 :root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
 :root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
 @media screen{
@@ -1572,8 +1572,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 }
 </style>
 
-<style id="mf-mobile-tbl-v546">
-/* v546: Unified mobile table ergonomics & visual harmony */
+<style id="mf-mobile-tbl-v550">
+/* v550: Unified mobile table ergonomics & visual harmony */
 bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .tbl,.table-wrap,.overflow-x-auto{
   -webkit-overflow-scrolling:touch;
@@ -1615,6 +1615,468 @@ table thead th{
 }
 </style>
 
+<style id="dlProV548">
+/* ═══ v550: Executive Command Dashboard & Nested Interactive Tables ═══ */
+:root {
+  --dl-ring-glow: rgba(45,212,191,0.22);
+  --dl-glass: rgba(15,23,42,0.58);
+  --dl-rail: rgba(45,212,191,0.45);
+  --dl-nest-bg: rgba(148,163,184,0.06);
+  --dl-nest-border: rgba(148,163,184,0.18);
+  --dl-nest-hover: rgba(45,212,191,0.10);
+  --dl-sub-bg: rgba(15,23,42,0.34);
+  --dl-shadow-soft: 0 8px 26px rgba(2,6,23,0.28);
+}
+html[data-theme="light"],
+:root[data-theme="light"],
+body.light-mode,
+body.light {
+  --dl-ring-glow: rgba(15,118,110,0.16);
+  --dl-glass: rgba(255,255,255,0.88);
+  --dl-rail: rgba(15,118,110,0.42);
+  --dl-nest-bg: rgba(15,118,110,0.035);
+  --dl-nest-border: rgba(15,23,42,0.10);
+  --dl-nest-hover: rgba(15,118,110,0.075);
+  --dl-sub-bg: rgba(248,250,252,0.92);
+  --dl-shadow-soft: 0 6px 22px rgba(15,23,42,0.07);
+}
+
+/* Tabular precision across all numbers */
+#app .kpi, #app .gauge-val, #app table td, #app table th, #app .mkt-grid, #app .sum-pills, #app .badge {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Compact, crisp executive header — saves ~110px above the fold on mobile */
+#app > header.hdr {
+  padding: 12px 14px !important;
+  gap: 10px !important;
+  border-radius: 18px !important;
+  box-shadow: var(--dl-shadow-soft) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+#app > header.hdr .hdr-brand h1 {
+  font-size: clamp(18px, 4.4vw, 22px) !important;
+  gap: 8px !important;
+}
+#app > header.hdr .acts {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  width: 100%;
+}
+#app > header.hdr .acts #btnCopy {
+  grid-column: 1 / 3;
+  min-height: 36px !important;
+  font-weight: 700 !important;
+}
+#app > header.hdr .acts #btnDemo {
+  grid-column: 3 / 5;
+  min-height: 36px !important;
+}
+#app > header.hdr .acts button {
+  min-height: 34px !important;
+  padding: 5px 8px !important;
+  font-size: 11.5px !important;
+  border-radius: 11px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform .16s cubic-bezier(.2,.8,.2,1), border-color .16s ease, background .16s ease;
+}
+#app > header.hdr .acts button:active { transform: scale(.97); }
+#app > header.hdr .acts #dlNotifBtn {
+  grid-column: 1 / -1;
+  min-height: 34px !important;
+}
+@media (min-width: 760px) {
+  #app > header.hdr .acts {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    width: auto !important;
+  }
+  #app > header.hdr .acts #btnCopy,
+  #app > header.hdr .acts #btnDemo,
+  #app > header.hdr .acts #dlNotifBtn {
+    grid-column: auto;
+  }
+}
+
+/* Live pulse dot */
+#hdrDot {
+  box-shadow: 0 0 0 0 var(--dl-ring-glow);
+  animation: dlPulse 2.4s ease-out infinite;
+}
+@keyframes dlPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(16,185,129,0); }
+  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+
+/* Ultra-slim single-row linked-apps strip instead of giant duplicate card */
+#secApps.apps-strip {
+  padding: 8px 10px !important;
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  box-shadow: none !important;
+}
+#secApps .apps-strip-info {
+  gap: 6px !important;
+  font-size: 11.5px !important;
+}
+#secApps .apps-strip-info .card-sub {
+  display: none !important;
+}
+#secApps .acts {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  gap: 6px !important;
+  scrollbar-width: none;
+  max-width: 100%;
+  padding-bottom: 1px;
+}
+#secApps .acts::-webkit-scrollbar { display: none; }
+#secApps .acts a.btn {
+  flex: 0 0 auto !important;
+  min-height: 32px !important;
+  padding: 4px 10px !important;
+  font-size: 11.5px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+}
+
+/* Master view control bar (nested tables workspace bar) */
+#dlMasterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  margin: 0 0 10px;
+  border-radius: 14px;
+  background: var(--dl-nest-bg);
+  border: 1px solid var(--dl-nest-border);
+  flex-wrap: wrap;
+}
+#dlMasterBar .dl-mb-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  opacity: .88;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#dlMasterBar .dl-mb-btns {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#dlMasterBar button {
+  min-height: 30px !important;
+  padding: 3px 10px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border-radius: 999px !important;
+  background: var(--dl-sub-bg);
+  border: 1px solid var(--dl-nest-border);
+  color: inherit;
+  cursor: pointer;
+  transition: transform .14s ease, background .14s ease, border-color .14s ease;
+}
+#dlMasterBar button:hover,
+#dlMasterBar button.on {
+  border-color: var(--ac);
+  background: var(--dl-nest-hover);
+}
+#dlMasterBar button:active { transform: scale(.96); }
+
+/* Executive Hero Summary Card */
+#secSummary {
+  border-radius: 20px !important;
+  box-shadow: var(--dl-shadow-soft) !important;
+  overflow: hidden;
+}
+#secSummary .hero {
+  position: relative;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  background:
+    radial-gradient(circle at 85% 20%, var(--dl-ring-glow), transparent 60%),
+    var(--dl-nest-bg) !important;
+  border: 1px solid var(--dl-nest-border) !important;
+}
+#secSummary .gauge-box {
+  filter: drop-shadow(0 6px 14px var(--dl-ring-glow));
+}
+#secSummary .kgrid .kpi {
+  border-radius: 14px !important;
+  border: 1px solid var(--dl-nest-border) !important;
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), border-color .18s ease, box-shadow .18s ease;
+}
+#secSummary .kgrid .kpi:active { transform: scale(.985); }
+@media (hover: hover) {
+  #secSummary .kgrid .kpi:hover {
+    border-color: var(--ac) !important;
+    transform: translateY(-1px);
+  }
+}
+
+/* Nested Interactive Collapsible Tables (<details class="det dl-nest">) */
+section.card.dl-nest-card {
+  padding: 0 !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  border: 1px solid var(--dl-nest-border) !important;
+  box-shadow: 0 3px 14px rgba(2,6,23,0.10) !important;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+section.card.dl-nest-card:has(> details[open]) {
+  border-color: var(--dl-rail) !important;
+  box-shadow: var(--dl-shadow-soft) !important;
+}
+section.card.dl-nest-card > details.dl-nest > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 800;
+  font-size: 14.5px;
+  line-height: 1.35;
+  background: var(--dl-nest-bg);
+  transition: background .16s ease;
+}
+section.card.dl-nest-card > details.dl-nest > summary::-webkit-details-marker { display: none; }
+section.card.dl-nest-card > details.dl-nest > summary:hover {
+  background: var(--dl-nest-hover);
+}
+.dl-nest-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.dl-nest-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: .75;
+  white-space: nowrap;
+}
+.dl-nest-chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--dl-sub-bg);
+  border: 1px solid var(--dl-nest-border);
+  font-size: 12px;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1);
+}
+details.dl-nest[open] > summary .dl-nest-chev {
+  transform: rotate(180deg);
+  border-color: var(--ac);
+}
+.dl-nest-body {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--dl-nest-border);
+  animation: dlReveal .22s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes dlReveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Visual nested rail inside Radar so subboxes feel like interactive tables inside a parent table */
+#secRadar .dl-nest-body > .subbox {
+  margin-top: 10px !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--dl-nest-border) !important;
+  border-inline-start: 3px solid var(--ac) !important;
+  background: var(--dl-sub-bg) !important;
+}
+#secRadar .dl-nest-body > .subbox:first-child { margin-top: 0 !important; }
+
+/* Upgrade existing stocksDet & aiDetails to match seamlessly */
+#secStocks, #secAi {
+  padding: 0 !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  border: 1px solid var(--dl-nest-border) !important;
+}
+#secStocks > details > summary,
+#secAi > details > summary {
+  padding: 13px 14px !important;
+  background: var(--dl-nest-bg) !important;
+  font-weight: 800 !important;
+  font-size: 14.5px !important;
+}
+#secStocks > details > summary:hover,
+#secAi > details > summary:hover {
+  background: var(--dl-nest-hover) !important;
+}
+#secStocks > details > *:not(summary),
+#secAi > details > .ai-grid {
+  padding-inline: 14px;
+}
+#secStocks > details > *:last-child,
+#secAi > details > .ai-grid {
+  padding-bottom: 14px;
+}
+
+/* Crisp sticky headers & hover rows inside nested tables */
+#app table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#app table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  backdrop-filter: blur(8px);
+}
+#app table tbody tr {
+  transition: background .14s ease;
+}
+@media (hover: hover) {
+  #app table tbody tr:hover {
+    background: var(--dl-nest-hover) !important;
+  }
+}
+
+/* Compact dock indicator */
+#navDock a {
+  transition: background .16s ease, color .16s ease, transform .14s ease;
+}
+#navDock a:active { transform: scale(.95); }
+
+/* Accessibility & reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #hdrDot, .dl-nest-body, #gaugeArc, .dl-nest-chev, #app > header.hdr .acts button {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ═══ v550: Deep Comprehensive Audit & Reconciliation Nested Tables ═══ */
+#secDeepAudit .dl-sub-det {
+  margin-top: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--dl-nest-border);
+  border-inline-start: 3px solid var(--ac);
+  background: var(--dl-sub-bg);
+  overflow: hidden;
+}
+#secDeepAudit .dl-sub-det:first-child { margin-top: 0; }
+#secDeepAudit .dl-sub-det > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  user-select: none;
+}
+#secDeepAudit .dl-sub-det > summary::-webkit-details-marker { display: none; }
+#secDeepAudit .dl-sub-det > summary:hover { background: var(--dl-nest-hover); }
+#secDeepAudit .dl-sub-det > summary::after {
+  content: '▾';
+  font-size: 12px;
+  opacity: .7;
+  transition: transform .2s cubic-bezier(.2,.8,.2,1);
+  margin-inline-start: 4px;
+}
+#secDeepAudit .dl-sub-det[open] > summary::after { transform: rotate(180deg); opacity: 1; }
+#secDeepAudit .dl-sub-body {
+  padding: 0 10px 10px;
+  border-top: 1px solid var(--dl-nest-border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#secDeepAudit table.dl-audit-tbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+#secDeepAudit table.dl-audit-tbl th {
+  text-align: right;
+  padding: 7px 8px;
+  font-size: 11px;
+  opacity: .8;
+  border-bottom: 1px solid var(--dl-nest-border);
+  white-space: nowrap;
+}
+#secDeepAudit table.dl-audit-tbl td {
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(148,163,184,0.10);
+  vertical-align: middle;
+}
+#secDeepAudit table.dl-audit-tbl tr:last-child td { border-bottom: none; }
+#secDeepAudit table.dl-audit-tbl tr.dl-tot-row td {
+  font-weight: 800;
+  background: var(--dl-nest-bg);
+  border-top: 1px solid var(--dl-nest-border);
+}
+#secDeepAudit .dl-num { direction: ltr; unicode-bidi: isolate; text-align: left; white-space: nowrap; }
+#secDeepAudit .dl-ok  { color: #10b981; font-weight: 700; }
+#secDeepAudit .dl-warn{ color: #f59e0b; font-weight: 700; }
+#secDeepAudit .dl-neg { color: #ef4444; font-weight: 700; }
+#secDeepAudit .dl-prog {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148,163,184,0.18);
+  overflow: hidden;
+  margin: 6px 0 4px;
+}
+#secDeepAudit .dl-prog > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ac), var(--ac2, #10b981));
+  transition: width .5s cubic-bezier(.2,.8,.2,1);
+}
+#secDeepAudit .dl-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+#secDeepAudit .dl-kv {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--dl-nest-border);
+  background: var(--dl-nest-bg);
+}
+#secDeepAudit .dl-kv small { display: block; font-size: 10.5px; opacity: .75; margin-bottom: 2px; }
+#secDeepAudit .dl-kv b { font-size: 13.5px; display: block; direction: ltr; unicode-bidi: isolate; text-align: right; }
+.dl-tag-div { color: #0ea5e9; font-weight: 700; }
+.dl-tag-cls { color: #10b981; font-weight: 700; }
+</style>
 </head>
 <body>
 <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
@@ -1627,7 +2089,7 @@ table thead th{
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v546</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v550</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -1666,6 +2128,15 @@ table thead th{
     </div>
   </section>
 
+  <div id="dlMasterBar" role="region" aria-label="التحكم في الجداول المتداخلة">
+    <span class="dl-mb-title">🗂️ عرض الجداول التفاعلية</span>
+    <div class="dl-mb-btns">
+      <button type="button" id="dlFocusMode" class="on">الوضع المركّز</button>
+      <button type="button" id="dlExpandAll">فتح الكل</button>
+      <button type="button" id="dlCollapseAll">طي الكل</button>
+    </div>
+  </div>
+
   <section class="card" id="secSummary" style="--stagger:2">
     <h2>✨ الخلاصة التنفيذية ودرجة الانضباط اليومي</h2>
     <div class="hero">
@@ -1698,8 +2169,20 @@ table thead th{
     <div class="pills" id="histBar"></div>
   </section>
 
-  <section class="card" id="secRadar" style="--stagger:3">
-    <h2>🛡️ رادار الحذر وإعادة التوازن <span class="badge" id="radarBadge">—</span></h2>
+  <section class="card dl-nest-card" id="secDeepAudit" style="--stagger:2.5">
+    <details class="det dl-nest" id="deepAuditDet">
+      <summary>
+        <span class="dl-nest-title">🧭 المطابقة الشاملة: محفظتي ↔ بصيرة <span class="badge ac" id="deepAuditBadge">جاري الفحص...</span></span>
+        <span class="dl-nest-meta"><span>عرض الجداول</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span>
+      </summary>
+      <div class="dl-nest-body" id="deepAuditBody"></div>
+    </details>
+  </section>
+
+  <section class="card dl-nest-card" id="secRadar" style="--stagger:3">
+    <details class="det dl-nest" id="radarDet">
+      <summary><span class="dl-nest-title">🛡️ رادار الحذر وإعادة التوازن والمحاكي <span class="badge" id="radarBadge">—</span></span><span class="dl-nest-meta"><span>عرض الجدول</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
+      <div class="dl-nest-body">
     <div class="subbox" id="concBox" style="display:none"></div>
     <div class="subbox" id="rebalBox" style="display:none"></div>
     <div class="subbox" id="simBox" style="display:none">
@@ -1720,21 +2203,31 @@ table thead th{
       <div class="sim-out" id="simOut"></div>
     </div>
     <div class="subbox" id="flowsBox" style="display:none"></div>
+      </div>
+    </details>
   </section>
 
-  <section class="card" id="secTodo" style="--stagger:4">
-    <h2>⚡ قرارات وإجراءات اليوم <span class="badge" id="todoBadge">0</span></h2>
-    <div class="pills" id="todoFilters"></div>
-    <div class="list" id="todoList"></div>
+  <section class="card dl-nest-card" id="secTodo" style="--stagger:4">
+    <details class="det dl-nest" id="todoDet" open>
+      <summary><span class="dl-nest-title">⚡ قرارات وإجراءات اليوم <span class="badge" id="todoBadge">0</span></span><span class="dl-nest-meta"><span>طي / فتح</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
+      <div class="dl-nest-body">
+        <div class="pills" id="todoFilters"></div>
+        <div class="list" id="todoList"></div>
+      </div>
+    </details>
   </section>
 
-  <section class="card" id="secChanged" style="--stagger:5">
-    <h2>📊 تغيّر <span class="badge" id="chgBadge">0</span></h2>
-    <div class="list" id="chgList"></div>
+  <section class="card dl-nest-card" id="secChanged" style="--stagger:5">
+    <details class="det dl-nest" id="chgDet">
+      <summary><span class="dl-nest-title">📊 تغيّر الأرقام اليوم <span class="badge" id="chgBadge">0</span></span><span class="dl-nest-meta"><span>عرض</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
+      <div class="dl-nest-body">
+        <div class="list" id="chgList"></div>
+      </div>
+    </details>
   </section>
 
   <section class="card" id="secStocks" style="display:none;--stagger:6">
-    <details class="det" id="stocksDet" open>
+    <details class="det" id="stocksDet">
       <summary>
         <span>📈 نبض الأسهم في بصيرة <span class="badge" id="stocksBadge">0</span></span>
         <span class="card-sub">اضغط للطي/الفتح <span class="chev">▾</span></span>
@@ -1748,13 +2241,17 @@ table thead th{
     </details>
   </section>
 
-  <section class="card" id="secInfo" style="--stagger:7">
-    <h2>💡 ملاحظات ذكية <span class="badge" id="infoBadge">0</span></h2>
-    <div class="list" id="infoList"></div>
+  <section class="card dl-nest-card" id="secInfo" style="--stagger:7">
+    <details class="det dl-nest" id="infoDet">
+      <summary><span class="dl-nest-title">💡 ملاحظات ذكية <span class="badge" id="infoBadge">0</span></span><span class="dl-nest-meta"><span>عرض</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
+      <div class="dl-nest-body">
+        <div class="list" id="infoList"></div>
+      </div>
+    </details>
   </section>
 
   <section class="card ai-box" id="secAi" style="--stagger:8">
-    <details class="det" id="aiDetails" open>
+    <details class="det" id="aiDetails">
       <summary>
         <span>🤖 المحلل المالي الذكي الشامل <span class="badge ac" id="aiModeBadge">تلقائي ذكي</span></span>
         <span class="chev">▾</span>
@@ -1783,15 +2280,20 @@ table thead th{
     </details>
   </section>
 
-  <section class="card" id="secSync" style="--stagger:9">
-    <h2>🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></h2>
-    <div class="list" id="syncList"></div>
+  <section class="card dl-nest-card" id="secSync" style="--stagger:9">
+    <details class="det dl-nest" id="syncDet">
+      <summary><span class="dl-nest-title">🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></span><span class="dl-nest-meta"><span>عرض</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
+      <div class="dl-nest-body">
+        <div class="list" id="syncList"></div>
+      </div>
+    </details>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v546</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v550</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
   <a href="#secSummary" class="on">الخلاصة</a>
+  <a href="#secDeepAudit">شامل</a>
   <a href="#secRadar">الحذر</a>
   <a href="#secTodo">القرارات</a>
   <a href="#secChanged">تغيّر</a>
@@ -4579,7 +5081,7 @@ table thead th{
 })();
 </script>
 
-<!-- === Daily Companion v546 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v550 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -4589,7 +5091,7 @@ table thead th{
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v546</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v550</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5152,7 +5654,7 @@ table thead th{
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v546',
+        version: 'v550',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5382,7 +5884,7 @@ table thead th{
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v546 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v550 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -5907,7 +6409,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
-<script id="mf-daily-ai-clear-v546">
+<script id="mf-daily-ai-clear-v550">
 (function(){
   function syncClear(){
     var out = document.getElementById('aiOut');
@@ -5990,7 +6492,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v546',
+      version: 'v550',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows, wlt.tx || []) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
@@ -6067,7 +6569,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 </script>
 
 
-<script id="mf-computed-confidence-v546">
+<script id="mf-computed-confidence-v550">
 (function(){
   'use strict';
   window.mfGetComputedConfidence = function(opts){
@@ -6079,5 +6581,346 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 <link rel="stylesheet" href="polish.css">
+<script id="dlProV548Js">
+(function(){
+  'use strict';
+  const ALL_DET = () => Array.from(document.querySelectorAll('#app details.det'));
+  const btnFocus = document.getElementById('dlFocusMode');
+  const btnExp   = document.getElementById('dlExpandAll');
+  const btnCol   = document.getElementById('dlCollapseAll');
+
+  function setModeBtn(active){
+    [btnFocus, btnExp, btnCol].forEach(b => b && b.classList.toggle('on', b === active));
+  }
+  function openSectionById(id){
+    const el = id && document.getElementById(id.replace(/^#/, ''));
+    if (!el) return;
+    const det = el.matches('details.det') ? el : el.querySelector('details.det');
+    if (det && !det.open) det.open = true;
+    const parentDet = el.closest('details.det');
+    if (parentDet && !parentDet.open) parentDet.open = true;
+  }
+
+  if (btnFocus) btnFocus.addEventListener('click', () => {
+    ALL_DET().forEach(d => { d.open = (d.id === 'todoDet'); });
+    setModeBtn(btnFocus);
+  });
+  if (btnExp) btnExp.addEventListener('click', () => {
+    ALL_DET().forEach(d => { d.open = true; });
+    setModeBtn(btnExp);
+  });
+  if (btnCol) btnCol.addEventListener('click', () => {
+    ALL_DET().forEach(d => { d.open = false; });
+    setModeBtn(btnCol);
+  });
+
+  // Auto-open target nested <details> when clicking bottom dock or any in-page anchor
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest && e.target.closest('a[href^="#"], #scoreReasons button, #sumPills button');
+    if (!a) return;
+    if (a.matches('a[href^="#"]')) {
+      const target = a.getAttribute('href');
+      if (target && target.length > 1) openSectionById(target);
+    } else {
+      // Score reason pills jump into radar/todo/sync — make sure radar & todo are opened
+      openSectionById('secTodo');
+      openSectionById('secRadar');
+    }
+  }, true);
+
+  // Open target if URL already has a hash
+  if (location.hash && location.hash.length > 1) openSectionById(location.hash);
+})();
+</script>
+<script id="dlDeepAuditV549">
+(function(){
+  'use strict';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const r2  = v => Math.round(num(v) * 100) / 100;
+  const parseJ = k => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch { return null; } };
+  const isPriv = () => document.body.classList.contains('pv') || localStorage.getItem('mf_daily_companion_priv_v1') === '1';
+  const fmt = (v, d = 2) => {
+    if (isPriv()) return '•••';
+    const n = num(v);
+    return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  };
+  const fmt0 = v => isPriv() ? '•••' : Math.round(num(v)).toLocaleString('en-US');
+
+  const TY_AR = {
+    Gold:'ذهب', Crypto:'كريبتو', Stocks:'بورصة', Fee:'رسوم',
+    Tathir:'تطهير', ZakatStocks:'زكاة بورصة', Profit:'أرباح',
+    Cert:'شهادة فيصل', Library:'مكتبة', RealEstate:'عقار', Other:'أخرى'
+  };
+
+  function nextInst(re){
+    const [y,m,d] = String(re.start || '').split('-').map(Number);
+    if (!y || !m || !d) return '—';
+    const today = new Date(new Date().setHours(0,0,0,0));
+    for (let k = 0; k < (Number(re.n) || 0); k++) {
+      const due = new Date(y, m - 1 + k, Math.min(d, new Date(y, m + k, 0).getDate()));
+      if (due >= today) return `القادم ${due.getDate()}/${due.getMonth()+1}/${due.getFullYear()}`;
+    }
+    return 'انتهت الأقساط';
+  }
+
+  function renderDeepAudit(){
+    const body = document.getElementById('deepAuditBody');
+    const badge = document.getElementById('deepAuditBadge');
+    if (!body || !badge) return;
+
+    const wlt = parseJ('wlt1');
+    const bas = parseJ('basira_egx_state_v1');
+    const inf = parseJ('mf_inf_auto_v1');
+    const syncTs = Number(localStorage.getItem('mf_basira_sync_ts') || 0);
+
+    if (!wlt) {
+      badge.textContent = 'لا توجد بيانات محفظتي';
+      body.innerHTML = '<div class="card-sub" style="padding:6px 2px">لم يُعثر على بيانات <code>wlt1</code> في هذا المتصفح بعد.</div>';
+      return;
+    }
+
+    const tx = Array.isArray(wlt.tx) ? wlt.tx : [];
+    const sumTx = (ty, fn) => r2(tx.filter(x => x && x[0] === ty && (!fn || fn(x))).reduce((a, x) => a + num(x[5]), 0));
+    const isDiv = x => /توزيع/.test(String(x[2] || ''));
+
+    // Ground-truth calculations from wlt1.tx & wlt1.im
+    const opsTx   = sumTx('Stocks');
+    const imArr   = Array.isArray(wlt.im) ? wlt.im : [];
+    const moIn    = r2(imArr.reduce((a, m) => a + num(m && m.a && m.a.Stocks), 0));
+    const feesTx  = sumTx('Fee');
+    const purifTx = sumTx('Tathir');
+    const zkSTx   = sumTx('ZakatStocks');
+    const divTx   = sumTx('Profit', isDiv);
+    const clsTx   = sumTx('Profit', x => !isDiv(x));
+    const netTx   = r2(divTx + clsTx - purifTx - feesTx);
+    const invTx   = r2(opsTx + moIn + feesTx + purifTx + zkSTx);
+
+    const nDiv = tx.filter(x => x && x[0] === 'Profit' && isDiv(x)).length;
+    const nCls = tx.filter(x => x && x[0] === 'Profit' && !isDiv(x)).length;
+
+    const cap = (bas && bas.capital) || null;
+    const isDemo = (() => { const db = document.getElementById('demoBar'); return db && getComputedStyle(db).display !== 'none'; })();
+
+    // Reconciliation rows: wlt1.tx vs basira.capital
+    const recRows = [
+      { lbl: 'إيداعات البورصة (عمليات)', w: opsTx,   b: cap ? cap.ops : null,         note: '' },
+      { lbl: 'إيداعات البورصة (دخل شهري)', w: moIn,  b: cap ? cap.monthly : null,     note: '' },
+      { lbl: 'توزيعات الأرباح',           w: divTx,  b: cap ? cap.divs : null,        note: `${nDiv} عملية` },
+      { lbl: 'أرباح إغلاق الصفقات',       w: clsTx,  b: cap ? cap.realized : null,    note: `${nCls} عملية` },
+      { lbl: 'التطهير المدفوع',           w: purifTx,b: cap ? cap.purif : null,       note: '' },
+      { lbl: 'رسوم الاشتراك',             w: feesTx, b: cap ? cap.fees : null,        note: '' },
+      { lbl: 'زكاة البورصة المدفوعة',     w: zkSTx,  b: cap ? cap.zakatStocks : null, note: '' },
+    ];
+
+    let diffCount = 0;
+    const recHtml = recRows.map(r => {
+      const hasB = r.b !== null && r.b !== undefined;
+      const diff = hasB ? r2(r.w - num(r.b)) : 0;
+      const ok = !hasB || Math.abs(diff) <= 0.02;
+      if (hasB && !ok) diffCount++;
+      const status = !hasB ? '<span class="mu">—</span>'
+        : ok ? '<span class="dl-ok">✓ متطابق</span>'
+        : `<span class="dl-warn">⚠ فرق ${fmt(diff)}</span>`;
+      return `<tr>
+        <td>${esc(r.lbl)}${r.note ? ` <small class="mu">(${esc(r.note)})</small>` : ''}</td>
+        <td class="dl-num">${fmt(r.w)}</td>
+        <td class="dl-num">${hasB ? fmt(r.b) : '—'}</td>
+        <td style="text-align:center;white-space:nowrap">${status}</td>
+      </tr>`;
+    }).join('');
+
+    const bNet = cap ? r2(num(cap.divs) + num(cap.realized) - num(cap.purif) - num(cap.fees)) : null;
+    const bInv = cap ? r2(num(cap.ops) + num(cap.monthly) + num(cap.fees) + num(cap.purif) + num(cap.zakatStocks)) : null;
+    const netOk = bNet === null || Math.abs(netTx - bNet) <= 0.02;
+    const invOk = bInv === null || Math.abs(invTx - bInv) <= 0.02;
+
+    if (!cap) {
+      badge.textContent = `محفظتي فقط · ${tx.length} عملية`;
+      badge.className = 'badge';
+    } else if (diffCount === 0) {
+      badge.textContent = `✓ متطابق 100% · ${tx.length} عملية`;
+      badge.className = 'badge ac';
+    } else {
+      badge.textContent = `⚠ ${diffCount} فرق للمراجعة`;
+      badge.className = 'badge';
+    }
+
+    // 2. Strategic Goal + Zakat + Faisal Cert + Inflation
+    const goals = Array.isArray(wlt.goals) ? wlt.goals : [];
+    const zk = wlt.zk || {};
+    const cert = wlt.cert || {};
+    const zkBase = num(zk.base || (zk.last && zk.last.v) || 0);
+    const zkDueTotal = r2(zkBase * 0.025);
+    const zkPaid = num(zk.paid);
+    const zkRem = r2(Math.max(0, zkDueTotal - zkPaid));
+    const daysToZk = zk.due ? Math.ceil((new Date(zk.due + 'T00:00:00') - new Date(new Date().setHours(0,0,0,0))) / 86400000) : null;
+
+    // Estimate current net worth from wlt.zk.base or wlt.man for goal progress if available
+    const goalHtml = goals.map(g => {
+      const name = g[0] || 'هدف';
+      const target = num(g[1]);
+      const due = g[2] || '';
+      const cur = zkBase > 0 ? zkBase : 0;
+      const pct = target > 0 ? Math.min(100, r2((cur / target) * 100)) : 0;
+      const rem = Math.max(0, target - cur);
+      let monthsLeft = 0;
+      if (due) {
+        const d = new Date(due + 'T00:00:00');
+        const now = new Date();
+        monthsLeft = Math.max(1, (d.getFullYear() - now.getFullYear()) * 12 + (d.getMonth() - now.getMonth()));
+      }
+      const needMo = monthsLeft > 0 ? rem / monthsLeft : 0;
+      return `<div style="margin-top:8px">
+        <div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px">
+          <b>🎯 ${esc(name)}</b>
+          <span class="dl-num">${isPriv() ? '•••' : pct.toFixed(1) + '%'}</span>
+        </div>
+        <div class="dl-prog"><i style="width:${pct}%"></i></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px" class="mu">
+          <span>الهدف: <bdi dir="ltr">${fmt0(target)}</bdi> ج.م · الموعد: <bdi dir="ltr">${esc(due)}</bdi></span>
+          <span>المتبقي: <bdi dir="ltr">${fmt0(rem)}</bdi> ج.م (${monthsLeft > 0 ? `≈ ${fmt0(needMo)}/شهر` : '—'})</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    const certRates = Array.isArray(cert.rates) ? cert.rates : [];
+    const lastRate = certRates.length ? certRates[certRates.length - 1] : null;
+    const zkHist = Array.isArray(zk.h) ? zk.h : [];
+
+    // 3. Cash by Currency + RE Obligations
+    const cashList = Array.isArray(wlt.cash) ? wlt.cash.filter(c => num(c[2]) !== 0) : [];
+    const cashByCur = {};
+    cashList.forEach(c => {
+      const cur = String(c[1] || 'EGP');
+      cashByCur[cur] = r2((cashByCur[cur] || 0) + num(c[2]));
+    });
+    const re = wlt.re || {};
+    const reExtras = Array.isArray(re.x) ? re.x : [];
+    const reExtrasSum = r2(reExtras.reduce((a, x) => a + Math.max(0, num(x[1]) - num(x[2])), 0));
+
+    // 4. Latest 10 transactions with Arabic sub-types
+    const latestTx = tx.slice().sort((a, b) => String(b[1] || '').localeCompare(String(a[1] || ''))).slice(0, 10);
+    const txHtml = latestTx.map(r => {
+      const ty = String(r[0] || '');
+      let tyLbl = esc(TY_AR[ty] || ty);
+      if (ty === 'Profit') {
+        tyLbl = isDiv(r)
+          ? '<span class="dl-tag-div">توزيعات</span>'
+          : '<span class="dl-tag-cls">إغلاق</span>';
+      }
+      const amtParts = [];
+      if (num(r[5]) !== 0) amtParts.push(`${fmt(r[5])} ج.م`);
+      if (num(r[3]) !== 0) amtParts.push(`${fmt(r[3])} USDT`);
+      if (num(r[4]) !== 0) amtParts.push(`${fmt(r[4], 3)} جم`);
+      return `<tr>
+        <td style="white-space:nowrap;font-size:11px"><bdi dir="ltr">${esc(r[1] || '')}</bdi></td>
+        <td style="white-space:nowrap">${tyLbl}</td>
+        <td>${esc(r[2] || '')}</td>
+        <td class="dl-num">${amtParts.join(' · ') || '0'}</td>
+      </tr>`;
+    }).join('');
+
+    const syncTxt = syncTs > 0 ? new Date(syncTs).toLocaleString('ar-EG', { month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit' }) : 'غير مسجّل';
+    const bsHoldCount = bas && Array.isArray(bas.holdings) ? bas.holdings.length : 0;
+    const bsFlowsCount = bas && Array.isArray(bas.flows) ? bas.flows.length : 0;
+
+    body.innerHTML = `
+      <details class="dl-sub-det" open>
+        <summary>
+          <span>⚖️ مطابقة محفظتي ↔ بصيرة والأرباح المحققة</span>
+          <span class="badge ${diffCount === 0 && cap ? 'ac' : ''}">${cap ? (diffCount === 0 ? 'متطابق ✓' : diffCount + ' فرق') : 'محفظتي فقط'}</span>
+        </summary>
+        <div class="dl-sub-body">
+          <table class="dl-audit-tbl">
+            <thead><tr><th>البند</th><th class="dl-num">محفظتي (العمليات)</th><th class="dl-num">بصيرة</th><th style="text-align:center">الحالة</th></tr></thead>
+            <tbody>
+              ${recHtml}
+              <tr class="dl-tot-row">
+                <td>إجمالي رأس المال المستثمر</td>
+                <td class="dl-num">${fmt(invTx)}</td>
+                <td class="dl-num">${bInv !== null ? fmt(bInv) : '—'}</td>
+                <td style="text-align:center">${invOk ? '<span class="dl-ok">✓</span>' : '<span class="dl-warn">⚠</span>'}</td>
+              </tr>
+              <tr class="dl-tot-row">
+                <td>صافي الأرباح المحققة</td>
+                <td class="dl-num">${fmt(netTx)}</td>
+                <td class="dl-num">${bNet !== null ? fmt(bNet) : '—'}</td>
+                <td style="text-align:center">${netOk ? '<span class="dl-ok">✓</span>' : '<span class="dl-warn">⚠</span>'}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="card-sub" style="margin-top:6px;font-size:11px">
+            ${isDemo ? '<span class="dl-warn">🧪 وضع المعاينة نشط — هذه المطابقة من بياناتك المحلية الحقيقية.</span> · ' : ''}آخر مزامنة مع بصيرة: <b>${esc(syncTxt)}</b> · أسهم بصيرة: <b>${bsHoldCount}</b> · جلسات التدفقات: <b>${bsFlowsCount}</b>
+          </div>
+        </div>
+      </details>
+
+      <details class="dl-sub-det">
+        <summary>
+          <span>🎯 الهدف الاستراتيجي · الزكاة · الشهادة · التضخم</span>
+          <span class="badge">${daysToZk !== null ? 'الزكاة بعد ' + daysToZk + ' يوم' : 'تفاصيل'}</span>
+        </summary>
+        <div class="dl-sub-body">
+          ${goalHtml}
+          <div class="dl-kv-grid">
+            <div class="dl-kv"><small>الزكاة المتبقية (استحقاق ${esc(zk.due || '—')})</small><b>${fmt(zkRem)} ج.م</b><small style="margin-top:2px">مسدد: ${fmt0(zkPaid)} من ${fmt0(zkDueTotal)}</small></div>
+            <div class="dl-kv"><small>شهادة فيصل (القيمة الحالية)</small><b>${fmt(cert.c || 0)} ج.م</b><small style="margin-top:2px">الأصل: ${fmt0(cert.p || 0)}${lastRate ? ` · آخر عائد ${(num(lastRate[1])*100).toFixed(2)}%` : ''}</small></div>
+            <div class="dl-kv"><small>التضخم السنوي التلقائي</small><b>${inf && inf.rate != null ? num(inf.rate).toFixed(1) + '%' : '—'}</b><small style="margin-top:2px">${inf ? esc((inf.src || '') + ' ' + (inf.year || '')) : 'غير متوفر'}</small></div>
+          </div>
+          ${zkHist.length ? `<table class="dl-audit-tbl" style="margin-top:8px"><thead><tr><th>سنة الحول</th><th class="dl-num">الوعاء</th><th class="dl-num">الزكاة</th></tr></thead><tbody>${zkHist.map(h => `<tr><td>${esc(h[0])}</td><td class="dl-num">${fmt0(h[1])}</td><td class="dl-num">${fmt(h[2])}</td></tr>`).join('')}</tbody></table>` : ''}
+        </div>
+      </details>
+
+      <details class="dl-sub-det">
+        <summary>
+          <span>💵 النقدية حسب العملة والتزامات العقار المستقبلية</span>
+          <span class="badge">${Object.keys(cashByCur).length} عملات</span>
+        </summary>
+        <div class="dl-sub-body">
+          <div class="dl-kv-grid">
+            ${Object.entries(cashByCur).map(([cur, val]) => `<div class="dl-kv"><small>رصيد ${esc(cur)}</small><b>${fmt(val)} ${esc(cur)}</b></div>`).join('') || '<div class="card-sub">لا توجد أرصدة نقدية غير صفرية.</div>'}
+          </div>
+          ${re.mo || reExtras.length ? `
+          <table class="dl-audit-tbl">
+            <thead><tr><th>التزام العقار</th><th class="dl-num">المبلغ</th><th style="text-align:center">الموعد</th></tr></thead>
+            <tbody>
+              ${re.mo ? `<tr><td>قسط شهري (${esc(re.n || '—')} شهر)</td><td class="dl-num">${fmt0(re.mo)} ج.م/شهر</td><td style="text-align:center">${nextInst(re)}</td></tr>` : ''}
+              ${reExtras.map(x => `<tr><td>${esc(x[0])}</td><td class="dl-num">${fmt0(Math.max(0, num(x[1]) - num(x[2])))} ج.م</td><td style="text-align:center"><bdi dir="ltr">${esc(x[3] || '—')}</bdi></td></tr>`).join('')}
+              <tr class="dl-tot-row"><td>إجمالي الدفعات الإضافية المتبقية</td><td class="dl-num">${fmt0(reExtrasSum)} ج.م</td><td></td></tr>
+            </tbody>
+          </table>` : ''}
+        </div>
+      </details>
+
+      <details class="dl-sub-det">
+        <summary>
+          <span>🧾 آخر 10 عمليات مسجّلة (توزيعات / إغلاق / ذهب / كريبتو)</span>
+          <span class="badge">${tx.length} إجمالي</span>
+        </summary>
+        <div class="dl-sub-body">
+          <table class="dl-audit-tbl">
+            <thead><tr><th>التاريخ</th><th>النوع</th><th>الوصف</th><th class="dl-num">المبلغ</th></tr></thead>
+            <tbody>${txHtml || '<tr><td colspan="4" class="mu">لا توجد عمليات مسجّلة.</td></tr>'}</tbody>
+          </table>
+        </div>
+      </details>
+    `;
+  }
+
+  // Initial render + re-render when privacy toggles, refresh clicked, or storage updates
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderDeepAudit);
+  } else {
+    renderDeepAudit();
+  }
+  const btnPriv = document.getElementById('btnPriv');
+  const btnRef  = document.getElementById('btnRefresh');
+  if (btnPriv) btnPriv.addEventListener('click', () => setTimeout(renderDeepAudit, 60));
+  if (btnRef)  btnRef.addEventListener('click', () => setTimeout(renderDeepAudit, 120));
+  window.addEventListener('storage', renderDeepAudit);
+  window.addEventListener('dl:rendered', renderDeepAudit);
+})();
+</script>
 </body>
 </html>
