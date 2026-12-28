@@ -1490,7 +1490,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v555";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v557";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -2111,7 +2111,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v555</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v557</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -2310,7 +2310,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
       </div>
     </details>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v555</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v557</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -5113,7 +5113,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v555</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v557</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5676,7 +5676,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v555',
+        version: 'v557',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5785,15 +5785,19 @@ details.dl-nest[open] > summary .dl-nest-chev {
           return;
         }
         const restored = Object.keys(toRestore).length;
-        localStorage.setItem('lastRestore', String(Date.now()));
-        if (toRestore['basira_egx_state_v1']) localStorage.removeItem('mf_basira_sync_ts');
+        try {
+          localStorage.setItem('lastRestore', String(Date.now()));
+          if (toRestore['basira_egx_state_v1']) localStorage.removeItem('mf_basira_sync_ts');
+        } catch(_) {}
         try {
           if ('BroadcastChannel' in window) {
-            new BroadcastChannel('mf_basira_sync_v1').postMessage({
+            const _bc = new BroadcastChannel('mf_basira_sync_v1');
+            _bc.postMessage({
               type: mode === 'unified' ? 'UNIFIED_RESTORE' : (mode === 'basira' ? 'BASIRA_RESTORE' : 'MF_RESTORE'),
               src: 'استعادة موحّدة',
               msg: 'تمت استعادة ' + restored + ' مفتاحاً'
             });
+            _bc.close();
           }
         } catch(_) {}
         push('تمت الاستعادة بنجاح (' + restored + ' مفتاحاً) — يمكنك التراجع من زر ↶', 'ok', { cat: 'save', src: 'نسخ احتياطي', toast: true });
@@ -5913,7 +5917,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v555 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v557 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -6521,7 +6525,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v555',
+      version: 'v557',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows, wlt.tx || []) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
