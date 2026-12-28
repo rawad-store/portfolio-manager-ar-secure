@@ -641,7 +641,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
   .mf-empty-print,section:empty,div.card:empty{display:none!important}
 }
 
-/* === Daily Companion v550 Unified Notifications, Offline Banner & Sync Center === */
+/* === Daily Companion v553 Unified Notifications, Offline Banner & Sync Center === */
 .toast{display:none!important}
 #dlConnBanner{
   position:fixed;top:8px;left:50%;transform:translateX(-50%);
@@ -756,7 +756,7 @@ body.pv .ai-out,body.pv .spark-stage{filter:blur(6px);user-select:none}
 }
 
 
-/* === Pro Notification Reading Center v550 (Daily) === */
+/* === Pro Notification Reading Center v553 (Daily) === */
 #dlNotifSheet{background:rgba(2,6,23,.72)!important;}
 #dlNotifSheet .dl-ns-panel{
   border-radius:24px 24px 0 0!important;
@@ -899,7 +899,7 @@ button,a,input,select,textarea,summary,[role="button"],.btn,.tab,.pill,.k,.drow,
   opacity:.95;background:rgba(239,68,68,.2);color:#f87171;border-color:rgba(239,68,68,.4);
 }
 
-/* === Daily Companion v550 Tabbed Notification & Sync Center Layout === */
+/* === Daily Companion v553 Tabbed Notification & Sync Center Layout === */
 #dlNotifSheet .dl-ns-panel{
   height:min(86dvh,740px)!important;
   max-height:92dvh!important;
@@ -1490,7 +1490,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
 bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 </style>
-<script>window.APP_VER="v550";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v553";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1548,7 +1548,7 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
   padding:3px 9px!important;line-height:1.2!important;display:inline-flex!important;align-items:center!important;gap:3px!important;
 }
 </style>
-<style id="mf-borders-v550">
+<style id="mf-borders-v553">
 :root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
 :root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
 @media screen{
@@ -1572,8 +1572,8 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 }
 </style>
 
-<style id="mf-mobile-tbl-v550">
-/* v550: Unified mobile table ergonomics & visual harmony */
+<style id="mf-mobile-tbl-v553">
+/* v553: Unified mobile table ergonomics & visual harmony */
 bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .tbl,.table-wrap,.overflow-x-auto{
   -webkit-overflow-scrolling:touch;
@@ -1616,7 +1616,7 @@ table thead th{
 </style>
 
 <style id="dlProV548">
-/* ═══ v550: Executive Command Dashboard & Nested Interactive Tables ═══ */
+/* ═══ v553: Executive Command Dashboard & Nested Interactive Tables ═══ */
 :root {
   --dl-ring-glow: rgba(45,212,191,0.22);
   --dl-glass: rgba(15,23,42,0.58);
@@ -1675,14 +1675,26 @@ body.light {
   min-height: 36px !important;
 }
 #app > header.hdr .acts button {
+  grid-column: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
   min-height: 34px !important;
-  padding: 5px 8px !important;
-  font-size: 11.5px !important;
+  padding: 5px 6px !important;
+  font-size: 11px !important;
   border-radius: 11px !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: transform .16s cubic-bezier(.2,.8,.2,1), border-color .16s ease, background .16s ease;
+}
+#app > header.hdr .acts #btnCopy { grid-column: 1 / 3 !important; }
+#app > header.hdr .acts #btnDemo { grid-column: 3 / 5 !important; }
+#app > header.hdr .acts #dlNotifBtn { grid-column: 1 / -1 !important; }
+@media (min-width: 760px) {
+  #app > header.hdr .acts button { width: auto !important; padding: 5px 12px !important; font-size: 12px !important; }
+  #app > header.hdr .acts #btnCopy,
+  #app > header.hdr .acts #btnDemo,
+  #app > header.hdr .acts #dlNotifBtn { grid-column: auto !important; }
 }
 #app > header.hdr .acts button:active { transform: scale(.97); }
 #app > header.hdr .acts #dlNotifBtn {
@@ -1748,6 +1760,8 @@ body.light {
 #secApps .acts::-webkit-scrollbar { display: none; }
 #secApps .acts a.btn {
   flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: max-content !important;
   min-height: 32px !important;
   padding: 4px 10px !important;
   font-size: 11.5px !important;
@@ -1964,7 +1978,15 @@ details.dl-nest[open] > summary .dl-nest-chev {
 }
 
 /* Compact dock indicator */
+#navDock {
+  max-width: calc(100vw - 12px) !important;
+  padding: 5px 6px !important;
+  gap: 2px !important;
+}
 #navDock a {
+  font-size: 11px !important;
+  padding: 6px 7px !important;
+  white-space: nowrap !important;
   transition: background .16s ease, color .16s ease, transform .14s ease;
 }
 #navDock a:active { transform: scale(.95); }
@@ -1977,7 +1999,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
   }
 }
 
-/* ═══ v550: Deep Comprehensive Audit & Reconciliation Nested Tables ═══ */
+/* ═══ v553: Deep Comprehensive Audit & Reconciliation Nested Tables ═══ */
 #secDeepAudit .dl-sub-det {
   margin-top: 8px;
   border-radius: 12px;
@@ -2073,7 +2095,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
   background: var(--dl-nest-bg);
 }
 #secDeepAudit .dl-kv small { display: block; font-size: 10.5px; opacity: .75; margin-bottom: 2px; }
-#secDeepAudit .dl-kv b { font-size: 13.5px; display: block; direction: ltr; unicode-bidi: isolate; text-align: right; }
+#secDeepAudit .dl-kv b { font-size: 13.5px; display: block; direction: rtl; unicode-bidi: isolate; text-align: right; }
 .dl-tag-div { color: #0ea5e9; font-weight: 700; }
 .dl-tag-cls { color: #10b981; font-weight: 700; }
 </style>
@@ -2089,7 +2111,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
         <span id="urgBadge" class="badge">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v550</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v553</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
@@ -2169,17 +2191,41 @@ details.dl-nest[open] > summary .dl-nest-chev {
     <div class="pills" id="histBar"></div>
   </section>
 
-  <section class="card dl-nest-card" id="secDeepAudit" style="--stagger:2.5">
-    <details class="det dl-nest" id="deepAuditDet">
-      <summary>
-        <span class="dl-nest-title">🧭 المطابقة الشاملة: محفظتي ↔ بصيرة <span class="badge ac" id="deepAuditBadge">جاري الفحص...</span></span>
-        <span class="dl-nest-meta"><span>عرض الجداول</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span>
-      </summary>
-      <div class="dl-nest-body" id="deepAuditBody"></div>
+  <section class="card dl-nest-card" id="secTodo" style="--stagger:3">
+    <details class="det dl-nest" id="todoDet" open>
+      <summary><span class="dl-nest-title">⚡ قرارات وإجراءات اليوم <span class="badge" id="todoBadge">0</span></span><span class="dl-nest-meta"><span>طي / فتح</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
+      <div class="dl-nest-body">
+        <div class="pills" id="todoFilters"></div>
+        <div class="list" id="todoList"></div>
+      </div>
     </details>
   </section>
 
-  <section class="card dl-nest-card" id="secRadar" style="--stagger:3">
+  <section class="card dl-nest-card" id="secChanged" style="--stagger:4">
+    <details class="det dl-nest" id="chgDet">
+      <summary><span class="dl-nest-title">📊 تغيّر الأرقام اليوم <span class="badge" id="chgBadge">0</span></span><span class="dl-nest-meta"><span>عرض</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
+      <div class="dl-nest-body">
+        <div class="list" id="chgList"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" id="secStocks" style="display:none;--stagger:5">
+    <details class="det" id="stocksDet">
+      <summary>
+        <span>📈 نبض الأسهم في بصيرة <span class="badge" id="stocksBadge">0</span></span>
+        <span class="card-sub">اضغط للطي/الفتح <span class="chev">▾</span></span>
+      </summary>
+      <div id="stocksStripWrap" style="margin-top:10px"></div>
+      <div class="ai-row" style="margin-top:10px">
+        <div class="pills" id="stocksSortPills"></div>
+        <input id="stockSearch" class="sim-inp" style="max-width:220px;min-height:32px;padding:5px 10px" type="search" placeholder="ابحث عن رمز سهم...">
+      </div>
+      <div id="stocksTblWrap" style="margin-top:10px"></div>
+    </details>
+  </section>
+
+  <section class="card dl-nest-card" id="secRadar" style="--stagger:6">
     <details class="det dl-nest" id="radarDet">
       <summary><span class="dl-nest-title">🛡️ رادار الحذر وإعادة التوازن والمحاكي <span class="badge" id="radarBadge">—</span></span><span class="dl-nest-meta"><span>عرض الجدول</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
       <div class="dl-nest-body">
@@ -2207,50 +2253,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
     </details>
   </section>
 
-  <section class="card dl-nest-card" id="secTodo" style="--stagger:4">
-    <details class="det dl-nest" id="todoDet" open>
-      <summary><span class="dl-nest-title">⚡ قرارات وإجراءات اليوم <span class="badge" id="todoBadge">0</span></span><span class="dl-nest-meta"><span>طي / فتح</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
-      <div class="dl-nest-body">
-        <div class="pills" id="todoFilters"></div>
-        <div class="list" id="todoList"></div>
-      </div>
-    </details>
-  </section>
-
-  <section class="card dl-nest-card" id="secChanged" style="--stagger:5">
-    <details class="det dl-nest" id="chgDet">
-      <summary><span class="dl-nest-title">📊 تغيّر الأرقام اليوم <span class="badge" id="chgBadge">0</span></span><span class="dl-nest-meta"><span>عرض</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
-      <div class="dl-nest-body">
-        <div class="list" id="chgList"></div>
-      </div>
-    </details>
-  </section>
-
-  <section class="card" id="secStocks" style="display:none;--stagger:6">
-    <details class="det" id="stocksDet">
-      <summary>
-        <span>📈 نبض الأسهم في بصيرة <span class="badge" id="stocksBadge">0</span></span>
-        <span class="card-sub">اضغط للطي/الفتح <span class="chev">▾</span></span>
-      </summary>
-      <div id="stocksStripWrap" style="margin-top:10px"></div>
-      <div class="ai-row" style="margin-top:10px">
-        <div class="pills" id="stocksSortPills"></div>
-        <input id="stockSearch" class="sim-inp" style="max-width:220px;min-height:32px;padding:5px 10px" type="search" placeholder="ابحث عن رمز سهم...">
-      </div>
-      <div id="stocksTblWrap" style="margin-top:10px"></div>
-    </details>
-  </section>
-
-  <section class="card dl-nest-card" id="secInfo" style="--stagger:7">
-    <details class="det dl-nest" id="infoDet">
-      <summary><span class="dl-nest-title">💡 ملاحظات ذكية <span class="badge" id="infoBadge">0</span></span><span class="dl-nest-meta"><span>عرض</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
-      <div class="dl-nest-body">
-        <div class="list" id="infoList"></div>
-      </div>
-    </details>
-  </section>
-
-  <section class="card ai-box" id="secAi" style="--stagger:8">
+  <section class="card ai-box" id="secAi" style="--stagger:7">
     <details class="det" id="aiDetails">
       <summary>
         <span>🤖 المحلل المالي الذكي الشامل <span class="badge ac" id="aiModeBadge">تلقائي ذكي</span></span>
@@ -2280,7 +2283,26 @@ details.dl-nest[open] > summary .dl-nest-chev {
     </details>
   </section>
 
-  <section class="card dl-nest-card" id="secSync" style="--stagger:9">
+  <section class="card dl-nest-card" id="secInfo" style="--stagger:8">
+    <details class="det dl-nest" id="infoDet">
+      <summary><span class="dl-nest-title">💡 ملاحظات ذكية <span class="badge" id="infoBadge">0</span></span><span class="dl-nest-meta"><span>عرض</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
+      <div class="dl-nest-body">
+        <div class="list" id="infoList"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card dl-nest-card" id="secDeepAudit" style="--stagger:9">
+    <details class="det dl-nest" id="deepAuditDet">
+      <summary>
+        <span class="dl-nest-title">🧭 المطابقة الشاملة: محفظتي ↔ بصيرة <span class="badge ac" id="deepAuditBadge">جاري الفحص...</span></span>
+        <span class="dl-nest-meta"><span>عرض الجداول</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span>
+      </summary>
+      <div class="dl-nest-body" id="deepAuditBody"></div>
+    </details>
+  </section>
+
+  <section class="card dl-nest-card" id="secSync" style="--stagger:10">
     <details class="det dl-nest" id="syncDet">
       <summary><span class="dl-nest-title">🔄 حالة الربط والتزامن <span class="badge" id="syncBadge">—</span></span><span class="dl-nest-meta"><span>عرض</span><span class="dl-nest-chev" aria-hidden="true">▾</span></span></summary>
       <div class="dl-nest-body">
@@ -2288,17 +2310,17 @@ details.dl-nest[open] > summary .dl-nest-chev {
       </div>
     </details>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v550</bdi> · قراءة محلية آمنة</div>
+  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v553</bdi> · قراءة محلية آمنة</div>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
   <a href="#secSummary" class="on">الخلاصة</a>
-  <a href="#secDeepAudit">شامل</a>
-  <a href="#secRadar">الحذر</a>
   <a href="#secTodo">القرارات</a>
   <a href="#secChanged">تغيّر</a>
   <a href="#secStocks" id="dockStocks">الأسهم</a>
+  <a href="#secRadar">الحذر</a>
   <a href="#secAi">الذكاء</a>
+  <a href="#secDeepAudit">شامل</a>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -5081,7 +5103,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
 })();
 </script>
 
-<!-- === Daily Companion v550 Unified Notifications & Sync Center === -->
+<!-- === Daily Companion v553 Unified Notifications & Sync Center === -->
 <div id="dlConnBanner" class="hidden" role="status" aria-live="polite">
   <span id="dlConnBannerText"></span>
   <button type="button" class="dl-bn-btn" id="dlConnBannerBtn">إعادة المحاولة</button>
@@ -5091,7 +5113,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v550</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v553</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5654,7 +5676,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v550',
+        version: 'v553',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5884,7 +5906,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v550 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v553 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -6409,7 +6431,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 
-<script id="mf-daily-ai-clear-v550">
+<script id="mf-daily-ai-clear-v553">
 (function(){
   function syncClear(){
     var out = document.getElementById('aiOut');
@@ -6492,7 +6514,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v550',
+      version: 'v553',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows, wlt.tx || []) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
@@ -6569,7 +6591,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 </script>
 
 
-<script id="mf-computed-confidence-v550">
+<script id="mf-computed-confidence-v553">
 (function(){
   'use strict';
   window.mfGetComputedConfidence = function(opts){
@@ -6864,8 +6886,8 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
         <div class="dl-sub-body">
           ${goalHtml}
           <div class="dl-kv-grid">
-            <div class="dl-kv"><small>الزكاة المتبقية (استحقاق ${esc(zk.due || '—')})</small><b>${fmt(zkRem)} ج.م</b><small style="margin-top:2px">مسدد: ${fmt0(zkPaid)} من ${fmt0(zkDueTotal)}</small></div>
-            <div class="dl-kv"><small>شهادة فيصل (القيمة الحالية)</small><b>${fmt(cert.c || 0)} ج.م</b><small style="margin-top:2px">الأصل: ${fmt0(cert.p || 0)}${lastRate ? ` · آخر عائد ${(num(lastRate[1])*100).toFixed(2)}%` : ''}</small></div>
+            <div class="dl-kv"><small>الزكاة المتبقية (استحقاق ${esc(zk.due || '—')})</small><b><bdi dir="ltr">${fmt(zkRem)}</bdi> ج.م</b><small style="margin-top:2px">مسدد: ${fmt0(zkPaid)} من ${fmt0(zkDueTotal)}</small></div>
+            <div class="dl-kv"><small>شهادة فيصل (القيمة الحالية)</small><b><bdi dir="ltr">${fmt(cert.c || 0)}</bdi> ج.م</b><small style="margin-top:2px">الأصل: ${fmt0(cert.p || 0)}${lastRate ? ` · آخر عائد ${(num(lastRate[1])*100).toFixed(2)}%` : ''}</small></div>
             <div class="dl-kv"><small>التضخم السنوي التلقائي</small><b>${inf && inf.rate != null ? num(inf.rate).toFixed(1) + '%' : '—'}</b><small style="margin-top:2px">${inf ? esc((inf.src || '') + ' ' + (inf.year || '')) : 'غير متوفر'}</small></div>
           </div>
           ${zkHist.length ? `<table class="dl-audit-tbl" style="margin-top:8px"><thead><tr><th>سنة الحول</th><th class="dl-num">الوعاء</th><th class="dl-num">الزكاة</th></tr></thead><tbody>${zkHist.map(h => `<tr><td>${esc(h[0])}</td><td class="dl-num">${fmt0(h[1])}</td><td class="dl-num">${fmt(h[2])}</td></tr>`).join('')}</tbody></table>` : ''}
@@ -6879,7 +6901,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
         </summary>
         <div class="dl-sub-body">
           <div class="dl-kv-grid">
-            ${Object.entries(cashByCur).map(([cur, val]) => `<div class="dl-kv"><small>رصيد ${esc(cur)}</small><b>${fmt(val)} ${esc(cur)}</b></div>`).join('') || '<div class="card-sub">لا توجد أرصدة نقدية غير صفرية.</div>'}
+            ${Object.entries(cashByCur).map(([cur, val]) => `<div class="dl-kv"><small>رصيد ${esc(cur)}</small><b><bdi dir="ltr">${fmt(val)} ${esc(cur)}</bdi></b></div>`).join('') || '<div class="card-sub">لا توجد أرصدة نقدية غير صفرية.</div>'}
           </div>
           ${re.mo || reExtras.length ? `
           <table class="dl-audit-tbl">
