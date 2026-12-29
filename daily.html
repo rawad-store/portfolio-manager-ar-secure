@@ -2078,6 +2078,8 @@ header.hdr::before{
 @media (prefers-reduced-motion:reduce){
   .skip-link{transition:none !important}
 }
+
+.mf-dq-list bdi,.mf-dq-list [dir="ltr"]{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block!important;}
 </style>
 </head>
 <body>
@@ -6494,7 +6496,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     if (!window.mfDataQuality) return;
     var r = buildReportObj();
     var items = [];
-    var ltr = function(v){ return '<bdi dir="ltr">' + v + '</bdi>'; };
+    var ltr = function(v){ return '<bdi dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">' + v + '</bdi>'; };
     if (r.alphaWindow) {
       var pStr = r.alphaWindow.portPct == null ? '—' : (esc(r.alphaWindow.portPct) + '%');
       var iStr = r.alphaWindow.idxPct == null ? '—' : (esc(r.alphaWindow.idxPct) + '%');
