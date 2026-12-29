@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
 <title>بوابة محفظتي وبصيرة</title>
-<script>window.APP_VER="v563";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v564";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1145,7 +1145,7 @@ section.hero::before{
       <a class="app pri" href="./daily.html">
         <div class="app-ic dl">📋</div>
         <div class="app-bd">
-          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v563</bdi></span></div>
+          <div class="app-row"><b>لوحة القرار اليومي</b><span class="pill ac"><bdi dir="ltr">v564</bdi></span></div>
           <p>الخلاصة التنفيذية، مؤشر الصحة، النسخ الموحّد، والتحليل الذكي.</p>
         </div>
         <span class="arr">‹</span>
@@ -1153,7 +1153,7 @@ section.hero::before{
       <a class="app pri" href="./index.html">
         <div class="app-ic mf">💼</div>
         <div class="app-bd">
-          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v563</bdi></span></div>
+          <div class="app-row"><b>محفظتي الاحترافية</b><span class="pill ac"><bdi dir="ltr">v564</bdi></span></div>
           <p>الأصول، الزكاة، العقار، الشهادة، والتوزيع الاستراتيجي التلقائي.</p>
         </div>
         <span class="arr">‹</span>
@@ -1234,7 +1234,7 @@ section.hero::before{
 
   </main>
   <footer class="foot">
-    <span>بوابة المنظومة <bdi dir="ltr">v563</bdi></span>
+    <span>بوابة المنظومة <bdi dir="ltr">v564</bdi></span>
     <span>•</span>
     <span>جميع البيانات محلية ومحمية على جهازك</span>
     <span class="hub-kbd-hint" aria-hidden="true"><kbd>R</kbd> تحديث · <kbd>P</kbd> خصوصية · <kbd>T</kbd> مظهر · <kbd>/</kbd> بحث الأسهم</span>
@@ -1790,7 +1790,7 @@ section.hero::before{
     try{
       let payload, cs;
       if(window.mfUnifiedBackup&&typeof window.mfUnifiedBackup.buildPayload==='function'){
-        payload=window.mfUnifiedBackup.buildPayload('v563');
+        payload=window.mfUnifiedBackup.buildPayload('v564');
         cs=payload.checksum;
       }else{
         const data={}, sorted={};
@@ -1798,7 +1798,7 @@ section.hero::before{
         Object.keys(data).sort().forEach(k=>{sorted[k]=data[k]});
         cs=fnv1aHex(JSON.stringify(sorted));
         payload={
-          app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v563',
+          app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v564',
           exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
           excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:cs,data
         };
@@ -2819,7 +2819,7 @@ section.hero::before{
   }
   const todayStr = () => { const d=new Date(); return new Date(d.getTime()-6e4*d.getTimezoneOffset()).toISOString().slice(0,10); };
 
-  const APP_VER_LABEL='v563';
+  const APP_VER_LABEL='v564';
   const PBKDF2_EXPORT_ITER=600000;
   const PBKDF2_MIN_ITER=100000;
   const PBKDF2_MAX_ITER=2000000;
