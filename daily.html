@@ -1486,11 +1486,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 .dock{background:rgba(8,17,34,.97) !important}
 :root[data-theme="light"] .dock{background:rgba(255,255,255,.97) !important}
 </style>
-<style id="suite-v34-format-css">
-input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
-bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
-</style>
-<script>window.APP_VER="v557";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v560";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1546,72 +1542,6 @@ bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
 .kpi-card .badge,.pulse-kpi .badge,.kpi-head .badge,.dl-det-pill,a.badge{
   white-space:nowrap!important;flex-shrink:0!important;border-radius:999px!important;
   padding:3px 9px!important;line-height:1.2!important;display:inline-flex!important;align-items:center!important;gap:3px!important;
-}
-</style>
-<style id="mf-borders-v555">
-:root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
-:root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
-@media screen{
-  :is(.card, section.c, .c, .panel, .app-card){border:1px solid var(--bd-outer) !important}
-  :is(.kpi, .k, .stat, .mini-card, .sub-card){border:1px solid var(--bd-inner) !important}
-  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea){border:1px solid var(--bd-inner) !important}
-  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus{border-color:var(--bd-focus) !important}
-  .tb,.tbl,.table-wrap{border:1px solid var(--bd-outer);border-radius:12px;overflow-x:auto}
-  table{border-collapse:separate;border-spacing:0}
-  :is(.card, section.c, .c, .panel) table{border:1px solid var(--bd-outer);border-radius:10px;overflow:hidden}
-  :is(.tb,.tbl,.table-wrap) > table{border:none;border-radius:0}
-  table thead th{border-bottom:1.5px solid var(--bd-th) !important;border-inline-end:1px solid var(--bd-cell)}
-  table thead th:last-child{border-inline-end:none}
-  table tbody td{border-bottom:1px solid var(--bd-cell) !important;border-inline-end:1px solid var(--bd-cell)}
-  table tbody td:last-child{border-inline-end:none}
-  table tbody tr:last-child td{border-bottom:none !important}
-  :root:not([data-theme="light"]) table thead th{background:#101b2e !important;color:#cbd5e1 !important}
-  :root[data-theme="light"] table thead th{background:#f1f5f9 !important;color:#334155 !important}
-  :root:not([data-theme="light"]) table tbody tr:nth-child(even){background:rgba(148,163,184,0.03)}
-  :root[data-theme="light"] table tbody tr:nth-child(even){background:rgba(15,23,42,0.02)}
-}
-</style>
-
-<style id="mf-mobile-tbl-v555">
-/* v555: Unified mobile table ergonomics & visual harmony */
-bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.tbl,.table-wrap,.overflow-x-auto{
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior-x:contain;
-  scrollbar-width:thin;
-}
-table th,table td{
-  font-variant-numeric:tabular-nums;
-  vertical-align:middle;
-}
-table thead th{
-  white-space:nowrap;
-  letter-spacing:.01em;
-}
-@media (max-width:640px){
-  .tbl,.table-wrap{
-    border-radius:12px !important;
-  }
-  table thead th{
-    padding:8px 8px !important;
-    font-size:11px !important;
-    line-height:1.35 !important;
-  }
-  table tbody td,table tfoot td{
-    padding:8px 8px !important;
-    font-size:12px !important;
-    line-height:1.45 !important;
-  }
-  table tbody tr:active{
-    background:rgba(45,212,191,0.08) !important;
-  }
-  html[data-theme="light"] table tbody tr:active,
-  :root[data-theme="light"] table tbody tr:active{
-    background:rgba(15,118,110,0.07) !important;
-  }
-  .card,.panel,.kpi{
-    border-radius:14px !important;
-  }
 }
 </style>
 
@@ -2099,23 +2029,74 @@ details.dl-nest[open] > summary .dl-nest-chev {
 .dl-tag-div { color: #0ea5e9; font-weight: 700; }
 .dl-tag-cls { color: #10b981; font-weight: 700; }
 </style>
+<style id="dl-nextgen-v559">
+/* === لوحة القرار اليومي v559: وصولية WCAG + تركيز واضح + اختصارات لوحة المفاتيح === */
+.skip-link{
+  position:fixed;top:-60px;inset-inline-start:14px;z-index:10000;
+  padding:8px 14px;border-radius:12px;
+  background:#0f766e;color:#f8fafc;font-size:12.5px;font-weight:800;
+  text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);
+  transition:top .18s ease;
+}
+.skip-link:focus{top:12px;outline:2px solid #5eead4;outline-offset:2px}
+#dlMain:focus{outline:none}
+:is(button,a,input,select,summary,[tabindex]):focus-visible{
+  outline:2px solid #2dd4bf !important;
+  outline-offset:2px !important;
+}
+:root[data-theme="light"] :is(button,a,input,select,summary,[tabindex]):focus-visible{
+  outline-color:#0f766e !important;
+}
+header.hdr{
+  position:relative;overflow:hidden;
+}
+header.hdr::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(460px 140px at 88% -20%,rgba(45,212,191,.10),transparent 65%);
+}
+:root[data-theme="light"] header.hdr::before{
+  background:radial-gradient(460px 140px at 88% -20%,rgba(13,148,136,.07),transparent 65%);
+}
+.dl-foot{
+  text-align:center;font-size:11px;padding:8px 6px 6px;
+  color:var(--mu,#94a3b8);display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:center;gap:4px 10px;
+}
+.dl-kbd-hint{
+  width:100%;display:inline-flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:5px;margin-top:2px;font-size:10px;opacity:.78;
+}
+.dl-kbd-hint kbd{
+  display:inline-block;padding:1px 5px;border-radius:5px;
+  font-family:inherit;font-size:9.5px;font-weight:700;
+  border:1px solid var(--bd,rgba(148,163,184,.28));
+  background:var(--sf2,rgba(148,163,184,.1));
+}
+@media (max-width:640px),(hover:none){
+  .dl-kbd-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .skip-link{transition:none !important}
+}
+</style>
 </head>
 <body>
 <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+<a class="skip-link" href="#dlMain">تخطي إلى المحتوى الرئيسي</a>
 <div class="wrap" id="app">
   <header class="hdr" style="--stagger:0">
     <div class="hdr-brand">
       <h1>
         <span class="brand-ic" aria-hidden="true">📋</span>
         <span>لوحة القرار اليومي</span>
-        <span id="urgBadge" class="badge">0 عاجل</span>
+        <span id="urgBadge" class="badge" role="status" aria-live="polite">0 عاجل</span>
       </h1>
       <div class="hdr-meta">
-        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v557</span>
+        <span class="badge ac" id="hdrVer" style="padding:1px 8px;font-size:10.5px">v560</span>
         <span id="hdrDate">—</span>
         <span>·</span>
         <span class="live-dot" id="hdrDot"></span>
-        <span id="hdrSyncState">جاري الفحص...</span>
+        <span id="hdrSyncState" role="status" aria-live="polite">جاري الفحص...</span>
       </div>
     </div>
     <div class="acts">
@@ -2130,6 +2111,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
   </header>
 
   <nav class="mf-unav" aria-label="التنقل بين التطبيقات"><a href="./hub.html">🧭 البوابة</a><a href="./daily.html" class="on" aria-current="page">📋 القرار</a><a href="./index.html">💼 محفظتي</a><a href="https://rawad-store.github.io/nawa-portfolio/">📈 بصيرة</a></nav>
+<main id="dlMain" tabindex="-1">
   <div class="demo-bar" id="demoBar" role="status">
     <span>🧪 <b>وضع المعاينة التجريبية نشط</b> — الأرقام المعروضة افتراضية للعرض والتجربة ولا تؤثر على بيانات المتصفح.</span>
     <button type="button" id="btnExitDemo">إيقاف المعاينة</button>
@@ -2310,7 +2292,8 @@ details.dl-nest[open] > summary .dl-nest-chev {
       </div>
     </details>
   </section>
-  <div class="mu" style="text-align:center;font-size:11px;padding:4px 0">لوحة القرار اليومي · الإصدار <bdi dir="ltr">v557</bdi> · قراءة محلية آمنة</div>
+  </main>
+  <footer class="dl-foot"><span>لوحة القرار اليومي · الإصدار <bdi dir="ltr">v560</bdi> · قراءة محلية آمنة</span><span class="dl-kbd-hint" aria-hidden="true"><kbd>R</kbd> تحديث · <kbd>P</kbd> خصوصية · <kbd>T</kbd> مظهر · <kbd>C</kbd> نسخ · <kbd>N</kbd> التنبيهات · <kbd>1-7</kbd> تنقل سريع</span></footer>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -5113,7 +5096,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
   <div class="dl-ns-panel">
     <div class="dl-ns-head">
       <div>
-        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v557</span></div>
+        <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">🔔 مركز التنبيهات والمزامنة <span class="badge ac" style="font-size:10px;padding:1px 7px">v560</span></div>
         <div style="font-size:11px;color:var(--mu);margin-top:2px">مراقبة الاتصال والتزامن والتحليل الذكي في مساحة منظّمة</div>
       </div>
       <button type="button" id="dlNsClose" aria-label="إغلاق">✕</button>
@@ -5655,7 +5638,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
         }
       });
       localStorage.removeItem(UNIFIED_PREV_KEY);
-      try { if ('BroadcastChannel' in window) new BroadcastChannel('mf_basira_sync_v1').postMessage({ type: 'UNIFIED_RESTORE', src: 'تراجع', msg: 'تم التراجع عن آخر استعادة (' + count + ' مفتاحاً)' }); } catch(_) {}
+      try { if ('BroadcastChannel' in window) { const _ubc = new BroadcastChannel('mf_basira_sync_v1'); _ubc.postMessage({ type: 'UNIFIED_RESTORE', src: 'تراجع', msg: 'تم التراجع عن آخر استعادة (' + count + ' مفتاحاً)' }); _ubc.close(); } } catch(_) {}
       push('تم التراجع وإرجاع اللقطة السابقة (' + count + ' مفتاحاً)', 'ok', { cat: 'save', src: 'نسخ احتياطي', toast: true });
       if (window.__dlActions) window.__dlActions.refresh();
       updateHealthGrid();
@@ -5676,7 +5659,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v557',
+        version: 'v560',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -5879,7 +5862,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
     if (chkPause) chkPause.addEventListener('change', function(){
       try { localStorage.setItem('mf_auto_pause_v1', chkPause.checked ? '1' : '0'); } catch(_) {}
       syncPauseUI();
-      try { if ('BroadcastChannel' in window) new BroadcastChannel('mf_basira_sync_v1').postMessage({ type: 'AUTO_PAUSE', src: 'لوحة اليوم', msg: chkPause.checked ? 'تم إيقاف الجلب التلقائي مؤقتاً' : 'تم استئناف الجلب التلقائي' }); } catch(_) {}
+      try { if ('BroadcastChannel' in window) { const _pbc = new BroadcastChannel('mf_basira_sync_v1'); _pbc.postMessage({ type: 'AUTO_PAUSE', src: 'لوحة اليوم', msg: chkPause.checked ? 'تم إيقاف الجلب التلقائي مؤقتاً' : 'تم استئناف الجلب التلقائي' }); _pbc.close(); } } catch(_) {}
       push(chkPause.checked ? 'تم إيقاف الجلب التلقائي مؤقتاً عبر التطبيقات' : 'تم استئناف الجلب التلقائي عبر التطبيقات', 'info', { cat: 'sync', src: 'التحكم', toast: true });
     });
     const aClr = document.getElementById('dlActClear');
@@ -5917,7 +5900,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
       const all = getUnifiedLog().slice(0, 12);
       const txt = [
         '📋 تقرير فحص المنظومة الموحّد (' + new Date().toLocaleString('ar-EG') + ')',
-        '• لوحة القرار اليومي: v557 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
+        '• لوحة القرار اليومي: v560 | الاتصال: ' + (navigator.onLine !== false ? 'متصل' : 'غير متصل'),
         '• التزامن بين التطبيقين: ' + lastSyncLabel,
         '• آخر 12 تنبيهاً عبر (محفظتي / بصيرة / اليومي):',
         ...all.map(function(x){ return '  - [' + x.appLabel + '] ' + x.msg + ' (' + fmtTime(x.ts) + ')'; })
@@ -5933,6 +5916,7 @@ details.dl-nest[open] > summary .dl-nest-chev {
           if (d.msg) push(d.msg, 'sync', { cat: 'sync', src: d.src || 'تزامن فوري', toast: false, silent: true });
           if (window.__dlActions) window.__dlActions.refresh();
         });
+        window.addEventListener('pagehide', function(){ try { bc.close(); } catch(_) {} });
       }
     } catch(_) {}
 
@@ -6140,42 +6124,6 @@ details.dl-nest[open] > summary .dl-nest-chev {
 </script>
 
 <!-- SUITE_NAV_START -->
-<style id="suiteNavStyle">
-.mf-focus-pulse,.bs-focus-pulse{
-  animation:suiteFocusPulse 2.1s cubic-bezier(.22,1,.36,1) 1!important;
-}
-@keyframes suiteFocusPulse{
-  0%{box-shadow:0 0 0 0 rgba(45,212,191,.72);outline:2px solid rgba(45,212,191,.85)}
-  55%{box-shadow:0 0 0 10px rgba(45,212,191,0);outline:2px solid rgba(45,212,191,.55)}
-  100%{box-shadow:0 0 0 0 rgba(45,212,191,0);outline:0 solid transparent}
-}
-#suiteRetPill{
-  position:fixed;bottom:calc(84px + env(safe-area-inset-bottom, 0px));left:14px;z-index:9900;
-  display:inline-flex;align-items:center;gap:6px;
-  padding:8px 12px 8px 9px;border-radius:999px;
-  background:linear-gradient(135deg,rgba(10,22,40,.94),rgba(7,15,28,.96));
-  border:1px solid rgba(45,212,191,.5);color:#f1f5f9;
-  font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;
-  box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 1px rgba(45,212,191,.12) inset;
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  text-decoration:none;cursor:pointer;
-  animation:suiteRetIn .26s cubic-bezier(.22,1,.36,1);
-}
-#suiteRetPill:active{transform:scale(.96)}
-#suiteRetPill .srp-x{
-  width:20px;height:20px;border-radius:50%;border:0;padding:0;
-  display:inline-flex;align-items:center;justify-content:center;
-  background:rgba(148,163,184,.18);color:#cbd5e1;font-size:12px;cursor:pointer;line-height:1;
-}
-#suiteRetPill .srp-go{
-  display:inline-flex;align-items:center;gap:5px;color:#5eead4;text-decoration:none;white-space:nowrap;
-}
-@keyframes suiteRetIn{
-  from{opacity:0;transform:translateY(12px) scale(.95)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-@media print{#suiteRetPill{display:none!important}}
-</style>
 <script id="suiteNavJs">
 (function(){
   'use strict';
@@ -6525,7 +6473,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v557',
+      version: 'v560',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows, wlt.tx || []) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
@@ -6614,6 +6562,8 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
 })();
 </script>
 <link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="suite-common.css">
+<link rel="stylesheet" href="suite-pages.css">
 <script id="dlProV548Js">
 (function(){
   'use strict';
@@ -6953,6 +6903,41 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
   if (btnRef)  btnRef.addEventListener('click', () => setTimeout(renderDeepAudit, 120));
   window.addEventListener('storage', renderDeepAudit);
   window.addEventListener('dl:rendered', renderDeepAudit);
+})();
+</script>
+<script id="dl-nextgen-v559-js">
+(function(){
+  'use strict';
+  // Smart desktop keyboard shortcuts (skip inputs, modifiers, or open sheets)
+  document.addEventListener('keydown', function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const ae = document.activeElement;
+    if (ae && (/INPUT|TEXTAREA|SELECT/.test(ae.tagName) || ae.isContentEditable)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'r') {
+      const b = document.getElementById('btnRefresh');
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (k === 'p') {
+      const b = document.getElementById('btnPriv');
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (k === 't') {
+      const b = document.getElementById('btnTheme');
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (k === 'c') {
+      const b = document.getElementById('btnCopy');
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (k === 'n') {
+      const b = document.getElementById('dlNotifBtn');
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (/^[1-7]$/.test(e.key)) {
+      const links = document.querySelectorAll('#navDock a[href^="#"]');
+      const idx = Number(e.key) - 1;
+      if (links[idx]) {
+        e.preventDefault();
+        links[idx].click();
+      }
+    }
+  });
 })();
 </script>
 </body>

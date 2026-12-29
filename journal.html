@@ -91,85 +91,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
 }
 </style>
-<style id="suite-v26-android-antishake">
-html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
-section,.card,.kpi,.st,.item{overflow-anchor:none !important}
-</style>
-<style id="suite-v34-format-css">
-input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
-bdi,.ltr,[dir="ltr"]{unicode-bidi:isolate}
-</style>
-<script>window.APP_VER="v557";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v560";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://generativelanguage.googleapis.com;">
-<style id="mf-borders-v555">
-:root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
-:root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
-@media screen{
-  :is(.card, section.c, .c, .panel, .app-card){border:1px solid var(--bd-outer) !important}
-  :is(.kpi, .k, .stat, .mini-card, .sub-card){border:1px solid var(--bd-inner) !important}
-  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea){border:1px solid var(--bd-inner) !important}
-  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus{border-color:var(--bd-focus) !important}
-  .tb,.tbl,.table-wrap{border:1px solid var(--bd-outer);border-radius:12px;overflow-x:auto}
-  table{border-collapse:separate;border-spacing:0}
-  :is(.card, section.c, .c, .panel) table{border:1px solid var(--bd-outer);border-radius:10px;overflow:hidden}
-  :is(.tb,.tbl,.table-wrap) > table{border:none;border-radius:0}
-  table thead th{border-bottom:1.5px solid var(--bd-th) !important;border-inline-end:1px solid var(--bd-cell)}
-  table thead th:last-child{border-inline-end:none}
-  table tbody td{border-bottom:1px solid var(--bd-cell) !important;border-inline-end:1px solid var(--bd-cell)}
-  table tbody td:last-child{border-inline-end:none}
-  table tbody tr:last-child td{border-bottom:none !important}
-  :root:not([data-theme="light"]) table thead th{background:#101b2e !important;color:#cbd5e1 !important}
-  :root[data-theme="light"] table thead th{background:#f1f5f9 !important;color:#334155 !important}
-  :root:not([data-theme="light"]) table tbody tr:nth-child(even){background:rgba(148,163,184,0.03)}
-  :root[data-theme="light"] table tbody tr:nth-child(even){background:rgba(15,23,42,0.02)}
-}
-</style>
-
-<style id="mf-mobile-tbl-v555">
-/* v555: Unified mobile table ergonomics & visual harmony */
-bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.tbl,.table-wrap,.overflow-x-auto{
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior-x:contain;
-  scrollbar-width:thin;
-}
-table th,table td{
-  font-variant-numeric:tabular-nums;
-  vertical-align:middle;
-}
-table thead th{
-  white-space:nowrap;
-  letter-spacing:.01em;
-}
-@media (max-width:640px){
-  .tbl,.table-wrap{
-    border-radius:12px !important;
-  }
-  table thead th{
-    padding:8px 8px !important;
-    font-size:11px !important;
-    line-height:1.35 !important;
-  }
-  table tbody td,table tfoot td{
-    padding:8px 8px !important;
-    font-size:12px !important;
-    line-height:1.45 !important;
-  }
-  table tbody tr:active{
-    background:rgba(45,212,191,0.08) !important;
-  }
-  html[data-theme="light"] table tbody tr:active,
-  :root[data-theme="light"] table tbody tr:active{
-    background:rgba(15,118,110,0.07) !important;
-  }
-  .card,.panel,.kpi{
-    border-radius:14px !important;
-  }
-}
-</style>
 
 </head>
 <body>
@@ -339,42 +265,6 @@ table thead th{
 </script>
 
 <!-- SUITE_NAV_START -->
-<style id="suiteNavStyle">
-.mf-focus-pulse,.bs-focus-pulse{
-  animation:suiteFocusPulse 2.1s cubic-bezier(.22,1,.36,1) 1!important;
-}
-@keyframes suiteFocusPulse{
-  0%{box-shadow:0 0 0 0 rgba(45,212,191,.72);outline:2px solid rgba(45,212,191,.85)}
-  55%{box-shadow:0 0 0 10px rgba(45,212,191,0);outline:2px solid rgba(45,212,191,.55)}
-  100%{box-shadow:0 0 0 0 rgba(45,212,191,0);outline:0 solid transparent}
-}
-#suiteRetPill{
-  position:fixed;bottom:calc(84px + env(safe-area-inset-bottom, 0px));left:14px;z-index:9900;
-  display:inline-flex;align-items:center;gap:6px;
-  padding:8px 12px 8px 9px;border-radius:999px;
-  background:linear-gradient(135deg,rgba(10,22,40,.94),rgba(7,15,28,.96));
-  border:1px solid rgba(45,212,191,.5);color:#f1f5f9;
-  font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;
-  box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 1px rgba(45,212,191,.12) inset;
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  text-decoration:none;cursor:pointer;
-  animation:suiteRetIn .26s cubic-bezier(.22,1,.36,1);
-}
-#suiteRetPill:active{transform:scale(.96)}
-#suiteRetPill .srp-x{
-  width:20px;height:20px;border-radius:50%;border:0;padding:0;
-  display:inline-flex;align-items:center;justify-content:center;
-  background:rgba(148,163,184,.18);color:#cbd5e1;font-size:12px;cursor:pointer;line-height:1;
-}
-#suiteRetPill .srp-go{
-  display:inline-flex;align-items:center;gap:5px;color:#5eead4;text-decoration:none;white-space:nowrap;
-}
-@keyframes suiteRetIn{
-  from{opacity:0;transform:translateY(12px) scale(.95)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-@media print{#suiteRetPill{display:none!important}}
-</style>
 <script id="suiteNavJs">
 (function(){
   'use strict';
@@ -507,52 +397,6 @@ table thead th{
 </script>
 <!-- SUITE_NAV_END -->
 <!-- SUITE_BOTNAV_START -->
-<style id="suiteBotNavStyle">
-body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
-#suiteRetPill{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
-#suiteBotNav{
-  position:fixed;inset:auto 0 0 0;z-index:9850;
-  padding:6px 10px calc(7px + env(safe-area-inset-bottom,0px));
-  background:rgba(7,14,28,.86);
-  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
-  border-top:1px solid rgba(148,163,184,.18);
-  box-shadow:0 -10px 30px rgba(0,0,0,.38);
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
-  font-family:inherit;direction:rtl;
-}
-[data-theme="light"] #suiteBotNav{
-  background:rgba(248,250,252,.9);
-  border-top-color:rgba(15,23,42,.1);
-  box-shadow:0 -8px 24px rgba(15,23,42,.08);
-}
-#suiteBotNav a{
-  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  padding:6px 4px 5px;border-radius:14px;text-decoration:none;
-  color:#94a3b8;font-size:10.5px;font-weight:700;line-height:1.2;
-  transition:color .18s,background .18s,transform .14s;
-  -webkit-tap-highlight-color:transparent;
-}
-[data-theme="light"] #suiteBotNav a{color:#475569}
-#suiteBotNav a:active{transform:scale(.94)}
-#suiteBotNav a .sbn-ic{font-size:17px;line-height:1;display:block}
-#suiteBotNav a .sbn-tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#suiteBotNav a.on{
-  color:#5eead4;
-  background:rgba(20,184,166,.14);
-}
-[data-theme="light"] #suiteBotNav a.on{
-  color:#0f766e;
-  background:rgba(13,148,136,.12);
-}
-#suiteBotNav a.on::before{
-  content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);
-  width:24px;height:3px;border-radius:999px;background:#2dd4bf;
-  box-shadow:0 0 10px rgba(45,212,191,.75);
-}
-[data-theme="light"] #suiteBotNav a.on::before{background:#0d9488;box-shadow:none}
-body.hub-lk #suiteBotNav,body.lk #suiteBotNav,body.locked #suiteBotNav{display:none!important}
-@media print{#suiteBotNav{display:none!important}body{padding-bottom:0!important}}
-</style>
 <nav id="suiteBotNav" aria-label="التنقل الرئيسي">
   <a href="./hub.html" data-sbn="hub"><span class="sbn-ic" aria-hidden="true">🧭</span><span class="sbn-tx">البوابة</span></a>
   <a href="./index.html" data-sbn="mf"><span class="sbn-ic" aria-hidden="true">💼</span><span class="sbn-tx">محفظتي</span></a>
@@ -643,5 +487,8 @@ body.suite-pv .priv,body.suite-pv .sensitive-num,body.suite-pv .hx-priv{filter:b
 })();
 </script>
 <link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="suite-common.css">
+<link rel="stylesheet" href="suite-pages.css">
+<link rel="stylesheet" href="suite-subnav.css">
 </body>
 </html>

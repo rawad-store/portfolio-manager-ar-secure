@@ -1,4 +1,4 @@
-/* محفظتي وبوابة الثروة — Service Worker v557
+/* محفظتي وبوابة الثروة — Service Worker v560
  * استراتيجية العمل:
  *  - الصفحات (HTML): الشبكة أولاً مع مهلة قصيرة ثم النسخة المحفوظة عند انقطاع الاتصال.
  *  - الملفات الثابتة المحلية (CSS/JS/أيقونات): من الذاكرة فوراً مع تحديثها في الخلفية.
@@ -8,29 +8,11 @@
  * SW_ACTIVATED, SW_SHELL_REFRESHED, SW_VERSION.
  */
 'use strict';
-const VERSION = 'v557';
-const CACHE = 'mahfazati-pro-shell-v557';
+const VERSION = 'v560';
+const CACHE = 'mahfazati-pro-shell-v560';
 const PREFIX = 'mahfazati-pro-shell-';
 const LABEL = VERSION;
-const SHELL = ["stable-render.js","polish.css",
-  "./",
-  "./hub.html",
-  "./index.html",
-  "./daily.html",
-  "./journal.html",
-  "./real_return.html",
-  "./index-styles.css",
-  "./shared-format.js",
-  "./vendor-chart.js",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-maskable-512.png",
-  "./manifest.webmanifest", "./manifest-mahfazati.webmanifest", "./manifest-daily.webmanifest",
-  "./hub-icon-192.png",
-  "./hub-icon-512.png",
-  "./hub-icon-maskable-512.png",
-  "./apple-touch-icon.png"
-];
+const SHELL = ["stable-render.js", "polish.css", "./", "./hub.html", "./index.html", "./daily.html", "./journal.html", "./real_return.html", "./index-styles.css", "./shared-format.js", "./vendor-chart.js", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./manifest.webmanifest", "./manifest-mahfazati.webmanifest", "./manifest-daily.webmanifest", "./hub-icon-192.png", "./hub-icon-512.png", "./hub-icon-maskable-512.png", "./apple-touch-icon.png", "./suite-common.css", "./suite-pages.css", "./suite-subnav.css"];
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'cdn.tailwindcss.com'];
 const NAV_TIMEOUT_MS = 4000;
 let lastRefreshNote = 0;

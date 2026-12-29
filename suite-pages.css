@@ -1,0 +1,66 @@
+/* === Mahfazati Sub-Pages Shared Styles (consolidated from hub/daily/journal/real_return) === */
+
+/* -- mf-borders-v555 -- */
+:root:not([data-theme="light"]){--bd-outer:rgba(148,163,184,0.24);--bd-inner:rgba(148,163,184,0.16);--bd-cell:rgba(148,163,184,0.12);--bd-th:rgba(45,212,191,0.36);--bd-focus:rgba(45,212,191,0.62)}
+:root[data-theme="light"]{--bd-outer:#c7d2e0;--bd-inner:#d6e0ec;--bd-cell:#e5ebf3;--bd-th:rgba(15,118,110,0.34);--bd-focus:rgba(15,118,110,0.60)}
+@media screen{
+  :is(.card, section.c, .c, .panel, .app-card){border:1px solid var(--bd-outer) !important}
+  :is(.kpi, .k, .stat, .mini-card, .sub-card){border:1px solid var(--bd-inner) !important}
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea){border:1px solid var(--bd-inner) !important}
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus{border-color:var(--bd-focus) !important}
+  .tb,.tbl,.table-wrap{border:1px solid var(--bd-outer);border-radius:12px;overflow-x:auto}
+  table{border-collapse:separate;border-spacing:0}
+  :is(.card, section.c, .c, .panel) table{border:1px solid var(--bd-outer);border-radius:10px;overflow:hidden}
+  :is(.tb,.tbl,.table-wrap) > table{border:none;border-radius:0}
+  table thead th{border-bottom:1.5px solid var(--bd-th) !important;border-inline-end:1px solid var(--bd-cell)}
+  table thead th:last-child{border-inline-end:none}
+  table tbody td{border-bottom:1px solid var(--bd-cell) !important;border-inline-end:1px solid var(--bd-cell)}
+  table tbody td:last-child{border-inline-end:none}
+  table tbody tr:last-child td{border-bottom:none !important}
+  :root:not([data-theme="light"]) table thead th{background:#101b2e !important;color:#cbd5e1 !important}
+  :root[data-theme="light"] table thead th{background:#f1f5f9 !important;color:#334155 !important}
+  :root:not([data-theme="light"]) table tbody tr:nth-child(even){background:rgba(148,163,184,0.03)}
+  :root[data-theme="light"] table tbody tr:nth-child(even){background:rgba(15,23,42,0.02)}
+}
+
+/* -- mf-mobile-tbl-v555 -- */
+/* v555: Unified mobile table ergonomics & visual harmony */
+bdi[dir="ltr"]{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.tbl,.table-wrap,.overflow-x-auto{
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+}
+table th,table td{
+  font-variant-numeric:tabular-nums;
+  vertical-align:middle;
+}
+table thead th{
+  white-space:nowrap;
+  letter-spacing:.01em;
+}
+@media (max-width:640px){
+  .tbl,.table-wrap{
+    border-radius:12px !important;
+  }
+  table thead th{
+    padding:8px 8px !important;
+    font-size:11px !important;
+    line-height:1.35 !important;
+  }
+  table tbody td,table tfoot td{
+    padding:8px 8px !important;
+    font-size:12px !important;
+    line-height:1.45 !important;
+  }
+  table tbody tr:active{
+    background:rgba(45,212,191,0.08) !important;
+  }
+  html[data-theme="light"] table tbody tr:active,
+  :root[data-theme="light"] table tbody tr:active{
+    background:rgba(15,118,110,0.07) !important;
+  }
+  .card,.panel,.kpi{
+    border-radius:14px !important;
+  }
+}
