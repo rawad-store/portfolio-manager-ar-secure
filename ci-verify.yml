@@ -1,0 +1,396 @@
+name: Verify Suite Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax-and-manifest-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check JS syntax, inline HTML scripts, manifests & UTF-8 integrity
+        run: |
+          node - << 'EOF'
+          const fs = require('fs');
+          const { execFileSync } = require('child_process');
+          const files = fs.readdirSync('.');
+          let errs = 0;
+          for (const f of files) {
+            if (f.endsWith('.js')) {
+              try { execFileSync('node', ['--check', f], { stdio: 'pipe' }); console.log('OK:', f); }
+              catch (e) { console.error('FAIL:', f, e.stderr?.toString()); errs++; }
+            } else if (f.endsWith('.html')) {
+              const txt = fs.readFileSync(f, 'utf8');
+              if (txt.includes('\uFFFD')) { console.error('FAIL UTF-8 replacement char:', f); errs++; }
+              // Check duplicate static HTML IDs
+              const noJs = txt.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
+              const seen = new Set(), dups = new Set();
+              let im; const idRe = /\bid=["']([^"']+)["']/g;
+              while ((im = idRe.exec(noJs)) !== null) { if (seen.has(im[1])) dups.add(im[1]); seen.add(im[1]); }
+              if (dups.size) { console.error('FAIL duplicate IDs in', f, [...dups]); errs++; }
+              // Inline script syntax
+              const re = /<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/gi;
+              let m, i = 0;
+              while ((m = re.exec(txt)) !== null) {
+                const code = (m[1] || '').trim();
+                if (!code) continue;
+                const tmp = `/tmp/chk_${f}_${i++}.js`;
+                fs.writeFileSync(tmp, code);
+                try { execFileSync('node', ['--check', tmp], { stdio: 'pipe' }); }
+                catch (e) { console.error('FAIL:', f, 'script#' + i, e.stderr?.toString()); errs++; }
+              }
+              console.log('OK:', f, `(${i} inline scripts)`);
+            } else if (f.endsWith('.css')) {
+              const css = fs.readFileSync(f, 'utf8');
+              const diff = (css.match(/\{/g)||[]).length - (css.match(/\}/g)||[]).length;
+              if (diff !== 0) { console.error('FAIL unbalanced CSS braces:', f, diff); errs++; }
+              console.log('OK CSS:', f);
+            } else if (f.endsWith('.webmanifest') || f === 'manifest.json') {
+              JSON.parse(fs.readFileSync(f, 'utf8'));
+              console.log('OK JSON:', f);
+            }
+          }
+          if (errs > 0) process.exit(1);
+          EOF
+      - name: Check service worker, manifest icons and local references
+        run: |
+          node - << 'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          let errs = 0;
+          const fail = (m) => { console.error('FAIL:', m); errs++; };
+          if (fs.existsSync('sw.js')) {
+            const sw = fs.readFileSync('sw.js', 'utf8');
+            if (sw.trim().length < 500) fail('sw.js is empty or truncated');
+            if (sw.includes('\uFFFD')) fail('sw.js contains UTF-8 replacement character');
+            if (!/const CACHE = '[\w-]+-v\d+'/.test(sw)) fail('sw.js has no versioned CACHE constant');
+            const m = sw.match(/const SHELL = (\[[\s\S]*?\]);/);
+            if (m) JSON.parse(m[1]).forEach((u) => { if (u !== './' && !fs.existsSync(u)) fail('SHELL entry missing on disk: ' + u); });
+            console.log('OK: sw.js');
+          } else fail('sw.js missing');
+          for (const f of fs.readdirSync('.').filter((x) => x.endsWith('.html'))) {
+            const txt = fs.readFileSync(f, 'utf8');
+            const re = /(?:src|href)=["']((?:\.\/)?[\w\-./%]+\.(?:js|css|png|webmanifest|json|svg|ico|html))["']/g;
+            let m;
+            while ((m = re.exec(txt)) !== null) {
+              const raw = m[1].split('?')[0].split('#')[0];
+              if (!fs.existsSync(decodeURIComponent(raw))) fail(f + ' references missing file ' + m[1]);
+            }
+            console.log('OK refs:', f);
+          }
+          for (const mfName of fs.readdirSync('.').filter((x) => x.endsWith('.webmanifest') || x === 'manifest.json')) {
+            const mf = JSON.parse(fs.readFileSync(mfName, 'utf8'));
+            (mf.icons || []).forEach((i) => { if (!fs.existsSync(path.normalize(i.src))) fail(mfName + ' icon missing: ' + i.src); });
+            console.log('OK manifest icons:', mfName);
+          }
+          if (errs > 0) process.exit(1);
+          EOF
+      - name: Verify sw.js VERSION matches index.html badge & APP_VER
+        run: |
+          node - << 'EOF'
+          const fs = require('fs');
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          const idx = fs.readFileSync('index.html', 'utf8');
+          const swM = sw.match(/const\s+VERSION\s*=\s*['"](v\d+)['"]/);
+          if (!swM) { console.error('FAIL: const VERSION = vN missing in sw.js'); process.exit(1); }
+          const v = swM[1];
+          const bM = idx.match(/const\s+e\s*=\s*['"](v\d+)['"]/);
+          if (!bM || bM[1] !== v) { console.error(`FAIL: index.html badge (${bM && bM[1]}) != sw.js VERSION (${v})`); process.exit(1); }
+          const aM = idx.match(/APP_VER\s*=\s*['"](v\d+)['"]/);
+          if (aM && aM[1] !== v) { console.error(`FAIL: APP_VER (${aM[1]}) != sw.js VERSION (${v})`); process.exit(1); }
+          console.log(`PASS: sw.js VERSION == index.html badge${aM ? ' == APP_VER' : ''} (${v})`);
+          EOF
+      - name: Unit test canonicalJson, fnv1aHex & isAllowedKey (anonymized fixture)
+        run: |
+          node - << 'EOF'
+          const fs = require('fs');
+          const vm = require('vm');
+          const noopEl = () => ({ style: {}, setAttribute: () => {}, appendChild: () => {}, addEventListener: () => {}, classList: { add: () => {}, remove: () => {}, toggle: () => {} } });
+          const store = {
+            wlt1: '{"usd":50,"tx":[]}',
+            basira_egx_state_v1: '{"holdings":[]}',
+            mf_notif_prefs_v2: '{"net":true}',
+            suite_privacy_v1: '0',
+            wlt1_lock: 'DUMMY_LOCK',
+            mf_daily_ai_key_v1: 'DUMMY_KEY',
+            mf_notif_log_v1: '[{"m":"x"}]',
+            evil_key: 'bad',
+            basira_url: 'https://evil.example',
+            mahfazati_url: 'https://evil.example',
+            mf_random: 'bad'
+          };
+          const mockLs = {
+            getItem: k => (k in store ? store[k] : null),
+            setItem: (k, v) => { store[k] = String(v); },
+            removeItem: k => { delete store[k]; },
+            key: i => Object.keys(store)[i] ?? null,
+            get length() { return Object.keys(store).length; }
+          };
+          const sb = {
+            window: {}, document: { head: noopEl(), body: noopEl(), documentElement: noopEl(), readyState: 'loading', addEventListener: () => {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, createElement: noopEl },
+            navigator: { userAgent: 'ci-node' }, location: { href: 'https://example.test/', search: '' },
+            localStorage: mockLs, sessionStorage: mockLs,
+            console, Date, Math, JSON, Object, Array, String, Number, RegExp, Error, Map, Set, setTimeout, clearTimeout,
+            MutationObserver: function(){ this.observe = () => {}; this.disconnect = () => {}; }
+          };
+          sb.window = sb; sb.self = sb;
+          vm.runInNewContext(fs.readFileSync('shared-format.js', 'utf8'), sb);
+          const ub = sb.window.mfUnifiedBackup;
+          if (!ub) throw new Error('mfUnifiedBackup missing');
+          const a = ub.canonicalJson({ b: '2', a: '1' });
+          const b = ub.canonicalJson({ a: '1', b: '2' });
+          if (a !== b) throw new Error('canonicalJson order mismatch');
+          const h1 = ub.fnv1aHex(a), h2 = ub.fnv1aHex(b);
+          if (h1 !== h2 || !/^[0-9a-f]{8}$/.test(h1)) throw new Error('fnv1aHex mismatch: ' + h1);
+          const p = ub.buildPayload('v-test');
+          if ('wlt1_lock' in p.data || 'mf_daily_ai_key_v1' in p.data || 'mf_notif_log_v1' in p.data || 'evil_key' in p.data || 'basira_url' in p.data || 'mahfazati_url' in p.data || 'mf_random' in p.data) throw new Error('secret/log/unapproved key leaked');
+          if (ub.isAllowedKey('basira_url') || ub.isAllowedKey('mahfazati_url') || ub.isAllowedKey('mf_random')) throw new Error('strict allowlist regression');
+          if (!('mf_notif_prefs_v2' in p.data) || !('suite_privacy_v1' in p.data)) throw new Error('required prefs missing');
+          if (p.checksum !== ub.fnv1aHex(ub.canonicalJson(p.data))) throw new Error('payload checksum invalid');
+          console.log('PASS: canonicalJson, fnv1aHex & isAllowedKey tests passed');
+          EOF
+      - name: Unit test computeAlphaWindow (cash is sc, never cb Cost Basis)
+        run: |
+          node - << 'EOF'
+          const fs = require('fs');
+          const vm = require('vm');
+          const noopEl = () => ({ style: {}, setAttribute: () => {}, appendChild: () => {}, addEventListener: () => {}, classList: { add: () => {}, remove: () => {}, toggle: () => {} } });
+          const ls = { getItem: () => null, setItem: () => {}, removeItem: () => {}, key: () => null, length: 0 };
+          const sb = {
+            document: { head: noopEl(), body: noopEl(), documentElement: noopEl(), readyState: 'loading', addEventListener: () => {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, createElement: noopEl },
+            navigator: { userAgent: 'ci-node' }, location: { href: 'https://example.test/', search: '' },
+            localStorage: ls, sessionStorage: ls,
+            console, Date, Math, JSON, Object, Array, String, Number, RegExp, Error, Map, Set, setTimeout, clearTimeout,
+            MutationObserver: function(){ this.observe = () => {}; this.disconnect = () => {}; }
+          };
+          sb.window = sb; sb.self = sb;
+          vm.runInNewContext(fs.readFileSync('shared-format.js', 'utf8'), sb);
+          const f = sb.window.mfDataQuality.computeAlphaWindow;
+          const idx = [{ date: '2026-12-01', egx30: 100 }, { date: '2026-12-20', egx30: 100 }];
+          const near = (a, b, m) => { if (Math.abs(a - b) > 0.01) throw new Error(m + ': got ' + a + ' expected ' + b); };
+          near(f([{ d: '2026-12-01', sm: 100000, sc: 5000, cb: 90000 }, { d: '2026-12-20', sm: 110000, sc: 5000, cb: 90000 }], idx, []).portPct, 9.52, 'market gain');
+          near(f([{ d: '2026-12-01', sm: 100000, sc: 20000, cb: 90000 }, { d: '2026-12-20', sm: 115000, sc: 5000, cb: 105000 }], idx, []).portPct, 0, 'internal buy must not be a gain');
+          near(f([{ d: '2026-12-01', sm: 100000, sc: 0, cb: 100000 }, { d: '2026-12-20', sm: 110000, sc: 0, cb: 110000 }], idx, [['Stocks', '2026-12-10', 'deposit', 0, 0, 10000]]).portPct, 0, 'external deposit must not be a gain');
+          console.log('PASS: computeAlphaWindow uses sc (cash) and ignores cb (Cost Basis)');
+          EOF
+      - name: Warn on cross-repo SHA-256 drift (all 4 shared files)
+        continue-on-error: true
+        run: |
+          OTHER_REPO="nawa-portfolio"
+          for f in shared-format.js polish.css stable-render.js vendor-chart.js; do
+            LOCAL=$(sha256sum "$f" | awk '{print $1}')
+            REMOTE=$(curl -fsSL "https://raw.githubusercontent.com/rawad-store/${OTHER_REPO}/main/${f}" | sha256sum | awk '{print $1}')
+            if [ -n "$REMOTE" ] && [ "$LOCAL" != "$REMOTE" ]; then
+              echo "::warning file=${f}::SHA-256 drift vs ${OTHER_REPO} (local=${LOCAL:0:12} remote=${REMOTE:0:12})"
+            else
+              echo "OK: ${f} matches ${OTHER_REPO} (${LOCAL:0:12})"
+            fi
+          done
+
+      - name: Regression - reconciliation explainer and pasted restore
+        run: |
+          ! grep -q 'A\.rec\.diff' index.html
+          grep -q 'restoreFile(new Blob(\[_t\]))' index.html
+          grep -q '"zakatStocks"' index.html
+          grep -q 'inv=r2(dep+fee+th+zkS)' index.html
+          grep -q '_ox.zakatStocks' index.html
+          grep -q 'ZakatStocks:"زكاة بورصة"' index.html
+          grep -q 'zkSTx=sm("ZakatStocks")' index.html
+          grep -q '"zks","زكاة بورصة"' index.html
+          grep -q '"zks"==k?"ZakatStocks"' index.html
+          ! grep -q "'.mf-period-lbl, \[data-period-lbl\], small, .mu'" index.html
+
+      - name: Regression - nisab is computed only by mfZakat
+        run: |
+          ! grep -nE '<=? ?85 ?\* ?[(_a-zA-Z+]' *.html *.js
+
+      - name: Regression - stability guards (sw.js atomic, stable-render, Gemini 400/404, modelVersion)
+        run: |
+          node - << 'EOF'
+          const fs = require('fs');
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          if (!/throw new Error\('Critical shell update failed/.test(sw)) {
+            console.error('FAIL: sw.js must throw on critical update failure (atomic install)');
+            process.exit(1);
+          }
+          const sr = fs.readFileSync('stable-render.js', 'utf8');
+          if (sr.includes('lastHtml')) {
+            console.error('FAIL: stable-render.js still contains lastHtml shortcut');
+            process.exit(1);
+          }
+          const sf = fs.readFileSync('shared-format.js', 'utf8');
+          if (/res\.status\s*===\s*404\s*\|\|\s*res\.status\s*===\s*400/.test(sf)) {
+            console.error('FAIL: shared-format.js must not cool down models on HTTP 400');
+            process.exit(1);
+          }
+          if (!sf.includes('modelVersion') || !sf.includes('mf_ai_diag_v1')) {
+            console.error('FAIL: shared-format.js missing modelVersion / diagnostic log');
+            process.exit(1);
+          }
+          if (fs.existsSync('index.html')) {
+            const idx = fs.readFileSync('index.html', 'utf8');
+            if (idx.includes('mfPriceImport') || idx.includes('mfPiFab')) {
+              console.error('FAIL: unexpected offline price importer found');
+              process.exit(1);
+            }
+          }
+          console.log('PASS: stability guards verified');
+          EOF
+
+      - name: Regression - backup checksum & secret exclusion
+        run: |
+          node - << 'EOF'
+          const fs = require('fs');
+          const vm = require('vm');
+          const store = new Map([
+            ['wlt1', JSON.stringify({ usd: 53.8, oz: 3590, tx: [] })],
+            ['mf_daily_ai_key_v1', 'AIzaFAKE_SECRET_SHOULD_NOT_EXPORT'],
+            ['wlt1_lock', 'SECRET_LOCK_HASH'],
+            ['mahfazati_url', 'https://example.com/mf'],
+            ['basira_url', 'https://example.com/bs']
+          ]);
+          const ls = {
+            getItem: k => store.has(k) ? store.get(k) : null,
+            setItem: (k, v) => store.set(k, String(v)),
+            removeItem: k => store.delete(k),
+            key: i => Array.from(store.keys())[i] || null,
+            get length() { return store.size; }
+          };
+          const ctx = {
+            window: {}, self: {}, document: { addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; }, getElementById() { return null; }, createElement() { return { style: {}, setAttribute() {}, appendChild() {}, classList: { add() {}, remove() {}, toggle() {} }, addEventListener() {} }; }, head: { appendChild() {} }, body: { appendChild() {}, classList: { add() {}, remove() {}, toggle() {} } }, documentElement: { setAttribute() {}, getAttribute() { return 'dark'; }, classList: { add() {}, remove() {}, toggle() {} } } },
+            localStorage: ls, navigator: { userAgent: 'node-ci', onLine: true }, location: { href: 'https://example.com/', origin: 'https://example.com', protocol: 'https:' }, console, Date, Math, JSON, Object, Array, Number, String, RegExp, Error, Promise,
+            setTimeout, clearTimeout, URL, Map, Set
+          };
+          ctx.addEventListener = () => {}; ctx.window = ctx; ctx.self = ctx;
+          vm.runInNewContext(fs.readFileSync('shared-format.js', 'utf8'), ctx);
+          if (!ctx.mfUnifiedBackup || typeof ctx.mfUnifiedBackup.buildPayload !== 'function') {
+            console.error('FAIL: mfUnifiedBackup.buildPayload missing');
+            process.exit(1);
+          }
+          const payload = ctx.mfUnifiedBackup.buildPayload();
+          if (!payload || !payload.checksum || !payload.data) {
+            console.error('FAIL: invalid backup payload');
+            process.exit(1);
+          }
+          for (const secret of ['mf_daily_ai_key_v1', 'wlt1_lock', 'mahfazati_url', 'basira_url']) {
+            if (Object.prototype.hasOwnProperty.call(payload.data, secret)) {
+              console.error('FAIL: secret leaked into backup:', secret);
+              process.exit(1);
+            }
+          }
+          if (!Object.prototype.hasOwnProperty.call(payload.data, 'wlt1')) {
+            console.error('FAIL: wlt1 missing from backup payload');
+            process.exit(1);
+          }
+          const reCheck = ctx.mfUnifiedBackup.fnv1aHex(ctx.mfUnifiedBackup.canonicalJson(payload.data));
+          if (reCheck !== payload.checksum) {
+            console.error('FAIL: checksum mismatch:', reCheck, payload.checksum);
+            process.exit(1);
+          }
+          console.log('PASS: backup round-trip & secret exclusion verified (checksum=' + payload.checksum + ')');
+          EOF
+
+      - name: Verify runtime JS version strings match sw.js VERSION
+        run: |
+          node - << 'EOF'
+          const fs = require('fs');
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          const swM = sw.match(/const\s+VERSION\s*=\s*['"](v\d+)['"]/);
+          if (!swM) { console.error('FAIL: const VERSION = vN missing in sw.js'); process.exit(1); }
+          const v = swM[1];
+          const idx = fs.readFileSync('index.html', 'utf8');
+          const re = /version\s*:\s*['"](v\d+)['"]/g;
+          let m, checked = 0;
+          while ((m = re.exec(idx)) !== null) {
+            checked++;
+            if (m[1] !== v) {
+              console.error(`FAIL: runtime version '${m[1]}' in index.html != sw.js VERSION '${v}'`);
+              process.exit(1);
+            }
+          }
+          console.log(`PASS: ${checked} runtime version property(ies) in index.html match sw.js (${v})`);
+          EOF
+
+      - name: Regression - BroadcastChannel close hygiene
+        run: |
+          node - << 'EOF'
+          const fs = require('fs');
+          const files = fs.readdirSync('.').filter(f => f.endsWith('.html') || f.endsWith('.js'));
+          const leaks = [];
+          const badRe = /new\s+BroadcastChannel\([^)]+\)\s*\.\s*(?:postMessage|onmessage)/g;
+          for (const f of files) {
+            const txt = fs.readFileSync(f, 'utf8');
+            if (badRe.test(txt)) leaks.push(f);
+          }
+          if (leaks.length) {
+            console.error('FAIL: unclosed inline BroadcastChannel in:', leaks);
+            process.exit(1);
+          }
+          console.log('PASS: zero unclosed inline BroadcastChannel calls');
+          EOF
+
+      - name: Regression - unified backup applyAtomic restore & tamper rejection
+        run: |
+          node - << 'EOF'
+          const fs = require('fs');
+          const vm = require('vm');
+          const makeLs = (init = {}) => {
+            const m = new Map(Object.entries(init));
+            return {
+              getItem: k => m.has(k) ? m.get(k) : null,
+              setItem: (k, v) => m.set(k, String(v)),
+              removeItem: k => m.delete(k),
+              key: i => Array.from(m.keys())[i] ?? null,
+              get length() { return m.size; }
+            };
+          };
+          const noopEl = () => ({ style: {}, setAttribute: () => {}, appendChild: () => {}, addEventListener: () => {}, classList: { add: () => {}, remove: () => {}, toggle: () => {} } });
+          const makeCtx = (ls) => {
+            const c = {
+              document: { head: noopEl(), body: noopEl(), documentElement: noopEl(), readyState: 'loading', addEventListener: () => {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, createElement: noopEl },
+              navigator: { userAgent: 'ci-node', onLine: true },
+              location: { href: 'https://example.test/', origin: 'https://example.test', protocol: 'https:', search: '' },
+              localStorage: ls, sessionStorage: ls,
+              console, Date, Math, JSON, Object, Array, String, Number, RegExp, Error, Promise, Map, Set, URL, setTimeout, clearTimeout,
+              MutationObserver: function(){ this.observe = () => {}; this.disconnect = () => {}; }
+            };
+            c.window = c; c.self = c; c.addEventListener = () => {};
+            return c;
+          };
+          const sf = fs.readFileSync('shared-format.js', 'utf8');
+          const srcLs = makeLs({
+            wlt1: JSON.stringify({ usd: 53.8, oz: 3600, tx: [] }),
+            basira_egx_state_v1: JSON.stringify({ holdings: [], flows: [] }),
+            suite_privacy_v1: '0',
+            mf_daily_ai_key_v1: 'SECRET_MUST_NOT_EXPORT'
+          });
+          const srcCtx = makeCtx(srcLs);
+          vm.runInNewContext(sf, srcCtx);
+          const payload = srcCtx.mfUnifiedBackup.buildPayload('v-ci-test');
+
+          // Restore into a clean target localStorage
+          const dstLs = makeLs({});
+          const dstCtx = makeCtx(dstLs);
+          vm.runInNewContext(sf, dstCtx);
+          const ub = dstCtx.mfUnifiedBackup;
+          const expected = ub.fnv1aHex(ub.canonicalJson(payload.data));
+          if (expected !== payload.checksum) throw new Error('checksum mismatch before restore');
+          if (typeof ub.applyAtomic === 'function') {
+            ub.applyAtomic(payload.data);
+            if (dstLs.getItem('wlt1') !== srcLs.getItem('wlt1')) throw new Error('wlt1 restore mismatch');
+            if (dstLs.getItem('mf_daily_ai_key_v1') !== null) throw new Error('secret restored unexpectedly');
+          }
+          // Tamper check
+          const tampered = JSON.parse(JSON.stringify(payload.data));
+          tampered.suite_privacy_v1 = '1';
+          if (ub.fnv1aHex(ub.canonicalJson(tampered)) === payload.checksum) {
+            throw new Error('tampered payload checksum collided');
+          }
+          console.log('PASS: unified backup export, restore & tamper detection verified');
+          EOF
