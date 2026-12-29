@@ -6494,26 +6494,35 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     if (!window.mfDataQuality) return;
     var r = buildReportObj();
     var items = [];
+    var ltr = function(v){ return '<bdi dir="ltr">' + v + '</bdi>'; };
     if (r.alphaWindow) {
-      items.push('<li class="mf-dq-ok">ألفا (' + esc(r.alphaWindow.label) + '): المحفظة ' + esc(r.alphaWindow.portPct) + '% مقابل المؤشر ' + esc(r.alphaWindow.idxPct == null ? '—' : r.alphaWindow.idxPct + '%') + ' ← <strong>' + esc(r.alphaWindow.alphaPct == null ? '—' : r.alphaWindow.alphaPct + '%') + '</strong></li>');
+      var pStr = r.alphaWindow.portPct == null ? '—' : (esc(r.alphaWindow.portPct) + '%');
+      var iStr = r.alphaWindow.idxPct == null ? '—' : (esc(r.alphaWindow.idxPct) + '%');
+      var aStr = r.alphaWindow.alphaPct == null ? '—' : (esc(r.alphaWindow.alphaPct) + '%');
+      items.push('<li class="mf-dq-ok">ألفا (' + esc(r.alphaWindow.label) + '): المحفظة ' + ltr(pStr) + ' مقابل المؤشر ' + ltr(iStr) + ' ← <strong>' + ltr(aStr) + '</strong></li>');
     }
     if (r.zakatBreakdown && r.zakatBreakdown.grossTotal > 0) {
-      items.push('<li>أساس الزكاة: الإجمالي ' + esc(r.zakatBreakdown.grossTotal.toLocaleString('en-US')) + ' − العقار غير السائل ' + esc(r.zakatBreakdown.nonZakatableRe.toLocaleString('en-US')) + (r.zakatBreakdown.debts ? (' − الديون ' + esc(r.zakatBreakdown.debts.toLocaleString('en-US'))) : '') + ' = <strong>' + esc(r.zakatBreakdown.base.toLocaleString('en-US')) + ' ج.م</strong></li>');
+      var zGross = esc(r.zakatBreakdown.grossTotal.toLocaleString('en-US'));
+      var zRe = esc(r.zakatBreakdown.nonZakatableRe.toLocaleString('en-US'));
+      var zDebt = r.zakatBreakdown.debts ? (' − ' + esc(r.zakatBreakdown.debts.toLocaleString('en-US'))) : '';
+      var zBase = esc(r.zakatBreakdown.base.toLocaleString('en-US'));
+      items.push('<li>أساس الزكاة: ' + ltr(zGross + ' − ' + zRe + zDebt + ' = <strong>' + zBase + '</strong>') + ' ج.م' + (r.zakatBreakdown.debts ? ' (بعد خصم العقار غير السائل والديون)' : ' (بعد خصم العقار غير السائل)') + '</li>');
     }
     if (r.flowsAudit && r.flowsAudit.flagged.length) {
-      items.push('<li class="mf-dq-warn">قيم تدفقات شاذة (مستبعدة من المتوسط): ' + r.flowsAudit.flagged.map(function(x){ return esc(x.date) + ' (' + esc(x.fields.join('/')) + ')'; }).join('، ') + '</li>');
+      items.push('<li class="mf-dq-warn">قيم تدفقات شاذة (مستبعدة من المتوسط): ' + r.flowsAudit.flagged.map(function(x){ return ltr(esc(x.date) + ' (' + esc(x.fields.join('/')) + ')'); }).join('، ') + '</li>');
     }
     if (r.flowsAudit && r.flowsAudit.missingDates.length) {
-      items.push('<li class="mf-dq-warn">جلسات تدفقات مفقودة (لا بيانات): ' + r.flowsAudit.missingDates.slice(-5).map(esc).join('، ') + '</li>');
+      items.push('<li class="mf-dq-warn">جلسات تدفقات مفقودة (لا بيانات): ' + r.flowsAudit.missingDates.slice(-5).map(function(d){ return ltr(esc(d)); }).join('، ') + '</li>');
     }
     r.holdingsRisk.forEach(function(h){
-      if (h.historyGaps.length) items.push('<li class="mf-dq-warn">فجوة سجل تاريخي في ' + esc(h.sym) + ': ' + h.historyGaps.map(function(g){ return esc(g.days) + ' يوماً (' + esc(g.from) + ' → ' + esc(g.to) + ')'; }).join('، ') + ' — يُفضّل تعليق المؤشرات الفنية</li>');
+      var sym = ltr(esc(h.sym));
+      if (h.historyGaps.length) items.push('<li class="mf-dq-warn">فجوة سجل تاريخي في ' + sym + ': ' + h.historyGaps.map(function(g){ return esc(g.days) + ' يوماً ' + ltr('(' + esc(g.from) + ' → ' + esc(g.to) + ')'); }).join('، ') + ' — يُفضّل تعليق المؤشرات الفنية</li>');
       if (h.priceJumps.length) {
         var lastJ = h.priceJumps[h.priceJumps.length - 1];
-        items.push('<li class="mf-dq-warn">قفزة سعرية في ' + esc(h.sym) + ' (' + esc(lastJ.pct) + '% يوم ' + esc(lastJ.date) + ') — ' + esc(lastJ.prompt) + '</li>');
+        items.push('<li class="mf-dq-warn">قفزة سعرية في ' + sym + ' (' + ltr(esc(lastJ.pct) + '%') + ' يوم ' + ltr(esc(lastJ.date)) + ') — ' + esc(lastJ.prompt) + '</li>');
       }
-      if (h.risk === 'alert') items.push('<li class="mf-dq-bad">تنبيه خسارة تراكمية في ' + esc(h.sym) + ': ' + esc(h.pnlPct) + '%</li>');
-      else if (h.risk === 'watch') items.push('<li class="mf-dq-warn">مراقبة تراجع في ' + esc(h.sym) + ': ' + esc(h.pnlPct) + '%</li>');
+      if (h.risk === 'alert') items.push('<li class="mf-dq-bad">تنبيه خسارة تراكمية في ' + sym + ': ' + ltr(esc(h.pnlPct) + '%') + '</li>');
+      else if (h.risk === 'watch') items.push('<li class="mf-dq-warn">مراقبة تراجع في ' + sym + ': ' + ltr(esc(h.pnlPct) + '%') + '</li>');
     });
     if (!items.length) items.push('<li class="mf-dq-ok">لا توجد تنبيهات جودة بيانات حالياً ✓</li>');
 
@@ -6527,7 +6536,9 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
       + '</div></div>'
       + '<ul class="mf-dq-list">' + items.join('') + '</ul>';
     var anchor = document.querySelector('.wrap') || document.body;
-    anchor.appendChild(wrap);
+    var ft = anchor.querySelector('footer.dl-foot');
+    if (ft) anchor.insertBefore(wrap, ft);
+    else anchor.appendChild(wrap);
 
     var bJson = document.getElementById('mfDqExpJson');
     if (bJson) bJson.onclick = function(){
