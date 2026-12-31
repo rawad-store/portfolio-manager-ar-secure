@@ -9,7 +9,7 @@
  */
 'use strict';
 const VERSION = 'v567';
-const CACHE = 'mahfazati-pro-shell-v567';
+const CACHE = 'mahfazati-pro-shell-v571';
 const PREFIX = 'mahfazati-pro-shell-';
 const LABEL = VERSION;
 const SHELL = ["stable-render.js", "polish.css", "./", "./hub.html", "./index.html", "./daily.html", "./journal.html", "./real_return.html", "./index-styles.css", "./shared-format.js", "./vendor-chart.js", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./manifest.webmanifest", "./manifest-mahfazati.webmanifest", "./manifest-daily.webmanifest", "./hub-icon-192.png", "./hub-icon-512.png", "./hub-icon-maskable-512.png", "./apple-touch-icon.png", "./suite-common.css", "./suite-pages.css", "./suite-subnav.css"];
