@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
 <title>بوابة محفظتي وبصيرة</title>
-<script>window.APP_VER="v567";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v573";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1798,7 +1798,7 @@ section.hero::before{
         Object.keys(data).sort().forEach(k=>{sorted[k]=data[k]});
         cs=fnv1aHex(JSON.stringify(sorted));
         payload={
-          app:'mahfazati_basira_daily_unified',schemaVersion:2,version:'v567',
+          app:'mahfazati_basira_daily_unified',schemaVersion:2,version: 'v573',
           exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
           excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:cs,data
         };
@@ -2819,7 +2819,7 @@ section.hero::before{
   }
   const todayStr = () => { const d=new Date(); return new Date(d.getTime()-6e4*d.getTimezoneOffset()).toISOString().slice(0,10); };
 
-  const APP_VER_LABEL='v567';
+  const APP_VER_LABEL='v573';
   const PBKDF2_EXPORT_ITER=600000;
   const PBKDF2_MIN_ITER=100000;
   const PBKDF2_MAX_ITER=2000000;
