@@ -1486,7 +1486,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 .dock{background:rgba(8,17,34,.97) !important}
 :root[data-theme="light"] .dock{background:rgba(255,255,255,.97) !important}
 </style>
-<script>window.APP_VER="v579";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v580";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -2295,7 +2295,7 @@ header.hdr::before{
     </details>
   </section>
   </main>
-  <footer class="dl-foot"><span>لوحة القرار اليومي · الإصدار <bdi dir="ltr" id="dlVerBadge">v579</bdi> · قراءة محلية آمنة</span><span class="dl-kbd-hint" aria-hidden="true"><kbd>R</kbd> تحديث · <kbd>P</kbd> خصوصية · <kbd>T</kbd> مظهر · <kbd>C</kbd> نسخ · <kbd>N</kbd> التنبيهات · <kbd>1-7</kbd> تنقل سريع</span></footer>
+  <footer class="dl-foot"><span>لوحة القرار اليومي · الإصدار <bdi dir="ltr" id="dlVerBadge">v580</bdi> · قراءة محلية آمنة</span><span class="dl-kbd-hint" aria-hidden="true"><kbd>R</kbd> تحديث · <kbd>P</kbd> خصوصية · <kbd>T</kbd> مظهر · <kbd>C</kbd> نسخ · <kbd>N</kbd> التنبيهات · <kbd>1-7</kbd> تنقل سريع</span></footer>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -5661,7 +5661,7 @@ header.hdr::before{
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v579',
+        version: 'v580',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -6475,7 +6475,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v579',
+      version: 'v580',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows, wlt.tx || []) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
