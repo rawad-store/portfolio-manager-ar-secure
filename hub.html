@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070e22" media="(prefers-color-scheme: dark)">
 <title>بوابة محفظتي وبصيرة</title>
-<script>window.APP_VER="v574";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v579";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -1798,7 +1798,7 @@ section.hero::before{
         Object.keys(data).sort().forEach(k=>{sorted[k]=data[k]});
         cs=fnv1aHex(JSON.stringify(sorted));
         payload={
-          app:'mahfazati_basira_daily_unified',schemaVersion:2,version: 'v574',
+          app:'mahfazati_basira_daily_unified',schemaVersion:2,version: 'v579',
           exportedAt:new Date().toISOString(),keysCount:Object.keys(data).length,
           excludedSecrets:['mf_daily_ai_key_v1','wlt1_lock'],checksum:cs,data
         };
@@ -2819,7 +2819,7 @@ section.hero::before{
   }
   const todayStr = () => { const d=new Date(); return new Date(d.getTime()-6e4*d.getTimezoneOffset()).toISOString().slice(0,10); };
 
-  const APP_VER_LABEL='v574';
+  const APP_VER_LABEL='v579';
   const PBKDF2_EXPORT_ITER=600000;
   const PBKDF2_MIN_ITER=100000;
   const PBKDF2_MAX_ITER=2000000;
@@ -3069,6 +3069,18 @@ section.hero::before{
           const k=keys[i];
           const errMsg=validateJsonKey(k,data[k]);
           if(errMsg) return setMsg('تم إيقاف الاستعادة لحماية بياناتك: '+errMsg,false);
+        }
+        // حارس مركزي: منع أي وسوم/معالجات HTML داخل بيانات النسخة (منع تنفيذ كود عبر ملف استعادة معبوث به)
+        const XSS_RE=/<\s*(script|img|svg|iframe|object|embed|link|style|meta|form|input|video|audio|source|math|base)\b|\bon(error|load|focus|mouseover|click|animationstart)\s*=|javascript\s*:/i;
+        const dirtyKeys=[];
+        for(let i=0;i<keys.length;i++){
+          const k=keys[i];
+          const rawVal=data[k];
+          const str=(typeof rawVal==='string')?rawVal:JSON.stringify(rawVal);
+          if(XSS_RE.test(str)) dirtyKeys.push(k);
+        }
+        if(dirtyKeys.length){
+          return setMsg('⛔ رُفضت الاستعادة: الملف يحتوي على وسوم أو أكواد HTML غير مسموحة في ('+dirtyKeys.join(', ')+'). لم تُكتب أي بيانات.',false);
         }
         const dt=obj.exportedAt?new Date(obj.exportedAt).toLocaleString('ar-EG'):'غير معروف';
         const fVer=obj.version||'غير محدد';

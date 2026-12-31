@@ -1486,7 +1486,7 @@ html,body{scroll-behavior:auto !important;overflow-anchor:none !important}
 .dock{background:rgba(8,17,34,.97) !important}
 :root[data-theme="light"] .dock{background:rgba(255,255,255,.97) !important}
 </style>
-<script>window.APP_VER="v574";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
+<script>window.APP_VER="v579";</script><script id="suite-v34-format-engine" src="./shared-format.js"></script>
 <link rel="manifest" href="./manifest-daily.webmanifest">
 <link rel="icon" type="image/png" href="./hub-icon-192.png">
 <link rel="apple-touch-icon" href="./hub-icon-192.png">
@@ -2295,7 +2295,7 @@ header.hdr::before{
     </details>
   </section>
   </main>
-  <footer class="dl-foot"><span>لوحة القرار اليومي · الإصدار <bdi dir="ltr">v567</bdi> · قراءة محلية آمنة</span><span class="dl-kbd-hint" aria-hidden="true"><kbd>R</kbd> تحديث · <kbd>P</kbd> خصوصية · <kbd>T</kbd> مظهر · <kbd>C</kbd> نسخ · <kbd>N</kbd> التنبيهات · <kbd>1-7</kbd> تنقل سريع</span></footer>
+  <footer class="dl-foot"><span>لوحة القرار اليومي · الإصدار <bdi dir="ltr" id="dlVerBadge">v579</bdi> · قراءة محلية آمنة</span><span class="dl-kbd-hint" aria-hidden="true"><kbd>R</kbd> تحديث · <kbd>P</kbd> خصوصية · <kbd>T</kbd> مظهر · <kbd>C</kbd> نسخ · <kbd>N</kbd> التنبيهات · <kbd>1-7</kbd> تنقل سريع</span></footer>
 </div>
 
 <nav class="dock" id="navDock" aria-label="تنقل سريع">
@@ -5661,7 +5661,7 @@ header.hdr::before{
       const payload = {
         app: 'mahfazati_basira_daily_unified',
         schemaVersion: 2,
-        version: 'v574',
+        version: 'v579',
         exportedAt: new Date().toISOString(),
         keysCount: summary.keysCount,
         summary: summary,
@@ -6475,7 +6475,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     var debts = wlt.zk && Array.isArray(wlt.zk.debts) ? wlt.zk.debts.reduce(function(s,x){ return s + (+x.amt || +x[1] || 0); }, 0) : 0;
     return {
       generatedAt: new Date().toISOString(),
-      version: 'v574',
+      version: 'v579',
       flowsAudit: dq ? dq.flagFlowAnomalies(flows) : null,
       alphaWindow: dq ? dq.computeAlphaWindow(wlt.mh || [], flows, wlt.tx || []) : null,
       zakatBreakdown: dq ? dq.zakatBreakdown(gross, reVal, debts) : null,
@@ -6687,10 +6687,12 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
     const feesTx  = sumTx('Fee');
     const purifTx = sumTx('Tathir');
     const zkSTx   = sumTx('ZakatStocks');
+    const zkSIn   = r2(imArr.reduce((a, m) => a + num(m && m.ox && m.ox.zakatStocks), 0));
+    const zkS     = r2(zkSTx + zkSIn);
     const divTx   = sumTx('Profit', isDiv);
     const clsTx   = sumTx('Profit', x => !isDiv(x));
     const netTx   = r2(divTx + clsTx - purifTx - feesTx);
-    const invTx   = r2(opsTx + moIn + feesTx + purifTx + zkSTx);
+    const invTx   = r2(opsTx + moIn + feesTx + purifTx + zkS);
 
     const nDiv = tx.filter(x => x && x[0] === 'Profit' && isDiv(x)).length;
     const nCls = tx.filter(x => x && x[0] === 'Profit' && !isDiv(x)).length;
@@ -6706,7 +6708,7 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
       { lbl: 'أرباح إغلاق الصفقات',       w: clsTx,  b: cap ? cap.realized : null,    note: `${nCls} عملية` },
       { lbl: 'التطهير المدفوع',           w: purifTx,b: cap ? cap.purif : null,       note: '' },
       { lbl: 'رسوم الاشتراك',             w: feesTx, b: cap ? cap.fees : null,        note: '' },
-      { lbl: 'زكاة البورصة المدفوعة',     w: zkSTx,  b: cap ? cap.zakatStocks : null, note: '' },
+      { lbl: 'زكاة البورصة المدفوعة',     w: zkS,    b: cap ? cap.zakatStocks : null, note: zkSIn > 0 ? `عمليات + دخل ${fmt0(zkSIn)}` : '' },
     ];
 
     let diffCount = 0;
@@ -6953,5 +6955,6 @@ body.light-mode #mfBackTopBtn .btt-in{background:#f8fafc;color:#0f172a}
   });
 })();
 </script>
+<script>try{(function(){var e=document.getElementById("dlVerBadge");if(e){var v=window.APP_VER||"";if(/^v\d+$/.test(v))e.textContent=v;}})();}catch(_){}</script>
 </body>
 </html>

@@ -54,3 +54,26 @@ Object.defineProperty(Element.prototype,"innerHTML",{configurable:true,enumerabl
   if(rec.length&&!rec.some(function(r){return r.type==="childList"})){ var m=document.createComment(""); this.appendChild(m); this.removeChild(m); }
 }});
 })();
+
+/* حارس البيانات: يمنع رموز HTML داخل رمز السهم واسمه ومصدر التدفقات (مثلاً من ملف استعادة معبوث به) */
+(function(){
+"use strict";
+function t(v){ return typeof v==="string"?v.replace(/[<>"'`]/g,""):v; }
+function n(v){ return typeof v==="string"?v.replace(/[<>]/g,""):v; }
+var FIX={
+  wlt1:function(d){ var h=d&&d.egx&&d.egx.h; if(Array.isArray(h))h.forEach(function(r){ if(Array.isArray(r)){ r[0]=t(r[0]); r[1]=n(r[1]); r[3]=n(r[3]); } }); },
+  basira_egx_state_v1:function(d){ if(!d)return; [d.holdings,d.tradeLog].forEach(function(l){ if(Array.isArray(l))l.forEach(function(x){ if(x){ x.sym=t(x.sym); x.name=n(x.name); x.sector=n(x.sector); } }); }); flows(d.flows); },
+  u_flows_v1:flows, mf_egx_flows_v1:flows,
+  mf_daily_ai_last_v1:function(d){ if(d)d.time=n(d.time); }
+};
+function flows(l){ if(Array.isArray(l))l.forEach(function(x){ if(x){ x.source=n(x.source); x.date=t(x.date); } }); }
+function clean(k,raw){
+  if(!FIX.hasOwnProperty(k)||typeof raw!=="string"||!/[<>"'`]/.test(raw))return raw;
+  try{ var d=JSON.parse(raw), before=JSON.stringify(d); FIX[k](d); var after=JSON.stringify(d); return after===before?raw:after; }catch(_){ return raw; }
+}
+try{
+  var set=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(k,v){ return set.call(this,k,this===window.localStorage?clean(String(k),String(v)):v); };
+  Object.keys(FIX).forEach(function(k){ var r=localStorage.getItem(k); if(r!==null){ var c=clean(k,r); if(c!==r)set.call(localStorage,k,c); } });
+}catch(_){}
+})();

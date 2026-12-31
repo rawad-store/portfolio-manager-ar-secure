@@ -1,4 +1,4 @@
-/* محفظتي وبوابة الثروة — Service Worker v574
+/* محفظتي وبوابة الثروة — Service Worker v579
  * استراتيجية العمل:
  *  - الصفحات (HTML): الشبكة أولاً مع مهلة قصيرة ثم النسخة المحفوظة عند انقطاع الاتصال.
  *  - الملفات الثابتة المحلية (CSS/JS/أيقونات): من الذاكرة فوراً مع تحديثها في الخلفية.
@@ -8,8 +8,8 @@
  * SW_ACTIVATED, SW_SHELL_REFRESHED, SW_VERSION.
  */
 'use strict';
-const VERSION = 'v574';
-const CACHE = 'mahfazati-pro-shell-v574';
+const VERSION = 'v579';
+const CACHE = 'mahfazati-pro-shell-v579';
 const PREFIX = 'mahfazati-pro-shell-';
 const LABEL = VERSION;
 const SHELL = ["stable-render.js", "polish.css", "./", "./hub.html", "./index.html", "./daily.html", "./journal.html", "./real_return.html", "./index-styles.css", "./shared-format.js", "./vendor-chart.js", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./manifest.webmanifest", "./manifest-mahfazati.webmanifest", "./manifest-daily.webmanifest", "./hub-icon-192.png", "./hub-icon-512.png", "./hub-icon-maskable-512.png", "./apple-touch-icon.png", "./suite-common.css", "./suite-pages.css", "./suite-subnav.css"];
