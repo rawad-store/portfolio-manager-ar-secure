@@ -3052,6 +3052,34 @@ section.hero::before{
           setMsg('تم فك التشفير وتنزيل نسخة JSON ✓',true);
           return;
         }
+        // v221: ملف بصيرة الخام (تصدير بصيرة نفسه) — البوابة كانت بترفضه لأنه مش نسخة حزمة.
+        // بنكتشفه من شكله ونحفظه هو نفسه في مفتاح بصيرة، بدل ما الاستعادة تفشل بصمت.
+        if(obj&&typeof obj==='object'&&!Array.isArray(obj)&&!obj.data&&!obj.checksum){
+          const _isBasira=Array.isArray(obj.holdings)||(obj.capital&&typeof obj.capital==='object')||Array.isArray(obj.flows);
+          if(_isBasira){
+            const _h=Array.isArray(obj.holdings)?obj.holdings.length:0;
+            const _f=Array.isArray(obj.flows)?obj.flows.length:0;
+            if(!confirm('ده ملف نسخة بصيرة نفسه (أسهم: '+_h+' · جلسات: '+_f+').\nهيتحفظ كبيانات بصيرة في المتصفح، مع لقطة تراجع تلقائية.\nهل تريد المتابعة؟')){
+              return setMsg('تم إلغاء الاستعادة',false);
+            }
+            try{
+              const _w={'basira_egx_state_v1':JSON.stringify(obj),'lastRestore':String(Date.now())};
+              if(window.mfUnifiedBackup&&typeof window.mfUnifiedBackup.applyAtomic==='function'){
+                window.mfUnifiedBackup.applyAtomic(_w,[]);
+              }else{
+                localStorage.setItem('basira_egx_state_v1',JSON.stringify(obj));
+                localStorage.setItem('lastRestore',String(Date.now()));
+              }
+              setMsg('تم حفظ نسخة بصيرة بنجاح ('+_h+' سهم · '+_f+' جلسة) ✓ جارٍ تحديث البوابة...',true);
+              setTimeout(()=>location.reload(),900);
+            }catch(_e){
+              logCriticalErr('hub_restore_basira_raw',_e);
+              const _q=_e&&_e.name==='QuotaExceededError';
+              setMsg(_q?'مساحة التخزين ممتلئة — امسح بيانات غير مطلوبة ثم أعد المحاولة':'تعذّر حفظ نسخة بصيرة',false);
+            }
+            return;
+          }
+        }
         if(!obj||obj.app!=='mahfazati_basira_daily_unified'){
           return setMsg('ملف غير مدعوم: معرّف التطبيق (app) غير مطابق لنسخة محفظتي وبصيرة الموحدة',false);
         }
